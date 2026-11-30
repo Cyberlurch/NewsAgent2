@@ -34463,6 +34463,246 @@
         "approved_after_generation_checks": true,
         "seal": "96c1cbf64add9932bcb85812589dcaaec3f3a8d5c5abcef7e3f47a46f6b28d96"
       }
+    },
+    "cyberlurch:daily:2026-11-30:2026-11-30:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-11-30",
+      "period_end": "2026-11-30",
+      "edition_id": "cyberlurch:daily:2026-11-30:2026-11-30:production",
+      "content_version": "432b6704e257283489472a04af6f962bcb319695ca576d4f031188d39deab132",
+      "message_id": "<6023ba4c218cc764c584f41e0892dab754f10f4b086262f1aedba577803131f1@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-11-30T15:57:52+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "UaHzCkJtYB0",
+            "title": "\"THIS EL NINO IS A MONSTER\" Expert Ecologist Sounds Alarm ⚠️",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=UaHzCkJtYB0"
+          },
+          {
+            "source": "youtube",
+            "id": "1Db1mQDr2PE",
+            "title": "516 Mission Podcast PSA",
+            "channel": "BeardedBibleBros",
+            "url": "https://www.youtube.com/watch?v=1Db1mQDr2PE"
+          },
+          {
+            "source": "youtube",
+            "id": "5ecmFWvAXew",
+            "title": "The World Is in Chaos, But Christians Shouldn't Be Afraid",
+            "channel": "beholdisrael",
+            "url": "https://www.youtube.com/watch?v=5ecmFWvAXew"
+          },
+          {
+            "source": "youtube",
+            "id": "7OYOWa7MfHw",
+            "title": "SD:s fräcka kupp mot Centerpartiet i EU",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=7OYOWa7MfHw"
+          },
+          {
+            "source": "youtube",
+            "id": "CRqhR0tQnKM",
+            "title": "Why Bitcoin Is Collapsing",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=CRqhR0tQnKM"
+          },
+          {
+            "source": "youtube",
+            "id": "D_VQ_6sSD4w",
+            "title": "Kremlin propagandists discuss the summit in China",
+            "channel": "russianmediamonitor",
+            "url": "https://www.youtube.com/watch?v=D_VQ_6sSD4w"
+          },
+          {
+            "source": "youtube",
+            "id": "JMrsMHRKpe8",
+            "title": "Hannover: Brand in Studierendenwohnheim – Schaden in Millionenhöhe",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=JMrsMHRKpe8"
+          },
+          {
+            "source": "youtube",
+            "id": "hh8MTWv-1ig",
+            "title": "FALLEN ANGEL Jellyfish UFO Caught On Camera",
+            "channel": "SlingandStoneVideos",
+            "url": "https://www.youtube.com/watch?v=hh8MTWv-1ig"
+          },
+          {
+            "source": "youtube",
+            "id": "3BnxOcAqlLg",
+            "title": "RITE OF PASSAGE TEAM 019 | OFFICIAL DOCUMENTARY",
+            "channel": "3of7Project",
+            "url": "https://www.youtube.com/watch?v=3BnxOcAqlLg"
+          },
+          {
+            "source": "youtube",
+            "id": "DLmWbthAhUE",
+            "title": "AfD-Zusammenarbeit: BSW kollabiert wegen heftigen Richtungsstreit!",
+            "channel": "Vermietertagebuch",
+            "url": "https://www.youtube.com/watch?v=DLmWbthAhUE"
+          },
+          {
+            "source": "youtube",
+            "id": "Ees72-U-kXs",
+            "title": "Poschardt reveals: Why the decline of the \"shit-bourgeoisie\" is finally here!",
+            "channel": "MarcFriedrich7",
+            "url": "https://www.youtube.com/watch?v=Ees72-U-kXs"
+          },
+          {
+            "source": "youtube",
+            "id": "FG8lB51dyWo",
+            "title": "After the Assault: Diving Drone Searches for the COMPACT Camera!💥",
+            "channel": "COMPACTTV",
+            "url": "https://www.youtube.com/watch?v=FG8lB51dyWo"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "UaHzCkJtYB0",
+            "title": "\"THIS EL NINO IS A MONSTER\" Expert Ecologist Sounds Alarm ⚠️",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=UaHzCkJtYB0"
+          },
+          {
+            "source": "youtube",
+            "id": "1Db1mQDr2PE",
+            "title": "516 Mission Podcast PSA",
+            "channel": "BeardedBibleBros",
+            "url": "https://www.youtube.com/watch?v=1Db1mQDr2PE"
+          },
+          {
+            "source": "youtube",
+            "id": "5ecmFWvAXew",
+            "title": "The World Is in Chaos, But Christians Shouldn't Be Afraid",
+            "channel": "beholdisrael",
+            "url": "https://www.youtube.com/watch?v=5ecmFWvAXew"
+          },
+          {
+            "source": "youtube",
+            "id": "7OYOWa7MfHw",
+            "title": "SD:s fräcka kupp mot Centerpartiet i EU",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=7OYOWa7MfHw"
+          },
+          {
+            "source": "youtube",
+            "id": "CRqhR0tQnKM",
+            "title": "Why Bitcoin Is Collapsing",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=CRqhR0tQnKM"
+          },
+          {
+            "source": "youtube",
+            "id": "D_VQ_6sSD4w",
+            "title": "Kremlin propagandists discuss the summit in China",
+            "channel": "russianmediamonitor",
+            "url": "https://www.youtube.com/watch?v=D_VQ_6sSD4w"
+          },
+          {
+            "source": "youtube",
+            "id": "JMrsMHRKpe8",
+            "title": "Hannover: Brand in Studierendenwohnheim – Schaden in Millionenhöhe",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=JMrsMHRKpe8"
+          },
+          {
+            "source": "youtube",
+            "id": "hh8MTWv-1ig",
+            "title": "FALLEN ANGEL Jellyfish UFO Caught On Camera",
+            "channel": "SlingandStoneVideos",
+            "url": "https://www.youtube.com/watch?v=hh8MTWv-1ig"
+          },
+          {
+            "source": "youtube",
+            "id": "3BnxOcAqlLg",
+            "title": "RITE OF PASSAGE TEAM 019 | OFFICIAL DOCUMENTARY",
+            "channel": "3of7Project",
+            "url": "https://www.youtube.com/watch?v=3BnxOcAqlLg"
+          },
+          {
+            "source": "youtube",
+            "id": "DLmWbthAhUE",
+            "title": "AfD-Zusammenarbeit: BSW kollabiert wegen heftigen Richtungsstreit!",
+            "channel": "Vermietertagebuch",
+            "url": "https://www.youtube.com/watch?v=DLmWbthAhUE"
+          },
+          {
+            "source": "youtube",
+            "id": "Ees72-U-kXs",
+            "title": "Poschardt reveals: Why the decline of the \"shit-bourgeoisie\" is finally here!",
+            "channel": "MarcFriedrich7",
+            "url": "https://www.youtube.com/watch?v=Ees72-U-kXs"
+          },
+          {
+            "source": "youtube",
+            "id": "FG8lB51dyWo",
+            "title": "After the Assault: Diving Drone Searches for the COMPACT Camera!💥",
+            "channel": "COMPACTTV",
+            "url": "https://www.youtube.com/watch?v=FG8lB51dyWo"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "UaHzCkJtYB0",
+            "title": "\"THIS EL NINO IS A MONSTER\" Expert Ecologist Sounds Alarm ⚠️",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=UaHzCkJtYB0"
+          },
+          {
+            "source": "youtube",
+            "id": "7OYOWa7MfHw",
+            "title": "SD:s fräcka kupp mot Centerpartiet i EU",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=7OYOWa7MfHw"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-11-30T15:57:48+00:00"
+      },
+      "workflow_run_id": "46455230646",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-11-30:2026-11-30:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "371357b589bb517a0d1c374b78e489b7d163f8b858154038d64b8aea786893ee",
+        "finalization_policy": "markers",
+        "content_version": "432b6704e257283489472a04af6f962bcb319695ca576d4f031188d39deab132",
+        "message_id": "<6023ba4c218cc764c584f41e0892dab754f10f4b086262f1aedba577803131f1@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "3760768c6511c02d_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "7df107ecc351191c8d8c57f06779ab9c1000aabf4ea45a7457d0a3bb7b67aee1"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "742042a6be48538e52f8376f19083b02a9d41ddddf12a8bc648e4fc14e451a83"
+      }
     }
   },
   "paper_legacy_unknown": {
