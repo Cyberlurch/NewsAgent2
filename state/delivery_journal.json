@@ -34703,6 +34703,607 @@
         "approved_after_generation_checks": true,
         "seal": "742042a6be48538e52f8376f19083b02a9d41ddddf12a8bc648e4fc14e451a83"
       }
+    },
+    "cybermed:daily:2026-11-30:2026-11-30:production": {
+      "report_key": "cybermed",
+      "cadence": "daily",
+      "period_start": "2026-11-30",
+      "period_end": "2026-11-30",
+      "edition_id": "cybermed:daily:2026-11-30:2026-11-30:production",
+      "content_version": "f17fc489686d4c98d6d2522cd1a226c9fd189878ff9f9911e985a92afeb72461",
+      "message_id": "<a87b6415da4d499cd813619a321632ac40824325aa8994f0b232f7594b5fa0e7@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-11-30T16:14:40+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "pubmed",
+            "id": "43076808",
+            "title": "Prediction of Acetaminophen-Induced Hepatotoxicity in Acetylcysteine-Treated Patients Using Routine Admission Biomarkers.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076808/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43076807",
+            "title": "Higher Quality Temperature Control Is Associated With Improved Outcomes Following Out-of-Hospital Cardiac Arrest: A Multicenter Validation Study.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076807/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43076806",
+            "title": "State-Level Trends in Severe Sepsis and Septic Shock Management Bundle (SEP-1) Compliance and Sepsis Mortality in the United States.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076806/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43076805",
+            "title": "Frequency and Causes of Waveform Capnography Failure After Successful Emergency Tracheal Intubation.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076805/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43076804",
+            "title": "Managing Analgesia for Nonspecific Low Back Pain.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076804/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43076803",
+            "title": "Ready for the Airway: Building and Sustaining Pediatric Airway Competence in Emergency Physicians.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076803/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43057569",
+            "title": "Social Functioning Is Impaired Among Long-Term Acute Care Hospital Survivors with Tracheostomy.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43057569/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43057568",
+            "title": "Bedside ECMO Cannulation by Intensivists and Emergency Physicians.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43057568/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43057567",
+            "title": "Liberation from Veno-venous Extracorporeal Life Support (VV-ECLS) for Acute Respiratory Distress Syndrome (ARDS): the Liberate VV-ECLS study: an international survey.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43057567/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43040521",
+            "title": "Ventilator-circuit configurations for noninvasive ventilation in infants with acute respiratory failure: a randomized crossover trial.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43040521/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43040557",
+            "title": "Switching from controlled to assisted ventilation based on oxygenation thresholds and PEEP: a target trial emulation.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43040557/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43040530",
+            "title": "Development and external validation of age-specific predictive models for sepsis in critically ill neonates and children using multidimensional hematological parameters: a multicenter retrospective study.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43040530/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43070723",
+            "title": "Pre-operative anaemia and complications: A causal analysis of two prospective cohorts.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43070723/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43055972",
+            "title": "Should ventilatory efficiency be considered when trading tidal volume against respiratory rate? Author's reply.",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43055972/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43065115",
+            "title": "Characterizing relatives who provide surrogate consent for clinical research in the ICU: a multicenter sociodemographic profiling study (PICTURE-ICU).",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43065115/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43063976",
+            "title": "A Machine Learning-Based Early Warning System for Renal Replacement Therapy in the Intensive Care Unit.",
+            "channel": "PubMed: KI in Anästhesie/ICU (breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063976/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43052433",
+            "title": "Quantum position verification with remote untrusted devices.",
+            "channel": "PubMed: Nature (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43052433/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43025897",
+            "title": "Beyond the blind epidural: sensing, robotics, and artificial intelligence for safer neuraxial anesthesia.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43025897/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43025896",
+            "title": "Association between cerebrospinal fluid confirmation during attempted combined spinal-epidural placement and documented early neuraxial analgesic failure: a retrospective cohort study.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43025896/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43025895",
+            "title": "Usefulness of regional anesthesia trials: the yardstick needs calibration.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43025895/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43039098",
+            "title": "Can the pulse oximeter tell us when the heart is back?",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039098/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43039097",
+            "title": "Does critical care training explain higher survival after out-of-hospital cardiac arrest?",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039097/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43039096",
+            "title": "Ventilation feedback during resuscitation: lessons learned and implications for the future.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039096/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43039095",
+            "title": "Trends in United States pediatric in-hospital cardiac arrest incidence and mortality in a nationally representative sample, 2009-2022.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039095/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43039094",
+            "title": "Reply to: Does critical care training explain higher survival after out-of-hospital cardiac arrest?",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039094/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43056467",
+            "title": "Chinese gene-therapy researchers fired after probe into child's death.",
+            "channel": "PubMed: Science (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43056467/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43056450",
+            "title": "Divergent activation of the RXFP1 relaxin receptor by protein and small-molecule agonists.",
+            "channel": "PubMed: Science (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43056450/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://emcrit.org/emcrit/airway-nick-chrimes/",
+            "title": "EMCrit 439 – An Airway Discussion with Nick Chrimes",
+            "channel": "EMCrit",
+            "url": "https://emcrit.org/emcrit/airway-nick-chrimes/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://accrac.com/episode-348-the-medical-safety-podcast-on-the-tennessee-spinal-medication-tragedy/",
+            "title": "Episode 348: The Medical Safety Podcast On The Tennessee Spinal Medication Tragedy",
+            "channel": "ACCRAC",
+            "url": "https://accrac.com/episode-348-the-medical-safety-podcast-on-the-tennessee-spinal-medication-tragedy/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/jc-prehospital-sepsis-should-we-be-giving-more-fluids-and-earlier-antibiotics-the-pitstop-trials-st-emlyns/",
+            "title": "JC: Prehospital sepsis – should we be giving more fluids and earlier antibiotics? The PITSTOP trials. St Emlyn’s",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/jc-prehospital-sepsis-should-we-be-giving-more-fluids-and-earlier-antibiotics-the-pitstop-trials-st-emlyns/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/is-blood-group-a-risk-factor-for-dying-after-trauma-st-emlyns/",
+            "title": "Is blood group a risk factor for dying after trauma? St Emlyn’s",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/is-blood-group-a-risk-factor-for-dying-after-trauma-st-emlyns/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.emdocs.net/em3am-arteriovenous-graft-and-fistula-complications/",
+            "title": "EM@3AM: Arteriovenous Graft and Fistula Complications",
+            "channel": "emDocs",
+            "url": "https://www.emdocs.net/em3am-arteriovenous-graft-and-fistula-complications/"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "pubmed",
+            "id": "43076805",
+            "title": "Frequency and Causes of Waveform Capnography Failure After Successful Emergency Tracheal Intubation.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076805/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43076805",
+              "doi": "10.1016/j.annemergmed.2026.09.025",
+              "kind": "original",
+              "source_version": "6819feb418af63d6ac913c7647553575261eb1546dd5e58cfe021552f988aa21",
+              "fields": {
+                "title": "19ac924c07e732b9555da1e344289bb5ab20d5466360936070f107faf91f3ce2",
+                "abstract": "6c8d57fb8e6a302c44534a70e618359a7b3fe5f4829693ab355e99f9f7a7030f",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "d1d8f1f17496b7b59711a11f7bbc72965cfb62d7dd77c31c9b71c3914e0bd2bd",
+                "results_known": true,
+                "numbers": "0cfae232f62876364b8701fb9dc21933ba33c37d3a5f9972b2324a36067f5399",
+                "endpoint": "ac09d0700aea6127dcd618b75eb2ea78d1fd44759efaa831ef02c5ad6107c7af",
+                "methods": "e49ebee2491e98231762778bdb477f200079e892daecf7e2be9d7ccfadcf3d21",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43076807",
+            "title": "Higher Quality Temperature Control Is Associated With Improved Outcomes Following Out-of-Hospital Cardiac Arrest: A Multicenter Validation Study.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076807/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43076807",
+              "doi": "10.1016/j.annemergmed.2026.09.026",
+              "kind": "original",
+              "source_version": "4d024c86bc6f579761e05febbcb27802e7c017ed7c9ae55b4ae39a9a6d17bdb2",
+              "fields": {
+                "title": "25cde024d294dc15b586ad6e874a6e61ec33cfeb7a6b86082a991eceaa307ee1",
+                "abstract": "3d386abea820ca78ec6b6a38f26390960e32084c5e43d10cee291e032ae33927",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "47d4105a930412259111ca48406b5ce848a2510f7f173cea0580e1388bcd7db1",
+                "results_known": true,
+                "numbers": "84e7633ea1625398dc2485d4369c3815b71531f14acc16f32647625b1d3d5e49",
+                "endpoint": "13a3bb9c278d33530363595573e1775b3f541d9021e557a2aa106a6b6d768976",
+                "methods": "74f7330f6f7212ba66c97c6cfc4fa18f0b1e42cf02e723d02acb1c92ab30a8e7",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43065115",
+            "title": "Characterizing relatives who provide surrogate consent for clinical research in the ICU: a multicenter sociodemographic profiling study (PICTURE-ICU).",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43065115/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43065115",
+              "doi": "10.1186/s40560-026-00963-7",
+              "kind": "original",
+              "source_version": "7b62a01b559edb68af9c2f77a7e66cc506ba53eae9d925b55da1df7634a3285d",
+              "fields": {
+                "title": "5aa0293daf39bc18d25391e99b1481de92dcce6b4ee2178096b7ac07584109d2",
+                "abstract": "fe59895b08f30bd3c420173326fee6d05e776c0a07c3ff225845abaa729bc7c8",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "fef98fb2e22a9ef32900706421c31b0699bf1c034ee012669c5e52ec6c86c15a",
+                "results_known": false,
+                "numbers": "ca2584b798a8243f2dc68fd450450dd8af5f345dfe42d76779b9b6d6b5918d15",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "f05fc447af6dca5add4fbb9e68c8c81e1cc097eec576e8211f0ec0f9fed67b95",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43039095",
+            "title": "Trends in United States pediatric in-hospital cardiac arrest incidence and mortality in a nationally representative sample, 2009-2022.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039095/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43039095",
+              "doi": "10.1016/j.resuscitation.2026.111390",
+              "kind": "original",
+              "source_version": "216a72a56fa80b3dd42ce25244a64446ddf3b637a98da735f38bfa467775ff8d",
+              "fields": {
+                "title": "6626c177acb99c20ccd83d0b6ddf3f45f10978063d8348eee3f3616c45bc1388",
+                "abstract": "5334cc7d526f345768ec4a7ea23788033f33f1d262cb08e09c4434c93f729bbf",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "d47aed2e978d0b6d6b8e5c6baed6d2de4bdd054f4f88ac6d24a392d42f89e0d1",
+                "results_known": false,
+                "numbers": "71601e68518192e53c71bace566b3066b295e365f2d884bb66e728763f94657d",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "29ca5a7b2c9032053e19e0e6512217d868f1b05969888e16446839cb2c3b01ba",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43025896",
+            "title": "Association between cerebrospinal fluid confirmation during attempted combined spinal-epidural placement and documented early neuraxial analgesic failure: a retrospective cohort study.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43025896/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43025896",
+              "doi": "10.1136/rapm-2026-108217",
+              "kind": "original",
+              "source_version": "0938bb8a908e13b8ba8b9a9810842429b3909fb536dea0bcc038c7cdff42ebc7",
+              "fields": {
+                "title": "734b75470902753f15c523a53f7f1b038e67663ccaca32e45fbd20a8b5617f89",
+                "abstract": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43040521",
+            "title": "Ventilator-circuit configurations for noninvasive ventilation in infants with acute respiratory failure: a randomized crossover trial.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43040521/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43040521",
+              "doi": "10.1186/s13054-026-06447-2",
+              "kind": "original",
+              "source_version": "7ae48dd033a07eb3db33a26b0de37ba6458d6ebcb0a9670f11fabc618808199f",
+              "fields": {
+                "title": "19eefef9243cae47e051a8748e6267d5f264a2e51a3a89d32f8df967273ccabd",
+                "abstract": "0394036407277150caf53f81ba6e75b7fadd17864745c6d8eee3365a5186025b",
+                "types": "03e6e7dda889c6a4ffe4b30aa87ac4621a739ab724a02732d6f76de964213130",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "e7b94a3701a4e2f2dcb6d69af35f306fce0c60f5204e349e03a271311dfba70b",
+                "results_known": false,
+                "numbers": "58462ee097348a35da4ce4b125378d27a1d3a3d5c28cdde10e11fd996e9e25ff",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "37afd77de79a3313d6ecfc3cc008c59d6bc824c3a7149a63230c88bc01a5a0f0",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43070723",
+            "title": "Pre-operative anaemia and complications: A causal analysis of two prospective cohorts.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43070723/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43070723",
+              "doi": "10.1097/eja.0000000000002507",
+              "kind": "original",
+              "source_version": "fe8eb1b60286c66089f496eaaa02e9b5ca973c779dd7b260f861b5bb6b9f7d32",
+              "fields": {
+                "title": "744e4ada3372afc797ab8886640b3176979011ae3cb90da4ca636e93882cd016",
+                "abstract": "1828bbbe3d79df631dbe8ab290884d4646f262572f40771f5b8ec8fb9f2e1da3",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "66ddd276367a459e214f2034a4247295e444e8db97a93c9c504e153975f3a035",
+                "results_known": false,
+                "numbers": "9297d7ab397d5ebb85386e1ad229df680a0f61f46efb75f2f762a964a6e06817",
+                "endpoint": "7b3abe513110746867d0ffbf27a91d7d17ef87b5c0cffae99267c47b4ce05934",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "mixed_or_unclear"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "pubmed",
+            "id": "43070723",
+            "title": "Pre-operative anaemia and complications: A causal analysis of two prospective cohorts.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43070723/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43070723",
+              "doi": "10.1097/eja.0000000000002507",
+              "kind": "original",
+              "source_version": "fe8eb1b60286c66089f496eaaa02e9b5ca973c779dd7b260f861b5bb6b9f7d32",
+              "fields": {
+                "title": "744e4ada3372afc797ab8886640b3176979011ae3cb90da4ca636e93882cd016",
+                "abstract": "1828bbbe3d79df631dbe8ab290884d4646f262572f40771f5b8ec8fb9f2e1da3",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "66ddd276367a459e214f2034a4247295e444e8db97a93c9c504e153975f3a035",
+                "results_known": false,
+                "numbers": "9297d7ab397d5ebb85386e1ad229df680a0f61f46efb75f2f762a964a6e06817",
+                "endpoint": "7b3abe513110746867d0ffbf27a91d7d17ef87b5c0cffae99267c47b4ce05934",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "mixed_or_unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43076807",
+            "title": "Higher Quality Temperature Control Is Associated With Improved Outcomes Following Out-of-Hospital Cardiac Arrest: A Multicenter Validation Study.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076807/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43076807",
+              "doi": "10.1016/j.annemergmed.2026.09.026",
+              "kind": "original",
+              "source_version": "4d024c86bc6f579761e05febbcb27802e7c017ed7c9ae55b4ae39a9a6d17bdb2",
+              "fields": {
+                "title": "25cde024d294dc15b586ad6e874a6e61ec33cfeb7a6b86082a991eceaa307ee1",
+                "abstract": "3d386abea820ca78ec6b6a38f26390960e32084c5e43d10cee291e032ae33927",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "47d4105a930412259111ca48406b5ce848a2510f7f173cea0580e1388bcd7db1",
+                "results_known": true,
+                "numbers": "84e7633ea1625398dc2485d4369c3815b71531f14acc16f32647625b1d3d5e49",
+                "endpoint": "13a3bb9c278d33530363595573e1775b3f541d9021e557a2aa106a6b6d768976",
+                "methods": "74f7330f6f7212ba66c97c6cfc4fa18f0b1e42cf02e723d02acb1c92ab30a8e7",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43076805",
+            "title": "Frequency and Causes of Waveform Capnography Failure After Successful Emergency Tracheal Intubation.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076805/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43076805",
+              "doi": "10.1016/j.annemergmed.2026.09.025",
+              "kind": "original",
+              "source_version": "6819feb418af63d6ac913c7647553575261eb1546dd5e58cfe021552f988aa21",
+              "fields": {
+                "title": "19ac924c07e732b9555da1e344289bb5ab20d5466360936070f107faf91f3ce2",
+                "abstract": "6c8d57fb8e6a302c44534a70e618359a7b3fe5f4829693ab355e99f9f7a7030f",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "d1d8f1f17496b7b59711a11f7bbc72965cfb62d7dd77c31c9b71c3914e0bd2bd",
+                "results_known": true,
+                "numbers": "0cfae232f62876364b8701fb9dc21933ba33c37d3a5f9972b2324a36067f5399",
+                "endpoint": "ac09d0700aea6127dcd618b75eb2ea78d1fd44759efaa831ef02c5ad6107c7af",
+                "methods": "e49ebee2491e98231762778bdb477f200079e892daecf7e2be9d7ccfadcf3d21",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "foamed_overview_items": [
+          {
+            "source": "foamed",
+            "id": "https://emcrit.org/emcrit/airway-nick-chrimes/",
+            "title": "EMCrit 439 – An Airway Discussion with Nick Chrimes",
+            "channel": "EMCrit",
+            "url": "https://emcrit.org/emcrit/airway-nick-chrimes/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/jc-prehospital-sepsis-should-we-be-giving-more-fluids-and-earlier-antibiotics-the-pitstop-trials-st-emlyns/",
+            "title": "JC: Prehospital sepsis – should we be giving more fluids and earlier antibiotics? The PITSTOP trials. St Emlyn’s",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/jc-prehospital-sepsis-should-we-be-giving-more-fluids-and-earlier-antibiotics-the-pitstop-trials-st-emlyns/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/is-blood-group-a-risk-factor-for-dying-after-trauma-st-emlyns/",
+            "title": "Is blood group a risk factor for dying after trauma? St Emlyn’s",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/is-blood-group-a-risk-factor-for-dying-after-trauma-st-emlyns/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.emdocs.net/em3am-arteriovenous-graft-and-fistula-complications/",
+            "title": "EM@3AM: Arteriovenous Graft and Fistula Complications",
+            "channel": "emDocs",
+            "url": "https://www.emdocs.net/em3am-arteriovenous-graft-and-fistula-complications/"
+          }
+        ],
+        "report_key": "cybermed",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-11-30T16:14:34+00:00"
+      },
+      "workflow_run_id": "46459075732",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:daily:2026-11-30:2026-11-30:production",
+        "subject": "Cybermed Report",
+        "subject_hash": "e3e70219ffa222660a8b52d73c7e5bb2c9da3f65911b665db752b9cc0216e7b7",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "8755b8bdf7d3e3f045e04ad060e5671b8c46e559ed41cba83ed0dad735a13dff",
+        "finalization_policy": "markers",
+        "content_version": "f17fc489686d4c98d6d2522cd1a226c9fd189878ff9f9911e985a92afeb72461",
+        "message_id": "<a87b6415da4d499cd813619a321632ac40824325aa8994f0b232f7594b5fa0e7@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "70e02a03f9364f20_cybermed_daily_cybermed_daily_generated_delta.json",
+            "sha256": "6c58f7e1573b5c4bbe641b2ab82e25de4ad602ba4bc17b6ced7af59dbd66c306"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "e9dca9d72477ee34bc6936963a5ac0589348f3f6d1ca65ec8d8ae92004d9f428"
+      }
     }
   },
   "paper_legacy_unknown": {
@@ -35570,6 +36171,7 @@
         "43033846",
         "43040367",
         "43041112",
+        "43041877",
         "43043325",
         "43044723",
         "43044726"
