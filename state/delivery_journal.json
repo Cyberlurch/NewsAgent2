@@ -38109,6 +38109,733 @@
         "approved_after_generation_checks": true,
         "seal": "d584579b56eb7151f9f0201abdfbcf5551528b2f3a2081e4f8163c447f9038e4"
       }
+    },
+    "cybermed:daily:2026-12-02:2026-12-02:production": {
+      "report_key": "cybermed",
+      "cadence": "daily",
+      "period_start": "2026-12-02",
+      "period_end": "2026-12-02",
+      "edition_id": "cybermed:daily:2026-12-02:2026-12-02:production",
+      "content_version": "4dda0a0f065fd1a0d24376b2965f2696c0e7acbfe7de1a6973d0f3724db5b927",
+      "message_id": "<92bbe1ba95708b6865b88d58c8e54767b17a67e4d8cbe92fefdbb79c29a7d4b1@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-02T05:57:48+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "pubmed",
+            "id": "43067380",
+            "title": "Cardiopulmonary exercise testing responses to treatment in patients with pulmonary arterial hypertension and cardiopulmonary comorbidities.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43067380/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43067379",
+            "title": "Real-World Outcomes of Long-Acting Beta-Agonist Add-On Therapy to Inhaled Corticosteroids in Preschool Children with Asthma: A Multicenter Retrospective Study.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43067379/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43067378",
+            "title": "Association between exertional dyspnea and insomnia in a population-based cohort.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43067378/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43067377",
+            "title": "Combination acetazolamide and supplemental oxygen markedly improves ventilatory control instability and OSA severity.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43067377/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43046097",
+            "title": "Bacteriological profiling and antimicrobial resistance of combat-related infections: analysis of war wounds from Ukraine during 2024-2025.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43046097/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43046246",
+            "title": "Tailored strategies for vitamin C, D, iron, and carnitine in critical illness.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43046246/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43049476",
+            "title": "ICU Mortality Associated With Clinically Important Upper Gastrointestinal Bleeding: A Multistate Analysis.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43049476/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43049463",
+            "title": "Age-Related Differences in the Organ Donation Process Among Pediatric Brain-Dead Donors: A Nationwide Study in Japan.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43049463/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43049460",
+            "title": "High-Flow Nasal Cannula Versus Conventional Oxygen Therapy in Adults With De Novo Acute Hypoxemic Respiratory Failure: A Systematic Review and Meta-Analysis With Trial Sequential Analysis.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43049460/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43049459",
+            "title": "The Radiographic Lung Edema Score in Pediatric Acute Respiratory Failure: Associations With Systemic Inflammatory Biomarkers and Multiple Organ Dysfunction.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43049459/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43049457",
+            "title": "Religion and Religiosity in End-of-Life Decisions in Neurocritical Care.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43049457/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43072812",
+            "title": "A Trial for Pediatric Agitation in the Emergency Department-New Calm in the Chaos.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43072812/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43072799",
+            "title": "Intramuscular Olanzapine or Droperidol for Acute Behavioral Disturbance in Children and Adolescents: The PEAChY-M Randomized Clinical Trial.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43072799/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43071400",
+            "title": "Total Intravenous vs Volatile Inhalational Anesthesia and Recovery From Major Noncardiac Surgery.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43071400/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43071399",
+            "title": "Total Intravenous vs Volatile Inhalational Anesthesia and Recovery From Major Noncardiac Surgery.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43071399/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43071387",
+            "title": "Total Intravenous vs Volatile Inhalational Anesthesia and Recovery From Major Noncardiac Surgery.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43071387/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43071384",
+            "title": "Total Intravenous vs Volatile Inhalational Anesthesia and Recovery From Major Noncardiac Surgery-Reply.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43071384/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43071359",
+            "title": "Total Intravenous vs Volatile Inhalational Anesthesia and Recovery From Major Noncardiac Surgery.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43071359/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43071597",
+            "title": "From Cold War Politics to Hot Domestic Politics - The Epidemic Intelligence Service at 75.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43071597/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43071596",
+            "title": "Papulopustular Rosacea Associated with Demodex Mites.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43071596/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43071589",
+            "title": "Declining Fertility Rates - The Role of Assisted Reproductive Technology.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43071589/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43071587",
+            "title": "Two Ways of Seeing.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43071587/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43044728",
+            "title": "Survival after neonatal chest compressions at birth: Temporal trends and prognostic factors in a population-based cohort, Queensland, Australia.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43044728/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43044727",
+            "title": "Survival after out of hospital cardiac arrest in relation to AED usage in a multi response system including AED equipped drones.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43044727/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43044725",
+            "title": "RescQ™: One-year implementation and feasibility results of a digitally enabled support pathway for bystanders of out-of-hospital cardiac arrest.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43044725/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43044724",
+            "title": "Out-of-hospital cardiac arrests due to foreign body airway obstruction: A CanROC registry, retrospective cohort study.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43044724/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43044722",
+            "title": "Community first responder activation reduces the negative impact of AED distance on bystander defibrillation after out-of-hospital cardiac arrest.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43044722/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43057709",
+            "title": "Martha's rule might not help those most at risk in emergency departments.",
+            "channel": "PubMed: The BMJ (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43057709/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://journalfeed.org/article-a-day/2026/best-first-attempt-pediatric-arrest-from-intubation/",
+            "title": "Best First Attempt – Pediatric Arrest from Intubation - JournalFeed",
+            "channel": "JournalFeed (Critical Care)",
+            "url": "https://journalfeed.org/article-a-day/2026/best-first-attempt-pediatric-arrest-from-intubation/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://emergencymedicinecases.com/continuous-vertigo-4-step-approach/",
+            "title": "Ep 225 Continuous Vertigo: A 4-Step Approach",
+            "channel": "EM Cases",
+            "url": "https://emergencymedicinecases.com/continuous-vertigo-4-step-approach/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://api.follow.it/track-rss-story-click/v3/YNdj3aCIovHuCS13_g4AAXCrAHWlao0B",
+            "title": "Episode 231: Anaphylaxis",
+            "channel": "Core EM",
+            "url": "https://api.follow.it/track-rss-story-click/v3/YNdj3aCIovHuCS13_g4AAXCrAHWlao0B"
+          },
+          {
+            "source": "foamed",
+            "id": "https://first10em.com/research-roundup-december-2026/",
+            "title": "Research Roundup (December 2026)",
+            "channel": "First10EM",
+            "url": "https://first10em.com/research-roundup-december-2026/"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "pubmed",
+            "id": "43072799",
+            "title": "Intramuscular Olanzapine or Droperidol for Acute Behavioral Disturbance in Children and Adolescents: The PEAChY-M Randomized Clinical Trial.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43072799/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43072799",
+              "doi": "10.1001/jama.2026.25561",
+              "kind": "original",
+              "source_version": "b275e01d5b5b646e2a76eb5039f7eeda7b3c217b77fd3ca2ff5c0fe7f3d6d6c7",
+              "fields": {
+                "title": "ac50e1b961a21a19ff34d51b9ae024b671c398c45a7f0ba857818fe57d8503fb",
+                "abstract": "f3c17865d202d92764591ca89ca1e4e39e0ff16eb41873ee836a904c5bc6c90b",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "5bc9bb15578bcafe770c31ee4ecaf8241da8213c0bb9487be6f858c0ec92e31d"
+              },
+              "evidence": {
+                "results": "5af463a8d584c0d0e34a40a13da5cd66f99fa4db5c52f1af734475ad9352f08e",
+                "results_known": false,
+                "numbers": "fe2e357297569b176d414520080e7ffbf31b6b7a1e892132bfd6411920b94607",
+                "endpoint": "2d7a345ad50cba6ae7a3765dd922a61f1852668c1f85f40eb18e088531dd77bc",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "negative_or_null"
+              },
+              "relations": [
+                {
+                  "ref_type": "CommentIn",
+                  "pmid": ""
+                }
+              ]
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43067380",
+            "title": "Cardiopulmonary exercise testing responses to treatment in patients with pulmonary arterial hypertension and cardiopulmonary comorbidities.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43067380/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43067380",
+              "doi": "10.1016/j.chest.2026.11.011",
+              "kind": "original",
+              "source_version": "3cf20e729f54ea529f2f5377509b292f9d39d44199a1f813e310f4bd1dc460b1",
+              "fields": {
+                "title": "d93b9f08b9828adc1db17ba2cfae1973f1ca4283e38cac226e45e1e118ec95cd",
+                "abstract": "c0b5a13cea1bb0524b2197f9c6184564362f6c45edb4d8b4ed2fa78ff90e7d4e",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "1be4dc7824330061bf103b1893290ffaf6397ae4336773ef54829d39834ddf0f",
+                "results_known": false,
+                "numbers": "34192890095352b094abcd92589debc7c501c3935b18de2c42ca4957ccc6473b",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "d3d15d674ee3263da7483f9ac2663b343486f1bab8c6a532c93cbb9e7934d658",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43067377",
+            "title": "Combination acetazolamide and supplemental oxygen markedly improves ventilatory control instability and OSA severity.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43067377/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43067377",
+              "doi": "10.1016/j.chest.2026.11.015",
+              "kind": "original",
+              "source_version": "31b0a2f3b24720c496f560cd1389c728df8be08c0b4eb4adfe2938c51ebeccb2",
+              "fields": {
+                "title": "18ce6d4fd1a8ff66c7c07ac4c3d8cf69de7ce668cf4ffab297a8fbf8d854efce",
+                "abstract": "640a952ab1741b96965b1fa1b7ac3d70237bb5fc6adbaf66fc8559f768b06fcb",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "522e06652b9a9a1112927dd8e9a5e0134ec1df7232bad899f0a8bc531489787e",
+                "results_known": false,
+                "numbers": "b22ab87d1882e00bd73d71fda5884a24a95cf7d661d4e48750481634e856e4f7",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "e80e0c9b46446d8843bf64aab56e3b660cc49e3a52a388077efe4abd6b0b7a98",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43049476",
+            "title": "ICU Mortality Associated With Clinically Important Upper Gastrointestinal Bleeding: A Multistate Analysis.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43049476/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43049476",
+              "doi": "10.1097/ccm.0000000000007452",
+              "kind": "original",
+              "source_version": "5c783f95fe5ebbdfc5a5adbddba1f61597fb96a58bd613073e1543fbdae07b61",
+              "fields": {
+                "title": "4ec5c2b13d79ef6bd521c25e506b5ed5d3cb6b685ba3655aad8f8a624e64c731",
+                "abstract": "10c9a78cfcde36d05120c67e78045f55856774b3f3eb53e90b3af6e395cec80f",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "1111e2123e0194b223a9524bb1445938fbc94b649af1647061a00c0724622e33",
+                "results_known": false,
+                "numbers": "c80198500f8ef07d8acbd231814e7f23ec3dffeb3b055b08beafda48e9786a7a",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43049460",
+            "title": "High-Flow Nasal Cannula Versus Conventional Oxygen Therapy in Adults With De Novo Acute Hypoxemic Respiratory Failure: A Systematic Review and Meta-Analysis With Trial Sequential Analysis.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43049460/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43049460",
+              "doi": "10.1097/ccm.0000000000007451",
+              "kind": "original",
+              "source_version": "f26087228a05fa4f7877d59372ac6def710da28ba8613d316bb3f5f2ac4f9eb1",
+              "fields": {
+                "title": "ac0612232c8be210f513ec534520a637780f64261928e1dac6a757c988a8b1d2",
+                "abstract": "8f035d453550ea98b721d351acd2b5136e4545409098b872e5fd68a761db4e1e",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43049459",
+            "title": "The Radiographic Lung Edema Score in Pediatric Acute Respiratory Failure: Associations With Systemic Inflammatory Biomarkers and Multiple Organ Dysfunction.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43049459/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43049459",
+              "doi": "10.1097/ccm.0000000000007444",
+              "kind": "original",
+              "source_version": "8fef7d0a333f341d1a0917aa94145cf493d7ce68b5a76df94c24aa7e4cb86afe",
+              "fields": {
+                "title": "a33e4081bdeb47d49214c17b7224d3aa9cfc098c306f592488c30c82932459d7",
+                "abstract": "21767c6d12c992eb1c5ff8df06eb444d95d6444949fffd2439fcfff1730bf349",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "58ba0c8570c7afa6f397651528db3b80257341ab6b1b024736fe2246ccdbf05c",
+                "results_known": false,
+                "numbers": "839c99e702da3c4a9d09b9150a5fa6817d91041acf34342cc33329985bab7341",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43049457",
+            "title": "Religion and Religiosity in End-of-Life Decisions in Neurocritical Care.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43049457/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43049457",
+              "doi": "10.1097/ccm.0000000000007441",
+              "kind": "original",
+              "source_version": "b688cb00482cc1a58d3bb870c1ab530eddf36ed445b6964c5482b402148b4462",
+              "fields": {
+                "title": "2c34475ddab9394304f611f5f1b3d9b8b410d3d7b89a5bc04e770d994038a1b8",
+                "abstract": "75961736956cb600d6170e73fad3bb8221697a3a95b9b99a4a226d354b5d3ac5",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "f6c8fe4515a5c97c3dac7967871659bc848b2ee5192c016874a2cbb728efec17",
+                "results_known": false,
+                "numbers": "e4e343929b8092bee4fc96d58c7c1946a4bb84311b4f31193c2dc1057ec5884c",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43049463",
+            "title": "Age-Related Differences in the Organ Donation Process Among Pediatric Brain-Dead Donors: A Nationwide Study in Japan.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43049463/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43049463",
+              "doi": "10.1097/ccm.0000000000007443",
+              "kind": "original",
+              "source_version": "bd81fe6f04c7c57620d731351db4ff434372a0fe35df69f5e0c47dcd68436d12",
+              "fields": {
+                "title": "36e07e8bdcdccf9ae358fbcdd315887672489e0ae63a9b6bf74f423f64cb92cd",
+                "abstract": "a72fff159ef41a6d058be202c07e4a95acba82a5e3e7803172defadf7c041fc4",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "2d4c791af7f09c678d918b54669c212d7cd09f765a51a25a72d69a2f33fadcd0",
+                "results_known": false,
+                "numbers": "b33e8e0eb6bef40c7b26d1f7eea41ceb02e21733417006b5c6ca5ecc2bd6eb4b",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43044724",
+            "title": "Out-of-hospital cardiac arrests due to foreign body airway obstruction: A CanROC registry, retrospective cohort study.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43044724/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43044724",
+              "doi": "10.1016/j.resuscitation.2026.111401",
+              "kind": "original",
+              "source_version": "7ca4b98367ef4b7a7750fa0ebf4674118208f9ae02ef5825d08fc1f8c802f72f",
+              "fields": {
+                "title": "93423e850387128cac2b5d747b303d6b7762644605e1a3676151d0c37b5c9300",
+                "abstract": "1945116b3b2b1a41903f97b5565fe480caad68ea8edb66dc2cff680ad70421ba",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "df11d8c6c0cc12b62b9d06f10c665975164b060d1a3824e1459b4fac5f4114e4",
+                "results_known": false,
+                "numbers": "11111bb32618f41a98746846e2881c42da56e02a9f269f053475470955e44e0c",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "7368eae06c4ed0130a7393a6adfa13a3f66d36fe86e8319277123e64f24e59e3",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43044727",
+            "title": "Survival after out of hospital cardiac arrest in relation to AED usage in a multi response system including AED equipped drones.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43044727/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43044727",
+              "doi": "10.1016/j.resuscitation.2026.111402",
+              "kind": "original",
+              "source_version": "683a5ca74093e62d349068f24c77982c0115908da704da8e1e881d33a5432207",
+              "fields": {
+                "title": "a4249165038fb7052194c5ad8c3a9ecb18c23b69298c2d5be35e005a20da3777",
+                "abstract": "097f3fc6a3ed5fb0b4e7161f013ed83d7fb751ab26abc6d04cc3c03e39452b99",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "941a7cdd6938695b9575ad830bf45eb4b81bc781d91036080816a1d419403ec3",
+                "results_known": true,
+                "numbers": "5418a6442841bbef79f0728d14f961c37fac4ee2bc61214abd00aa33e1e9517e",
+                "endpoint": "bb035e16ad78152511871dd235b8000e650b758f7a9fa208abe4cf59b487cf37",
+                "methods": "e69d78aeae295044c26f7d1e58ea38e49d754b7b1f3a90bd38311c7fddae346f",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43044722",
+            "title": "Community first responder activation reduces the negative impact of AED distance on bystander defibrillation after out-of-hospital cardiac arrest.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43044722/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43044722",
+              "doi": "10.1016/j.resuscitation.2026.111391",
+              "kind": "original",
+              "source_version": "f6496e2e62bc76ee76f80d12ca5a545449943f6ca69b69a991523931c92b1a24",
+              "fields": {
+                "title": "20219f15e95b4445351c953318c68e88fd66b162c8ea496d43686081920de448",
+                "abstract": "8f71de8d471baac335bc7ad8e91f93df5e26118db31571fbd3f851218293ffea",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "d889e95b6c83d72ac95414a75ed72e1d64f176c208871de19b5a5c889d3010ec",
+                "results_known": false,
+                "numbers": "d65bfbc8a422c3092e7e6af67b3d487dce3c49fd018f972c51c6605969f51bbd",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "876266e410467b62020613340e9a2e5adb5fb8dbdba10904e918f04ee0f469f6",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "pubmed",
+            "id": "43049460",
+            "title": "High-Flow Nasal Cannula Versus Conventional Oxygen Therapy in Adults With De Novo Acute Hypoxemic Respiratory Failure: A Systematic Review and Meta-Analysis With Trial Sequential Analysis.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43049460/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43049460",
+              "doi": "10.1097/ccm.0000000000007451",
+              "kind": "original",
+              "source_version": "f26087228a05fa4f7877d59372ac6def710da28ba8613d316bb3f5f2ac4f9eb1",
+              "fields": {
+                "title": "ac0612232c8be210f513ec534520a637780f64261928e1dac6a757c988a8b1d2",
+                "abstract": "8f035d453550ea98b721d351acd2b5136e4545409098b872e5fd68a761db4e1e",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43049476",
+            "title": "ICU Mortality Associated With Clinically Important Upper Gastrointestinal Bleeding: A Multistate Analysis.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43049476/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43049476",
+              "doi": "10.1097/ccm.0000000000007452",
+              "kind": "original",
+              "source_version": "5c783f95fe5ebbdfc5a5adbddba1f61597fb96a58bd613073e1543fbdae07b61",
+              "fields": {
+                "title": "4ec5c2b13d79ef6bd521c25e506b5ed5d3cb6b685ba3655aad8f8a624e64c731",
+                "abstract": "10c9a78cfcde36d05120c67e78045f55856774b3f3eb53e90b3af6e395cec80f",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "1111e2123e0194b223a9524bb1445938fbc94b649af1647061a00c0724622e33",
+                "results_known": false,
+                "numbers": "c80198500f8ef07d8acbd231814e7f23ec3dffeb3b055b08beafda48e9786a7a",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43072799",
+            "title": "Intramuscular Olanzapine or Droperidol for Acute Behavioral Disturbance in Children and Adolescents: The PEAChY-M Randomized Clinical Trial.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43072799/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43072799",
+              "doi": "10.1001/jama.2026.25561",
+              "kind": "original",
+              "source_version": "b275e01d5b5b646e2a76eb5039f7eeda7b3c217b77fd3ca2ff5c0fe7f3d6d6c7",
+              "fields": {
+                "title": "ac50e1b961a21a19ff34d51b9ae024b671c398c45a7f0ba857818fe57d8503fb",
+                "abstract": "f3c17865d202d92764591ca89ca1e4e39e0ff16eb41873ee836a904c5bc6c90b",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "5bc9bb15578bcafe770c31ee4ecaf8241da8213c0bb9487be6f858c0ec92e31d"
+              },
+              "evidence": {
+                "results": "5af463a8d584c0d0e34a40a13da5cd66f99fa4db5c52f1af734475ad9352f08e",
+                "results_known": false,
+                "numbers": "fe2e357297569b176d414520080e7ffbf31b6b7a1e892132bfd6411920b94607",
+                "endpoint": "2d7a345ad50cba6ae7a3765dd922a61f1852668c1f85f40eb18e088531dd77bc",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "negative_or_null"
+              },
+              "relations": [
+                {
+                  "ref_type": "CommentIn",
+                  "pmid": ""
+                }
+              ]
+            }
+          }
+        ],
+        "foamed_overview_items": [
+          {
+            "source": "foamed",
+            "id": "https://first10em.com/research-roundup-december-2026/",
+            "title": "Research Roundup (December 2026)",
+            "channel": "First10EM",
+            "url": "https://first10em.com/research-roundup-december-2026/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://journalfeed.org/article-a-day/2026/best-first-attempt-pediatric-arrest-from-intubation/",
+            "title": "Best First Attempt – Pediatric Arrest from Intubation - JournalFeed",
+            "channel": "JournalFeed (Critical Care)",
+            "url": "https://journalfeed.org/article-a-day/2026/best-first-attempt-pediatric-arrest-from-intubation/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://api.follow.it/track-rss-story-click/v3/YNdj3aCIovHuCS13_g4AAXCrAHWlao0B",
+            "title": "Episode 231: Anaphylaxis",
+            "channel": "Core EM",
+            "url": "https://api.follow.it/track-rss-story-click/v3/YNdj3aCIovHuCS13_g4AAXCrAHWlao0B"
+          },
+          {
+            "source": "foamed",
+            "id": "https://emergencymedicinecases.com/continuous-vertigo-4-step-approach/",
+            "title": "Ep 225 Continuous Vertigo: A 4-Step Approach",
+            "channel": "EM Cases",
+            "url": "https://emergencymedicinecases.com/continuous-vertigo-4-step-approach/"
+          }
+        ],
+        "report_key": "cybermed",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-02T05:57:43+00:00"
+      },
+      "workflow_run_id": "46820013743",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:daily:2026-12-02:2026-12-02:production",
+        "subject": "Cybermed Report",
+        "subject_hash": "e3e70219ffa222660a8b52d73c7e5bb2c9da3f65911b665db752b9cc0216e7b7",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "f39513c3b5bae1d4b2c7cc881ab20c4f6fb7e4514a1240e3d3124e78e4e2ed5c",
+        "finalization_policy": "markers",
+        "content_version": "4dda0a0f065fd1a0d24376b2965f2696c0e7acbfe7de1a6973d0f3724db5b927",
+        "message_id": "<92bbe1ba95708b6865b88d58c8e54767b17a67e4d8cbe92fefdbb79c29a7d4b1@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "1d60923e039e4596_cybermed_daily_cybermed_daily_generated_delta.json",
+            "sha256": "4b953ee0f20882e781c74ba383748dc25e3b45233b2b0c92092ee9959689763a"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "6caafaa026a99dfd6988ec84b3786ab78c4c67ab0c4c0e65d8b0385e218ab57b"
+      }
     }
   },
   "paper_legacy_unknown": {
@@ -38969,17 +39696,24 @@
         "43024946",
         "43025804",
         "43025805",
+        "43025896",
         "43026563",
         "43032658",
         "43033843",
         "43033844",
         "43033846",
+        "43039095",
         "43040367",
+        "43040521",
         "43041112",
         "43041877",
         "43043325",
         "43044723",
-        "43044726"
+        "43044726",
+        "43065115",
+        "43070723",
+        "43076805",
+        "43076807"
       ]
     }
   }

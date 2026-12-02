@@ -293,48 +293,22 @@
       "name": "PubMed: Annals of Emergency Medicine",
       "term": "\"Ann Emerg Med\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-25",
+      "next_date": "2026-11-27",
       "recent_done": {
-        "2026-11-23": [],
-        "2026-11-24": [
-          "43076803",
-          "43076804",
-          "43076805",
-          "43076806",
-          "43076807",
-          "43076808"
-        ]
+        "2026-11-25": [],
+        "2026-11-26": []
       },
       "active": null,
-      "processing_receipts": {
-        "2026-11-24": [
-          {
-            "generated": [
-              "43076805",
-              "43076807"
-            ],
-            "screened_out": [
-              "43076803",
-              "43076804",
-              "43076806",
-              "43076808"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-11-30:2026-11-30:production",
-            "content_version": "f17fc489686d4c98d6d2522cd1a226c9fd189878ff9f9911e985a92afeb72461"
-          }
-        ]
-      }
+      "processing_receipts": {}
     },
     "b32fd1d34ca7cfd71ed9e3bd64b897aba2af3db5dffd8d856c26eb12dd8703d2": {
       "name": "PubMed: Annals of Intensive Care",
       "term": "\"Ann Intensive Care\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-20",
+      "next_date": "2026-11-22",
       "recent_done": {
-        "2026-11-18": [],
-        "2026-11-19": []
+        "2026-11-20": [],
+        "2026-11-21": []
       },
       "active": null,
       "processing_receipts": {}
@@ -343,10 +317,10 @@
       "name": "PubMed: British Journal of Anaesthesia",
       "term": "\"Br J Anaesth\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-14",
+      "next_date": "2026-11-16",
       "recent_done": {
-        "2026-11-12": [],
-        "2026-11-13": []
+        "2026-11-14": [],
+        "2026-11-15": []
       },
       "active": null,
       "processing_receipts": {}
@@ -355,43 +329,32 @@
       "name": "PubMed: CHEST",
       "term": "\"Chest\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-20",
+      "next_date": "2026-11-22",
       "recent_done": {
-        "2026-11-18": [
-          "43051450"
-        ],
-        "2026-11-19": [
-          "43057567",
-          "43057568",
-          "43057569"
+        "2026-11-20": [],
+        "2026-11-21": [
+          "43067377",
+          "43067378",
+          "43067379",
+          "43067380"
         ]
       },
       "active": null,
       "processing_receipts": {
-        "2026-11-18": [
+        "2026-11-21": [
           {
-            "generated": [],
+            "generated": [
+              "43067377",
+              "43067380"
+            ],
             "screened_out": [
-              "43051450"
+              "43067378",
+              "43067379"
             ],
             "deduplicated": [],
             "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-11-27:2026-11-27:production",
-            "content_version": "e66f9ffa8d76a2c7e429a0741b27de59385fb3d9aaeb85ed969be477802615bb"
-          }
-        ],
-        "2026-11-19": [
-          {
-            "generated": [],
-            "screened_out": [
-              "43057567",
-              "43057568",
-              "43057569"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-11-30:2026-11-30:production",
-            "content_version": "f17fc489686d4c98d6d2522cd1a226c9fd189878ff9f9911e985a92afeb72461"
+            "edition_id": "cybermed:daily:2026-12-02:2026-12-02:production",
+            "content_version": "4dda0a0f065fd1a0d24376b2965f2696c0e7acbfe7de1a6973d0f3724db5b927"
           }
         ]
       }
@@ -400,13 +363,16 @@
       "name": "PubMed: Critical Care",
       "term": "\"Crit Care\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-17",
+      "next_date": "2026-11-18",
       "recent_done": {
-        "2026-11-15": [],
         "2026-11-16": [
           "43040521",
           "43040530",
           "43040557"
+        ],
+        "2026-11-17": [
+          "43046097",
+          "43046246"
         ]
       },
       "active": null,
@@ -425,6 +391,19 @@
             "edition_id": "cybermed:daily:2026-11-30:2026-11-30:production",
             "content_version": "f17fc489686d4c98d6d2522cd1a226c9fd189878ff9f9911e985a92afeb72461"
           }
+        ],
+        "2026-11-17": [
+          {
+            "generated": [],
+            "screened_out": [
+              "43046097",
+              "43046246"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-02:2026-12-02:production",
+            "content_version": "4dda0a0f065fd1a0d24376b2965f2696c0e7acbfe7de1a6973d0f3724db5b927"
+          }
         ]
       }
     },
@@ -432,224 +411,52 @@
       "name": "PubMed: Critical Care Medicine",
       "term": "\"Crit Care Med\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-18",
+      "next_date": "2026-11-19",
       "recent_done": {
-        "2026-11-16": [],
-        "2026-11-17": []
+        "2026-11-17": [],
+        "2026-11-18": [
+          "43049457",
+          "43049459",
+          "43049460",
+          "43049463",
+          "43049476"
+        ]
       },
       "active": null,
-      "processing_receipts": {}
+      "processing_receipts": {
+        "2026-11-18": [
+          {
+            "generated": [
+              "43049457",
+              "43049459",
+              "43049460",
+              "43049463",
+              "43049476"
+            ],
+            "screened_out": [],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-02:2026-12-02:production",
+            "content_version": "4dda0a0f065fd1a0d24376b2965f2696c0e7acbfe7de1a6973d0f3724db5b927"
+          }
+        ]
+      }
     },
     "fc07d5a8224a34bd22703741d1adb1ead71929a070188ba88735ae8355ca27ae": {
       "name": "PubMed: European Journal of Anaesthesiology",
       "term": "\"Eur J Anaesthesiol\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-24",
+      "next_date": "2026-11-26",
       "recent_done": {
-        "2026-11-22": [],
-        "2026-11-23": [
-          "43070723"
-        ]
-      },
-      "active": null,
-      "processing_receipts": {
-        "2026-11-23": [
-          {
-            "generated": [
-              "43070723"
-            ],
-            "screened_out": [],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-11-30:2026-11-30:production",
-            "content_version": "f17fc489686d4c98d6d2522cd1a226c9fd189878ff9f9911e985a92afeb72461"
-          }
-        ]
-      }
-    },
-    "163e536493125c976ecd7f31ef072a52cd24456f058093cd06812ff225d9acbc": {
-      "name": "PubMed: Intensive Care Medicine",
-      "term": "\"Intensive Care Med\"[jour]",
-      "initial_start": "2026-10-13",
-      "next_date": "2026-11-20",
-      "recent_done": {
-        "2026-11-18": [
-          "43049888",
-          "43049889"
-        ],
-        "2026-11-19": [
-          "43055972"
-        ]
-      },
-      "active": null,
-      "processing_receipts": {
-        "2026-11-18": [
-          {
-            "generated": [],
-            "screened_out": [
-              "43049888",
-              "43049889"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-11-27:2026-11-27:production",
-            "content_version": "e66f9ffa8d76a2c7e429a0741b27de59385fb3d9aaeb85ed969be477802615bb"
-          }
-        ],
-        "2026-11-19": [
-          {
-            "generated": [],
-            "screened_out": [
-              "43055972"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-11-30:2026-11-30:production",
-            "content_version": "f17fc489686d4c98d6d2522cd1a226c9fd189878ff9f9911e985a92afeb72461"
-          }
-        ]
-      }
-    },
-    "ea55ebdceb3419563a8390cdeca05cdd703b0b1f639995dd723b1181e7e86114": {
-      "name": "PubMed: JAMA (intensiv/akut Filter)",
-      "term": "\"JAMA\"[jour] AND (ICU[tiab] OR \"intensive care\"[tiab] OR \"critical care\"[tiab] OR sepsis[tiab] OR shock[tiab] OR ventilat*[tiab] OR perioperat*[tiab] OR anesthe*[tiab] OR anaesthe*[tiab] OR emergency[tiab] OR resuscitat*[tiab] OR \"cardiac arrest\"[tiab])",
-      "initial_start": "2026-10-13",
-      "next_date": "2026-11-23",
-      "recent_done": {
-        "2026-11-21": [],
-        "2026-11-22": []
+        "2026-11-24": [],
+        "2026-11-25": []
       },
       "active": null,
       "processing_receipts": {}
     },
-    "ac87042f1c58b5e731715f5291e9ba151e65c8c665713129fe8351f4e8a2fdb4": {
-      "name": "PubMed: Journal of Intensive Care",
-      "term": "\"J Intensive Care\"[jour]",
-      "initial_start": "2026-10-13",
-      "next_date": "2026-11-21",
-      "recent_done": {
-        "2026-11-19": [
-          "43053117",
-          "43053244"
-        ],
-        "2026-11-20": [
-          "43065115"
-        ]
-      },
-      "active": null,
-      "processing_receipts": {
-        "2026-11-19": [
-          {
-            "generated": [],
-            "screened_out": [
-              "43053117",
-              "43053244"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-11-27:2026-11-27:production",
-            "content_version": "e66f9ffa8d76a2c7e429a0741b27de59385fb3d9aaeb85ed969be477802615bb"
-          }
-        ],
-        "2026-11-20": [
-          {
-            "generated": [
-              "43065115"
-            ],
-            "screened_out": [],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-11-30:2026-11-30:production",
-            "content_version": "f17fc489686d4c98d6d2522cd1a226c9fd189878ff9f9911e985a92afeb72461"
-          }
-        ]
-      }
-    },
-    "4fb200dc27c1b9d0cff34254ef058eb1d8d061aa0894b7848c066a29835fb7d4": {
-      "name": "PubMed: KI in Anästhesie/ICU (breit)",
-      "term": "(\"artificial intelligence\"[tiab] OR \"machine learning\"[tiab] OR \"deep learning\"[tiab]) AND (\"Br J Anaesth\"[jour] OR \"Anesth Analg\"[jour] OR \"Intensive Care Med\"[jour] OR \"Crit Care\"[jour] OR \"Resuscitation\"[jour])",
-      "initial_start": "2026-10-13",
-      "next_date": "2026-11-21",
-      "recent_done": {
-        "2026-11-19": [
-          "43053186"
-        ],
-        "2026-11-20": [
-          "43063976"
-        ]
-      },
-      "active": null,
-      "processing_receipts": {
-        "2026-11-19": [
-          {
-            "generated": [],
-            "screened_out": [
-              "43053186"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-11-27:2026-11-27:production",
-            "content_version": "e66f9ffa8d76a2c7e429a0741b27de59385fb3d9aaeb85ed969be477802615bb"
-          }
-        ],
-        "2026-11-20": [
-          {
-            "generated": [],
-            "screened_out": [
-              "43063976"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-11-30:2026-11-30:production",
-            "content_version": "f17fc489686d4c98d6d2522cd1a226c9fd189878ff9f9911e985a92afeb72461"
-          }
-        ]
-      }
-    },
-    "bbf625aeb080e199e03e726e5edf976467f94c9d7d77cdf4105116a36767f9f4": {
-      "name": "PubMed: Nature (medizin/biomed breit)",
-      "term": "\"Nature\"[jour] AND (clinical[tiab] OR trial[tiab] OR cohort[tiab] OR ICU[tiab] OR anesthesia[tiab])",
-      "initial_start": "2026-10-13",
-      "next_date": "2026-11-19",
-      "recent_done": {
-        "2026-11-17": [
-          "43045786"
-        ],
-        "2026-11-18": [
-          "43052433"
-        ]
-      },
-      "active": null,
-      "processing_receipts": {
-        "2026-11-17": [
-          {
-            "generated": [],
-            "screened_out": [
-              "43045786"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-11-27:2026-11-27:production",
-            "content_version": "e66f9ffa8d76a2c7e429a0741b27de59385fb3d9aaeb85ed969be477802615bb"
-          }
-        ],
-        "2026-11-18": [
-          {
-            "generated": [],
-            "screened_out": [
-              "43052433"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-11-30:2026-11-30:production",
-            "content_version": "f17fc489686d4c98d6d2522cd1a226c9fd189878ff9f9911e985a92afeb72461"
-          }
-        ]
-      }
-    },
-    "f7ff5392a6a9689f5fab79d06f6c881cb2ae892544c58ebafb9a2d644a90d7a8": {
-      "name": "PubMed: New England Journal of Medicine (medizin breit)",
-      "term": "\"N Engl J Med\"[jour]",
+    "163e536493125c976ecd7f31ef072a52cd24456f058093cd06812ff225d9acbc": {
+      "name": "PubMed: Intensive Care Medicine",
+      "term": "\"Intensive Care Med\"[jour]",
       "initial_start": "2026-10-13",
       "next_date": "2026-11-22",
       "recent_done": {
@@ -659,9 +466,73 @@
       "active": null,
       "processing_receipts": {}
     },
-    "8bbfed9a9eacfa41930de5b27fc673788d383675854e1284b71584aa6dfc161e": {
-      "name": "PubMed: Pain",
-      "term": "\"Pain\"[jour] AND (postoperat*[tiab] OR perioperat*[tiab] OR regional[tiab] OR neuraxial[tiab] OR block[tiab] OR anesthesia[tiab] OR anaesthesia[tiab] OR ICU[tiab] OR \"intensive care\"[tiab] OR critical[tiab] OR emergency[tiab])",
+    "ea55ebdceb3419563a8390cdeca05cdd703b0b1f639995dd723b1181e7e86114": {
+      "name": "PubMed: JAMA (intensiv/akut Filter)",
+      "term": "\"JAMA\"[jour] AND (ICU[tiab] OR \"intensive care\"[tiab] OR \"critical care\"[tiab] OR sepsis[tiab] OR shock[tiab] OR ventilat*[tiab] OR perioperat*[tiab] OR anesthe*[tiab] OR anaesthe*[tiab] OR emergency[tiab] OR resuscitat*[tiab] OR \"cardiac arrest\"[tiab])",
+      "initial_start": "2026-10-13",
+      "next_date": "2026-11-24",
+      "recent_done": {
+        "2026-11-22": [],
+        "2026-11-23": [
+          "43071359",
+          "43071384",
+          "43071387",
+          "43071399",
+          "43071400",
+          "43072799",
+          "43072812"
+        ]
+      },
+      "active": null,
+      "processing_receipts": {
+        "2026-11-23": [
+          {
+            "generated": [
+              "43072799"
+            ],
+            "screened_out": [
+              "43071359",
+              "43071384",
+              "43071387",
+              "43071399",
+              "43071400",
+              "43072812"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-02:2026-12-02:production",
+            "content_version": "4dda0a0f065fd1a0d24376b2965f2696c0e7acbfe7de1a6973d0f3724db5b927"
+          }
+        ]
+      }
+    },
+    "ac87042f1c58b5e731715f5291e9ba151e65c8c665713129fe8351f4e8a2fdb4": {
+      "name": "PubMed: Journal of Intensive Care",
+      "term": "\"J Intensive Care\"[jour]",
+      "initial_start": "2026-10-13",
+      "next_date": "2026-11-23",
+      "recent_done": {
+        "2026-11-21": [],
+        "2026-11-22": []
+      },
+      "active": null,
+      "processing_receipts": {}
+    },
+    "4fb200dc27c1b9d0cff34254ef058eb1d8d061aa0894b7848c066a29835fb7d4": {
+      "name": "PubMed: KI in Anästhesie/ICU (breit)",
+      "term": "(\"artificial intelligence\"[tiab] OR \"machine learning\"[tiab] OR \"deep learning\"[tiab]) AND (\"Br J Anaesth\"[jour] OR \"Anesth Analg\"[jour] OR \"Intensive Care Med\"[jour] OR \"Crit Care\"[jour] OR \"Resuscitation\"[jour])",
+      "initial_start": "2026-10-13",
+      "next_date": "2026-11-23",
+      "recent_done": {
+        "2026-11-21": [],
+        "2026-11-22": []
+      },
+      "active": null,
+      "processing_receipts": {}
+    },
+    "bbf625aeb080e199e03e726e5edf976467f94c9d7d77cdf4105116a36767f9f4": {
+      "name": "PubMed: Nature (medizin/biomed breit)",
+      "term": "\"Nature\"[jour] AND (clinical[tiab] OR trial[tiab] OR cohort[tiab] OR ICU[tiab] OR anesthesia[tiab])",
       "initial_start": "2026-10-13",
       "next_date": "2026-11-21",
       "recent_done": {
@@ -671,71 +542,82 @@
       "active": null,
       "processing_receipts": {}
     },
-    "386954c482b01983685f2d493c93b4f829d2046fb8b0f85a8372bca4f9977ec5": {
-      "name": "PubMed: Regional Anesthesia & Pain Medicine",
-      "term": "\"Reg Anesth Pain Med\"[jour]",
+    "f7ff5392a6a9689f5fab79d06f6c881cb2ae892544c58ebafb9a2d644a90d7a8": {
+      "name": "PubMed: New England Journal of Medicine (medizin breit)",
+      "term": "\"N Engl J Med\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-14",
+      "next_date": "2026-11-24",
       "recent_done": {
-        "2026-11-12": [
-          "43020655",
-          "43020656",
-          "43020657",
-          "43020658"
-        ],
-        "2026-11-13": [
-          "43025895",
-          "43025896",
-          "43025897"
+        "2026-11-22": [],
+        "2026-11-23": [
+          "43071587",
+          "43071589",
+          "43071596",
+          "43071597"
         ]
       },
       "active": null,
       "processing_receipts": {
-        "2026-11-12": [
+        "2026-11-23": [
           {
             "generated": [],
             "screened_out": [
-              "43020655",
-              "43020656",
-              "43020657",
-              "43020658"
+              "43071587",
+              "43071589",
+              "43071596",
+              "43071597"
             ],
             "deduplicated": [],
             "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-11-27:2026-11-27:production",
-            "content_version": "e66f9ffa8d76a2c7e429a0741b27de59385fb3d9aaeb85ed969be477802615bb"
-          }
-        ],
-        "2026-11-13": [
-          {
-            "generated": [
-              "43025896"
-            ],
-            "screened_out": [
-              "43025895",
-              "43025897"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-11-30:2026-11-30:production",
-            "content_version": "f17fc489686d4c98d6d2522cd1a226c9fd189878ff9f9911e985a92afeb72461"
+            "edition_id": "cybermed:daily:2026-12-02:2026-12-02:production",
+            "content_version": "4dda0a0f065fd1a0d24376b2965f2696c0e7acbfe7de1a6973d0f3724db5b927"
           }
         ]
       }
+    },
+    "8bbfed9a9eacfa41930de5b27fc673788d383675854e1284b71584aa6dfc161e": {
+      "name": "PubMed: Pain",
+      "term": "\"Pain\"[jour] AND (postoperat*[tiab] OR perioperat*[tiab] OR regional[tiab] OR neuraxial[tiab] OR block[tiab] OR anesthesia[tiab] OR anaesthesia[tiab] OR ICU[tiab] OR \"intensive care\"[tiab] OR critical[tiab] OR emergency[tiab])",
+      "initial_start": "2026-10-13",
+      "next_date": "2026-11-23",
+      "recent_done": {
+        "2026-11-21": [],
+        "2026-11-22": []
+      },
+      "active": null,
+      "processing_receipts": {}
+    },
+    "386954c482b01983685f2d493c93b4f829d2046fb8b0f85a8372bca4f9977ec5": {
+      "name": "PubMed: Regional Anesthesia & Pain Medicine",
+      "term": "\"Reg Anesth Pain Med\"[jour]",
+      "initial_start": "2026-10-13",
+      "next_date": "2026-11-16",
+      "recent_done": {
+        "2026-11-14": [],
+        "2026-11-15": []
+      },
+      "active": null,
+      "processing_receipts": {}
     },
     "574d3d3ef568450921a8df76065f44bc81c0788388557f7413b69a50474c9a6c": {
       "name": "PubMed: Resuscitation",
       "term": "\"Resuscitation\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-17",
+      "next_date": "2026-11-18",
       "recent_done": {
-        "2026-11-15": [],
         "2026-11-16": [
           "43039094",
           "43039095",
           "43039096",
           "43039097",
           "43039098"
+        ],
+        "2026-11-17": [
+          "43044722",
+          "43044724",
+          "43044725",
+          "43044727",
+          "43044728"
         ]
       },
       "active": null,
@@ -756,19 +638,179 @@
             "edition_id": "cybermed:daily:2026-11-30:2026-11-30:production",
             "content_version": "f17fc489686d4c98d6d2522cd1a226c9fd189878ff9f9911e985a92afeb72461"
           }
+        ],
+        "2026-11-17": [
+          {
+            "generated": [
+              "43044722",
+              "43044724",
+              "43044727"
+            ],
+            "screened_out": [
+              "43044725",
+              "43044728"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-02:2026-12-02:production",
+            "content_version": "4dda0a0f065fd1a0d24376b2965f2696c0e7acbfe7de1a6973d0f3724db5b927"
+          }
         ]
+      },
+      "review": {
+        "43044726:de51752f8f5986c9c5aa67f08556571d67e250f31cbac4c99f8c14d6a5ff8b4a": {
+          "status": "review_required",
+          "day": "2026-11-17",
+          "source_version": "de51752f8f5986c9c5aa67f08556571d67e250f31cbac4c99f8c14d6a5ff8b4a",
+          "record": {
+            "id": "43044726",
+            "title": "Early prehospital prediction of neurological outcome after out-of-hospital cardiac arrest: Derivation and external validation of the MIRA-29 score.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43044726/",
+            "published_at": "2026-11-17T12:00:00+00:00",
+            "journal": "Resuscitation",
+            "journal_iso_abbrev": "Resuscitation",
+            "journal_medline_ta": "Resuscitation",
+            "doi": "10.1016/j.resuscitation.2026.111403",
+            "pmcid": "",
+            "pii": "S0300-9572(26)02450-0",
+            "publication_types": [
+              "Journal Article"
+            ],
+            "comments_corrections": [],
+            "mesh_headings": [],
+            "keywords": [
+              "Artificial intelligence",
+              "Machine learning",
+              "Neurological outcome",
+              "Out-of-hospital cardiac arrest",
+              "Prognostication",
+              "Resuscitation",
+              "Score"
+            ],
+            "abstract_sections": [
+              {
+                "label": "INTRODUCTION",
+                "text": "Out-of-hospital cardiac (OHCA) arrest is a frequent emergency, and few patients will survive with good neurological outcome. Identification of patients with a low likelihood of meaningful recovery represents a major clinical challenge. Numerous scores have been developed to guide decision-making after OHCA, with variable goals and targets, but most of them have been validated on small cohorts, integrates variables not available in the prehospital field, or do have low prediction values. MIRA-29 score aimed to only rely on simple clinical variables, available in the prehospital setting. We hypothetized that such score will provide incremental neurological prognosis value at an early-stage following OHCA."
+              },
+              {
+                "label": "METHODS",
+                "text": "MIRA-29 score was derived and internally validated over a five-year period on a prospective cohort of 1099 adult patients, including all OHCA treated by our territory dispatch center. Multivariate analysis identified independent variables within the database, that were used to optimize the prediction model using machine-learning and genetic algorithms. The score was subsequently validated externally on 82,696 patients extracted from the French national cardiac arrest registry (RéAC)."
+              },
+              {
+                "label": "RESULTS",
+                "text": "Out from the 1099 patients, 85 patients (7.7%) had a favorable neurological outcome. Multivariate analysis identified five independent variables associated with neurological outcome: age, low-flow duration, number of external electric shock, epinephrine dose, and the OHCA site (street, public facility, home). After model optimization and machine-learning, age was not retained within the final model. External validation depicted a precision of 0.86 and a recall of 0.88 of the model. The F1-Score and accuracy are respectively 0.87 and 0.88, and specificity for a bad neurological prognosis is 0.99."
+              },
+              {
+                "label": "CONCLUSION",
+                "text": "MIRA‑29 strength lies on its ability to reliably identify patients with extremely high probability of poor neurological outcome, while being based on four simple clinical variables. The prospective validation of MIRA-29 in the clinical setting may evaluate its impact on clinical decision making."
+              }
+            ],
+            "evidence_tags": [
+              "cohort",
+              "ai_prediction_model",
+              "resuscitation"
+            ],
+            "text": "Journal: Resuscitation\nPMID: 43044726\nDOI: 10.1016/j.resuscitation.2026.111403\nPublished: 2026-11-17\n\nEarly prehospital prediction of neurological outcome after out-of-hospital cardiac arrest: Derivation and external validation of the MIRA-29 score.\n\nINTRODUCTION: Out-of-hospital cardiac (OHCA) arrest is a frequent emergency, and few patients will survive with good neurological outcome. Identification of patients with a low likelihood of meaningful recovery represents a major clinical challenge. Numerous scores have been developed to guide decision-making after OHCA, with variable goals and targets, but most of them have been validated on small cohorts, integrates variables not available in the prehospital field, or do have low prediction values. MIRA-29 score aimed to only rely on simple clinical variables, available in the prehospital setting. We hypothetized that such score will provide incremental neurological prognosis value at an early-stage following OHCA.\nMETHODS: MIRA-29 score was derived and internally validated over a five-year period on a prospective cohort of 1099 adult patients, including all OHCA treated by our territory dispatch center. Multivariate analysis identified independent variables within the database, that were used to optimize the prediction model using machine-learning and genetic algorithms. The score was subsequently validated externally on 82,696 patients extracted from the French national cardiac arrest registry (RéAC).\nRESULTS: Out from the 1099 patients, 85 patients (7.7%) had a favorable neurological outcome. Multivariate analysis identified five independent variables associated with neurological outcome: age, low-flow duration, number of external electric shock, epinephrine dose, and the OHCA site (street, public facility, home). After model optimization and machine-learning, age was not retained within the final model. External validation depicted a precision of 0.86 and a recall of 0.88 of the model. The F1-Score and accuracy are respectively 0.87 and 0.88, and specificity for a bad neurological prognosis is 0.99.\nCONCLUSION: MIRA‑29 strength lies on its ability to reliably identify patients with extremely high probability of poor neurological outcome, while being based on four simple clinical variables. The prospective validation of MIRA-29 in the clinical setting may evaluate its impact on clinical decision making.",
+            "abstract": "INTRODUCTION: Out-of-hospital cardiac (OHCA) arrest is a frequent emergency, and few patients will survive with good neurological outcome. Identification of patients with a low likelihood of meaningful recovery represents a major clinical challenge. Numerous scores have been developed to guide decision-making after OHCA, with variable goals and targets, but most of them have been validated on small cohorts, integrates variables not available in the prehospital field, or do have low prediction values. MIRA-29 score aimed to only rely on simple clinical variables, available in the prehospital setting. We hypothetized that such score will provide incremental neurological prognosis value at an early-stage following OHCA.\nMETHODS: MIRA-29 score was derived and internally validated over a five-year period on a prospective cohort of 1099 adult patients, including all OHCA treated by our territory dispatch center. Multivariate analysis identified independent variables within the database, that were used to optimize the prediction model using machine-learning and genetic algorithms. The score was subsequently validated externally on 82,696 patients extracted from the French national cardiac arrest registry (RéAC).\nRESULTS: Out from the 1099 patients, 85 patients (7.7%) had a favorable neurological outcome. Multivariate analysis identified five independent variables associated with neurological outcome: age, low-flow duration, number of external electric shock, epinephrine dose, and the OHCA site (street, public facility, home). After model optimization and machine-learning, age was not retained within the final model. External validation depicted a precision of 0.86 and a recall of 0.88 of the model. The F1-Score and accuracy are respectively 0.87 and 0.88, and specificity for a bad neurological prognosis is 0.99.\nCONCLUSION: MIRA‑29 strength lies on its ability to reliably identify patients with extremely high probability of poor neurological outcome, while being based on four simple clinical variables. The prospective validation of MIRA-29 in the clinical setting may evaluate its impact on clinical decision making.",
+            "query_provenance": [
+              "574d3d3ef568450921a8df76065f44bc81c0788388557f7413b69a50474c9a6c"
+            ],
+            "ingestion_window": "2026-11-17",
+            "newly_ingested": true,
+            "older_publication": true
+          },
+          "category": "source_change_requires_review",
+          "edition_ids": [
+            "cybermed:daily:2026-11-26:2026-11-26:production"
+          ]
+        },
+        "43044723:6e26410f35e1611d451dfd391ccb8182b45f1031b17e79af6d315cb1f7f396da": {
+          "status": "review_required",
+          "day": "2026-11-17",
+          "source_version": "6e26410f35e1611d451dfd391ccb8182b45f1031b17e79af6d315cb1f7f396da",
+          "record": {
+            "id": "43044723",
+            "title": "Commercially available multimodal LLMs for EEG-based prognostication after cardiac arrest.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43044723/",
+            "published_at": "2026-11-17T12:00:00+00:00",
+            "journal": "Resuscitation",
+            "journal_iso_abbrev": "Resuscitation",
+            "journal_medline_ta": "Resuscitation",
+            "doi": "10.1016/j.resuscitation.2026.111398",
+            "pmcid": "",
+            "pii": "S0300-9572(26)02445-7",
+            "publication_types": [
+              "Journal Article"
+            ],
+            "comments_corrections": [],
+            "mesh_headings": [],
+            "keywords": [
+              "Artificial intelligence",
+              "Cardiac arrest",
+              "Coma",
+              "EEG",
+              "LLM",
+              "Prognostication"
+            ],
+            "abstract_sections": [
+              {
+                "label": "OBJECTIVES",
+                "text": "Machine-learning and deep-learning approaches have been successfully applied to EEG-based prognostication in comatose patients after cardiac arrest (CA), but typically rely on task-specific signal processing, feature extraction, and model development. Here, we investigated whether two commercially available multimodal large language models (LLMs) could predict neurological outcome directly from EEG images."
+              },
+              {
+                "label": "METHODS",
+                "text": "Thirty-three comatose patients on the first day after CA from a prospective cohort were included. For each patient, a single 10-s EEG segment displayed using a longitudinal bipolar montage was rendered as PNG image. ChatGPT 5.4. and Claude Opus 4.7 were instructed to estimate the probability for favorable outcome for each case based on the EEG and a generic information block describing conditions of recordings. Five different prompting strategies were used, including few-shot prompting where four exemplary EEGs (not from the 33 patients) were provided. Predictive performance was quantified using AUC and accuracy."
+              },
+              {
+                "label": "RESULTS",
+                "text": "Across prompting strategies, the AUC ranged from 0.86 to 0.99 for ChatGPT and from 0.74 to 1.00 for Claude. The highest accuracy achieved by both models was 93.9% using few-shot prompting. As reference, a previously published dedicated deep-learning model achieved 100% on the same cohort."
+              },
+              {
+                "label": "CONCLUSION",
+                "text": "In this exploratory study of a small cohort, multimodal LLMs showed variable but potentially promising discrimination for predicting favorable outcome from single EEG image in comatose patients after CA. Performance depended substantially on prompt design. These findings require confirmation in a larger cohort."
+              }
+            ],
+            "evidence_tags": [
+              "cohort",
+              "ai_prediction_model"
+            ],
+            "text": "Journal: Resuscitation\nPMID: 43044723\nDOI: 10.1016/j.resuscitation.2026.111398\nPublished: 2026-11-17\n\nCommercially available multimodal LLMs for EEG-based prognostication after cardiac arrest.\n\nOBJECTIVES: Machine-learning and deep-learning approaches have been successfully applied to EEG-based prognostication in comatose patients after cardiac arrest (CA), but typically rely on task-specific signal processing, feature extraction, and model development. Here, we investigated whether two commercially available multimodal large language models (LLMs) could predict neurological outcome directly from EEG images.\nMETHODS: Thirty-three comatose patients on the first day after CA from a prospective cohort were included. For each patient, a single 10-s EEG segment displayed using a longitudinal bipolar montage was rendered as PNG image. ChatGPT 5.4. and Claude Opus 4.7 were instructed to estimate the probability for favorable outcome for each case based on the EEG and a generic information block describing conditions of recordings. Five different prompting strategies were used, including few-shot prompting where four exemplary EEGs (not from the 33 patients) were provided. Predictive performance was quantified using AUC and accuracy.\nRESULTS: Across prompting strategies, the AUC ranged from 0.86 to 0.99 for ChatGPT and from 0.74 to 1.00 for Claude. The highest accuracy achieved by both models was 93.9% using few-shot prompting. As reference, a previously published dedicated deep-learning model achieved 100% on the same cohort.\nCONCLUSION: In this exploratory study of a small cohort, multimodal LLMs showed variable but potentially promising discrimination for predicting favorable outcome from single EEG image in comatose patients after CA. Performance depended substantially on prompt design. These findings require confirmation in a larger cohort.",
+            "abstract": "OBJECTIVES: Machine-learning and deep-learning approaches have been successfully applied to EEG-based prognostication in comatose patients after cardiac arrest (CA), but typically rely on task-specific signal processing, feature extraction, and model development. Here, we investigated whether two commercially available multimodal large language models (LLMs) could predict neurological outcome directly from EEG images.\nMETHODS: Thirty-three comatose patients on the first day after CA from a prospective cohort were included. For each patient, a single 10-s EEG segment displayed using a longitudinal bipolar montage was rendered as PNG image. ChatGPT 5.4. and Claude Opus 4.7 were instructed to estimate the probability for favorable outcome for each case based on the EEG and a generic information block describing conditions of recordings. Five different prompting strategies were used, including few-shot prompting where four exemplary EEGs (not from the 33 patients) were provided. Predictive performance was quantified using AUC and accuracy.\nRESULTS: Across prompting strategies, the AUC ranged from 0.86 to 0.99 for ChatGPT and from 0.74 to 1.00 for Claude. The highest accuracy achieved by both models was 93.9% using few-shot prompting. As reference, a previously published dedicated deep-learning model achieved 100% on the same cohort.\nCONCLUSION: In this exploratory study of a small cohort, multimodal LLMs showed variable but potentially promising discrimination for predicting favorable outcome from single EEG image in comatose patients after CA. Performance depended substantially on prompt design. These findings require confirmation in a larger cohort.",
+            "query_provenance": [
+              "574d3d3ef568450921a8df76065f44bc81c0788388557f7413b69a50474c9a6c"
+            ],
+            "ingestion_window": "2026-11-17",
+            "newly_ingested": true,
+            "older_publication": true
+          },
+          "category": "source_change_requires_review",
+          "edition_ids": [
+            "cybermed:daily:2026-11-26:2026-11-26:production"
+          ]
+        }
       }
     },
     "ecfd4995460bc49c432dce3ea29296494e4c87c0e72d79f9e8eb1c205ae64201": {
       "name": "PubMed: Science (medizin/biomed breit)",
       "term": "\"Science\"[jour] AND (clinical[tiab] OR trial[tiab] OR cohort[tiab] OR ICU[tiab] OR anesthesia[tiab])",
       "initial_start": "2026-10-13",
+      "next_date": "2026-11-22",
+      "recent_done": {
+        "2026-11-20": [],
+        "2026-11-21": []
+      },
+      "active": null,
+      "processing_receipts": {}
+    },
+    "c290705f749456017b791b57d028eef73bc446939504452f651fe52e27a9b1d0": {
+      "name": "PubMed: The BMJ (intensiv/akut Filter)",
+      "term": "\"BMJ\"[jour] AND (ICU[tiab] OR \"intensive care\"[tiab] OR \"critical care\"[tiab] OR sepsis[tiab] OR shock[tiab] OR ventilat*[tiab] OR perioperat*[tiab] OR anesthe*[tiab] OR anaesthe*[tiab] OR emergency[tiab] OR resuscitat*[tiab] OR \"cardiac arrest\"[tiab])",
+      "initial_start": "2026-10-13",
       "next_date": "2026-11-20",
       "recent_done": {
         "2026-11-18": [],
         "2026-11-19": [
-          "43056450",
-          "43056467"
+          "43057709"
         ]
       },
       "active": null,
@@ -777,37 +819,24 @@
           {
             "generated": [],
             "screened_out": [
-              "43056450",
-              "43056467"
+              "43057709"
             ],
             "deduplicated": [],
             "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-11-30:2026-11-30:production",
-            "content_version": "f17fc489686d4c98d6d2522cd1a226c9fd189878ff9f9911e985a92afeb72461"
+            "edition_id": "cybermed:daily:2026-12-02:2026-12-02:production",
+            "content_version": "4dda0a0f065fd1a0d24376b2965f2696c0e7acbfe7de1a6973d0f3724db5b927"
           }
         ]
       }
-    },
-    "c290705f749456017b791b57d028eef73bc446939504452f651fe52e27a9b1d0": {
-      "name": "PubMed: The BMJ (intensiv/akut Filter)",
-      "term": "\"BMJ\"[jour] AND (ICU[tiab] OR \"intensive care\"[tiab] OR \"critical care\"[tiab] OR sepsis[tiab] OR shock[tiab] OR ventilat*[tiab] OR perioperat*[tiab] OR anesthe*[tiab] OR anaesthe*[tiab] OR emergency[tiab] OR resuscitat*[tiab] OR \"cardiac arrest\"[tiab])",
-      "initial_start": "2026-10-13",
-      "next_date": "2026-11-19",
-      "recent_done": {
-        "2026-11-17": [],
-        "2026-11-18": []
-      },
-      "active": null,
-      "processing_receipts": {}
     },
     "99e53fa79e822b1de7672b3c184e5bed8ae01388880ac308a4e5f45be7b65d2a": {
       "name": "PubMed: The Lancet (intensiv/akut Filter)",
       "term": "\"Lancet\"[jour] AND (ICU[tiab] OR \"intensive care\"[tiab] OR \"critical care\"[tiab] OR sepsis[tiab] OR shock[tiab] OR ventilat*[tiab] OR perioperat*[tiab] OR anesthe*[tiab] OR anaesthe*[tiab] OR emergency[tiab] OR resuscitat*[tiab] OR \"cardiac arrest\"[tiab])",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-21",
+      "next_date": "2026-11-23",
       "recent_done": {
-        "2026-11-19": [],
-        "2026-11-20": []
+        "2026-11-21": [],
+        "2026-11-22": []
       },
       "active": null,
       "processing_receipts": {}
@@ -825,7 +854,7 @@
       "processing_receipts": {}
     }
   },
-  "rotation": 32,
+  "rotation": 33,
   "recovered": [
     "6aa1780b814a66715c4cd8c33b08a025a4ddfeda551f5bbf9d79d0b7956bb79e",
     "8473045c7df858ba0b4b1c5cbf124b6f9957d8cd42df24f3d851e0c4a27e2d7d"
