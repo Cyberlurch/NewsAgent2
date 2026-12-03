@@ -375,3 +375,23 @@ def test_verifier_uses_plan_even_with_conflicting_period_environment(monkeypatch
     monkeypatch.setenv('DELIVERY_PERIOD_START','2026-10-29');monkeypatch.setenv('DELIVERY_PERIOD_END','2026-10-29')
     with pytest.raises(RuntimeError,match='mismatched_planned_delivery_period'):
         delivery.verify_reports(Path(os.environ['REPORT_DIR']),'cybermed',['daily'],mode='none',send_required=False)
+
+
+@pytest.mark.parametrize('key,minute,stamp', [('cyberlurch',30,'2026-12-03T04:02:33Z'),('cybermed',40,'2026-12-03T04:19:27Z')])
+def test_native_fallback_before_slot_is_audited_no_send(key, minute, stamp):
+    plan = ep.make_plan(key, created_at=stamp, job_started_at='2026-12-03T08:00:00Z',
+        trigger='schedule', schedule=f'{minute} 8 * * *', mode='real')
+    assert plan['reason'] == 'ambiguous_native_schedule_no_op'
+    assert plan['entries'] == [] and ep.validate_plan(plan)
+    plan['run_created_at'] = '2026-12-03T08:00:00Z'
+    assert not ep.validate_plan(plan)
+
+
+@pytest.mark.parametrize('key,minute', [('cyberlurch',30),('cybermed',40)])
+def test_native_fallback_after_slot_matches_explicit_dispatch(key, minute):
+    args = dict(created_at='2026-12-04T08:00:00Z', job_started_at='2026-12-04T08:01:00Z', mode='real')
+    native = ep.make_plan(key, trigger='schedule', schedule=f'{minute} 8 * * *', **args)
+    dispatch = ep.make_plan(key, trigger='workflow_dispatch', logical_date='2026-12-04', **args)
+    assert ep.validate_plan(native) and ep.validate_plan(dispatch)
+    assert native['entries'] == dispatch['entries']
+    assert native['expected_slot'] == f'2026-12-04T08:{minute}:00+01:00'
