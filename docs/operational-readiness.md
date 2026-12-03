@@ -6,6 +6,10 @@
 > recovery, rather than racing it. Deploying recovery-workflow changes on main
 > also reconciles both newsletters serially. Earlier incident descriptions
 > below retain their historical policy context.
+>
+> Policy update, 3 December 2026: scheduled watchdog checks now fail for a
+> current due edition without a finalized SMTP receipt after its service
+> deadline. Historical publication gaps remain warnings; no automatic replay.
 
 # All-cadence operation and recovery
 
@@ -44,7 +48,7 @@ commit, blind SMTP retry, force push or automatic JSON rebase is added.
 
 ## Daily early check
 
-**Newsletter readiness (all cadences, no sending)** runs at **04:00 and 12:00 Stockholm**
+**Newsletter readiness (all cadences, no sending)** runs at **04:00 and 14:15 Stockholm**
 every day and on manual request. Scheduled/manual checks and the state-recovery
 completion check inspect **both** newsletters. On a normal producer completion,
 only that producer's newsletter is assessed: Cyberlurch and Cybermed have
@@ -64,16 +68,18 @@ stores and test-only audience.
 
 GitHub created the 19 October events more than five hours late and the 28
 October Cybermed run only at **11:49 Stockholm**, over six hours after its 05:40
-slot. The read-only check now allows a bounded **eight-hour** GitHub creation
-grace before diagnosing today's *absent* scheduled run: **13:30 Cyberlurch and
+slot. The read-only check retains the original bounded service deadlines independently
+of the new 08:30/08:40 fallback slots: **13:30 Cyberlurch and
 13:40 Cybermed** (Stockholm time, including DST). Before this deadline,
 the previous business-day result must still be valid and a missing current
-result is `awaiting_scheduled_run`, never proof of delivery. The 12:00 scheduled
-check, which GitHub itself may delay, and subsequent checks detect missing
-service after its deadline. Known generation,
+result is `awaiting_scheduled_run`, never proof of delivery. The 14:15 scheduled watchdog, which GitHub itself may delay, fails if a
+current due edition lacks accepted, persisted delivery evidence. The 04:00
+check still checks configuration, but does not require today's undelivered
+edition before its deadline. Completion checks retain historical-gap warnings. Known generation,
 configuration, corruption, partial/unknown SMTP and unpersisted-acceptance errors
-remain failures immediately, including before the deadline. Producer schedules,
-recipient resolution, delivery guards and model budgets are unchanged.
+remain failures immediately, including before the deadline. The Mac timer
+remains primary at 06:50; native fallback is 08:30/08:40. Recipient resolution,
+delivery guards and model budgets are unchanged.
 Failure categories are also emitted as Actions annotations without private
 configuration or recipient data, making them visible through metadata-only APIs.
 
