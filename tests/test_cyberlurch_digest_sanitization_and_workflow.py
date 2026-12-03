@@ -40,9 +40,9 @@ def test_yearly_cyberlurch_no_clinical_fallback_strings():
     assert 'BOTTOM LINE: (not available in rollup; re-run monthly to capture)' not in md
 
 
-def test_schedule_crons_and_gate_target_0530_stockholm_and_order():
+def test_native_fallback_cron_0830_stockholm_and_order():
     yml = Path('.github/workflows/newsagent.yml').read_text(encoding='utf-8')
-    assert 'cron: "30 5 * * *"' in yml and 'timezone: Europe/Stockholm' in yml
+    assert 'cron: "30 8 * * *"' in yml and 'timezone: Europe/Stockholm' in yml
     assert 'NEWSAGENT_PLAN_PATH:' in yml
     assert 'edition_plan --report-key cyberlurch' in yml
     from newsagent2.edition_plan import planned_modes
