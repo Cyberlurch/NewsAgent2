@@ -1,7 +1,7 @@
 # Calendar plans and observed timing
 
-Both production workflows use native `Europe/Stockholm` schedules: Cyberlurch
-05:30 and Cybermed 05:40. GitHub may delay or drop scheduled events. Neither the
+Both production workflows use native `Europe/Stockholm` fallback schedules: Cyberlurch
+08:30 and Cybermed 08:40. The independent timer remains primary at 06:50. GitHub may delay or drop scheduled events. Neither the
 timezone setting nor this implementation guarantees morning execution or inbox
 delivery. Actionlint 1.7.12 validates the timezone syntax; its official release
 archive is checksum verified by the shared installer.
@@ -35,8 +35,10 @@ A job that waits until the next day or month still uses its plan's date. Actual
 run creation is **not** proof of the intended original event date: GitHub's
 schedule payload has no reliable original `scheduled_at`. Native plans use an
 explicitly labelled `inferred_run_creation_date`, anchored to that local day's
-slot. If creation is before that day's slot, or the schedule is unrecognised,
-planning fails before collection/models/SMTP with a safe category. A delay of
+slot. If creation is before that day's slot for an explicitly recognised cron, the
+plan records `ambiguous_native_schedule_no_op` with no editions and no sender.
+An unrecognised schedule still fails closed. The watchdog checks due service,
+not the ambiguous event itself. No historical date is inferred. A delay of
 one or more entire days that creates a run after the same local slot cannot be
 detected from this metadata alone. Native scheduling therefore does not provide
 a provably original date across arbitrary delays.
@@ -135,7 +137,7 @@ makes artifacts secret or durable beyond their configured retention.
 The 23 October run-creation observations were 08:42:23 UTC (Cyberlurch) and
 08:50:09 UTC (Cybermed), respectively 5h12m23s and 5h10m09s after their native
 Stockholm slots. Creation-to-job and later application/SMTP/publication timings
-must be evaluated separately. The current eight-hour readiness grace is an alarm policy, not a punctuality fix. It is not extended in this change.
+must be evaluated separately. The existing 13:30/13:40 service deadline is independent of the fallback slot. The 14:15 scheduled watchdog fails if a current due edition lacks a finalized receipt; historical gaps remain warnings.
 
 ## Offline preview and future independent trigger
 
@@ -227,3 +229,5 @@ and receipts: never reset state or rename period keys. V2 Weekly identity is
 additive and the reverted readers can still read its ordinary fields. Before
 resuming an older scheduler across holiday weeks, inspect the saved identity
 and delivery history to prevent duplicate publication.
+
+December 2026: native fallbacks moved to 08:30/08:40; explicitly identified pre-slot native events are audited no-send plans. The scheduled readiness workflow checks overdue current-day delivery at 14:15 (and retains its early configuration check). The original 13:30/13:40 deadlines remain. No Mac changes are required.
