@@ -25,7 +25,7 @@ def test_cybermed_has_independent_schedule_concurrency_and_timeout():
     text = CYBERMED_WORKFLOW.read_text(encoding="utf-8")
 
     assert 'name: NewsAgent2 Cybermed' in text
-    assert 'cron: "40 5 * * *"' in text
+    assert 'cron: "40 8 * * *"' in text
     assert 'timezone: Europe/Stockholm' in text
     assert 'group: newsagent2-state-writers-${{ github.ref }}' in text
     assert 'timeout-minutes: 50' in text
