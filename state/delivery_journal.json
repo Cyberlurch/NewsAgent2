@@ -39076,6 +39076,913 @@
         "approved_after_generation_checks": true,
         "seal": "0d8a7cb923af4db5eb66e2c25f08ab853621ca9f714296b17cc35c8e6405ab99"
       }
+    },
+    "cybermed:daily:2026-12-03:2026-12-03:production": {
+      "report_key": "cybermed",
+      "cadence": "daily",
+      "period_start": "2026-12-03",
+      "period_end": "2026-12-03",
+      "edition_id": "cybermed:daily:2026-12-03:2026-12-03:production",
+      "content_version": "4eeaf12d1c4cdfd560f5531812e8aa74828c81d6a8e2e326b42136b056e91556",
+      "message_id": "<9d87563efd861908b496ac2042dca46fa7517be7cf5e1a47482fe17edf42a3b8@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-03T05:57:37+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "pubmed",
+            "id": "43068256",
+            "title": "Inhaled milrinone in ARDS: a potential missing piece in pulmonary vascular therapy. Author's reply.",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43068256/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43068145",
+            "title": "Impact of ventilation strategy during the transition phase of ARDS: Synchronized vs. non-synchronized pressure-regulated vs. volume-controlled mode - A randomized crossover study.",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43068145/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43068127",
+            "title": "Determinants of quadriceps responsiveness to neuromuscular electrical stimulation in mechanically ventilated patients at risk of intensive care unit - acquired weakness.",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43068127/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43068097",
+            "title": "Inhaled milrinone in ARDS: a potential missing piece in pulmonary vascular therapy.",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43068097/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43039806",
+            "title": "Postoperative outcomes in older patients with postoperative delirium in the UK. Response to Br J Anaesth 2026; 137: 888-9.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039806/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43039805",
+            "title": "Electroencephalography-derived spectral edge frequency 95 targets in toddlers under propofol anaesthesia✰.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039805/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43072578",
+            "title": "A PHASE 1 DIAGNOSE-AND- TREAT TRIAL OF VOLUMETRICALLY DOSED INTRATUMORAL CISPLATIN FOR EARLY-STAGE RESECTABLE NON-SMALL CELL LUNG CANCER.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43072578/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43072577",
+            "title": "Sotatercept Improves AI Detected Electrocardiographic Signature of Pulmonary Hypertension.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43072577/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43072576",
+            "title": "Pulmonary Function Estimation from Opportunistic Chest CT Using a Hybrid Image-plus-Quantitative-Feature Deep Learning Model.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43072576/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43058869",
+            "title": "Discordant evidence on corticosteroids in sepsis: a meta-research study.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43058869/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43053186",
+            "title": "CT-based radiomics for interpretable outcome prediction after aneurysmal subarachnoid hemorrhage: a multicenter cohort study.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43053186/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43058723",
+            "title": "A pilot study of circulating DPP3 and renin to identify high-risk phenotypes and mortality in septic shock.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43058723/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43058863",
+            "title": "BEYOND PICS: a conceptual framework for post-ICU recovery stewardship.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43058863/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43058746",
+            "title": "Family members' experiences of death and organ donation in intensive and critical care units: a qualitative systematic review with thematic synthesis.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43058746/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43053147",
+            "title": "Effect of megadose vitamin C in patients with sepsis: the CEMVIS randomized clinical trial.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43053147/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43055546",
+            "title": "Prevalence and Characteristics of Coma in Latin American Critical Care Units: The COMA LATAM Study.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43055546/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43071126",
+            "title": "Subphenotyping and precision medicine approaches to ARDS.",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43071126/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43071125",
+            "title": "An overlooked cause of refractory shock after liver transplantation.",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43071125/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43071124",
+            "title": "Why is my patient hyperinflated?",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43071124/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43076225",
+            "title": "Prehospital Antibiotics for Patients With Suspected Sepsis: Research Summary.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076225/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43076208",
+            "title": "Prehospital Fluid Resuscitation for Patients With Suspected Sepsis: The PITSTOP-Fluids Factorial Randomized Clinical Trial.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076208/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43076185",
+            "title": "Prehospital Fluid Resuscitation for Patients With Suspected Sepsis: Research Summary.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076185/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43076168",
+            "title": "Prehospital Antibiotics for Patients With Suspected Sepsis: The PITSTOP-Antibiotics Factorial Randomized Clinical Trial.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076168/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084806",
+            "title": "Placement of a Catheter for Acute Peritoneal Dialysis. Reply.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084806/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084805",
+            "title": "Placement of a Catheter for Acute Peritoneal Dialysis.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084805/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084804",
+            "title": "Monoclonal Antibodies in Heparin-Induced Thrombocytopenia. Reply.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084804/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084803",
+            "title": "Monoclonal Antibodies in Heparin-Induced Thrombocytopenia.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084803/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084802",
+            "title": "Health Care-Associated Infections in U.S. Hospitals, 2023 versus 2015. Reply.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084802/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084801",
+            "title": "Health Care-Associated Infections in U.S. Hospitals, 2023 versus 2015.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084801/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084800",
+            "title": "Health Care-Associated Infections in U.S. Hospitals, 2023 versus 2015.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084800/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084799",
+            "title": "Mucoactive Agents for Acute Respiratory Failure. Reply.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084799/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084798",
+            "title": "Mucoactive Agents for Acute Respiratory Failure.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084798/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084797",
+            "title": "Mucoactive Agents for Acute Respiratory Failure.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084797/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084796",
+            "title": "When Politics Displaces Science - How the HHS Report on Transgender Youth Care Harms Patients.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084796/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084795",
+            "title": "The HHS Review on Pediatric Gender Dysphoria - A Call for Course Correction.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084795/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084794",
+            "title": "Blockade of CTLA-4 and PD-1 after LAG-3 and PD-1 Inhibition in a Patient with Melanoma and a Liver Transplant.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084794/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084793",
+            "title": "Dual-Target Adaptive Deep-Brain Stimulation for Tourette Syndrome.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084793/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084792",
+            "title": "Climate Change and Homelessness - Confronting the Compounding Crises.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084792/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084791",
+            "title": "Slipping the Gordian Knot - Net Benefit in Pulmonary Embolism Fibrinolysis.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084791/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084790",
+            "title": "Case 34-2026: A 78-Year-Old Man with Periorbital Edema and Conjunctival Injection.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084790/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084789",
+            "title": "Acute Inflammatory Edema.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084789/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084788",
+            "title": "Giant-Cell Arteritis.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084788/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084787",
+            "title": "Blood-Pressure-Lowering Treatment across the Cardiovascular Risk Spectrum.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084787/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43039647",
+            "title": "Pain medication use disorder (PMUD): towards a new framework in pain management.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039647/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43039646",
+            "title": "Evaluating the analgesic effectiveness of erector spinae plane block for patients undergoing cardiac surgery: a systematic review and meta-analysis of randomized trials.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039646/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43039645",
+            "title": "Elusive 'safe dose' of local anesthetics.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039645/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43039644",
+            "title": "Maximum dose recommendations for local anesthetics: a scoping review.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039644/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43051574",
+            "title": "Reply to: When greater numbers do not translate to greater certainty: Interpretation of meta-analyses combining randomized and non-randomized studies of mechanical intra-arrest ventilation.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43051574/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43051573",
+            "title": "From clinical expertise to playable Code: AI-assisted development of a serious game for cardiac arrest awareness.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43051573/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064405",
+            "title": "How to make the most of your paediatric emergency department placement.",
+            "channel": "PubMed: The BMJ (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064405/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://emcrit.org/emnerd/the-case-of-the-dilute-draught/",
+            "title": "The Case of the Dilute Draught",
+            "channel": "EMCrit",
+            "url": "https://emcrit.org/emnerd/the-case-of-the-dilute-draught/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://litfl.com/activate-or-wait-001/",
+            "title": "Activate or Wait – 001",
+            "channel": "LITFL",
+            "url": "https://litfl.com/activate-or-wait-001/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.pulmccm.org/p/too-often-overnight-oversedated-why",
+            "title": "Too often, overnight = oversedated. Why?",
+            "channel": "PulmCCM",
+            "url": "https://www.pulmccm.org/p/too-often-overnight-oversedated-why"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.criticalcarepractitioner.co.uk/fishh-pitstop-remap-cap-and-teach/",
+            "title": "FISHH, PITSTOP, REMAP-CAP and TEACH",
+            "channel": "Critical Care Practitioner",
+            "url": "https://www.criticalcarepractitioner.co.uk/fishh-pitstop-remap-cap-and-teach/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/education-news/suprazygomatic-maxillary-nerve-block-better-feeding-after-cleft-palate-surgery/",
+            "title": "Suprazygomatic maxillary nerve block: Better feeding after cleft palate surgery?",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/education-news/suprazygomatic-maxillary-nerve-block-better-feeding-after-cleft-palate-surgery/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/education-news/a-single-puncture-approach-to-the-superficial-and-deep-fibular-nerves/",
+            "title": "A Single-Puncture Approach to the Superficial and Deep Fibular Nerves",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/education-news/a-single-puncture-approach-to-the-superficial-and-deep-fibular-nerves/"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "pubmed",
+            "id": "43076208",
+            "title": "Prehospital Fluid Resuscitation for Patients With Suspected Sepsis: The PITSTOP-Fluids Factorial Randomized Clinical Trial.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076208/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43076208",
+              "doi": "10.1001/jama.2026.25614",
+              "kind": "original",
+              "source_version": "14dbf3fb856aacca5217b22458088d1f82169270c2822b477e7664ef54574c71",
+              "fields": {
+                "title": "1f1b6c11d41e1012b2336f0ca91dddba13ece97aad706cfd30e9d6bfa7084496",
+                "abstract": "cb3716b7512c03c578c4b6f99a6fd640a7ad32883db85e8af68414875b392744",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "5bc9bb15578bcafe770c31ee4ecaf8241da8213c0bb9487be6f858c0ec92e31d"
+              },
+              "evidence": {
+                "results": "a9eb73bd8aa16b6eb4d6bb3ea5aee31157bfa71c05d3d85c4eb99303ca1957bc",
+                "results_known": false,
+                "numbers": "39912d78b12ceb9192e9d4ab41ac4254180aeff0afce2c89c9e04293982d20c2",
+                "endpoint": "a9e98345d2180b41073cc48a7cfae2b8605277c12d4b4eebfa3ea24e8d3fcd8f",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "negative_or_null"
+              },
+              "relations": [
+                {
+                  "ref_type": "CommentIn",
+                  "pmid": ""
+                }
+              ]
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43076168",
+            "title": "Prehospital Antibiotics for Patients With Suspected Sepsis: The PITSTOP-Antibiotics Factorial Randomized Clinical Trial.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076168/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43076168",
+              "doi": "10.1001/jama.2026.25627",
+              "kind": "original",
+              "source_version": "e994d76d4087e9b74ad1a3d61af9276db2e971c635cc535260f8728145e6ad87",
+              "fields": {
+                "title": "23a0d6568687503459dc2931c1d186fc677b0f65d1e7a11b5b1544b265b594e6",
+                "abstract": "555358855e9ddde76ee2b4ee797a74fdda7d9212c8bba81c71b72d64ec7d7641",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "5bc9bb15578bcafe770c31ee4ecaf8241da8213c0bb9487be6f858c0ec92e31d"
+              },
+              "evidence": {
+                "results": "583c718dbaf839d3f6fbf3344f1bce741b827008c4ba2c20d7a4566878cc5d91",
+                "results_known": false,
+                "numbers": "a84a9f483222cd906ba181ab803992294be354b90cf00e2ba9ad826cbb8e3fbe",
+                "endpoint": "59ff296d7e8da032eb333a9d0963dad5b1009e513cc6034d840efe4de991a16f",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "negative_or_null"
+              },
+              "relations": [
+                {
+                  "ref_type": "CommentIn",
+                  "pmid": ""
+                }
+              ]
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43058869",
+            "title": "Discordant evidence on corticosteroids in sepsis: a meta-research study.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43058869/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43058869",
+              "doi": "10.1186/s13054-026-06471-2",
+              "kind": "original",
+              "source_version": "d88b066b4e08eb0db2fd0eddfad7da47c95e4a405ecdbeeeb344a01d12eeb56c",
+              "fields": {
+                "title": "5e6e4ea24574066751064d446c909b094d29ffefd3f5f599f262c296aebaed18",
+                "abstract": "8915daed564b2cbb72bf666ce3399213cbcd2e51af87c72135da124fa446d531",
+                "types": "1c1ce28095ea5a5cce7b0a30317305524315da719ec103a08f4b1bcb1f9aba7d",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "eb7ad9da8d0576f489484c19070e94e08f2dec6b61b1a522c081366c46371309",
+                "results_known": false,
+                "numbers": "519cb9190ab22fa83067610fe9f43cf93975e35b8ec55edfee95f43b04861446",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "80d31d95459a8b8562c156789cb36d8e9bfbc2e589fbff0ee15939cc84cfc4d4",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43055546",
+            "title": "Prevalence and Characteristics of Coma in Latin American Critical Care Units: The COMA LATAM Study.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43055546/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43055546",
+              "doi": "10.1097/ccm.0000000000007440",
+              "kind": "original",
+              "source_version": "d392a0717f76573a50601568821f2f5df60bbb2bc810415a15f28363ea40e9e6",
+              "fields": {
+                "title": "0e86ed0a6a428e6e5fc11720458856f0fadd02cc83646b5a005c8dea0b2175a1",
+                "abstract": "e84dc8321acb305742cc8b8fac7512320e2966eb9f465209d9716def927d6911",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "d6211c614aa8529017e8ee118566707f09d46c8cccbcbc2050a3bf283f5bb11c",
+                "results_known": false,
+                "numbers": "11ee1f3b9d84fc9dccfaf9677c836f705761c5167a6715fb25c2e82ccd1fe1c0",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43039646",
+            "title": "Evaluating the analgesic effectiveness of erector spinae plane block for patients undergoing cardiac surgery: a systematic review and meta-analysis of randomized trials.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039646/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43039646",
+              "doi": "10.1136/rapm-2026-108247",
+              "kind": "original",
+              "source_version": "165b2c2b7e5f6c275bc850bb3e06f64d47d7a0b9dde0e0669c9569df04197df6",
+              "fields": {
+                "title": "eef7b35860f6ec442b5a390e51b104ba608992fd956d695f5c3a75540cc82b60",
+                "abstract": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "types": "59a0a9d997bedbc69089190fcc3505a78cd0ede8329f80f029c90af0ed6b08dc",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43068145",
+            "title": "Impact of ventilation strategy during the transition phase of ARDS: Synchronized vs. non-synchronized pressure-regulated vs. volume-controlled mode - A randomized crossover study.",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43068145/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43068145",
+              "doi": "10.1016/j.aicoj.2026.100200",
+              "kind": "original",
+              "source_version": "b08408580065434953fe3a86d21583fabf45d851923e0fbf6b6cae5be1138f91",
+              "fields": {
+                "title": "28f21491a1fa126de63034a6af78431d8ef9948654b76bf8557fcc442d932ca0",
+                "abstract": "f9d5fb5ade3f9fbdb3403884389cea621f33b8a70b21a25418e7898de55ab6ab",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "c9d7ff7149b14c2abcc4ba2f8198fe3f7fa289935b439f39d5b5e0de07f4d5c3",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "e2e9b8f0b8aa53090da7605f01ea769bb674359ffb86ecc4a1618c4283a498e5",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43068127",
+            "title": "Determinants of quadriceps responsiveness to neuromuscular electrical stimulation in mechanically ventilated patients at risk of intensive care unit - acquired weakness.",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43068127/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43068127",
+              "doi": "10.1016/j.aicoj.2026.100199",
+              "kind": "original",
+              "source_version": "45e9dacb41ddb6bafed38767d66af13225dd460e7fa26af3bc37379ca69199d5",
+              "fields": {
+                "title": "1cf4dc88afa95332afa8a3b383234097c11640d32c43b9420167799845f10d9a",
+                "abstract": "bbdb2c8997f60c758a60b708d45525280007ae5df7fc742814e240bba59d5eb3",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "f5db6db699232797abb0562b828837261f9286613af2a3abac6c6ef4bad0ef06",
+                "results_known": false,
+                "numbers": "076be2fbccf5854f4cbbbca1529d3a63f3a2daa515562033bc8400b070a313e0",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "7c9ab9804fa9050669311186b6d547a8503b647bee9def42f9a3bc20f69f73c6",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43058746",
+            "title": "Family members' experiences of death and organ donation in intensive and critical care units: a qualitative systematic review with thematic synthesis.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43058746/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43058746",
+              "doi": "10.1186/s13054-026-06243-y",
+              "kind": "original",
+              "source_version": "f09fcbc3ead99801566c783e421c3a3800e0c18228a82eb3907cacb248a1d4ff",
+              "fields": {
+                "title": "f3fb196c63abc66c3a671a09a0c77de5f721f86de5b59a3f073884049f46b7a0",
+                "abstract": "49e1352cfac89163600edea8090b641107bb39ef699270e7c067b281f3580369",
+                "types": "1b9c55d824ca75aeccfbcb407c650fdf0374532f323653f3d413cf1adaec7d6a",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43058863",
+            "title": "BEYOND PICS: a conceptual framework for post-ICU recovery stewardship.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43058863/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43058863",
+              "doi": "10.1186/s13054-026-06285-2",
+              "kind": "original",
+              "source_version": "4f87476d392ec922547e4351e99349b0ea8c064ca34699ab784441bbc8ec7a8e",
+              "fields": {
+                "title": "38e3ecbd36870574943198a149ef78f26015627d1b683c0e14e784e30f308c03",
+                "abstract": "e27e65c6e0e646bfcf603290708eea1f39835c88bfe336e4f800985fa7211c68",
+                "types": "59a0a9d997bedbc69089190fcc3505a78cd0ede8329f80f029c90af0ed6b08dc",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43053147",
+            "title": "Effect of megadose vitamin C in patients with sepsis: the CEMVIS randomized clinical trial.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43053147/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43053147",
+              "doi": "10.1186/s13054-026-06280-7",
+              "kind": "original",
+              "source_version": "00412e811a92a299e1511667a0c5c106c7bb31674366c345905b32436f5c8a81",
+              "fields": {
+                "title": "e1aacfc5ae4a2225e1abfc7999cb28e66f64ea9955c7a585807a000c0776f640",
+                "abstract": "f1df124bc50781e32e8ddf65d31b37739d09eca1805e25464895d1eef8c70f94",
+                "types": "1eadad9f656117cc721c323fddc611dd4703b216625af48af7e8a1a016d67651",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "c12c716540e9b7786a17b23038f6cb20837923ac0c9544de08314d86a9530a4b",
+                "results_known": true,
+                "numbers": "056425f4898cae4d268fa844c88fcada24d1836371daf685b4f612cba6d9563c",
+                "endpoint": "d107d85e2a28fe80e77b9d2d5086a664729cc4188e5a1f05d73271db97b3c475",
+                "methods": "8bb4affc3ef3a26644392a53c09ddff174c35b72635d960b3b8b3477d96df6e5",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "pubmed",
+            "id": "43053147",
+            "title": "Effect of megadose vitamin C in patients with sepsis: the CEMVIS randomized clinical trial.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43053147/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43053147",
+              "doi": "10.1186/s13054-026-06280-7",
+              "kind": "original",
+              "source_version": "00412e811a92a299e1511667a0c5c106c7bb31674366c345905b32436f5c8a81",
+              "fields": {
+                "title": "e1aacfc5ae4a2225e1abfc7999cb28e66f64ea9955c7a585807a000c0776f640",
+                "abstract": "f1df124bc50781e32e8ddf65d31b37739d09eca1805e25464895d1eef8c70f94",
+                "types": "1eadad9f656117cc721c323fddc611dd4703b216625af48af7e8a1a016d67651",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "c12c716540e9b7786a17b23038f6cb20837923ac0c9544de08314d86a9530a4b",
+                "results_known": true,
+                "numbers": "056425f4898cae4d268fa844c88fcada24d1836371daf685b4f612cba6d9563c",
+                "endpoint": "d107d85e2a28fe80e77b9d2d5086a664729cc4188e5a1f05d73271db97b3c475",
+                "methods": "8bb4affc3ef3a26644392a53c09ddff174c35b72635d960b3b8b3477d96df6e5",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43058869",
+            "title": "Discordant evidence on corticosteroids in sepsis: a meta-research study.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43058869/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43058869",
+              "doi": "10.1186/s13054-026-06471-2",
+              "kind": "original",
+              "source_version": "d88b066b4e08eb0db2fd0eddfad7da47c95e4a405ecdbeeeb344a01d12eeb56c",
+              "fields": {
+                "title": "5e6e4ea24574066751064d446c909b094d29ffefd3f5f599f262c296aebaed18",
+                "abstract": "8915daed564b2cbb72bf666ce3399213cbcd2e51af87c72135da124fa446d531",
+                "types": "1c1ce28095ea5a5cce7b0a30317305524315da719ec103a08f4b1bcb1f9aba7d",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "eb7ad9da8d0576f489484c19070e94e08f2dec6b61b1a522c081366c46371309",
+                "results_known": false,
+                "numbers": "519cb9190ab22fa83067610fe9f43cf93975e35b8ec55edfee95f43b04861446",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "80d31d95459a8b8562c156789cb36d8e9bfbc2e589fbff0ee15939cc84cfc4d4",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43068145",
+            "title": "Impact of ventilation strategy during the transition phase of ARDS: Synchronized vs. non-synchronized pressure-regulated vs. volume-controlled mode - A randomized crossover study.",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43068145/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43068145",
+              "doi": "10.1016/j.aicoj.2026.100200",
+              "kind": "original",
+              "source_version": "b08408580065434953fe3a86d21583fabf45d851923e0fbf6b6cae5be1138f91",
+              "fields": {
+                "title": "28f21491a1fa126de63034a6af78431d8ef9948654b76bf8557fcc442d932ca0",
+                "abstract": "f9d5fb5ade3f9fbdb3403884389cea621f33b8a70b21a25418e7898de55ab6ab",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "c9d7ff7149b14c2abcc4ba2f8198fe3f7fa289935b439f39d5b5e0de07f4d5c3",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "e2e9b8f0b8aa53090da7605f01ea769bb674359ffb86ecc4a1618c4283a498e5",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43076208",
+            "title": "Prehospital Fluid Resuscitation for Patients With Suspected Sepsis: The PITSTOP-Fluids Factorial Randomized Clinical Trial.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076208/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43076208",
+              "doi": "10.1001/jama.2026.25614",
+              "kind": "original",
+              "source_version": "14dbf3fb856aacca5217b22458088d1f82169270c2822b477e7664ef54574c71",
+              "fields": {
+                "title": "1f1b6c11d41e1012b2336f0ca91dddba13ece97aad706cfd30e9d6bfa7084496",
+                "abstract": "cb3716b7512c03c578c4b6f99a6fd640a7ad32883db85e8af68414875b392744",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "5bc9bb15578bcafe770c31ee4ecaf8241da8213c0bb9487be6f858c0ec92e31d"
+              },
+              "evidence": {
+                "results": "a9eb73bd8aa16b6eb4d6bb3ea5aee31157bfa71c05d3d85c4eb99303ca1957bc",
+                "results_known": false,
+                "numbers": "39912d78b12ceb9192e9d4ab41ac4254180aeff0afce2c89c9e04293982d20c2",
+                "endpoint": "a9e98345d2180b41073cc48a7cfae2b8605277c12d4b4eebfa3ea24e8d3fcd8f",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "negative_or_null"
+              },
+              "relations": [
+                {
+                  "ref_type": "CommentIn",
+                  "pmid": ""
+                }
+              ]
+            }
+          }
+        ],
+        "foamed_overview_items": [
+          {
+            "source": "foamed",
+            "id": "https://www.criticalcarepractitioner.co.uk/fishh-pitstop-remap-cap-and-teach/",
+            "title": "FISHH, PITSTOP, REMAP-CAP and TEACH",
+            "channel": "Critical Care Practitioner",
+            "url": "https://www.criticalcarepractitioner.co.uk/fishh-pitstop-remap-cap-and-teach/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/education-news/suprazygomatic-maxillary-nerve-block-better-feeding-after-cleft-palate-surgery/",
+            "title": "Suprazygomatic maxillary nerve block: Better feeding after cleft palate surgery?",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/education-news/suprazygomatic-maxillary-nerve-block-better-feeding-after-cleft-palate-surgery/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.pulmccm.org/p/too-often-overnight-oversedated-why",
+            "title": "Too often, overnight = oversedated. Why?",
+            "channel": "PulmCCM",
+            "url": "https://www.pulmccm.org/p/too-often-overnight-oversedated-why"
+          },
+          {
+            "source": "foamed",
+            "id": "https://litfl.com/activate-or-wait-001/",
+            "title": "Activate or Wait – 001",
+            "channel": "LITFL",
+            "url": "https://litfl.com/activate-or-wait-001/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://emcrit.org/emnerd/the-case-of-the-dilute-draught/",
+            "title": "The Case of the Dilute Draught",
+            "channel": "EMCrit",
+            "url": "https://emcrit.org/emnerd/the-case-of-the-dilute-draught/"
+          }
+        ],
+        "report_key": "cybermed",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-03T05:57:30+00:00"
+      },
+      "workflow_run_id": "47045463899",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:daily:2026-12-03:2026-12-03:production",
+        "subject": "Cybermed Report",
+        "subject_hash": "e3e70219ffa222660a8b52d73c7e5bb2c9da3f65911b665db752b9cc0216e7b7",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "705e088739617b3529d3e87b59452fade6802968034cae42529e2c5825ace797",
+        "finalization_policy": "markers",
+        "content_version": "4eeaf12d1c4cdfd560f5531812e8aa74828c81d6a8e2e326b42136b056e91556",
+        "message_id": "<9d87563efd861908b496ac2042dca46fa7517be7cf5e1a47482fe17edf42a3b8@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "ff0da8e0e59ac908_cybermed_daily_cybermed_daily_generated_delta.json",
+            "sha256": "fa9f5e7ca92256fbd54c477154a1fe2e59cfc555139c1db1bb7029bebc6309b6"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "969bc56ba87afa74cd0e78b5a5f93c38ef0c216ff89eb6343619d4e449049fda"
+      }
     }
   },
   "paper_legacy_unknown": {
@@ -39948,10 +40855,21 @@
         "43041112",
         "43041877",
         "43043325",
+        "43044722",
         "43044723",
+        "43044724",
         "43044726",
+        "43044727",
+        "43049457",
+        "43049459",
+        "43049460",
+        "43049463",
+        "43049476",
         "43065115",
+        "43067377",
+        "43067380",
         "43070723",
+        "43072799",
         "43076805",
         "43076807"
       ]
