@@ -175,6 +175,7 @@ def validate_plan(value):
         if value['reason'] == 'ambiguous_native_schedule_no_op':
             created = instant(value['run_created_at'])
             minute = 40 if key == 'cybermed' else 30
+            if not isinstance(value['expected_slot'], str): return False
             slot = instant(value['expected_slot'])
             return (value['trigger'] == 'schedule' and not calendar_dispatch
                 and value['slot_source'] == 'inferred_run_creation_date'
