@@ -3775,6 +3775,118 @@
       "status": "success",
       "error_kind": "",
       "retry_after_utc": ""
+    },
+    "transcriptapi:2ViN-9evwMs": {
+      "video_id": "2ViN-9evwMs",
+      "provider": "transcriptapi",
+      "last_attempt_utc": "2026-12-03T05:51:32+00:00",
+      "status": "success",
+      "error_kind": "",
+      "retry_after_utc": ""
+    },
+    "transcriptapi:1rEGD0ONcZw": {
+      "video_id": "1rEGD0ONcZw",
+      "provider": "transcriptapi",
+      "last_attempt_utc": "2026-12-03T05:51:36+00:00",
+      "status": "success",
+      "error_kind": "",
+      "retry_after_utc": ""
+    },
+    "transcriptapi:4RikJNzpoWA": {
+      "video_id": "4RikJNzpoWA",
+      "provider": "transcriptapi",
+      "last_attempt_utc": "2026-12-03T05:51:38+00:00",
+      "status": "error",
+      "error_kind": "http_408",
+      "retry_after_utc": "2026-12-06T05:51:38+00:00"
+    },
+    "transcriptapi:8dW4vNrxa_g": {
+      "video_id": "8dW4vNrxa_g",
+      "provider": "transcriptapi",
+      "last_attempt_utc": "2026-12-03T05:51:41+00:00",
+      "status": "success",
+      "error_kind": "",
+      "retry_after_utc": ""
+    },
+    "transcriptapi:CWoUUxW47uI": {
+      "video_id": "CWoUUxW47uI",
+      "provider": "transcriptapi",
+      "last_attempt_utc": "2026-12-03T05:51:48+00:00",
+      "status": "success",
+      "error_kind": "",
+      "retry_after_utc": ""
+    },
+    "transcriptapi:MbF_QaAFpxY": {
+      "video_id": "MbF_QaAFpxY",
+      "provider": "transcriptapi",
+      "last_attempt_utc": "2026-12-03T05:51:49+00:00",
+      "status": "success",
+      "error_kind": "",
+      "retry_after_utc": ""
+    },
+    "transcriptapi:RNeMxUnTCDU": {
+      "video_id": "RNeMxUnTCDU",
+      "provider": "transcriptapi",
+      "last_attempt_utc": "2026-12-03T05:51:52+00:00",
+      "status": "error",
+      "error_kind": "http_408",
+      "retry_after_utc": "2026-12-06T05:51:52+00:00"
+    },
+    "transcriptapi:f157mRIEnTU": {
+      "video_id": "f157mRIEnTU",
+      "provider": "transcriptapi",
+      "last_attempt_utc": "2026-12-03T05:51:55+00:00",
+      "status": "success",
+      "error_kind": "",
+      "retry_after_utc": ""
+    },
+    "transcriptapi:-XtNLmXLaOk": {
+      "video_id": "-XtNLmXLaOk",
+      "provider": "transcriptapi",
+      "last_attempt_utc": "2026-12-03T05:52:01+00:00",
+      "status": "success",
+      "error_kind": "",
+      "retry_after_utc": ""
+    },
+    "transcriptapi:59s43bXkeNQ": {
+      "video_id": "59s43bXkeNQ",
+      "provider": "transcriptapi",
+      "last_attempt_utc": "2026-12-03T05:52:13+00:00",
+      "status": "success",
+      "error_kind": "",
+      "retry_after_utc": ""
+    },
+    "transcriptapi:W-T9dMsqvN8": {
+      "video_id": "W-T9dMsqvN8",
+      "provider": "transcriptapi",
+      "last_attempt_utc": "2026-12-03T05:52:15+00:00",
+      "status": "success",
+      "error_kind": "",
+      "retry_after_utc": ""
+    },
+    "transcriptapi:WRuADxTIZrg": {
+      "video_id": "WRuADxTIZrg",
+      "provider": "transcriptapi",
+      "last_attempt_utc": "2026-12-03T05:52:17+00:00",
+      "status": "error",
+      "error_kind": "http_408",
+      "retry_after_utc": "2026-12-06T05:52:17+00:00"
+    },
+    "transcriptapi:ad3ZDpvR9V8": {
+      "video_id": "ad3ZDpvR9V8",
+      "provider": "transcriptapi",
+      "last_attempt_utc": "2026-12-03T05:52:20+00:00",
+      "status": "success",
+      "error_kind": "",
+      "retry_after_utc": ""
+    },
+    "transcriptapi:dhKlAfvTFPI": {
+      "video_id": "dhKlAfvTFPI",
+      "provider": "transcriptapi",
+      "last_attempt_utc": "2026-12-03T05:52:22+00:00",
+      "status": "success",
+      "error_kind": "",
+      "retry_after_utc": ""
     }
   }
 }

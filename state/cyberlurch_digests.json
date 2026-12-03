@@ -163085,8 +163085,907 @@
       "cyberlurch_deep_dive_score": null,
       "cyberlurch_deep_dive_reasons": null,
       "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@CanadianPrepper"
+      },
+      "id": "2ViN-9evwMs",
+      "source": "youtube",
+      "title": "After a Nationwide Blackout, STAY ON!",
+      "channel": "CanadianPrepper",
+      "url": "https://www.youtube.com/watch?v=2ViN-9evwMs",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-03T04:30:00+00:00",
+      "screened_at": "2026-12-03T04:30:00+00:00",
+      "expires_at": "2026-12-06T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 18184,
+        "processed_unique_chars": 18184,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 6.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "priority_daily_channel",
+        "recency"
+      ],
+      "transcript_full_summary": "Canadian Prepper reviews a Jackery portable power station for emergency preparedness, presenting solar-recharged battery power as a quiet, exhaust-free alternative to a gas generator. A refrigerator test suggests the three-battery setup could provide roughly three days of power without solar charging.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Jackery contacted Canadian Prepper and offered a product for review; the selected setup has a 2,400-watt main unit and two expansion batteries.",
+        "The power station can run a refrigerator for several days and could power a diesel heater for around seven days, depending on consumption.",
+        "The refrigerator test used approximately 30% of the battery capacity over 24 hours, suggesting about three days of operation without solar charging."
+      ],
+      "transcript_notable_claims": [
+        "Solar battery systems offer quieter operation, renewable charging and no exhaust compared with gas generators, whose noise can attract attention and whose fuel runs out.",
+        "Lithium iron phosphate batteries are safer against thermal runaway than older nickel manganese cobalt lithium batteries and can retain 70–80% of their capacity after 6,000 recharge cycles.",
+        "A sustained outage associated with cybersecurity incidents would make a solar-rechargeable emergency power supply valuable."
+      ],
+      "transcript_uncertainties": [
+        "Canadian Prepper is unsure whether the system supports five additional batteries when expanded to 12 kilowatt-hours.",
+        "Canadian Prepper assumes the solar panels are 100 watts each and is unsure whether they are sold individually or in four-packs.",
+        "Canadian Prepper does not know whether current prices for solar lithium power stations will remain attractive amid trade wars, defense production measures and cybersecurity concerns.",
+        "Canadian Prepper is unsure whether conditions will deteriorate within the product's five-year warranty period."
+      ],
+      "important_details": [
+        "The main unit has a 2,400-watt continuous output and a 4,800-watt surge capacity; connected batteries charge and discharge simultaneously.",
+        "Jackery says the battery can be charged at temperatures as low as minus 10 degrees Celsius, although the difference from other batteries is not specified.",
+        "The system accepts up to 800 watts of solar input, and an MC4-to-DC-8020 adapter can connect compatible third-party panels."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Preparedness, Sicherheit & Survival",
+      "topic": "Preparedness, Sicherheit & Survival",
+      "video_id": "2ViN-9evwMs",
+      "processed_at_utc": "2026-12-03T05:54:06+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@CBNnewsonline"
+      },
+      "id": "1rEGD0ONcZw",
+      "source": "youtube",
+      "title": "Mysterious 2,200-Year-Old Coin Unearthed in Israel",
+      "channel": "CBNnewsonline",
+      "url": "https://www.youtube.com/watch?v=1rEGD0ONcZw",
+      "topics": [
+        "Israel, Nahost & Sicherheitslage"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-03T04:30:00+00:00",
+      "screened_at": "2026-12-03T04:30:00+00:00",
+      "expires_at": "2026-12-06T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 5926,
+        "processed_unique_chars": 5926,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 2.653,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:5926",
+        "recency"
+      ],
+      "transcript_full_summary": "A coin depicting an elephant was found at a farmhouse excavation near Neiona, south of Tel Aviv, during preparations for a new road. Israeli tour guide Yoo Rotm connects the coin to Antiochus IV, the Hanukkah story and the Jewish connection to the land.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "A road-related archaeological excavation uncovered a farmhouse near Neiona and a coin minted under Antiochus IV in the early second century BC.",
+        "The coin depicts an elephant on one side and a woman, probably Antiochus IV's sister and wife, on the other.",
+        "The Hasmonean family, including Judah the Maccabee, rose against Antiochus IV in 167 BC after he damaged the temple."
+      ],
+      "transcript_notable_claims": [
+        "The coin validates an account already known from writings, history and Jewish tradition about Hanukkah and the war against the Seleucids.",
+        "Hanukkah recalls miracles and a Jewish connection to the land that requires standing firm against foreign forces and moving toward God.",
+        "Christmas and Hanukkah are not competing holidays in the New Testament, where Jesus is described as being in Jerusalem for Hanukkah."
+      ],
+      "transcript_uncertainties": [
+        "The woman depicted on the coin is probably Antiochus IV's sister and wife.",
+        "The coin may have been found about two months before the conversation, or less.",
+        "The New Testament account of Jesus in Jerusalem for Hanukkah is probably in the Gospel of John, though it might be in Luke."
+      ],
+      "important_details": [
+        "The farmhouse stood along an ancient highway between the port city of Yavnayam and another place that is not clearly identified in the transcript.",
+        "The Seleucid army used elephants against the Maccabees, who fought using guerrilla attacks from the sides and underneath.",
+        "Elazar, Judah's brother, killed an elephant but died when it fell on him, according to the story in the Book of Maccabees."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Israel, Nahost & Sicherheitslage",
+      "topic": "Israel, Nahost & Sicherheitslage",
+      "video_id": "1rEGD0ONcZw",
+      "processed_at_utc": "2026-12-03T05:54:06+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@ZDFheute"
+      },
+      "id": "4RikJNzpoWA",
+      "source": "youtube",
+      "title": "The Gas Price Drama: What Comes After the Fuel Discount? | WISO",
+      "channel": "ZDFheute",
+      "url": "https://www.youtube.com/watch?v=4RikJNzpoWA",
+      "topics": [
+        "Mainstream DE/SE News"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-03T04:30:00+00:00",
+      "screened_at": "2026-12-03T04:30:00+00:00",
+      "expires_at": "2026-12-06T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "metadata_only",
+        "provider": "metadata_only",
+        "available_chars": 0,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "metadata_only",
+      "content_status": "metadata_only",
+      "temporality": "current_affairs",
+      "topic_primary": "Mainstream DE/SE News",
+      "topic": "Mainstream DE/SE News",
+      "video_id": "4RikJNzpoWA",
+      "processed_at_utc": "2026-12-03T05:54:06+00:00",
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@breakingpoints"
+      },
+      "id": "8dW4vNrxa_g",
+      "source": "youtube",
+      "title": "Jensen SHOCKING Revelation Puts JD Vance On Hot Seat",
+      "channel": "breakingpoints",
+      "url": "https://www.youtube.com/watch?v=8dW4vNrxa_g",
+      "topics": [
+        "Geopolitik, Krieg & Machtblöcke"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-03T04:30:00+00:00",
+      "screened_at": "2026-12-03T04:30:00+00:00",
+      "expires_at": "2026-12-06T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 12639,
+        "processed_unique_chars": 12639,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "breaking_news",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "Nvidia CEO Jensen Wong’s closed-door House testimony addressed chip diversion and his relationship with Alice Wong after his reinstatement. JD Vance’s involvement exposed a possible divide with Marco Rubio’s China-hawk faction, while questions remain about espionage and the handling of Wong’s devices.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Jensen Wong said Nvidia had not knowingly sold restricted chips to customers diverting them to China, and that Mega Speed had not done so to his knowledge.",
+        "Jensen Wong said he did not believe he had given Alice Wong sensitive information and had not received a defensive intelligence briefing about her.",
+        "JD Vance called Jensen Wong and offered to vouch for his return to Nvidia’s board, according to a source in the closed-door meeting."
+      ],
+      "transcript_notable_claims": [
+        "Marco Rubio’s China-hawk faction appears to have orchestrated Jensen Wong’s ouster and embellished a CIA report with claims about a Chinese spy.",
+        "Ro Khanna interpreted Jensen Wong’s testimony as making JD Vance a potential fall guy and advised Senate Democrats to question Wong about him.",
+        "JD Vance’s support for Jensen Wong may reflect either skepticism of the Rubio faction’s case or his connections to Silicon Valley, though he may also be hedging."
+      ],
+      "transcript_uncertainties": [
+        "Jensen Wong did not know whether JD Vance ultimately called Nvidia’s board.",
+        "CIA officials told news outlets they were not sure whether Alice Wong was a spy.",
+        "Espionage involving Alice Wong remains possible, but whether she was an active spy, an asset or involved at all is unclear.",
+        "Jensen Wong did not assess whether devices left alone with Alice Wong had been exploited, according to Brian Mass.",
+        "Jensen Wong’s forthcoming Senate testimony could clarify whether he is placing responsibility on JD Vance."
+      ],
+      "important_details": [
+        "Jensen Wong’s House testimony was originally planned as public but was held privately in hopes of obtaining more information.",
+        "Donald Trump praised Jensen Wong and said he wanted him back at Nvidia, while claiming his intervention stopped a broader market collapse.",
+        "Howard Lutnick agreed to testify before the Senate Banking Committee, where Elizabeth Warren and Tim Scott were expected to question him sharply."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Geopolitik, Krieg & Machtblöcke",
+      "topic": "Geopolitik, Krieg & Machtblöcke",
+      "video_id": "8dW4vNrxa_g",
+      "processed_at_utc": "2026-12-03T05:54:06+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@frihetsnytt2745"
+      },
+      "id": "CWoUUxW47uI",
+      "source": "youtube",
+      "title": "Nu kan du välja bort woke – och stötta rätt företag! - Evelina Hahne",
+      "channel": "frihetsnytt2745",
+      "url": "https://www.youtube.com/watch?v=CWoUUxW47uI",
+      "topics": [
+        "Gesellschaft, Medienkritik & Debatte"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-03T04:30:00+00:00",
+      "screened_at": "2026-12-03T04:30:00+00:00",
+      "expires_at": "2026-12-06T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 11318,
+        "processed_unique_chars": 11318,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.001,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:11318",
+        "recency"
+      ],
+      "transcript_full_summary": "Evelina Hahne presenterar Go Broke, en global konsumentplattform där användare betygsätter företags politiskt korrekta kampanjer och hittar mer högerorienterade alternativ. Målet är att stärka konsumentmakten och pressa företag att ändra sin marknadsföring.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Go Broke låter användare dokumentera och rösta på kampanjer och ger företag automatiskt en woke-poäng baserad bland annat på antalet kampanjer och användarnas reaktioner.",
+        "Go Broke tar emot rapporter om företag och organisationer från hela världen och låter användare ladda upp både annonser och scener ur produkter som filmer och spel.",
+        "Go Broke visar även topplistor över mer högerorienterade, så kallat baserade företag och föreslår motsvarande produkter från dessa företag."
+      ],
+      "transcript_notable_claims": [
+        "Politiskt korrekta företag sprider propaganda, och organiserade konsumenter kan sätta press på dem genom sina köpbeslut.",
+        "En förhoppning med Go Broke är att barn och vuxna ska utsättas för mindre politiskt korrekt propaganda i vardagen.",
+        "Go Broke har redan påverkat köpbeslut och fått människor att avbryta beställningar."
+      ],
+      "transcript_uncertainties": [
+        "Go Broke kan i framtiden få en särskild filmsektion där filmer med politiskt korrekt innehåll kan recenseras.",
+        "Lanseringen under Black Friday-helgen har förmodligen påverkat ganska många köpbeslut."
+      ],
+      "important_details": [
+        "En woke-poäng balanseras inte mot antalet vanliga kampanjer, medan fler politiskt korrekta kampanjer ger en högre poäng.",
+        "Funktionen för baserade företag infördes efter att användare efterfrågat den i en omröstning.",
+        "Användare kan rösta på hur woke en enskild annons är genom att hålla inne en knapp längre för en starkare bedömning."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Gesellschaft, Medienkritik & Debatte",
+      "topic": "Gesellschaft, Medienkritik & Debatte",
+      "video_id": "CWoUUxW47uI",
+      "processed_at_utc": "2026-12-03T05:54:06+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@Daily_Dose_Of_Wisdom"
+      },
+      "id": "MbF_QaAFpxY",
+      "source": "youtube",
+      "title": "Scholar Exposes A Bible LIE Misleading Billions",
+      "channel": "Daily_Dose_Of_Wisdom",
+      "url": "https://www.youtube.com/watch?v=MbF_QaAFpxY",
+      "topics": [
+        "Prophetie, Endzeit & Weltdeutung"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-03T04:30:00+00:00",
+      "screened_at": "2026-12-03T04:30:00+00:00",
+      "expires_at": "2026-12-06T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 21110,
+        "processed_unique_chars": 21110,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "evergreen",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "The New Testament’s text and central Christian beliefs were not corrupted through copying or by later authors. Early Christian writings and eyewitness testimony instead support the conclusion that Jesus died, rose from the dead and was exalted into heaven.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Over 99% of manuscript variants make virtually no difference, and essential Christian beliefs are unaffected by textual variation.",
+        "Paul cannot plausibly be the source of shared essential beliefs in John, Hebrews, 2 Peter, Revelation and Matthew.",
+        "The Gospel of Mark preserves Peter’s eyewitness recollections as written down by his associate John Mark."
+      ],
+      "transcript_notable_claims": [
+        "Creating a corrupted translation would not establish that the underlying scripture is corrupt or not the word of God.",
+        "The earliest followers of Jesus already believed in his crucifixion, resurrection and exaltation, making a rapid corruption of his message implausible.",
+        "The historical evidence points to Jesus’s death and resurrection as events witnessed and reported by the first Christians.",
+        "The Gospel of Luke presents itself as based on eyewitness accounts, and Luke believed he was giving such an account."
+      ],
+      "transcript_uncertainties": [
+        "Jesus’s crucifixion is dated to either AD 30 or AD 33, with AD 33 favored.",
+        "Mark may have reached its final form in the late 60s or just after AD 70, although a date in the late 50s is also possible.",
+        "Peter’s recollections, recorded decades later by Mark, could contain a few mistakes.",
+        "The John associated with the early tradition about Mark may or may not have been John, son of Zebedee."
+      ],
+      "important_details": [
+        "Galatians and 1 Thessalonians, dated between AD 49 and 54, already present a developed understanding of Jesus as divine.",
+        "The Aramaic expression translated as ‘our Lord, come’ in 1 Corinthians points to an early Aramaic-speaking Jewish Christian belief in Jesus as the divine Lord.",
+        "The Gospel of Mark’s focus on events where Peter was present is presented as internal evidence supporting early church traditions that link Peter’s testimony to Mark."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Prophetie, Endzeit & Weltdeutung",
+      "topic": "Prophetie, Endzeit & Weltdeutung",
+      "video_id": "MbF_QaAFpxY",
+      "processed_at_utc": "2026-12-03T05:54:06+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@DTBM"
+      },
+      "id": "RNeMxUnTCDU",
+      "source": "youtube",
+      "title": "WHY DOES GOD STAKE HIS NAME ON ISRAEL & THE JEWS--They are God's Chosen People of Destiny!",
+      "channel": "DTBM",
+      "url": "https://www.youtube.com/watch?v=RNeMxUnTCDU",
+      "topics": [
+        "Christlicher Glaube, Bibel & Apologetik"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-03T04:30:00+00:00",
+      "screened_at": "2026-12-03T04:30:00+00:00",
+      "expires_at": "2026-12-06T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "metadata_only",
+        "provider": "metadata_only",
+        "available_chars": 0,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "metadata_only",
+      "content_status": "metadata_only",
+      "temporality": "evergreen",
+      "topic_primary": "Christlicher Glaube, Bibel & Apologetik",
+      "topic": "Christlicher Glaube, Bibel & Apologetik",
+      "video_id": "RNeMxUnTCDU",
+      "processed_at_utc": "2026-12-03T05:54:06+00:00",
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@ErnstWolffOffiziell"
+      },
+      "id": "f157mRIEnTU",
+      "source": "youtube",
+      "title": "Mass Unrest Is Coming - How to Prepare NOW! | Ernst Wolff in Conversation with Dominik Kettner",
+      "channel": "ErnstWolffOffiziell",
+      "url": "https://www.youtube.com/watch?v=f157mRIEnTU",
+      "topics": [
+        "Finanzen, Wirtschaft & Krypto"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-03T04:30:00+00:00",
+      "screened_at": "2026-12-03T04:30:00+00:00",
+      "expires_at": "2026-12-06T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 16539,
+        "processed_unique_chars": 16539,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "Ernst Wolff expects major unrest and a potential financial crisis far worse than 2007–2008, alongside rapid AI-driven job losses. He sees electoral politics as unable to address a concentration of power over money and data, and calls for constitutional and institutional change.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Wolff expects a major crash in the autumn and believes conditions will probably worsen before new political movements and ideas emerge.",
+        "Wolff predicts that AI will make administrative jobs redundant rapidly, causing mass layoffs before 2030 and contributing to major unrest.",
+        "Wolff calls for constitutions to address power over money and data and for state institutions to serve the majority rather than a small elite."
+      ],
+      "transcript_notable_claims": [
+        "The German auto industry was deliberately ruined by BlackRock because BlackRock invested in the Chinese automotive industry.",
+        "Margin debt of about 1.4 trillion could trigger a domino effect if stock-market crashes force investors to repay debts they cannot meet, potentially producing a crisis far worse than 2007–2008.",
+        "Digital currencies are likely to be introduced overnight through global coordination involving the Bank for International Settlements and organizations including the World Economic Forum.",
+        "Kevin Warsh and Donald Trump may publicly quarrel while working in agreement to benefit the ultra-wealthy US elite, especially Zionist billionaires.",
+        "Artificial intelligence is currently used to increase the wealth and power of a few, but could improve the prosperity and well-being of humanity if power dynamics changed.",
+        "Elon Musk became the world's first trillionaire in the last week or the week before, holding more than 1,000 billion in his accounts."
+      ],
+      "transcript_uncertainties": [
+        "Wolff expects Germany eventually to exhaust its strategic oil and natural-gas reserves, likely leading to lockdowns resembling those during the pandemic.",
+        "Wolff suspects that countries ready to issue digital currencies are awaiting a starting signal for a coordinated launch.",
+        "Wolff does not know how much Donald Trump still decides or understands for himself.",
+        "New political forces may emerge as people become disillusioned with parties they had counted on."
+      ],
+      "important_details": [
+        "Lars Klingbeil says borrowing will fund military rearmament and modernization to make up for 20 years of low defense spending.",
+        "The planned core budget is 555.4 billion euros, with 118.7 billion euros in net borrowing; military and infrastructure funds bring total new debt above 203 billion euros.",
+        "Wolff sees the AfD as another hoped-for savior within a failing system and regards the BSW's state-parliament politicians as careerists acting in their own interests."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Finanzen, Wirtschaft & Krypto",
+      "topic": "Finanzen, Wirtschaft & Krypto",
+      "video_id": "f157mRIEnTU",
+      "processed_at_utc": "2026-12-03T05:54:06+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@3of7Project"
+      },
+      "id": "-XtNLmXLaOk",
+      "source": "youtube",
+      "title": "Lead Azide Detonation",
+      "channel": "3of7Project",
+      "url": "https://www.youtube.com/watch?v=-XtNLmXLaOk",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-03T04:30:00+00:00",
+      "screened_at": "2026-12-03T04:30:00+00:00",
+      "expires_at": "2026-12-06T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 4610,
+        "processed_unique_chars": 4610,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 2.324,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:4610",
+        "recency"
+      ],
+      "transcript_full_summary": "A former SEAL platoon demolitions specialist defends the controlled detonation of aging lead azide against concerns about airborne lead. He says tamping directed most of the blast into the ground, making a controlled explosion preferable to an accidental one.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "The lead azide was old, unstable and too volatile to transport safely, making detonation in place the best option.",
+        "Tamping can direct most of an explosion in a chosen direction; the lead azide blast was directed into the ground.",
+        "The former demolitions specialist dismisses alarm over the detonation, including calls to pray for Iowa."
+      ],
+      "transcript_notable_claims": [
+        "The controlled explosion kept most of the material out of the air, although some likely entered it.",
+        "An accidental explosion would send the material upward because that is its easiest path.",
+        "People living near Army facilities are probably exposed to hazardous material regularly."
+      ],
+      "transcript_uncertainties": [
+        "The amount of lead azide detonated may have been about five tons, but the quantity is uncertain."
+      ],
+      "important_details": [
+        "The detonated material went into the soil around the site.",
+        "Demolition ranges across the country routinely host explosions, including the dropping of 5,000-pound bombs.",
+        "The former SEAL says he spent over a decade in the military and accumulated extensive exposure to explosions, including inside buildings."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Preparedness, Sicherheit & Survival",
+      "topic": "Preparedness, Sicherheit & Survival",
+      "video_id": "-XtNLmXLaOk",
+      "processed_at_utc": "2026-12-03T05:54:06+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@tagesschau"
+      },
+      "id": "59s43bXkeNQ",
+      "source": "youtube",
+      "title": "tagesschau 20:00 Uhr, 02.12.2026",
+      "channel": "tagesschau",
+      "url": "https://www.youtube.com/watch?v=59s43bXkeNQ",
+      "topics": [
+        "Mainstream DE/SE News"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-03T04:30:00+00:00",
+      "screened_at": "2026-12-03T04:30:00+00:00",
+      "expires_at": "2026-12-06T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 12112,
+        "processed_unique_chars": 12112,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "current_affairs",
+      "transcript_full_summary": "Das Bundeskabinett plant einen täglichen Höchstpreis für Benzin und Diesel, der den erwarteten Preisanstieg zum Jahreswechsel kaum ausgleichen dürfte. Weitere Themen sind geplante Erleichterungen beim Wohnungsbau, russische Angriffe auf die Ukraine, die Notlage in Gaza und der Tod des Investors Warren Buffett.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Der staatliche Spritpreisdeckel soll ab Januar zunächst drei Monate gelten; Experten erwarten dennoch höhere Kraftstoffpreise nach dem Ende des Tankrabatts.",
+        "Russische Angriffe töteten nach Behördenangaben mindestens sechs Menschen in Charkiw und mindestens zehn in Kiew, wo auch die deutsche Botschaft teilweise zerstört wurde.",
+        "Starkregen überflutete laut palästinensischen Behörden 20.000 Zelte im Gazastreifen; Lebensmittel und Medikamente fehlen weiterhin."
+      ],
+      "transcript_notable_claims": [
+        "Das Auslaufen des Tankrabatts und die Erhöhung der THG-Quote dürften den Kraftstoffpreis um 20 bis 30 Cent pro Liter steigen lassen.",
+        "Russland verfolgt im Winter eine gezielte Angriffskampagne gegen die ukrainische Energieinfrastruktur und greift zivile Infrastruktur an.",
+        "Die Vereinten Nationen werfen Israel vor, Hilfsgüter für Gaza zu blockieren; die israelische Behörde Cogat weist das zurück und verweist auf die Zuständigkeit der Hilfsorganisationen für die Verteilung."
+      ],
+      "transcript_uncertainties": [
+        "Die NATO-Staaten sind derzeit uneinig über Polens Vorschlag, russische Raketen und Drohnen bereits über der Ukraine abzuschießen.",
+        "Beim geplanten Gebäudetyp E bestehen rechtliche Unsicherheiten, durch die Architekten nachträglich belangt werden könnten.",
+        "Meteorologen rechnen im Gazastreifen mit weiteren Niederschlägen."
+      ],
+      "important_details": [
+        "Der Spritpreisdeckel soll aus durchschnittlichen Großhandelspreisen, festgelegten Margen und Umsatzsteuer berechnet werden; Autobahntankstellen dürfen 35 Cent pro Liter mehr verlangen.",
+        "Der geplante Gebäudetyp E soll Komfortstandards reduzieren, ohne Brandschutzvorgaben anzutasten; laut Bauministerium könnten die Baukosten um bis zu 15 Prozent sinken.",
+        "Warren Buffett starb im Alter von 96 Jahren; der langjährige Berkshire-Hathaway-Chef setzte sich wiederholt für höhere Steuern auf große Vermögen ein."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Mainstream DE/SE News",
+      "topic": "Mainstream DE/SE News",
+      "video_id": "59s43bXkeNQ",
+      "processed_at_utc": "2026-12-03T05:54:06+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@DrJamesTour"
+      },
+      "id": "W-T9dMsqvN8",
+      "source": "youtube",
+      "title": "Quackery in Origin of Life",
+      "channel": "DrJamesTour",
+      "url": "https://www.youtube.com/watch?v=W-T9dMsqvN8",
+      "topics": [
+        "Christlicher Glaube, Bibel & Apologetik"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-03T04:30:00+00:00",
+      "screened_at": "2026-12-03T04:30:00+00:00",
+      "expires_at": "2026-12-06T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 6143,
+        "processed_unique_chars": 6143,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "evergreen",
+      "cyberlurch_deep_dive_score": 2.707,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:6143",
+        "recency"
+      ],
+      "transcript_full_summary": "Origin-of-life research has made little progress as discoveries about life's complexity have made the problem harder. Darwin's confidence that natural selection explained away design coexisted with his acknowledgment that life's origin remained unexplained, when scientists regarded cells as simple.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Harmke Kampinga recalled in 1989 that origin-of-life researchers recognized flaws in one another's models but would not admit them in their own.",
+        "Darwin treated natural selection as an unguided substitute for a designer while acknowledging that the origin of life remained unexplained.",
+        "Nineteenth-century scientists regarded cells as simple protoplasm, making life's origin appear less challenging than it does in light of later discoveries."
+      ],
+      "transcript_notable_claims": [
+        "Origin-of-life research has made little progress since Kampinga described the field as being at an impasse in 1989.",
+        "The growing understanding of life's complexity has moved the origin-of-life problem further from anything resembling a solution."
+      ],
+      "transcript_uncertainties": [
+        "The letter in which Darwin called speculation about life's origin 'mere rubbish' may have been addressed to Hooker."
+      ],
+      "important_details": [
+        "Kampinga considered the fundamental question of what researchers are trying to explain central to the origin-of-life problem.",
+        "Thomas Henry Huxley described the cell as a simple, homogeneous globule of undifferentiated protoplasm, and Ernst Haeckel expressed a similar view.",
+        "The conception of life as simple chemical jelly made it imaginable that a few reactions could produce life from simple molecules."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Christlicher Glaube, Bibel & Apologetik",
+      "topic": "Christlicher Glaube, Bibel & Apologetik",
+      "video_id": "W-T9dMsqvN8",
+      "processed_at_utc": "2026-12-03T05:54:06+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@Riks"
+      },
+      "id": "WRuADxTIZrg",
+      "source": "youtube",
+      "title": "Gabriel Külen: Glöm inte att M gav oss den vansinniga könsbyteslagen",
+      "channel": "Riks",
+      "url": "https://www.youtube.com/watch?v=WRuADxTIZrg",
+      "topics": [
+        "Gesellschaft, Medienkritik & Debatte"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-03T04:30:00+00:00",
+      "screened_at": "2026-12-03T04:30:00+00:00",
+      "expires_at": "2026-12-06T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "metadata_only",
+        "provider": "metadata_only",
+        "available_chars": 0,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "metadata_only",
+      "content_status": "metadata_only",
+      "temporality": "trend_analysis",
+      "topic_primary": "Gesellschaft, Medienkritik & Debatte",
+      "topic": "Gesellschaft, Medienkritik & Debatte",
+      "video_id": "WRuADxTIZrg",
+      "processed_at_utc": "2026-12-03T05:54:06+00:00",
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@ThePoplarReport"
+      },
+      "id": "ad3ZDpvR9V8",
+      "source": "youtube",
+      "title": "🚨🚨Financial COLLAPSE Just Started- Watchmen Updates",
+      "channel": "ThePoplarReport",
+      "url": "https://www.youtube.com/watch?v=ad3ZDpvR9V8",
+      "topics": [
+        "Geopolitik, Krieg & Machtblöcke"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-03T04:30:00+00:00",
+      "screened_at": "2026-12-03T04:30:00+00:00",
+      "expires_at": "2026-12-06T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 16659,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "video_id": "ad3ZDpvR9V8",
+      "processed_at_utc": "2026-12-03T05:54:06+00:00",
+      "topic_primary": null,
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@BlackScoutSurvival"
+      },
+      "id": "dhKlAfvTFPI",
+      "source": "youtube",
+      "title": "THE MILITARY IS RECRUITING CRISIS ACTORS… WHAT FOR?!",
+      "channel": "BlackScoutSurvival",
+      "url": "https://www.youtube.com/watch?v=dhKlAfvTFPI",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-03T04:30:00+00:00",
+      "screened_at": "2026-12-03T04:30:00+00:00",
+      "expires_at": "2026-12-06T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 12277,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "video_id": "dhKlAfvTFPI",
+      "processed_at_utc": "2026-12-03T05:54:06+00:00",
+      "topic_primary": null,
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "top_pick": null
     }
   ],
-  "updated_at_utc": "2026-12-02T05:54:29+00:00",
+  "updated_at_utc": "2026-12-03T05:54:06+00:00",
   "version": 1
 }

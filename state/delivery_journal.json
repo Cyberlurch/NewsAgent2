@@ -38836,6 +38836,246 @@
         "approved_after_generation_checks": true,
         "seal": "6caafaa026a99dfd6988ec84b3786ab78c4c67ab0c4c0e65d8b0385e218ab57b"
       }
+    },
+    "cyberlurch:daily:2026-12-03:2026-12-03:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-12-03",
+      "period_end": "2026-12-03",
+      "edition_id": "cyberlurch:daily:2026-12-03:2026-12-03:production",
+      "content_version": "d4a92634ed7c7145ac435484d544684e21423f67b92ed416b3fca938644958bd",
+      "message_id": "<4255b044e9496e422bf7e39a67fa789d9c447626229f531469bb27270c480d29@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-03T05:54:10+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "2ViN-9evwMs",
+            "title": "After a Nationwide Blackout, STAY ON!",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=2ViN-9evwMs"
+          },
+          {
+            "source": "youtube",
+            "id": "1rEGD0ONcZw",
+            "title": "Mysterious 2,200-Year-Old Coin Unearthed in Israel",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=1rEGD0ONcZw"
+          },
+          {
+            "source": "youtube",
+            "id": "4RikJNzpoWA",
+            "title": "The Gas Price Drama: What Comes After the Fuel Discount? | WISO",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=4RikJNzpoWA"
+          },
+          {
+            "source": "youtube",
+            "id": "8dW4vNrxa_g",
+            "title": "Jensen SHOCKING Revelation Puts JD Vance On Hot Seat",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=8dW4vNrxa_g"
+          },
+          {
+            "source": "youtube",
+            "id": "CWoUUxW47uI",
+            "title": "Nu kan du välja bort woke – och stötta rätt företag! - Evelina Hahne",
+            "channel": "frihetsnytt2745",
+            "url": "https://www.youtube.com/watch?v=CWoUUxW47uI"
+          },
+          {
+            "source": "youtube",
+            "id": "MbF_QaAFpxY",
+            "title": "Scholar Exposes A Bible LIE Misleading Billions",
+            "channel": "Daily_Dose_Of_Wisdom",
+            "url": "https://www.youtube.com/watch?v=MbF_QaAFpxY"
+          },
+          {
+            "source": "youtube",
+            "id": "RNeMxUnTCDU",
+            "title": "WHY DOES GOD STAKE HIS NAME ON ISRAEL & THE JEWS--They are God's Chosen People of Destiny!",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=RNeMxUnTCDU"
+          },
+          {
+            "source": "youtube",
+            "id": "f157mRIEnTU",
+            "title": "Mass Unrest Is Coming - How to Prepare NOW! | Ernst Wolff in Conversation with Dominik Kettner",
+            "channel": "ErnstWolffOffiziell",
+            "url": "https://www.youtube.com/watch?v=f157mRIEnTU"
+          },
+          {
+            "source": "youtube",
+            "id": "-XtNLmXLaOk",
+            "title": "Lead Azide Detonation",
+            "channel": "3of7Project",
+            "url": "https://www.youtube.com/watch?v=-XtNLmXLaOk"
+          },
+          {
+            "source": "youtube",
+            "id": "59s43bXkeNQ",
+            "title": "tagesschau 20:00 Uhr, 02.12.2026",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=59s43bXkeNQ"
+          },
+          {
+            "source": "youtube",
+            "id": "W-T9dMsqvN8",
+            "title": "Quackery in Origin of Life",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=W-T9dMsqvN8"
+          },
+          {
+            "source": "youtube",
+            "id": "WRuADxTIZrg",
+            "title": "Gabriel Külen: Glöm inte att M gav oss den vansinniga könsbyteslagen",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=WRuADxTIZrg"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "2ViN-9evwMs",
+            "title": "After a Nationwide Blackout, STAY ON!",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=2ViN-9evwMs"
+          },
+          {
+            "source": "youtube",
+            "id": "1rEGD0ONcZw",
+            "title": "Mysterious 2,200-Year-Old Coin Unearthed in Israel",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=1rEGD0ONcZw"
+          },
+          {
+            "source": "youtube",
+            "id": "4RikJNzpoWA",
+            "title": "The Gas Price Drama: What Comes After the Fuel Discount? | WISO",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=4RikJNzpoWA"
+          },
+          {
+            "source": "youtube",
+            "id": "8dW4vNrxa_g",
+            "title": "Jensen SHOCKING Revelation Puts JD Vance On Hot Seat",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=8dW4vNrxa_g"
+          },
+          {
+            "source": "youtube",
+            "id": "CWoUUxW47uI",
+            "title": "Nu kan du välja bort woke – och stötta rätt företag! - Evelina Hahne",
+            "channel": "frihetsnytt2745",
+            "url": "https://www.youtube.com/watch?v=CWoUUxW47uI"
+          },
+          {
+            "source": "youtube",
+            "id": "MbF_QaAFpxY",
+            "title": "Scholar Exposes A Bible LIE Misleading Billions",
+            "channel": "Daily_Dose_Of_Wisdom",
+            "url": "https://www.youtube.com/watch?v=MbF_QaAFpxY"
+          },
+          {
+            "source": "youtube",
+            "id": "RNeMxUnTCDU",
+            "title": "WHY DOES GOD STAKE HIS NAME ON ISRAEL & THE JEWS--They are God's Chosen People of Destiny!",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=RNeMxUnTCDU"
+          },
+          {
+            "source": "youtube",
+            "id": "f157mRIEnTU",
+            "title": "Mass Unrest Is Coming - How to Prepare NOW! | Ernst Wolff in Conversation with Dominik Kettner",
+            "channel": "ErnstWolffOffiziell",
+            "url": "https://www.youtube.com/watch?v=f157mRIEnTU"
+          },
+          {
+            "source": "youtube",
+            "id": "-XtNLmXLaOk",
+            "title": "Lead Azide Detonation",
+            "channel": "3of7Project",
+            "url": "https://www.youtube.com/watch?v=-XtNLmXLaOk"
+          },
+          {
+            "source": "youtube",
+            "id": "59s43bXkeNQ",
+            "title": "tagesschau 20:00 Uhr, 02.12.2026",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=59s43bXkeNQ"
+          },
+          {
+            "source": "youtube",
+            "id": "W-T9dMsqvN8",
+            "title": "Quackery in Origin of Life",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=W-T9dMsqvN8"
+          },
+          {
+            "source": "youtube",
+            "id": "WRuADxTIZrg",
+            "title": "Gabriel Külen: Glöm inte att M gav oss den vansinniga könsbyteslagen",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=WRuADxTIZrg"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "2ViN-9evwMs",
+            "title": "After a Nationwide Blackout, STAY ON!",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=2ViN-9evwMs"
+          },
+          {
+            "source": "youtube",
+            "id": "8dW4vNrxa_g",
+            "title": "Jensen SHOCKING Revelation Puts JD Vance On Hot Seat",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=8dW4vNrxa_g"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-03T05:54:05+00:00"
+      },
+      "workflow_run_id": "47045460507",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-12-03:2026-12-03:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "65fca1087674bf440d837542d69a65cc9310a3ae01df6537b0a0eea458804d33",
+        "finalization_policy": "markers",
+        "content_version": "d4a92634ed7c7145ac435484d544684e21423f67b92ed416b3fca938644958bd",
+        "message_id": "<4255b044e9496e422bf7e39a67fa789d9c447626229f531469bb27270c480d29@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "77263e6212b0d877_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "9cef36cf5fd94dcb45030e72947ee71340463a480de269f01431ab303691be62"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "0d8a7cb923af4db5eb66e2c25f08ab853621ca9f714296b17cc35c8e6405ab99"
+      }
     }
   },
   "paper_legacy_unknown": {
