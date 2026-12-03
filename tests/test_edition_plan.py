@@ -396,3 +396,22 @@ def test_native_fallback_after_slot_matches_explicit_dispatch(key, minute):
     assert ep.validate_plan(native) and ep.validate_plan(dispatch)
     assert native['entries'] == dispatch['entries']
     assert native['expected_slot'] == f'2026-12-04T08:{minute}:00+01:00'
+
+
+def test_ambiguous_native_event_cli_writes_auditable_empty_plan(monkeypatch, tmp_path):
+    path = tmp_path / 'plan.json'
+    output = tmp_path / 'outputs'
+    monkeypatch.setenv('GITHUB_OUTPUT', str(output))
+    monkeypatch.setenv('GITHUB_EVENT_NAME', 'schedule')
+    monkeypatch.setenv('NEWSAGENT_TRIGGER_SCHEDULE', '40 8 * * *')
+    monkeypatch.setenv('EMAIL_MODE', 'real')
+    monkeypatch.delenv('NEWSAGENT_REQUESTED_DATE', raising=False)
+    monkeypatch.setattr(sys, 'argv', ['plan', '--report-key', 'cybermed',
+        '--created-at', '2026-12-03T04:19:27Z',
+        '--job-started-at', '2026-12-03T04:19:40Z', '--output', str(path)])
+    ep.main()
+    plan = json.loads(path.read_text())
+    assert ep.validate_plan(plan)
+    assert plan['reason'] == 'ambiguous_native_schedule_no_op'
+    assert plan['entries'] == [] and 'skip=true' in output.read_text().splitlines()
+    assert 'modes=' in output.read_text().splitlines()
