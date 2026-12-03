@@ -147,3 +147,16 @@ def test_completion_trigger_scopes_readiness_to_the_finished_newsletter():
     assert "'NewsAgent2 daily'" in selection and '["cyberlurch"]' in selection
     assert "'NewsAgent2 Cybermed'" in selection and '["cybermed"]' in selection
     assert '["cybermed","cyberlurch"]' in selection
+
+
+@pytest.mark.parametrize('key',['cybermed','cyberlurch'])
+def test_scheduled_watchdog_only_alarms_for_missing_current_due_service(key):
+    seed(key)
+    early = op.assess(key, as_of=datetime.fromisoformat('2026-10-19T10:00:00+02:00'), alert_overdue=True)
+    assert early['ok']
+    late = op.assess(key, as_of=datetime.fromisoformat('2026-10-19T14:15:00+02:00'), alert_overdue=True)
+    assert not late['ok']
+    assert 'operational_current_due_edition_not_finalized' in late['checks'][0]['categories']
+    seed(key, accepted(key,'2026-10-19'))
+    delivered = op.assess(key, as_of=datetime.fromisoformat('2026-10-19T14:15:00+02:00'), alert_overdue=True)
+    assert 'operational_current_due_edition_not_finalized' not in delivered['checks'][0]['categories']

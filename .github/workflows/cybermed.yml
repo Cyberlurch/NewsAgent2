@@ -5,7 +5,7 @@ name: NewsAgent2 Cybermed
 on:
   schedule:
     # Native local slot; GitHub still provides no punctuality guarantee.
-    - cron: "40 5 * * *"
+    - cron: "40 8 * * *"
       timezone: Europe/Stockholm
   workflow_dispatch:
     inputs:
@@ -239,7 +239,7 @@ jobs:
           exit "$run_failed"
 
       - name: Verify each planned cybermed delivery result
-        if: always() && steps.plan.outputs.skip != 'true'
+        if: always() && steps.plan.outcome == 'success' && steps.plan.outputs.skip != 'true'
         env:
           RUN_MODES: ${{ steps.plan.outputs.modes }}
         run: |
@@ -254,7 +254,7 @@ jobs:
           fi
 
       - name: Upload cybermed report and recovery artifacts
-        if: always() && steps.plan.outputs.skip != 'true'
+        if: always() && steps.plan.outcome == 'success' && steps.plan.outputs.skip != 'true'
         uses: actions/upload-artifact@v7
         with:
           name: cybermed-reports-${{ github.run_id }}
@@ -276,7 +276,7 @@ jobs:
           python -m src.newsagent2.workflow_delivery publish --paths state/processed_items.json state/rollups.json state/delivery_journal.json state/cybermed_daily_digests.json state/cybermed_weekly_digests.json state/cybermed_pubmed_ingestion.json
 
       - name: Upload cybermed delivery recovery
-        if: always() && steps.plan.outputs.skip != 'true'
+        if: always() && steps.plan.outcome == 'success' && steps.plan.outputs.skip != 'true'
         uses: actions/upload-artifact@v7
         with:
           name: cybermed-delivery-recovery-${{ github.run_id }}

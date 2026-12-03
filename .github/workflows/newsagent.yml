@@ -4,7 +4,7 @@ name: NewsAgent2 daily
 on:
   schedule:
     # Native local slot; GitHub still provides no punctuality guarantee.
-    - cron: "30 5 * * *"
+    - cron: "30 8 * * *"
       timezone: Europe/Stockholm
   workflow_dispatch:
     inputs:
@@ -367,7 +367,7 @@ jobs:
           exit "$run_failed"
 
       - name: Verify each planned cyberlurch delivery result
-        if: always() && steps.compute_plan.outputs.run_skip != 'true'
+        if: always() && steps.compute_plan.outcome == 'success' && steps.compute_plan.outputs.run_skip != 'true'
         env:
           RUN_MODES: ${{ steps.compute_plan.outputs.run_modes }}
         run: |
@@ -382,7 +382,7 @@ jobs:
           fi
 
       - name: Upload cyberlurch report and recovery artifacts
-        if: always() && steps.compute_plan.outputs.run_skip != 'true'
+        if: always() && steps.compute_plan.outcome == 'success' && steps.compute_plan.outputs.run_skip != 'true'
         uses: actions/upload-artifact@v7
         with:
           name: cyberlurch-reports-${{ github.run_id }}
@@ -413,7 +413,7 @@ jobs:
           fi
 
       - name: Upload cyberlurch delivery recovery
-        if: always() && steps.compute_plan.outputs.run_skip != 'true'
+        if: always() && steps.compute_plan.outcome == 'success' && steps.compute_plan.outputs.run_skip != 'true'
         uses: actions/upload-artifact@v7
         with:
           name: cyberlurch-delivery-recovery-${{ github.run_id }}

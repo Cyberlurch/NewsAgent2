@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "0 4 * * *"
       timezone: Europe/Stockholm
-    - cron: "0 12 * * *"
+    - cron: "15 14 * * *"
       timezone: Europe/Stockholm
   workflow_dispatch:
   workflow_run:
@@ -74,7 +74,12 @@ jobs:
           python-version: "3.12"
       - run: bash tools/install_dependencies.sh runtime
       - name: Check Daily, Weekly, Monthly and Yearly before sending day
-        run: python -m src.newsagent2.operational_readiness --report-key "$REPORT_KEY" --check-config --check-actions --output out/readiness.json
+        run: |
+          args=()
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            args+=(--alert-overdue)
+          fi
+          python -m src.newsagent2.operational_readiness --report-key "$REPORT_KEY" --check-config --check-actions --output out/readiness.json "${args[@]}"
       - name: Preserve category-only readiness evidence
         if: always()
         uses: actions/upload-artifact@v7
