@@ -90,23 +90,33 @@ def make_plan(key, *, created_at, job_started_at, trigger, request='scheduled', 
     if mode=='real' and day > created.astimezone(STO).date(): raise ValueError('edition_future_logical_date')
     slot = datetime.combine(day, time(5,40 if key=='cybermed' else 30), STO)
     source = 'explicit_logical_date' if logical_date else ('inferred_run_creation_date' if trigger=='schedule' else 'manual_run_creation_date')
+    ambiguous_native = False
     if trigger=='schedule':
-        expected_cron = '40 5 * * *' if key=='cybermed' else '30 5 * * *'
-        if schedule and schedule != expected_cron: raise ValueError('edition_schedule_unrecognized')
+        minute = 40 if key=='cybermed' else 30
+        legacy_cron, fallback_cron = f'{minute} 5 * * *', f'{minute} 8 * * *'
+        if schedule and schedule not in {legacy_cron, fallback_cron}:
+            raise ValueError('edition_schedule_unrecognized')
+        if schedule == fallback_cron:
+            slot = datetime.combine(day, time(8, minute), STO)
         if not logical_date and created < slot:
-            raise ValueError('edition_slot_ambiguous_explicit_date_required')
+            # An explicitly identified native event before its local slot
+            # has no trustworthy edition date. Audit it without sending.
+            # Unidentified schedules retain the existing fail-closed behavior.
+            if not schedule:
+                raise ValueError('edition_slot_ambiguous_explicit_date_required')
+            ambiguous_native = True
     if request != 'scheduled' and request != 'all' and request not in CADENCES:
         raise ValueError('edition_cadence_invalid')
     calendar_dispatch = trigger == 'workflow_dispatch' and request == 'scheduled'
     if calendar_dispatch and (not logical_date or day != created.astimezone(STO).date() or month_override or year_override):
         raise ValueError('edition_calendar_dispatch_requires_current_date')
     modes = planned_modes(key,day) if request=='scheduled' else list(CADENCES) if request=='all' else [request]
-    entries = [entry_for(key,cadence,day,'schedule' if calendar_dispatch else trigger,mode,month_override,year_override) for cadence in modes]
+    entries = [] if ambiguous_native else [entry_for(key,cadence,day,'schedule' if calendar_dispatch else trigger,mode,month_override,year_override) for cadence in modes]
     plan = dict(schema_version=1, report_key=key, trigger=trigger, mode=mode, workflow_run_id=str(run_id),
                 logical_date=day.isoformat(), slot_source=source, slot_certainty='explicit' if logical_date else 'inferred' if trigger=='schedule' else 'not_scheduled',
                 expected_slot=slot.isoformat() if trigger=='schedule' or logical_date else None,
                 run_created_at=created.isoformat(), job_started_at=job.isoformat(), entries=entries,
-                already_finalized_editions=[],reason='' if entries else 'calendar_no_op')
+                already_finalized_editions=[],reason='ambiguous_native_schedule_no_op' if ambiguous_native else '' if entries else 'calendar_no_op')
     if calendar_dispatch:
         plan['calendar_dispatch'] = True
     return plan
@@ -162,6 +172,18 @@ def validate_plan(value):
                     entry_for(key, parts[1], day, 'schedule', 'real')['edition_id']):
                     return False
                 quarantined_ids.add(row['edition_id'])
+        if value['reason'] == 'ambiguous_native_schedule_no_op':
+            created = instant(value['run_created_at'])
+            minute = 40 if key == 'cybermed' else 30
+            slot = instant(value['expected_slot'])
+            return (value['trigger'] == 'schedule' and not calendar_dispatch
+                and value['slot_source'] == 'inferred_run_creation_date'
+                and value['slot_certainty'] == 'inferred'
+                and day == created.astimezone(STO).date()
+                and slot in {datetime.combine(day, time(hour, minute), STO) for hour in (5, 8)}
+                and created < slot and instant(value['job_started_at']) >= created
+                and not value['entries'] and not value['already_finalized_editions']
+                and 'quarantined_editions' not in value)
         return value['reason'] in {'','calendar_no_op','already_finalized_no_op'}
     except (KeyError,TypeError,ValueError): return False
 
@@ -318,7 +340,7 @@ def main():
             run_id=os.getenv('GITHUB_RUN_ID','local'),schedule=os.getenv('NEWSAGENT_TRIGGER_SCHEDULE',''))
         # Already finalized scheduled editions need no model/SMTP retry. Journal
         # read is strict, and sending still rechecks under the writer lock.
-        if (trigger=='schedule' or plan.get('calendar_dispatch')) and plan['mode']=='real':
+        if (trigger=='schedule' or plan.get('calendar_dispatch')) and plan['mode']=='real' and plan['reason']!='ambiguous_native_schedule_no_op':
             from .delivery import load_journal
             journal=load_journal(path_for('DELIVERY_JOURNAL_PATH'))
             completed=[e for e in plan['entries'] if
