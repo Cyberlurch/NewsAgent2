@@ -383,6 +383,7 @@ def test_native_fallback_before_slot_is_audited_no_send(key, minute, stamp):
         trigger='schedule', schedule=f'{minute} 8 * * *', mode='real')
     assert plan['reason'] == 'ambiguous_native_schedule_no_op'
     assert plan['entries'] == [] and ep.validate_plan(plan)
+    assert not ep.validate_plan(dict(plan, expected_slot=None))
     plan['run_created_at'] = '2026-12-03T08:00:00Z'
     assert not ep.validate_plan(plan)
 
