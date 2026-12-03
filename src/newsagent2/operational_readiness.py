@@ -27,7 +27,7 @@ from .github_readonly import GitHubReader, GitHubReadError
 STO = ZoneInfo('Europe/Stockholm')
 # GitHub's scheduled event creation has exceeded six hours in production
 # (Cybermed 2026-10-28 started at 11:49 Stockholm after a 05:40 slot).
-# An eight-hour grace applies ONLY to absence of today's scheduled run.
+# Keep the existing 13:30/13:40 service deadline independent of the later native fallback.
 # Known generation/configuration/SMTP/State failures still fail immediately;
 # a missing previous due business day is not hidden.
 SCHEDULE_GRACE = timedelta(hours=8)
@@ -95,7 +95,7 @@ def _configuration(key, cadence):
 def _last_due_daily(key, as_of):
     local = as_of.astimezone(STO)
     # A delayed early check must not diagnose today's not-yet-started producer
-    # as a failed delivery. The noon check catches missing scheduled service.
+    # as a failed delivery. The afternoon check catches missing scheduled service.
     day = local.date() if local >= delivery_deadline(key, local.date()) else local.date()-timedelta(days=1)
     for _ in range(14):
         if 'daily' in planned_modes(key, day):
@@ -168,7 +168,7 @@ def _pending_runs(report_key, journal, *, pending=None, evidence=None):
     return pending
 
 
-def assess(report_key, *, as_of, check_config=False, check_actions=False):
+def assess(report_key, *, as_of, check_config=False, check_actions=False, alert_overdue=False):
     if report_key not in {'cybermed', 'cyberlurch'} or as_of.tzinfo is None:
         raise ValueError('operational_request_invalid')
     result = {'schema_version': 1, 'report_key': report_key, 'as_of': as_of.isoformat(),
@@ -317,6 +317,16 @@ def assess(report_key, *, as_of, check_config=False, check_actions=False):
             if (not row and not check['categories'] and entry['logical_date'] == as_of.astimezone(STO).date().isoformat()
                     and as_of.astimezone(STO) < deadline and check['status'] in {'ready', 'partial_ready', 'awaiting_inputs'}):
                 check['status'] = 'awaiting_scheduled_run'
+            # Scheduled watchdog: an actually due current-day edition must
+            # have an accepted, persisted receipt. A timestamp marker is not
+            # delivery proof; historical archive gaps remain soft warnings.
+            if alert_overdue and cadence == 'daily':
+                due = last_due_entry(report_key, cadence, as_of)
+            if alert_overdue and due and due['logical_date'] == as_of.astimezone(STO).date().isoformat():
+                current_receipt = journal['editions'].get(due['edition_id'], {})
+                if current_receipt.get('status') != 'accepted_by_smtp' or not current_receipt.get('state_persisted'):
+                    check['categories'].append('operational_current_due_edition_not_finalized')
+                    check['status'] = 'recovery_required'
             if check_config:
                 check['categories'].extend(_configuration(report_key, cadence))
             if (check['categories'] and check['status'] != 'recovery_required') or result['errors']:
@@ -379,11 +389,12 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--check-config', action='store_true')
     parser.add_argument('--check-actions', action='store_true', help='Read Actions metadata using the scoped runner token')
+    parser.add_argument('--alert-overdue', action='store_true', help='Fail watchdog when a due current-day edition lacks finalized delivery evidence')
     args = parser.parse_args()
     now = datetime.fromisoformat(args.as_of.replace('Z', '+00:00')) if args.as_of else datetime.now(STO)
     from .maintenance.reviewed_backfill import external_output
     output = external_output(args.output, target=path_for('STATE_PATH'), sources={})
-    report = assess(args.report_key, as_of=now, check_config=args.check_config, check_actions=args.check_actions)
+    report = assess(args.report_key, as_of=now, check_config=args.check_config, check_actions=args.check_actions, alert_overdue=args.alert_overdue)
     from .store_io import atomic_text
     atomic_text(output, json.dumps(report, sort_keys=True, indent=2)+'\n')
     lines = [f"## {args.report_key}: all-cadence preflight", '', '| Cadence | Next date | Status |', '|---|---|---|']
