@@ -40961,6 +40961,571 @@
         "approved_after_generation_checks": true,
         "seal": "710a75a309152f682c75bee392c2302f5370a889b9fee2c3e3e30c2b37555d78"
       }
+    },
+    "cybermed:daily:2026-12-04:2026-12-04:production": {
+      "report_key": "cybermed",
+      "cadence": "daily",
+      "period_start": "2026-12-04",
+      "period_end": "2026-12-04",
+      "edition_id": "cybermed:daily:2026-12-04:2026-12-04:production",
+      "content_version": "bd213343c5956eeeb7f0699db7ecf3ab5bc4c232d848fb6eb2d9cb99b0f3535c",
+      "message_id": "<b3fc65326e1ea13fce3b660169a28ab7bef50ab9d04e5f3d96650822ad3ca442@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-04T05:58:55+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "pubmed",
+            "id": "43045564",
+            "title": "Comparison of uncalibrated pulse power analysis with transpulmonary thermodilution cardiac output monitoring during hyperthermic intraperitoneal chemotherapy: importance of enhanced recovery objectives, not accuracy alone. Comment on Br J Anaesth 2026; 137: 1185-6.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43045564/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43045563",
+            "title": "The effects of ephedrine, phenylephrine, and norepinephrine on pregnant human myometrial contractility: an ex vivo study✰.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43045563/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43078267",
+            "title": "Impact of Steroid-sparing Immunosuppressants on Lung Function and Mortality in Fibrotic Hypersensitivity Pneumonitis: A Systematic Review and Meta-analysis.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43078267/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43065107",
+            "title": "Early serum uric acid decline and 30-day survival after out-of-hospital cardiac arrest.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43065107/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43065071",
+            "title": "Preserved anabolic capacity after critical illness: what an acute fractional synthetic rate does not measure.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43065071/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43065113",
+            "title": "Predictive performance of bedside physiological parameters for the failure of prophylactic non-invasive ventilation after extubation.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43065113/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43082011",
+            "title": "Telehealth to Support Coordinated Spontaneous Awakening and Breathing Trials in Invasive Ventilation: The TEACH Cluster Randomized Clinical Trial.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43082011/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43082005",
+            "title": "Telehealth to Support Coordinated Spontaneous Awakening and Breathing Trials in Invasive Ventilation: Research Summary.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43082005/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43082004",
+            "title": "Toward Zero Harm for Patients Receiving Mechanical Ventilation-What Is Expected vs What Is Optional.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43082004/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43079668",
+            "title": "Cardiac troponin I removal during continuous renal replacement therapy: a potential role for membrane adsorption.",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43079668/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43079667",
+            "title": "Subcutaneous versus intravenous insulin in managing patients with cardiogenic shock: a retrospective cohort study.",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43079667/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43045481",
+            "title": "Immortal time may inflate the apparent disease-modifying effect of GLP-1 receptor agonists on knee osteoarthritis.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43045481/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064338",
+            "title": "Predicting the next cardiac arrest: can the ECG provide an early warning?",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064338/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064336",
+            "title": "When greater numbers do not translate to greater certainty: Interpretation of meta-analyses combining randomized and non-randomized studies of mechanical intra-arrest ventilation.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064336/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064335",
+            "title": "Establishing a follow-up system for survivors of out-of-hospital cardiac arrest.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064335/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064337",
+            "title": "Total gastric and intragastric air volumes in immediate post-resuscitation whole-body computed tomography after out-of-hospital cardiac arrest: Association with airway management, aspiration, diaphragmatic position and initial blood gas analysis.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064337/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43098147",
+            "title": "Indonesia's fires are a health emergency.",
+            "channel": "PubMed: The Lancet (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098147/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/education-news/propofol-vs-sevoflurane-for-pediatric-anesthesia-maintenance/",
+            "title": "Propofol vs Sevoflurane for Pediatric Anesthesia Maintenance",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/education-news/propofol-vs-sevoflurane-for-pediatric-anesthesia-maintenance/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://journalfeed.org/article-a-day/2026/treating-inadvertent-exposure-to-medical-aid-in-dying-mixtures/",
+            "title": "Treating Inadvertent Exposure to Medical Aid in Dying Mixtures - JournalFeed",
+            "channel": "JournalFeed (Critical Care)",
+            "url": "https://journalfeed.org/article-a-day/2026/treating-inadvertent-exposure-to-medical-aid-in-dying-mixtures/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://emottawablog.com/2026/12/right-heart-wrong-treatment-management-of-rv-failure/",
+            "title": "Right Heart, Wrong Treatment: Management of RV Failure",
+            "channel": "EMOttawa Blog",
+            "url": "https://emottawablog.com/2026/12/right-heart-wrong-treatment-management-of-rv-failure/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://dontforgetthebubbles.com/bubble-wrap-plus-december-2026/",
+            "title": "Bubble Wrap PLUS – December 2026",
+            "channel": "Don't Forget the Bubbles",
+            "url": "https://dontforgetthebubbles.com/bubble-wrap-plus-december-2026/"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "pubmed",
+            "id": "43082011",
+            "title": "Telehealth to Support Coordinated Spontaneous Awakening and Breathing Trials in Invasive Ventilation: The TEACH Cluster Randomized Clinical Trial.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43082011/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43082011",
+              "doi": "10.1001/jama.2026.25197",
+              "kind": "original",
+              "source_version": "c714128caccb6b3057fec257df03117bf9e499c2c1cd54e78bed89e7f94313d2",
+              "fields": {
+                "title": "51a721e3ab01939f6de52cd6e752d20ba6231e5e6e20a5f2202d3c57be2fa6fa",
+                "abstract": "0213fda8324b774c34f3c8b6c83bc5f04c05676bca505999b07b84b025aeebda",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "5bc9bb15578bcafe770c31ee4ecaf8241da8213c0bb9487be6f858c0ec92e31d"
+              },
+              "evidence": {
+                "results": "7a9848bcb7afb82591ad095d659c1fe70392ec41272b9edc42f94010cd6cce96",
+                "results_known": false,
+                "numbers": "4836319bad1709b2828b834ce78acc01d82416a1d4157fb3cdc1158a9f029e60",
+                "endpoint": "f112faafdc29b489267f4136aaabefe7cc5b5fbe8b53a1756c33bba99be14eaf",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "positive"
+              },
+              "relations": [
+                {
+                  "ref_type": "CommentIn",
+                  "pmid": ""
+                }
+              ]
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43079667",
+            "title": "Subcutaneous versus intravenous insulin in managing patients with cardiogenic shock: a retrospective cohort study.",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43079667/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43079667",
+              "doi": "10.1186/s40560-026-00966-4",
+              "kind": "original",
+              "source_version": "e1a0a1afc03e7d2341a1d5d4b80840f050ad8389c8f6d41daea102d07993f666",
+              "fields": {
+                "title": "898794aa23c5e82af5534559142502a0448bdf9c8d40772f3c835cae112e2ea5",
+                "abstract": "9ea6cc9ebe6199b458b13d6b8faf9acc50eaf44f16260c8c37ead80ff4807355",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "d0a4b87038c0707cb783629e7274b956923a889e51cd5829accd36e019fc3c3d",
+                "results_known": false,
+                "numbers": "3ccdebc43c1a65235372b81683187cea695ea312f392252a3a6edc8ca776165b",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "c27fafa84feb10cc646921776ff48a787d79858b9959d77b017d423e7d51d4d5",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43078267",
+            "title": "Impact of Steroid-sparing Immunosuppressants on Lung Function and Mortality in Fibrotic Hypersensitivity Pneumonitis: A Systematic Review and Meta-analysis.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43078267/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43078267",
+              "doi": "10.1016/j.chest.2026.11.026",
+              "kind": "original",
+              "source_version": "c684345aabfba4cbf89ceacb1a49c5c3f90c54752545f9d6b13216987b73d334",
+              "fields": {
+                "title": "ce63841edf20904644c9a80c2b710c9aea6a0cdd19b061f4c943717505a2b9b1",
+                "abstract": "20d73b2fb4893a027356806571b524068628b3a200611acf6b461bf97163dcee",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "f9374144075849f1352e7e26ece72b6724f303321748aa3c570c8e4b31da89d8",
+                "results_known": false,
+                "numbers": "18ca337fa421ad410c83a804d6a25f405486029ea24f56a004bc3aaa27a39c10",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "8fce235e4e8b11c3362038f1c8baa67406519c36d838d833676225b6c6a1988a",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43065113",
+            "title": "Predictive performance of bedside physiological parameters for the failure of prophylactic non-invasive ventilation after extubation.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43065113/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43065113",
+              "doi": "10.1186/s13054-026-06453-4",
+              "kind": "original",
+              "source_version": "a7de851e493ad200424574c789add854da5318d4d1954e61ae7f5abf74f284e8",
+              "fields": {
+                "title": "c1191bc9c5d7d449c82b6881cd9b71274b24a37797eaa075e14a3b8a1c8029f1",
+                "abstract": "e70446ea11ce07196cc4cceb2791069ca93c7af626ecaf1bdf528cef6e9be3ea",
+                "types": "1eadad9f656117cc721c323fddc611dd4703b216625af48af7e8a1a016d67651",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "d3746fbd35d1a212ad79364b8429fe84eb31d33e84cc235cbd5de35e04bcebe0",
+                "results_known": false,
+                "numbers": "ad1df6465e0bd79807a854908d7a4ef008dfd51d52a0cba1ae4700930547cfa0",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "7bb622afe8f00892d80b8dea518592a2293efc8447085cfdf88aaa746192168c",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "pubmed",
+            "id": "43065113",
+            "title": "Predictive performance of bedside physiological parameters for the failure of prophylactic non-invasive ventilation after extubation.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43065113/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43065113",
+              "doi": "10.1186/s13054-026-06453-4",
+              "kind": "original",
+              "source_version": "a7de851e493ad200424574c789add854da5318d4d1954e61ae7f5abf74f284e8",
+              "fields": {
+                "title": "c1191bc9c5d7d449c82b6881cd9b71274b24a37797eaa075e14a3b8a1c8029f1",
+                "abstract": "e70446ea11ce07196cc4cceb2791069ca93c7af626ecaf1bdf528cef6e9be3ea",
+                "types": "1eadad9f656117cc721c323fddc611dd4703b216625af48af7e8a1a016d67651",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "d3746fbd35d1a212ad79364b8429fe84eb31d33e84cc235cbd5de35e04bcebe0",
+                "results_known": false,
+                "numbers": "ad1df6465e0bd79807a854908d7a4ef008dfd51d52a0cba1ae4700930547cfa0",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "7bb622afe8f00892d80b8dea518592a2293efc8447085cfdf88aaa746192168c",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43082011",
+            "title": "Telehealth to Support Coordinated Spontaneous Awakening and Breathing Trials in Invasive Ventilation: The TEACH Cluster Randomized Clinical Trial.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43082011/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43082011",
+              "doi": "10.1001/jama.2026.25197",
+              "kind": "original",
+              "source_version": "c714128caccb6b3057fec257df03117bf9e499c2c1cd54e78bed89e7f94313d2",
+              "fields": {
+                "title": "51a721e3ab01939f6de52cd6e752d20ba6231e5e6e20a5f2202d3c57be2fa6fa",
+                "abstract": "0213fda8324b774c34f3c8b6c83bc5f04c05676bca505999b07b84b025aeebda",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "5bc9bb15578bcafe770c31ee4ecaf8241da8213c0bb9487be6f858c0ec92e31d"
+              },
+              "evidence": {
+                "results": "7a9848bcb7afb82591ad095d659c1fe70392ec41272b9edc42f94010cd6cce96",
+                "results_known": false,
+                "numbers": "4836319bad1709b2828b834ce78acc01d82416a1d4157fb3cdc1158a9f029e60",
+                "endpoint": "f112faafdc29b489267f4136aaabefe7cc5b5fbe8b53a1756c33bba99be14eaf",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "positive"
+              },
+              "relations": [
+                {
+                  "ref_type": "CommentIn",
+                  "pmid": ""
+                }
+              ]
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43078267",
+            "title": "Impact of Steroid-sparing Immunosuppressants on Lung Function and Mortality in Fibrotic Hypersensitivity Pneumonitis: A Systematic Review and Meta-analysis.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43078267/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43078267",
+              "doi": "10.1016/j.chest.2026.11.026",
+              "kind": "original",
+              "source_version": "c684345aabfba4cbf89ceacb1a49c5c3f90c54752545f9d6b13216987b73d334",
+              "fields": {
+                "title": "ce63841edf20904644c9a80c2b710c9aea6a0cdd19b061f4c943717505a2b9b1",
+                "abstract": "20d73b2fb4893a027356806571b524068628b3a200611acf6b461bf97163dcee",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "f9374144075849f1352e7e26ece72b6724f303321748aa3c570c8e4b31da89d8",
+                "results_known": false,
+                "numbers": "18ca337fa421ad410c83a804d6a25f405486029ea24f56a004bc3aaa27a39c10",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "8fce235e4e8b11c3362038f1c8baa67406519c36d838d833676225b6c6a1988a",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "foamed_overview_items": [
+          {
+            "source": "foamed",
+            "id": "https://emottawablog.com/2026/12/right-heart-wrong-treatment-management-of-rv-failure/",
+            "title": "Right Heart, Wrong Treatment: Management of RV Failure",
+            "channel": "EMOttawa Blog",
+            "url": "https://emottawablog.com/2026/12/right-heart-wrong-treatment-management-of-rv-failure/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/education-news/propofol-vs-sevoflurane-for-pediatric-anesthesia-maintenance/",
+            "title": "Propofol vs Sevoflurane for Pediatric Anesthesia Maintenance",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/education-news/propofol-vs-sevoflurane-for-pediatric-anesthesia-maintenance/"
+          }
+        ],
+        "report_key": "cybermed",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-04T05:58:50+00:00"
+      },
+      "workflow_run_id": "47276767663",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:daily:2026-12-04:2026-12-04:production",
+        "subject": "Cybermed Report",
+        "subject_hash": "e3e70219ffa222660a8b52d73c7e5bb2c9da3f65911b665db752b9cc0216e7b7",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "4c3d198234aa1ec8205d91e5ab3597b8d7423eb84c1047ba5418470fe072afa8",
+        "finalization_policy": "markers",
+        "content_version": "bd213343c5956eeeb7f0699db7ecf3ab5bc4c232d848fb6eb2d9cb99b0f3535c",
+        "message_id": "<b3fc65326e1ea13fce3b660169a28ab7bef50ab9d04e5f3d96650822ad3ca442@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "fadd51a6df26eee2_cybermed_daily_cybermed_daily_generated_delta.json",
+            "sha256": "cb400354019daffa182b4bee158fc2eca8c06f3e71d41cc9fc56f584ae15296b"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "f87c191d162626ae49bb1b7f70c4ff265f1c3765a689ed33a6489d734dd68903"
+      }
+    },
+    "cybermed:weekly:2026-11-30:2026-12-04:production": {
+      "report_key": "cybermed",
+      "cadence": "weekly",
+      "period_start": "2026-11-30",
+      "period_end": "2026-12-04",
+      "edition_id": "cybermed:weekly:2026-11-30:2026-12-04:production",
+      "content_version": "8340aef9622f7860c7bcf6cde9888b846ee90c30172ec734250f7214cbc3155b",
+      "message_id": "<f1bb97ce4749f3e0c10abcfe8883847fafbcee2f0f86d8c729d6de92e2200b98@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "0a3617c18305b79f481aa4db17cc9d2d52857ad31b5d8941ea0a7f30aecdcfb5",
+        "158b67d915d8f299796465a58e3eef346cae4518f295cdccec7de9fa3e367979",
+        "3b80a52692a2f4750dfe7fa2379271b837170c81f8a48a2e2727ddef36b3949f",
+        "40a9c9be9703f45f4c2f66d15d5937d2148d0dcd61caaf41ceb516ae4c490da4",
+        "4730159ff254044ed36a771821a2595a4190c27311af1fc1f0b83fb18410ac6f",
+        "4b982e4bc932e21e542ead90a71754d8468a91ece324374f97d2190b6bd00b0c",
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0",
+        "57e8c45c90d88728e519cd1864f08ad12c07f47c51d2105530b8bdde4b016b76",
+        "6991b9ca69023b04904c22d421cd44c186aa90d5c8ebbaa588d8ceab14472bf6",
+        "7a201bd9599b7486b546c27e7afb019ed2cdff930650ab5b1e380d6cbadf7d6e",
+        "97e4359c8b22c62acfede26b1a666b817ab4ab31f12bf8e3bc806a44934855ff",
+        "ae054757510d3e3c43adbde5c4862e1129c9df27276422be7011fc8d45adc3eb",
+        "bd8e34f1c0a02c1f95d5ed5425bc43f6d47bcbd168cc2b9f773e92096df16b0e",
+        "c4e86cdab9cd108c64efba651e8e9637f196769c7c176d46eda1816e6d945bf6",
+        "c8b008e1b45fc5b67fe652333af0d7f1a66323b1ddbb27747cb1e18370eb88c8",
+        "d1b337ad4681950ab0a5adf7297c1cf71dafb7a65d8fc7486cd878309e177c37",
+        "ecb8abfb004628f75cf734acecdac9fde12f442e926b7002a6573422895971f0",
+        "f093385f8f5774648d399375a741c713cff47e808c801203e25c5202096abb71",
+        "f1cef6842d1537497c7a80230a73af12133e8cbbdf4bb1eafe07f81eff77b15c",
+        "f2cc85be67701ba9a01750b798550ba89a000cd86df3fd5f54465f840926e04f"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-04T05:59:05+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {},
+      "workflow_run_id": "47276767663",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:weekly:2026-11-30:2026-12-04:production",
+        "subject": "Cybermed Report — Weekly",
+        "subject_hash": "59caac393c86891f5aad81b365380b5ae9cfac256d74c54ddd101b92beb9258e",
+        "audience": [
+          "0a3617c18305b79f481aa4db17cc9d2d52857ad31b5d8941ea0a7f30aecdcfb5",
+          "158b67d915d8f299796465a58e3eef346cae4518f295cdccec7de9fa3e367979",
+          "3b80a52692a2f4750dfe7fa2379271b837170c81f8a48a2e2727ddef36b3949f",
+          "40a9c9be9703f45f4c2f66d15d5937d2148d0dcd61caaf41ceb516ae4c490da4",
+          "4730159ff254044ed36a771821a2595a4190c27311af1fc1f0b83fb18410ac6f",
+          "4b982e4bc932e21e542ead90a71754d8468a91ece324374f97d2190b6bd00b0c",
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0",
+          "57e8c45c90d88728e519cd1864f08ad12c07f47c51d2105530b8bdde4b016b76",
+          "6991b9ca69023b04904c22d421cd44c186aa90d5c8ebbaa588d8ceab14472bf6",
+          "7a201bd9599b7486b546c27e7afb019ed2cdff930650ab5b1e380d6cbadf7d6e",
+          "97e4359c8b22c62acfede26b1a666b817ab4ab31f12bf8e3bc806a44934855ff",
+          "ae054757510d3e3c43adbde5c4862e1129c9df27276422be7011fc8d45adc3eb",
+          "bd8e34f1c0a02c1f95d5ed5425bc43f6d47bcbd168cc2b9f773e92096df16b0e",
+          "c4e86cdab9cd108c64efba651e8e9637f196769c7c176d46eda1816e6d945bf6",
+          "c8b008e1b45fc5b67fe652333af0d7f1a66323b1ddbb27747cb1e18370eb88c8",
+          "d1b337ad4681950ab0a5adf7297c1cf71dafb7a65d8fc7486cd878309e177c37",
+          "ecb8abfb004628f75cf734acecdac9fde12f442e926b7002a6573422895971f0",
+          "f093385f8f5774648d399375a741c713cff47e808c801203e25c5202096abb71",
+          "f1cef6842d1537497c7a80230a73af12133e8cbbdf4bb1eafe07f81eff77b15c",
+          "f2cc85be67701ba9a01750b798550ba89a000cd86df3fd5f54465f840926e04f"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "finalization_policy": "no_markers",
+        "content_version": "8340aef9622f7860c7bcf6cde9888b846ee90c30172ec734250f7214cbc3155b",
+        "message_id": "<f1bb97ce4749f3e0c10abcfe8883847fafbcee2f0f86d8c729d6de92e2200b98@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "c9121320c7049c4b_cybermed_weekly_cybermed_weekly_generated_delta.json",
+            "sha256": "c4232e8e0b9ab241ce03b2b7e9ee8ac94427e1d8aded09e52711ef64cbe19a75"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "ebf6739860f81eabe08cf44683e2bb489bc4412478cc7fff8b84a29257eef59a"
+      }
+    },
+    "cybermed:monthly:2026-11-01:2026-11-30:production": {
+      "report_key": "cybermed",
+      "cadence": "monthly",
+      "period_start": "2026-11-01",
+      "period_end": "2026-11-30",
+      "edition_id": "cybermed:monthly:2026-11-01:2026-11-30:production",
+      "content_version": "59b9f090e462e59520ae2b62ca2bcc791d7dd35e1c9d1c662c1947a62ee8e804",
+      "message_id": "<a6ff3394b8ed4a42cb0b681e2f9527bed2cb49825dfb77f9c794628ae893ca76@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-04T05:59:12+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {},
+      "workflow_run_id": "47276767663",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:monthly:2026-11-01:2026-11-30:production",
+        "subject": "Cybermed Report — Monthly",
+        "subject_hash": "327df689e8ce4cc4a85ee5417c8b44dfca9dff02c2d7a15c9fa61df8fcf86d4e",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "finalization_policy": "no_markers",
+        "content_version": "59b9f090e462e59520ae2b62ca2bcc791d7dd35e1c9d1c662c1947a62ee8e804",
+        "message_id": "<a6ff3394b8ed4a42cb0b681e2f9527bed2cb49825dfb77f9c794628ae893ca76@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "fb96e0374aa47e45_cybermed_monthly_rollups_generated_delta.json",
+            "sha256": "d6d34c85d46093961bb08795b4831db063bc4b72c90c182dcc73d0f6203922f0"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "522b345028bfaf1249ca8d59d441e747c3ffdf5e1fb682012d87e31fc4be959d"
+      }
     }
   },
   "paper_legacy_unknown": {
@@ -41828,6 +42393,7 @@
         "43033844",
         "43033846",
         "43039095",
+        "43039646",
         "43040367",
         "43040521",
         "43041112",
@@ -41843,11 +42409,20 @@
         "43049460",
         "43049463",
         "43049476",
+        "43053147",
+        "43055546",
+        "43058746",
+        "43058863",
+        "43058869",
         "43065115",
         "43067377",
         "43067380",
+        "43068127",
+        "43068145",
         "43070723",
         "43072799",
+        "43076168",
+        "43076208",
         "43076805",
         "43076807"
       ]
