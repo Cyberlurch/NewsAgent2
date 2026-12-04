@@ -39983,6 +39983,984 @@
         "approved_after_generation_checks": true,
         "seal": "969bc56ba87afa74cd0e78b5a5f93c38ef0c216ff89eb6343619d4e449049fda"
       }
+    },
+    "cyberlurch:daily:2026-12-04:2026-12-04:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-12-04",
+      "period_end": "2026-12-04",
+      "edition_id": "cyberlurch:daily:2026-12-04:2026-12-04:production",
+      "content_version": "14e3cf8bd72165e1c70dab6bf388da81edd83a4852583b6ad48d54f162aa8f08",
+      "message_id": "<18bc61e02020f64978be79bed0fe9cb347d46f835f2fa29b0c1281b20559a158@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-04T05:54:29+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "G8a2C_EjuPs",
+            "title": "⚡ALERT! \"NATOs Secret Nuclear War Plan\", US Carrier GRID DOWN TEST, Russia Launches Nuke into Space?",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=G8a2C_EjuPs"
+          },
+          {
+            "source": "youtube",
+            "id": "038R5201O6U",
+            "title": "The Strange Connection Between Alexander the Great, Ancient Gods and Bible Prophecy",
+            "channel": "DLMChristianPerspective",
+            "url": "https://www.youtube.com/watch?v=038R5201O6U"
+          },
+          {
+            "source": "youtube",
+            "id": "3dsUB6OCkqU",
+            "title": "WE FOUND THE MOUNT OF BLESSING (MOUNT GERIZIM) AND THE SAMARITANS! Israel com Aline",
+            "channel": "IsraelwithAline",
+            "url": "https://www.youtube.com/watch?v=3dsUB6OCkqU"
+          },
+          {
+            "source": "youtube",
+            "id": "4z7U1IicflU",
+            "title": "Rising heating costs: What households can expect now",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=4z7U1IicflU"
+          },
+          {
+            "source": "youtube",
+            "id": "9j5jC7WyWOI",
+            "title": "MAJOR BITCOIN MINERS ARE SHUTTING DOWN! 💥 HASHRATE DROPS FOR THE FIRST TIME SINCE 2021!",
+            "channel": "Blocktrainer",
+            "url": "https://www.youtube.com/watch?v=9j5jC7WyWOI"
+          },
+          {
+            "source": "youtube",
+            "id": "FXy0ziaoBN4",
+            "title": "Thomas Massie REVEALS Epstein Files Hidden By Trump",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=FXy0ziaoBN4"
+          },
+          {
+            "source": "youtube",
+            "id": "ORfFAbTMc-k",
+            "title": "The Russell Brand Verdict Doesn't Add Up (Here's Why)",
+            "channel": "THEALPHAPATHYT",
+            "url": "https://www.youtube.com/watch?v=ORfFAbTMc-k"
+          },
+          {
+            "source": "youtube",
+            "id": "VpKbJnFAoTI",
+            "title": "Every Christian Needs To MEMORIZE This Argument!",
+            "channel": "Daily_Dose_Of_Wisdom",
+            "url": "https://www.youtube.com/watch?v=VpKbJnFAoTI"
+          },
+          {
+            "source": "youtube",
+            "id": "2QxE4MK7P5A",
+            "title": "BANKS COLLAPSING! What Happens to YOUR Money?!",
+            "channel": "BlackScoutSurvival",
+            "url": "https://www.youtube.com/watch?v=2QxE4MK7P5A"
+          },
+          {
+            "source": "youtube",
+            "id": "4IiEyTG3mWs",
+            "title": "Trading Comfort for Calling: A Conversation on Real Faith",
+            "channel": "BeardedBibleBros",
+            "url": "https://www.youtube.com/watch?v=4IiEyTG3mWs"
+          },
+          {
+            "source": "youtube",
+            "id": "67SiAcz_g-4",
+            "title": "Why Some Christians Remain Strong While Others Give Up",
+            "channel": "AusGlaubenLeben",
+            "url": "https://www.youtube.com/watch?v=67SiAcz_g-4"
+          },
+          {
+            "source": "youtube",
+            "id": "6IybcupZrLI",
+            "title": "ILTV Weekly Review - December 4, 2026",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=6IybcupZrLI"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "G8a2C_EjuPs",
+            "title": "⚡ALERT! \"NATOs Secret Nuclear War Plan\", US Carrier GRID DOWN TEST, Russia Launches Nuke into Space?",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=G8a2C_EjuPs"
+          },
+          {
+            "source": "youtube",
+            "id": "038R5201O6U",
+            "title": "The Strange Connection Between Alexander the Great, Ancient Gods and Bible Prophecy",
+            "channel": "DLMChristianPerspective",
+            "url": "https://www.youtube.com/watch?v=038R5201O6U"
+          },
+          {
+            "source": "youtube",
+            "id": "3dsUB6OCkqU",
+            "title": "WE FOUND THE MOUNT OF BLESSING (MOUNT GERIZIM) AND THE SAMARITANS! Israel com Aline",
+            "channel": "IsraelwithAline",
+            "url": "https://www.youtube.com/watch?v=3dsUB6OCkqU"
+          },
+          {
+            "source": "youtube",
+            "id": "4z7U1IicflU",
+            "title": "Rising heating costs: What households can expect now",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=4z7U1IicflU"
+          },
+          {
+            "source": "youtube",
+            "id": "9j5jC7WyWOI",
+            "title": "MAJOR BITCOIN MINERS ARE SHUTTING DOWN! 💥 HASHRATE DROPS FOR THE FIRST TIME SINCE 2021!",
+            "channel": "Blocktrainer",
+            "url": "https://www.youtube.com/watch?v=9j5jC7WyWOI"
+          },
+          {
+            "source": "youtube",
+            "id": "FXy0ziaoBN4",
+            "title": "Thomas Massie REVEALS Epstein Files Hidden By Trump",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=FXy0ziaoBN4"
+          },
+          {
+            "source": "youtube",
+            "id": "ORfFAbTMc-k",
+            "title": "The Russell Brand Verdict Doesn't Add Up (Here's Why)",
+            "channel": "THEALPHAPATHYT",
+            "url": "https://www.youtube.com/watch?v=ORfFAbTMc-k"
+          },
+          {
+            "source": "youtube",
+            "id": "VpKbJnFAoTI",
+            "title": "Every Christian Needs To MEMORIZE This Argument!",
+            "channel": "Daily_Dose_Of_Wisdom",
+            "url": "https://www.youtube.com/watch?v=VpKbJnFAoTI"
+          },
+          {
+            "source": "youtube",
+            "id": "2QxE4MK7P5A",
+            "title": "BANKS COLLAPSING! What Happens to YOUR Money?!",
+            "channel": "BlackScoutSurvival",
+            "url": "https://www.youtube.com/watch?v=2QxE4MK7P5A"
+          },
+          {
+            "source": "youtube",
+            "id": "4IiEyTG3mWs",
+            "title": "Trading Comfort for Calling: A Conversation on Real Faith",
+            "channel": "BeardedBibleBros",
+            "url": "https://www.youtube.com/watch?v=4IiEyTG3mWs"
+          },
+          {
+            "source": "youtube",
+            "id": "67SiAcz_g-4",
+            "title": "Why Some Christians Remain Strong While Others Give Up",
+            "channel": "AusGlaubenLeben",
+            "url": "https://www.youtube.com/watch?v=67SiAcz_g-4"
+          },
+          {
+            "source": "youtube",
+            "id": "6IybcupZrLI",
+            "title": "ILTV Weekly Review - December 4, 2026",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=6IybcupZrLI"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "G8a2C_EjuPs",
+            "title": "⚡ALERT! \"NATOs Secret Nuclear War Plan\", US Carrier GRID DOWN TEST, Russia Launches Nuke into Space?",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=G8a2C_EjuPs"
+          },
+          {
+            "source": "youtube",
+            "id": "038R5201O6U",
+            "title": "The Strange Connection Between Alexander the Great, Ancient Gods and Bible Prophecy",
+            "channel": "DLMChristianPerspective",
+            "url": "https://www.youtube.com/watch?v=038R5201O6U"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-04T05:54:24+00:00"
+      },
+      "workflow_run_id": "47276764274",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-12-04:2026-12-04:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "77d8e8c23561f745aeea1ad3eef27967f7b8e5934515a28eb8bb6d9de2315988",
+        "finalization_policy": "markers",
+        "content_version": "14e3cf8bd72165e1c70dab6bf388da81edd83a4852583b6ad48d54f162aa8f08",
+        "message_id": "<18bc61e02020f64978be79bed0fe9cb347d46f835f2fa29b0c1281b20559a158@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "c815cf8944a23722_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "5950c07cf01c8e85fde09896fba44159ea5497656186daf263565c2cfaafdfe7"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "1aeb2c3596a048b911a4ca4834eec138dbc6c84740fb7f4d9eca2076ecdb7a5a"
+      }
+    },
+    "cyberlurch:weekly:2026-11-27:2026-12-04:production": {
+      "report_key": "cyberlurch",
+      "cadence": "weekly",
+      "period_start": "2026-11-27",
+      "period_end": "2026-12-04",
+      "edition_id": "cyberlurch:weekly:2026-11-27:2026-12-04:production",
+      "content_version": "1391f0e8b73fdb8955c31669f781eb253cf1c10baeaec618f3e7059cc1c6c550",
+      "message_id": "<3bd4f01a1d9027085b24e89b49bf60bbae5075bce235018c8a8403c19be28b17@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-04T05:56:01+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "038R5201O6U",
+            "title": "The Strange Connection Between Alexander the Great, Ancient Gods and Bible Prophecy",
+            "channel": "DLMChristianPerspective",
+            "url": "https://www.youtube.com/watch?v=038R5201O6U"
+          },
+          {
+            "source": "youtube",
+            "id": "3dsUB6OCkqU",
+            "title": "WE FOUND THE MOUNT OF BLESSING (MOUNT GERIZIM) AND THE SAMARITANS! Israel com Aline",
+            "channel": "IsraelwithAline",
+            "url": "https://www.youtube.com/watch?v=3dsUB6OCkqU"
+          },
+          {
+            "source": "youtube",
+            "id": "4z7U1IicflU",
+            "title": "Rising heating costs: What households can expect now",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=4z7U1IicflU"
+          },
+          {
+            "source": "youtube",
+            "id": "9j5jC7WyWOI",
+            "title": "MAJOR BITCOIN MINERS ARE SHUTTING DOWN! 💥 HASHRATE DROPS FOR THE FIRST TIME SINCE 2021!",
+            "channel": "Blocktrainer",
+            "url": "https://www.youtube.com/watch?v=9j5jC7WyWOI"
+          },
+          {
+            "source": "youtube",
+            "id": "FXy0ziaoBN4",
+            "title": "Thomas Massie REVEALS Epstein Files Hidden By Trump",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=FXy0ziaoBN4"
+          },
+          {
+            "source": "youtube",
+            "id": "ORfFAbTMc-k",
+            "title": "The Russell Brand Verdict Doesn't Add Up (Here's Why)",
+            "channel": "THEALPHAPATHYT",
+            "url": "https://www.youtube.com/watch?v=ORfFAbTMc-k"
+          },
+          {
+            "source": "youtube",
+            "id": "2QxE4MK7P5A",
+            "title": "BANKS COLLAPSING! What Happens to YOUR Money?!",
+            "channel": "BlackScoutSurvival",
+            "url": "https://www.youtube.com/watch?v=2QxE4MK7P5A"
+          },
+          {
+            "source": "youtube",
+            "id": "4IiEyTG3mWs",
+            "title": "Trading Comfort for Calling: A Conversation on Real Faith",
+            "channel": "BeardedBibleBros",
+            "url": "https://www.youtube.com/watch?v=4IiEyTG3mWs"
+          },
+          {
+            "source": "youtube",
+            "id": "67SiAcz_g-4",
+            "title": "Why Some Christians Remain Strong While Others Give Up",
+            "channel": "AusGlaubenLeben",
+            "url": "https://www.youtube.com/watch?v=67SiAcz_g-4"
+          },
+          {
+            "source": "youtube",
+            "id": "6IybcupZrLI",
+            "title": "ILTV Weekly Review - December 4, 2026",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=6IybcupZrLI"
+          },
+          {
+            "source": "youtube",
+            "id": "6Y_le7lUsR8",
+            "title": "tagesschau 20:00 Uhr, 03.12.2026",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=6Y_le7lUsR8"
+          },
+          {
+            "source": "youtube",
+            "id": "CEzjKuPtbpY",
+            "title": "Cyberattacks & Bank Crashes - Who Profits? | Ernst Wolff",
+            "channel": "ErnstWolffOffiziell",
+            "url": "https://www.youtube.com/watch?v=CEzjKuPtbpY"
+          },
+          {
+            "source": "youtube",
+            "id": "G8a2C_EjuPs",
+            "title": "⚡ALERT! \"NATOs Secret Nuclear War Plan\", US Carrier GRID DOWN TEST, Russia Launches Nuke into Space?",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=G8a2C_EjuPs"
+          },
+          {
+            "source": "youtube",
+            "id": "2ViN-9evwMs",
+            "title": "After a Nationwide Blackout, STAY ON!",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=2ViN-9evwMs"
+          },
+          {
+            "source": "youtube",
+            "id": "1rEGD0ONcZw",
+            "title": "Mysterious 2,200-Year-Old Coin Unearthed in Israel",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=1rEGD0ONcZw"
+          },
+          {
+            "source": "youtube",
+            "id": "4RikJNzpoWA",
+            "title": "The Gas Price Drama: What Comes After the Fuel Discount? | WISO",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=4RikJNzpoWA"
+          },
+          {
+            "source": "youtube",
+            "id": "8dW4vNrxa_g",
+            "title": "Jensen SHOCKING Revelation Puts JD Vance On Hot Seat",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=8dW4vNrxa_g"
+          },
+          {
+            "source": "youtube",
+            "id": "CWoUUxW47uI",
+            "title": "Nu kan du välja bort woke – och stötta rätt företag! - Evelina Hahne",
+            "channel": "frihetsnytt2745",
+            "url": "https://www.youtube.com/watch?v=CWoUUxW47uI"
+          },
+          {
+            "source": "youtube",
+            "id": "MbF_QaAFpxY",
+            "title": "Scholar Exposes A Bible LIE Misleading Billions",
+            "channel": "Daily_Dose_Of_Wisdom",
+            "url": "https://www.youtube.com/watch?v=MbF_QaAFpxY"
+          },
+          {
+            "source": "youtube",
+            "id": "RNeMxUnTCDU",
+            "title": "WHY DOES GOD STAKE HIS NAME ON ISRAEL & THE JEWS--They are God's Chosen People of Destiny!",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=RNeMxUnTCDU"
+          },
+          {
+            "source": "youtube",
+            "id": "f157mRIEnTU",
+            "title": "Mass Unrest Is Coming - How to Prepare NOW! | Ernst Wolff in Conversation with Dominik Kettner",
+            "channel": "ErnstWolffOffiziell",
+            "url": "https://www.youtube.com/watch?v=f157mRIEnTU"
+          },
+          {
+            "source": "youtube",
+            "id": "-XtNLmXLaOk",
+            "title": "Lead Azide Detonation",
+            "channel": "3of7Project",
+            "url": "https://www.youtube.com/watch?v=-XtNLmXLaOk"
+          },
+          {
+            "source": "youtube",
+            "id": "59s43bXkeNQ",
+            "title": "tagesschau 20:00 Uhr, 02.12.2026",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=59s43bXkeNQ"
+          },
+          {
+            "source": "youtube",
+            "id": "W-T9dMsqvN8",
+            "title": "Quackery in Origin of Life",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=W-T9dMsqvN8"
+          },
+          {
+            "source": "youtube",
+            "id": "WRuADxTIZrg",
+            "title": "Gabriel Külen: Glöm inte att M gav oss den vansinniga könsbyteslagen",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=WRuADxTIZrg"
+          },
+          {
+            "source": "youtube",
+            "id": "ad3ZDpvR9V8",
+            "title": "🚨🚨Financial COLLAPSE Just Started- Watchmen Updates",
+            "channel": "ThePoplarReport",
+            "url": "https://www.youtube.com/watch?v=ad3ZDpvR9V8"
+          },
+          {
+            "source": "youtube",
+            "id": "dhKlAfvTFPI",
+            "title": "THE MILITARY IS RECRUITING CRISIS ACTORS… WHAT FOR?!",
+            "channel": "BlackScoutSurvival",
+            "url": "https://www.youtube.com/watch?v=dhKlAfvTFPI"
+          },
+          {
+            "source": "youtube",
+            "id": "VpKbJnFAoTI",
+            "title": "Every Christian Needs To MEMORIZE This Argument!",
+            "channel": "Daily_Dose_Of_Wisdom",
+            "url": "https://www.youtube.com/watch?v=VpKbJnFAoTI"
+          },
+          {
+            "source": "youtube",
+            "id": "u-d1aupiFTo",
+            "title": "⚡ALERT: WW3 Draft Letter!!! Canadian Gun Owners FIGHT BACK!",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=u-d1aupiFTo"
+          },
+          {
+            "source": "youtube",
+            "id": "7rl8Ibw_YmI",
+            "title": "Täter ist Islamist aus Jordanien + Unglück nur durch Zufall verhindert + inklusive Video der Jagd!",
+            "channel": "Vermietertagebuch",
+            "url": "https://www.youtube.com/watch?v=7rl8Ibw_YmI"
+          },
+          {
+            "source": "youtube",
+            "id": "Af6rEHtQXtE",
+            "title": "tagesthemen 23:15 Uhr, 01.12.2026",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=Af6rEHtQXtE"
+          },
+          {
+            "source": "youtube",
+            "id": "MI7_lDnhVNI",
+            "title": "Alexey Zhuravlyov disputes Jared Kushner's assertion that Russia won't use nuclear weapons",
+            "channel": "russianmediamonitor",
+            "url": "https://www.youtube.com/watch?v=MI7_lDnhVNI"
+          },
+          {
+            "source": "youtube",
+            "id": "RFyFxIYdGBk",
+            "title": "A.I. Leaders Are Actively Trying To Take Your Jobs",
+            "channel": "KapChatfield",
+            "url": "https://www.youtube.com/watch?v=RFyFxIYdGBk"
+          },
+          {
+            "source": "youtube",
+            "id": "sx87lKIWRgg",
+            "title": "Spain's Political Earthquake... What Just Happened?",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=sx87lKIWRgg"
+          },
+          {
+            "source": "youtube",
+            "id": "uZZEfe2OmAE",
+            "title": "AI Recursive Self Improvement Is Now MONTHS Away — with Robert Wright",
+            "channel": "DoomDebates",
+            "url": "https://www.youtube.com/watch?v=uZZEfe2OmAE"
+          },
+          {
+            "source": "youtube",
+            "id": "Me4fUsy76qA",
+            "title": "U.S. MILITARY PREPARES FOR ATTACKS ON AMERICAN SOIL!",
+            "channel": "BlackScoutSurvival",
+            "url": "https://www.youtube.com/watch?v=Me4fUsy76qA"
+          },
+          {
+            "source": "youtube",
+            "id": "chCq1z_vlgk",
+            "title": "THE WAY GOD WANTS US TO LIVE--Control Me Because You Have A Plan For My Life",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=chCq1z_vlgk"
+          },
+          {
+            "source": "youtube",
+            "id": "hSaZSD23xNU",
+            "title": "Why is the USA Carrying Out a Coup In Georgia?",
+            "channel": "RedactedNews",
+            "url": "https://www.youtube.com/watch?v=hSaZSD23xNU"
+          },
+          {
+            "source": "youtube",
+            "id": "I8ZH4MzTSug",
+            "title": "Wes Huff Proves God–Again!, PLUS 6 Bad Moral Standards with @phoenix_hayes",
+            "channel": "CrossExamined",
+            "url": "https://www.youtube.com/watch?v=I8ZH4MzTSug"
+          },
+          {
+            "source": "youtube",
+            "id": "g1_r5St56p0",
+            "title": "Evolution Myths Part 01: Easy Things Are Easy",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=g1_r5St56p0"
+          },
+          {
+            "source": "youtube",
+            "id": "On9iOq0JOnY",
+            "title": "heute journal vom 01.12.2026: Grenzschließung in Estland, Ende von Ford in Köln, Renten-Kompromiss",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=On9iOq0JOnY"
+          },
+          {
+            "source": "youtube",
+            "id": "GMLYjb_ItFQ",
+            "title": "They Said The Bible Was Myth, Then THIS Happened!",
+            "channel": "Daily_Dose_Of_Wisdom",
+            "url": "https://www.youtube.com/watch?v=GMLYjb_ItFQ"
+          },
+          {
+            "source": "youtube",
+            "id": "-1IGNKrn3Bs",
+            "title": "Trump Phones Eiskenkot as Netanyahu Calls for Demo on National Unity",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=-1IGNKrn3Bs"
+          },
+          {
+            "source": "youtube",
+            "id": "-DzF7yunDkA",
+            "title": "\"God Can't Become a Man!\" More Jewish/Muslim Objections to Jesus with Jeff Morgan @Highway53",
+            "channel": "CrossExamined",
+            "url": "https://www.youtube.com/watch?v=-DzF7yunDkA"
+          },
+          {
+            "source": "youtube",
+            "id": "-jATlKU8QSM",
+            "title": "Avgångskrav mot Magdalena Andersson: SSU vill byta ut henne",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=-jATlKU8QSM"
+          },
+          {
+            "source": "youtube",
+            "id": "3C2uOcyN0BI",
+            "title": "GTA 6 Is Worse Than We Thought. There's a Satanic Ritual in It.",
+            "channel": "EndTimesProductions",
+            "url": "https://www.youtube.com/watch?v=3C2uOcyN0BI"
+          },
+          {
+            "source": "youtube",
+            "id": "BXzNwnVZJHs",
+            "title": "Why America Is Breaking",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=BXzNwnVZJHs"
+          },
+          {
+            "source": "youtube",
+            "id": "IEc3fyGhU8A",
+            "title": "SCHUMER SURVIVES: Dems PLOT Iran War CAVE",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=IEc3fyGhU8A"
+          },
+          {
+            "source": "youtube",
+            "id": "J57lFma1Vwo",
+            "title": "Vitamin Gummy Bear Review: Expensive Sugar Trap or Effective Supplement? | 3sat Nano",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=J57lFma1Vwo"
+          },
+          {
+            "source": "youtube",
+            "id": "0pUT7acj22M",
+            "title": "Specified Complexity and the Origin of Life",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=0pUT7acj22M"
+          },
+          {
+            "source": "youtube",
+            "id": "3wHoJjz_fa4",
+            "title": "Jakob Tscharntke: God's Wrath is Coming Upon the World! #jesus #bible #germany #sermon #church",
+            "channel": "endzeit-kanal",
+            "url": "https://www.youtube.com/watch?v=3wHoJjz_fa4"
+          },
+          {
+            "source": "youtube",
+            "id": "4Rq2eTDvRMk",
+            "title": "WOW, WHAT DID JESUS SAY THE WORLD LOOKS LIKE WHEN HE RETURNS? JUST LIKE THE WORLD AROUND US TODAY!",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=4Rq2eTDvRMk"
+          },
+          {
+            "source": "youtube",
+            "id": "A-0nPq0xUQk",
+            "title": "AFS fackeltåg för Karl XII i Stockholm - \"Rekordmånga deltagare\"",
+            "channel": "frihetsnytt2745",
+            "url": "https://www.youtube.com/watch?v=A-0nPq0xUQk"
+          },
+          {
+            "source": "youtube",
+            "id": "Eco7mW2h3Fo",
+            "title": "Danon reveals Palestinian UN envoy owns lakefront home in Florida",
+            "channel": "IsraelNationalTV",
+            "url": "https://www.youtube.com/watch?v=Eco7mW2h3Fo"
+          },
+          {
+            "source": "youtube",
+            "id": "G38XyTVcng4",
+            "title": "Endast kvinnor kan bli gravida! – Se Linda Lindbergs anförande i riksdagen",
+            "channel": "sdwebbtv",
+            "url": "https://www.youtube.com/watch?v=G38XyTVcng4"
+          },
+          {
+            "source": "youtube",
+            "id": "-jBH7KgzlBo",
+            "title": "She Was Born into a Doomsday Cult. Her WARNING to PREPPERS",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=-jBH7KgzlBo"
+          },
+          {
+            "source": "youtube",
+            "id": "1Db1mQDr2PE",
+            "title": "516 Mission Podcast PSA",
+            "channel": "BeardedBibleBros",
+            "url": "https://www.youtube.com/watch?v=1Db1mQDr2PE"
+          },
+          {
+            "source": "youtube",
+            "id": "5ecmFWvAXew",
+            "title": "The World Is in Chaos, But Christians Shouldn't Be Afraid",
+            "channel": "beholdisrael",
+            "url": "https://www.youtube.com/watch?v=5ecmFWvAXew"
+          },
+          {
+            "source": "youtube",
+            "id": "7OYOWa7MfHw",
+            "title": "SD:s fräcka kupp mot Centerpartiet i EU",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=7OYOWa7MfHw"
+          },
+          {
+            "source": "youtube",
+            "id": "CRqhR0tQnKM",
+            "title": "Why Bitcoin Is Collapsing",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=CRqhR0tQnKM"
+          },
+          {
+            "source": "youtube",
+            "id": "D_VQ_6sSD4w",
+            "title": "Kremlin propagandists discuss the summit in China",
+            "channel": "russianmediamonitor",
+            "url": "https://www.youtube.com/watch?v=D_VQ_6sSD4w"
+          },
+          {
+            "source": "youtube",
+            "id": "JMrsMHRKpe8",
+            "title": "Hannover: Brand in Studierendenwohnheim – Schaden in Millionenhöhe",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=JMrsMHRKpe8"
+          },
+          {
+            "source": "youtube",
+            "id": "hh8MTWv-1ig",
+            "title": "FALLEN ANGEL Jellyfish UFO Caught On Camera",
+            "channel": "SlingandStoneVideos",
+            "url": "https://www.youtube.com/watch?v=hh8MTWv-1ig"
+          },
+          {
+            "source": "youtube",
+            "id": "3BnxOcAqlLg",
+            "title": "RITE OF PASSAGE TEAM 019 | OFFICIAL DOCUMENTARY",
+            "channel": "3of7Project",
+            "url": "https://www.youtube.com/watch?v=3BnxOcAqlLg"
+          },
+          {
+            "source": "youtube",
+            "id": "DLmWbthAhUE",
+            "title": "AfD-Zusammenarbeit: BSW kollabiert wegen heftigen Richtungsstreit!",
+            "channel": "Vermietertagebuch",
+            "url": "https://www.youtube.com/watch?v=DLmWbthAhUE"
+          },
+          {
+            "source": "youtube",
+            "id": "Ees72-U-kXs",
+            "title": "Poschardt reveals: Why the decline of the \"shit-bourgeoisie\" is finally here!",
+            "channel": "MarcFriedrich7",
+            "url": "https://www.youtube.com/watch?v=Ees72-U-kXs"
+          },
+          {
+            "source": "youtube",
+            "id": "FG8lB51dyWo",
+            "title": "After the Assault: Diving Drone Searches for the COMPACT Camera!💥",
+            "channel": "COMPACTTV",
+            "url": "https://www.youtube.com/watch?v=FG8lB51dyWo"
+          },
+          {
+            "source": "youtube",
+            "id": "I2khV2WYxWw",
+            "title": "Clear facts from Beatrix von Storch | Fact-check can't contradict this!",
+            "channel": "krissyrieger",
+            "url": "https://www.youtube.com/watch?v=I2khV2WYxWw"
+          },
+          {
+            "source": "youtube",
+            "id": "J4GwIb3WCus",
+            "title": "UN adopts Israeli-initiated resolution promoting entrepreneurship and innovation",
+            "channel": "IsraelNationalTV",
+            "url": "https://www.youtube.com/watch?v=J4GwIb3WCus"
+          },
+          {
+            "source": "youtube",
+            "id": "UaHzCkJtYB0",
+            "title": "\"THIS EL NINO IS A MONSTER\" Expert Ecologist Sounds Alarm ⚠️",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=UaHzCkJtYB0"
+          },
+          {
+            "source": "youtube",
+            "id": "AXoLtD4-kXA",
+            "title": "Discovering King Herod's Legacy in Israel with Aline",
+            "channel": "IsraelwithAline",
+            "url": "https://www.youtube.com/watch?v=AXoLtD4-kXA"
+          },
+          {
+            "source": "youtube",
+            "id": "2lErBc5KRlg",
+            "title": "ILTV On The Hour - November 26, 2026 | A Zionist Superhero Takes on the World – And Faces Censorship",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=2lErBc5KRlg"
+          },
+          {
+            "source": "youtube",
+            "id": "3mKWxtccuzk",
+            "title": "World Economic Forum Advisor on the Future, Yuval Noah Harari #jesus #bible #germany",
+            "channel": "endzeit-kanal",
+            "url": "https://www.youtube.com/watch?v=3mKWxtccuzk"
+          },
+          {
+            "source": "youtube",
+            "id": "9JWnlhft7rc",
+            "title": "Frauen bei der Polizei in Kabul: Ausnahmeregelung der Taliban",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=9JWnlhft7rc"
+          },
+          {
+            "source": "youtube",
+            "id": "IAyRmkBnZqc",
+            "title": "An Arab Spills the Beans on Ray Comfort",
+            "channel": "WretchedNetwork",
+            "url": "https://www.youtube.com/watch?v=IAyRmkBnZqc"
+          },
+          {
+            "source": "youtube",
+            "id": "ImeqltO6hN4",
+            "title": "The Nvidia Scandal: Is the AI Bubble Bursting Now?",
+            "channel": "LIONMediaNews",
+            "url": "https://www.youtube.com/watch?v=ImeqltO6hN4"
+          },
+          {
+            "source": "youtube",
+            "id": "IpLTv9dlTkM",
+            "title": "Måste jobba för sin lön – då gnäller riksdagspolitikerna - Roger Richthoff",
+            "channel": "frihetsnytt2745",
+            "url": "https://www.youtube.com/watch?v=IpLTv9dlTkM"
+          },
+          {
+            "source": "youtube",
+            "id": "RILu1NPdJ3U",
+            "title": "Polens brisanter Militärplan. Polen bringt Militär in Gefechtsbereitschaft!",
+            "channel": "Vermietertagebuch",
+            "url": "https://www.youtube.com/watch?v=RILu1NPdJ3U"
+          },
+          {
+            "source": "youtube",
+            "id": "APscydfzm04",
+            "title": "What Americans Have Forgotten About the True Meaning of Thanksgiving",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=APscydfzm04"
+          },
+          {
+            "source": "youtube",
+            "id": "Meo6B2dwWWo",
+            "title": "6 Men, 1 Island, and the Greatest Heist in American History",
+            "channel": "RedactedNews",
+            "url": "https://www.youtube.com/watch?v=Meo6B2dwWWo"
+          },
+          {
+            "source": "youtube",
+            "id": "Oz4FrdrZ2-g",
+            "title": "Henrik Vinge (SD): Sänkt bistånd ska finansiera din välfärd",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=Oz4FrdrZ2-g"
+          },
+          {
+            "source": "youtube",
+            "id": "Pn2Ih_lB-BI",
+            "title": "THE JERUSALEM DOSSIER--Understanding the End Game Plan of God",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=Pn2Ih_lB-BI"
+          },
+          {
+            "source": "youtube",
+            "id": "UFRIrhFpo38",
+            "title": "They Told Us It's Not a Cyber Attack. Here's What Really Happened.",
+            "channel": "EndTimesProductions",
+            "url": "https://www.youtube.com/watch?v=UFRIrhFpo38"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "038R5201O6U",
+            "title": "The Strange Connection Between Alexander the Great, Ancient Gods and Bible Prophecy",
+            "channel": "DLMChristianPerspective",
+            "url": "https://www.youtube.com/watch?v=038R5201O6U"
+          },
+          {
+            "source": "youtube",
+            "id": "3dsUB6OCkqU",
+            "title": "WE FOUND THE MOUNT OF BLESSING (MOUNT GERIZIM) AND THE SAMARITANS! Israel com Aline",
+            "channel": "IsraelwithAline",
+            "url": "https://www.youtube.com/watch?v=3dsUB6OCkqU"
+          },
+          {
+            "source": "youtube",
+            "id": "4z7U1IicflU",
+            "title": "Rising heating costs: What households can expect now",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=4z7U1IicflU"
+          },
+          {
+            "source": "youtube",
+            "id": "9j5jC7WyWOI",
+            "title": "MAJOR BITCOIN MINERS ARE SHUTTING DOWN! 💥 HASHRATE DROPS FOR THE FIRST TIME SINCE 2021!",
+            "channel": "Blocktrainer",
+            "url": "https://www.youtube.com/watch?v=9j5jC7WyWOI"
+          },
+          {
+            "source": "youtube",
+            "id": "FXy0ziaoBN4",
+            "title": "Thomas Massie REVEALS Epstein Files Hidden By Trump",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=FXy0ziaoBN4"
+          },
+          {
+            "source": "youtube",
+            "id": "ORfFAbTMc-k",
+            "title": "The Russell Brand Verdict Doesn't Add Up (Here's Why)",
+            "channel": "THEALPHAPATHYT",
+            "url": "https://www.youtube.com/watch?v=ORfFAbTMc-k"
+          },
+          {
+            "source": "youtube",
+            "id": "2QxE4MK7P5A",
+            "title": "BANKS COLLAPSING! What Happens to YOUR Money?!",
+            "channel": "BlackScoutSurvival",
+            "url": "https://www.youtube.com/watch?v=2QxE4MK7P5A"
+          },
+          {
+            "source": "youtube",
+            "id": "4IiEyTG3mWs",
+            "title": "Trading Comfort for Calling: A Conversation on Real Faith",
+            "channel": "BeardedBibleBros",
+            "url": "https://www.youtube.com/watch?v=4IiEyTG3mWs"
+          },
+          {
+            "source": "youtube",
+            "id": "67SiAcz_g-4",
+            "title": "Why Some Christians Remain Strong While Others Give Up",
+            "channel": "AusGlaubenLeben",
+            "url": "https://www.youtube.com/watch?v=67SiAcz_g-4"
+          },
+          {
+            "source": "youtube",
+            "id": "6IybcupZrLI",
+            "title": "ILTV Weekly Review - December 4, 2026",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=6IybcupZrLI"
+          },
+          {
+            "source": "youtube",
+            "id": "G8a2C_EjuPs",
+            "title": "⚡ALERT! \"NATOs Secret Nuclear War Plan\", US Carrier GRID DOWN TEST, Russia Launches Nuke into Space?",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=G8a2C_EjuPs"
+          },
+          {
+            "source": "youtube",
+            "id": "2ViN-9evwMs",
+            "title": "After a Nationwide Blackout, STAY ON!",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=2ViN-9evwMs"
+          },
+          {
+            "source": "youtube",
+            "id": "u-d1aupiFTo",
+            "title": "⚡ALERT: WW3 Draft Letter!!! Canadian Gun Owners FIGHT BACK!",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=u-d1aupiFTo"
+          },
+          {
+            "source": "youtube",
+            "id": "-jBH7KgzlBo",
+            "title": "She Was Born into a Doomsday Cult. Her WARNING to PREPPERS",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=-jBH7KgzlBo"
+          },
+          {
+            "source": "youtube",
+            "id": "UaHzCkJtYB0",
+            "title": "\"THIS EL NINO IS A MONSTER\" Expert Ecologist Sounds Alarm ⚠️",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=UaHzCkJtYB0"
+          }
+        ],
+        "detail_items": [],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "weekly",
+        "now_utc_iso": "2026-12-04T05:55:58+00:00"
+      },
+      "workflow_run_id": "47276764274",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:weekly:2026-11-27:2026-12-04:production",
+        "subject": "The Cyberlurch Report — Weekly",
+        "subject_hash": "aec11e60bea54202472fa0203770b1dde7bd37f34201458529bbd8444787f038",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "da297ae30430e12eff2e426cb0fb7bf2b11965f8a3afdba4b430ca1a57f90ec6",
+        "finalization_policy": "markers",
+        "content_version": "1391f0e8b73fdb8955c31669f781eb253cf1c10baeaec618f3e7059cc1c6c550",
+        "message_id": "<3bd4f01a1d9027085b24e89b49bf60bbae5075bce235018c8a8403c19be28b17@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [],
+        "approved_after_generation_checks": true,
+        "seal": "710a75a309152f682c75bee392c2302f5370a889b9fee2c3e3e30c2b37555d78"
+      }
     }
   },
   "paper_legacy_unknown": {
