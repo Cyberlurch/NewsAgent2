@@ -164930,8 +164930,944 @@
       "editorial_relevance": null,
       "bottom_line": null,
       "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@CanadianPrepper"
+      },
+      "id": "jbhd81ahYfk",
+      "source": "youtube",
+      "title": "Probably the Best Off-Grid Electric Vehicle I've Tested",
+      "channel": "CanadianPrepper",
+      "url": "https://www.youtube.com/watch?v=jbhd81ahYfk",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-06T22:28:25+00:00",
+      "screened_at": "2026-12-07T04:30:00+00:00",
+      "expires_at": "2026-12-09T22:28:25+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 18692,
+        "processed_unique_chars": 18692,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 6.045,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:11999",
+        "priority_daily_channel",
+        "recency"
+      ],
+      "transcript_full_summary": "The Polaris Kinetic XP Ultimate is an electric utility vehicle suited to homestead work and solar-powered use when the grid goes down. Its quiet operation, low maintenance and hauling power appeal to its owner, although high costs, winter range loss and some flimsy components are drawbacks.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "The 2023 Polaris Kinetic XP Ultimate has an 80-mile stated range and a 30 kWh battery, compared with 40 miles of range for the base trim.",
+        "The UTV has 110 horsepower, 140 foot-pounds of torque, a 1,250-pound bed capacity and a 2,500-pound tow rating.",
+        "The owner bought the unused 2023 model for 30,000 Canadian dollars, compared with a stated 52,000 Canadian dollars for a new 2026 model."
+      ],
+      "transcript_notable_claims": [
+        "Solar charging makes the UTV useful when the grid goes down and fuel for combustion engines is unavailable.",
+        "The UTV's quiet operation avoids disturbing wildlife and provides stealth while hunting, tending cattle or patrolling during an emergency.",
+        "Regenerative braking returns energy to the battery and reduces brake-pad wear, while the electric drivetrain requires much less maintenance than a combustion engine."
+      ],
+      "transcript_uncertainties": [
+        "Winter conditions could reduce the UTV's range by approximately 20% to 30%.",
+        "The UTV's continued operation depends on avoiding breakdowns and an unexpected electromagnetic pulse.",
+        "Most UTVs reach roughly 5,000 to 10,000 miles before extensive maintenance is needed, according to the owner's research.",
+        "A plow may be available for the UTV, and extra battery banks could potentially extend its range on remote trips."
+      ],
+      "important_details": [
+        "The base vehicle lacked a windshield, roof, solid doors, back panel and heater; the owner bought a roof and later added doors.",
+        "The unlatched plastic hood once flew off at speed and hit the occupants because the UTV had no windshield.",
+        "The UTV can charge from a 120-volt or 240-volt outlet, and a level-two charger can replenish it in about five hours."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Preparedness, Sicherheit & Survival",
+      "topic": "Preparedness, Sicherheit & Survival",
+      "video_id": "jbhd81ahYfk",
+      "processed_at_utc": "2026-12-07T05:54:44+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@tagesschau"
+      },
+      "id": "-Jgt0RQxxkI",
+      "source": "youtube",
+      "title": "tagesschau 20:00 Uhr, 06.12.2026",
+      "channel": "tagesschau",
+      "url": "https://www.youtube.com/watch?v=-Jgt0RQxxkI",
+      "topics": [
+        "Mainstream DE/SE News"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-07T04:30:00+00:00",
+      "screened_at": "2026-12-07T04:30:00+00:00",
+      "expires_at": "2026-12-10T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 12863,
+        "processed_unique_chars": 12863,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "current_affairs",
+      "transcript_full_summary": "Die CDU in Sachsen-Anhalt ermöglicht vor der Ministerpräsidentenwahl einen eigenen Gegenkandidaten zum AfD-Bewerber Ulrich Siegmund. Weitere Themen sind die Zusammenarbeit europäischer rechter Parteien, Gadi Eisenkots Versuch einer Regierungsbildung in Israel, Siedlergewalt im Westjordanland und eine Heizkrise in Sofia.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Der CDU-Landesvorstand in Sachsen-Anhalt erlaubt seiner Fraktion, einen eigenen Kandidaten für die Ministerpräsidentenwahl aufzustellen, statt vor der Abstimmung den Saal zu verlassen.",
+        "Marine Le Pen und Giorgia Meloni wollen die Zusammenarbeit europäischer rechter Parteien stärken und die Machtverhältnisse in Europa verändern.",
+        "Gadi Eisenkot muss bis Mitternacht eine Parlamentsmehrheit organisieren, um Benjamin Netanjahu als israelischen Premierminister abzulösen."
+      ],
+      "transcript_notable_claims": [
+        "Die AfD steht für Italien zu weit rechts und lehnt Waffenlieferungen an die Ukraine sowie deren Unterstützung ab, die für Meloni ein Grundpfeiler ihrer Politik ist.",
+        "Le Pen hält die EU für zu technokratisch und fordert die Mittelmeer-Nationen auf, sich für eine Reform einzusetzen.",
+        "Eisenkot bezeichnet die stark zunehmende Gewalt radikaler israelischer Siedler als jüdischen Terror.",
+        "Sofias Bürgermeister macht die finanzielle Ausplünderung und hohe Verschuldung des kommunalen Energieversorgers für die Heizkrise mitverantwortlich."
+      ],
+      "transcript_uncertainties": [
+        "Ob CDU-Abgeordnete Ulrich Siegmund wählen oder andere Fraktionen einen CDU-Gegenkandidaten unterstützen würden, ist vor der Ministerpräsidentenwahl unklar.",
+        "Der Ausgang von Eisenkots Gesprächen über eine Parlamentsmehrheit ist ungewiss.",
+        "Viele Haushalte in Sofia müssen wohl den ganzen Winter ohne Heizung und Warmwasser auskommen.",
+        "Die Förderzusage des Bundes für PETRA IV wird im Bericht noch als ausstehend bezeichnet."
+      ],
+      "important_details": [
+        "Radikale Siedler griffen Kirchen im Westjordanland an; laut UN gab es dort im Oktober durchschnittlich 15 Siedlerübergriffe pro Tag.",
+        "Rund 20.000 Haushalte in Sofia sind wegen Hunderten Lecks im maroden Fernwärmenetz ohne Heizung und Warmwasser; das Militär unterstützt Notreparaturen.",
+        "Das geplante Röntgenmikroskop PETRA IV am Hamburger DESY soll 2,2 Milliarden Euro kosten und manche einjährige Messung auf einen Tag verkürzen."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Mainstream DE/SE News",
+      "topic": "Mainstream DE/SE News",
+      "video_id": "-Jgt0RQxxkI",
+      "processed_at_utc": "2026-12-07T05:54:44+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@CBNnewsonline"
+      },
+      "id": "4gSVKWqTcWU",
+      "source": "youtube",
+      "title": "Banks Deny Christian Ministries | Christian World News - December 4, 2026",
+      "channel": "CBNnewsonline",
+      "url": "https://www.youtube.com/watch?v=4gSVKWqTcWU",
+      "topics": [
+        "Israel, Nahost & Sicherheitslage"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-07T04:30:00+00:00",
+      "screened_at": "2026-12-07T04:30:00+00:00",
+      "expires_at": "2026-12-10T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 19874,
+        "processed_unique_chars": 19874,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "A federal review found that nine major US banks had policies that could affect access to financial services based on customers’ beliefs. Christians and Jews prayed for Israel at the Knesset, while Impact Church in Portsmouth, Virginia, offered spiritual and practical support in a community facing poverty and violence.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "The OCC reviewed nine major banks and found that, from 2020 to September 2025, all had policies that could influence service decisions based on political or religious beliefs.",
+        "Christians and Jews gathered for the fourth annual day of prayer in the Knesset, seeking Israel’s protection, healing after the October 7 attacks, and the return of hostages.",
+        "Impact Church in Portsmouth offers worship, food, clothing and help finding shelter to people facing hardship, addiction or gang involvement."
+      ],
+      "transcript_notable_claims": [
+        "Banks’ reputation-risk policies allow them to deny services over concerns about association with customers and often discriminate against conservatives and Christians.",
+        "US Ambassador Mike Huckabee described the return of Jewish people to Israel as the fulfillment of holy scripture and saw God’s miracles in the country’s survival amid war.",
+        "Rabbi Yehuda Glick called Israel the greatest miracle in human history and Christian support for Israel the second greatest.",
+        "Meet Me in the Water reports that more than 30,000 people have been baptized, healed and delivered through its ministry."
+      ],
+      "transcript_uncertainties": [
+        "The makeup of Israel’s next government remains undetermined."
+      ],
+      "important_details": [
+        "Indigenous Advanced Ministries founder Steve Happ said a Bank of America account closure forced the ministry to cut trip funds and delay paychecks to employees and partners in Uganda.",
+        "Israeli police are investigating arson and vandalism at Christian sites in Judea and Samaria; Israel allocated one million shekels for repairs to three sites attacked by Israelis.",
+        "Impact Church assistant pastor Corey Smith found a Bible while homeless and struggling with addiction; his reading of Luke 4 changed his life."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Israel, Nahost & Sicherheitslage",
+      "topic": "Israel, Nahost & Sicherheitslage",
+      "video_id": "4gSVKWqTcWU",
+      "processed_at_utc": "2026-12-07T05:54:44+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@SlingandStoneVideos"
+      },
+      "id": "83B8UGObedE",
+      "source": "youtube",
+      "title": "Revelation 13 Prophecy Videos Going Viral Right Now (2026)",
+      "channel": "SlingandStoneVideos",
+      "url": "https://www.youtube.com/watch?v=83B8UGObedE",
+      "topics": [
+        "Prophetie, Endzeit & Weltdeutung"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-07T04:30:00+00:00",
+      "screened_at": "2026-12-07T04:30:00+00:00",
+      "expires_at": "2026-12-10T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 20765,
+        "processed_unique_chars": 20765,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:11999",
+        "recency"
+      ],
+      "transcript_full_summary": "Revelation 13 foretells an Antichrist-led system that will require a mark to buy or sell and demand worship of the beast. Although AI and digital identification could enable aspects of that system, its fulfillment and timing remain uncertain, and Christians must refuse the mark even at the cost of their lives.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Revelation 13 describes a global ruler whose system will prevent people without the mark of the beast from buying or selling.",
+        "Dr. Stella Emmanuel identifies Elon Musk as the second beast, but the host rejects that identification because the first beast has not been revealed or revived.",
+        "AI, biometric identification and digital systems could support deception and population control, although their relationship to the prophecy is not yet clear."
+      ],
+      "transcript_notable_claims": [
+        "Receiving the mark is a conscious surrender of one's soul and worship to Satan, not merely a means of participating in the economy.",
+        "Christians must refuse the mark and worship of the beast even if doing so costs them their lives.",
+        "The Greek word in Revelation 13:16 favors a mark on the hand or forehead, although King James Bibles say it is in them.",
+        "The image of the beast has a deeper, dark spiritual significance than an AI-generated image merely appearing to move.",
+        "Christians should seek spiritual guidance from Jesus, scripture and fellow believers rather than an AI Jesus."
+      ],
+      "transcript_uncertainties": [
+        "The timing of the end-times events is unknown, and their fulfillment could be much farther in the future than many believe.",
+        "Elon Musk could conceivably support a first beast in the future, but the events needed to identify him as the second beast have not occurred.",
+        "AI may be connected to the image of the beast, but that connection is not clear; superintelligence is one possible fulfillment.",
+        "The mark most plausibly appears on the hand or forehead, but a microchip or another mechanism remains possible."
+      ],
+      "important_details": [
+        "Emmanuel connects Musk to the second beast through Neuralink and his description of its potential as Jesus-like miracles.",
+        "The first beast is described as ruling for 42 months, receiving a fatal head wound and being revived before the second beast directs people to worship it.",
+        "Faith-related AI examples include an AI Jesus installation in Lucerne, a paid AI Jesus service and a Buddhist group seeking to develop AI influenced by its teachings."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Prophetie, Endzeit & Weltdeutung",
+      "topic": "Prophetie, Endzeit & Weltdeutung",
+      "video_id": "83B8UGObedE",
+      "processed_at_utc": "2026-12-07T05:54:44+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@frihetsnytt2745"
+      },
+      "id": "BuFmuwqPDvg",
+      "source": "youtube",
+      "title": "Videoreportage: AktivKlubb demonstrerar i mitt Stockholm",
+      "channel": "frihetsnytt2745",
+      "url": "https://www.youtube.com/watch?v=BuFmuwqPDvg",
+      "topics": [
+        "Gesellschaft, Medienkritik & Debatte"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-07T04:30:00+00:00",
+      "screened_at": "2026-12-07T04:30:00+00:00",
+      "expires_at": "2026-12-10T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 712,
+        "processed_unique_chars": 712,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "transcript_full_summary": "En demonstration med Aktiv Klubb väntas vid Södermalmstorg. Efter ett tumult sägs det vara osäkert vad som hände, men julkulor med färg kan ha kastats och flickor ska ha slagits.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Aktiv Klubbs demonstration väntas vid Södermalmstorg.",
+        "Efter tumultet uttrycks osäkerhet om vad som kastades, men det kan ha varit julkulor med färg.",
+        "Under demonstrationen ställs frågan vad Sverige hade varit om Karl XII och hans karoliner hade vikt sig vid slaget vid Narva."
+      ],
+      "transcript_notable_claims": [
+        "Flickor slogs direkt när några personer sprang."
+      ],
+      "transcript_uncertainties": [
+        "Det är osäkert vad personerna kastade; en möjlig förklaring är julkulor fyllda med färg."
+      ],
+      "important_details": [],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Gesellschaft, Medienkritik & Debatte",
+      "topic": "Gesellschaft, Medienkritik & Debatte",
+      "video_id": "BuFmuwqPDvg",
+      "processed_at_utc": "2026-12-07T05:54:44+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@AndreiJikh"
+      },
+      "id": "CoWVQCNJTJ0",
+      "source": "youtube",
+      "title": "The AI Crisis Ends With A New System",
+      "channel": "AndreiJikh",
+      "url": "https://www.youtube.com/watch?v=CoWVQCNJTJ0",
+      "topics": [
+        "Finanzen, Wirtschaft & Krypto"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-07T04:30:00+00:00",
+      "screened_at": "2026-12-07T04:30:00+00:00",
+      "expires_at": "2026-12-10T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "metadata_only",
+        "provider": "metadata_only",
+        "available_chars": 0,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "metadata_only",
+      "content_status": "metadata_only",
+      "temporality": "trend_analysis",
+      "topic_primary": "Finanzen, Wirtschaft & Krypto",
+      "topic": "Finanzen, Wirtschaft & Krypto",
+      "video_id": "CoWVQCNJTJ0",
+      "processed_at_utc": "2026-12-07T05:54:44+00:00",
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@breakingpoints"
+      },
+      "id": "FFncEDrl0yI",
+      "source": "youtube",
+      "title": "Jensen Huang FLAILS To Avoid PERJURY In Senate EVISCERATION",
+      "channel": "breakingpoints",
+      "url": "https://www.youtube.com/watch?v=FFncEDrl0yI",
+      "topics": [
+        "Geopolitik, Krieg & Machtblöcke"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-07T04:30:00+00:00",
+      "screened_at": "2026-12-07T04:30:00+00:00",
+      "expires_at": "2026-12-10T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 39746,
+        "processed_unique_chars": 39746,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "breaking_news",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "Nvidia CEO Jensen Huang faced Senate questioning over chip sales, China and his understanding of the company’s geopolitical role. The panel casts his testimony as implausibly naive and criticizes billionaire influence over foreign policy and AI regulation, while warning against turning scrutiny of Nvidia into a drive for confrontation with China.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Senator Kennedy questioned Huang about MegaSpeed, its Chinese military-linked customers and his relationship with a Chinese businesswoman; Huang said no red flags had been raised with him.",
+        "Senator Elizabeth Warren challenged Huang over his earlier assertion that he knew where Nvidia’s chips went and that none had been diverted to China.",
+        "Senators from both parties indicated openness to subpoenaing Nvidia’s board, while Howard Lutnick agreed to testify after Republicans pressed him."
+      ],
+      "transcript_notable_claims": [
+        "Nvidia appears at minimum to have turned a blind eye to chip-smuggling operations, and Huang likely believed Trump administration officials had given him a green light.",
+        "Huang’s professed late realization of Nvidia’s geopolitical importance is incompatible with his cultivation of Trump and his company’s central role in the economy.",
+        "Huang’s opposition to AI regulation leaves lawsuits after potentially catastrophic harm as an inadequate remedy, and he has influentially promoted that view within the Trump administration.",
+        "Trump’s inconsistent China policy has enabled Huang to shape foreign policy outside democratic accountability.",
+        "A focus on Chinese espionage and rivalry risks diverting attention from oligarchic power, AI restrictions, data centers, affordability and ending war."
+      ],
+      "transcript_uncertainties": [
+        "Whether Huang remained sufficiently vague to avoid a future perjury prosecution is unclear.",
+        "The specifics of how Nvidia’s general counsel contradicted Huang in private are not known.",
+        "The significance of Nvidia’s delayed 10-Q filing is unclear, although the filing deadline was that day.",
+        "The participants did not know enough about chip technology to assess Thomas Massie’s argument that China can develop competitive chips or whether TSMC is the more critical player.",
+        "Howard Lutnick could become a convenient scapegoat for Republicans, but how far their scrutiny will go remains uncertain."
+      ],
+      "important_details": [
+        "Huang said Nvidia’s $25 million donation was for a United States ballroom and an upgrade to the White House for the American people, not for Trump’s ballroom.",
+        "A report said Huang received a highly restricted Department of Energy Q-level security clearance in 2019 and retained a clearance as recently as March, when he joined Trump’s science and technology advisory council.",
+        "Nvidia shares fell 7% at the open, while the wider market rose after jobs data showed an unexpected 6,000 job losses in November rather than the 86,000 additions expected."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Geopolitik, Krieg & Machtblöcke",
+      "topic": "Geopolitik, Krieg & Machtblöcke",
+      "video_id": "FFncEDrl0yI",
+      "processed_at_utc": "2026-12-07T05:54:44+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@BeardedBibleBros"
+      },
+      "id": "JeymLj6X-88",
+      "source": "youtube",
+      "title": "Wisdom that Heals: He Restores My Hope",
+      "channel": "BeardedBibleBros",
+      "url": "https://www.youtube.com/watch?v=JeymLj6X-88",
+      "topics": [
+        "Christlicher Glaube, Bibel & Apologetik"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-07T04:30:00+00:00",
+      "screened_at": "2026-12-07T04:30:00+00:00",
+      "expires_at": "2026-12-10T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 5302,
+        "processed_unique_chars": 5302,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "evergreen",
+      "cyberlurch_deep_dive_score": 2.497,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:5302",
+        "recency"
+      ],
+      "transcript_full_summary": "Israel Hannah recounts how God restored his hope after a 1990 car crash killed his 11-year-old daughter and left him in intensive care. He urges overwhelmed and seriously ill people to find renewal in God’s love and extend kindness to others.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "A semi-truck struck Hannah’s station wagon broadside in 1990, killing his 11-year-old daughter and leaving him in intensive care for almost a month.",
+        "Hannah repeatedly prayed to die after the crash, but Christian music and time outdoors in sunshine and fresh air helped renew him.",
+        "Christ came into Hannah’s hospital room and promised to rescue and heal him and enable him to share his testimony worldwide; all three happened."
+      ],
+      "transcript_notable_claims": [
+        "God alone can restore hope to people who feel overwhelmed or suffer from an incurable disease.",
+        "Restoration in God’s presence helps people extend love and kindness to others rather than remain upset or depressed."
+      ],
+      "transcript_uncertainties": [],
+      "important_details": [
+        "Hannah was driving when the loaded semi-truck struck the station wagon at almost 70 miles per hour.",
+        "Hannah feared living as an invalid after the crash and prayed for death while grieving his daughter.",
+        "Hannah prays that people facing life-and-death situations will have their hope and loving kindness renewed."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Christlicher Glaube, Bibel & Apologetik",
+      "topic": "Christlicher Glaube, Bibel & Apologetik",
+      "video_id": "JeymLj6X-88",
+      "processed_at_utc": "2026-12-07T05:54:44+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@Riks"
+      },
+      "id": "CfgyyOK1uoM",
+      "source": "youtube",
+      "title": "Rasar mot Miljöpartiets förslag: vill fjärrstyra din bil",
+      "channel": "Riks",
+      "url": "https://www.youtube.com/watch?v=CfgyyOK1uoM",
+      "topics": [
+        "Gesellschaft, Medienkritik & Debatte"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-07T04:30:00+00:00",
+      "screened_at": "2026-12-07T04:30:00+00:00",
+      "expires_at": "2026-12-10T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 12845,
+        "processed_unique_chars": 12845,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "Thomas Morell motsätter sig Miljöpartiets förslag om digitala zoner som automatiskt begränsar bilars hastighet och kan stänga ute fordon utan rätt teknik. Han vill i stället se fler trafikpoliser och varnar för att snabba krav på elfordon kan försvåra transporter i Stockholm.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Annika Hirvonen och andra miljöpartister föreslår att kommuner ska få införa digitala zoner där bilars hastighet begränsas automatiskt.",
+        "Thomas Morell anser att trafikövervakning är polisens uppgift och att påverkade och obehöriga förare är ett större trafiksäkerhetsproblem än hastigheten ensam.",
+        "Thomas Morell vill ha fler uniformerade poliser på vägarna och motsätter sig en utbyggnad av kamerasystemet."
+      ],
+      "transcript_notable_claims": [
+        "Miljöpartiets förslag om digitala zoner ska enligt partiföreträdarna öka säkerheten för fotgängare och cyklister och göra andra hastighetskontroller överflödiga i vissa områden.",
+        "Cyklisters säkerhet skulle främst förbättras genom att de följer trafikreglerna, eftersom cyklister själva i hög grad bidrar till att de skadas.",
+        "Miljöpartiets motstånd mot bilism och flyg handlar enligt Thomas Morell om en princip mot människors fria rörlighet, även när fordonen blir mer miljövänliga.",
+        "Kamerasystem kan hackas av främmande makt och användas för att kartlägga och angripa nyckelpersoner inom försvaret, polisen och politiken.",
+        "Bristen på trafikpoliser som kontrollerar yrkestrafiken har öppnat för kriminella nätverk och främmande makt att ta sig in och slå mot viktiga samhällsfunktioner."
+      ],
+      "transcript_uncertainties": [
+        "Thomas Morell frågar om ryska lastbilar som fanns i Sverige när Ryssland invaderade Ukraina förberedde attacker mot infrastruktur.",
+        "Thomas Morell anser att utrustning kan ligga gömd i Sverige för att användas av personer som skickas in i landet."
+      ],
+      "important_details": [
+        "Fordon som saknar den nödvändiga tekniken ska enligt förslaget kunna förbjudas att köra in i de digitala zonerna.",
+        "Thomas Morell stöder nollvisionen men anser att nykterhet, körkort, hastighetsgränser och polisens närvaro är avgörande för att minska dödsfall och skador.",
+        "Ett snabbt krav på elfordon i Stockholm kan enligt Thomas Morell försvåra mat- och andra transporter, eftersom åkerier behöver tid att finansiera dyrare fordon och laddnätet inte räcker till."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Gesellschaft, Medienkritik & Debatte",
+      "topic": "Gesellschaft, Medienkritik & Debatte",
+      "video_id": "CfgyyOK1uoM",
+      "processed_at_utc": "2026-12-07T05:54:44+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@judgingfreedom"
+      },
+      "id": "Ii25NfIg4P0",
+      "source": "youtube",
+      "title": "Is Netanyahu Dragging the U.S. into World War III?",
+      "channel": "judgingfreedom",
+      "url": "https://www.youtube.com/watch?v=Ii25NfIg4P0",
+      "topics": [
+        "Geopolitik, Krieg & Machtblöcke"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-07T04:30:00+00:00",
+      "screened_at": "2026-12-07T04:30:00+00:00",
+      "expires_at": "2026-12-10T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 4436,
+        "processed_unique_chars": 4436,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 2.28,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:4436",
+        "recency"
+      ],
+      "transcript_full_summary": "Benjamin Netanyahu and senior Israeli officials are pressing the US administration for another major round of combat against Iran. The most aggressive plans would devastate Iranian infrastructure, while Iran could retaliate against US and Gulf targets, including data centers.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "The most aggressive version of Netanyahu’s plans targets Iranian energy and civilian infrastructure, potentially plunging the country into darkness and killing thousands of civilians.",
+        "US Central Command has activated crisis action teams and placed its command on readiness alert for a potential military operation.",
+        "Iran has indicated that future strikes would target US economic assets, specifically including data centers."
+      ],
+      "transcript_notable_claims": [
+        "The proposed destruction of Iranian energy and civilian infrastructure would set Iran back so far that it could not rebuild for a long time.",
+        "Attacks intended to plunge Iran into darkness by destroying civilian and energy infrastructure are part of the definition of international war crimes.",
+        "Overthrowing Iran’s government and installing a pro-Western or pro-Israeli replacement would require a million ground troops.",
+        "Iran is capable of inflicting serious damage on the US presence in the Persian Gulf and on US Gulf allies."
+      ],
+      "transcript_uncertainties": [
+        "It is unclear whether US Central Command has received a go or no-go order for a military operation.",
+        "Iranian media have prepared the public for the possibility of an Israeli nuclear strike.",
+        "Larry’s source did not mention Israeli nuclear weapons in the reported White House debate."
+      ],
+      "important_details": [
+        "Gulf Arab countries have 158 data centers, including 61 in Saudi Arabia and 58 in the United Arab Emirates; the centers are connected to US technology companies.",
+        "Iran destroyed three data centers during the first 40 days of the war, one in Bahrain and two in the UAE.",
+        "Amazon Web Services told customers that data stored in its affected regional cloud service was gone and unrecoverable."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Geopolitik, Krieg & Machtblöcke",
+      "topic": "Geopolitik, Krieg & Machtblöcke",
+      "video_id": "Ii25NfIg4P0",
+      "processed_at_utc": "2026-12-07T05:54:44+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@klartextwinkler"
+      },
+      "id": "KtnCssRL-BM",
+      "source": "youtube",
+      "title": "🚨 Trump twists NATO's warning to Putin – what's behind those two words? ‼️",
+      "channel": "klartextwinkler",
+      "url": "https://www.youtube.com/watch?v=KtnCssRL-BM",
+      "topics": [
+        "Geopolitik, Krieg & Machtblöcke"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-07T04:30:00+00:00",
+      "screened_at": "2026-12-07T04:30:00+00:00",
+      "expires_at": "2026-12-10T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 7186,
+        "processed_unique_chars": 7186,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 2.968,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:7186",
+        "recency"
+      ],
+      "transcript_full_summary": "NATO’s joint statement warned Russia against expanding the war, while Donald Trump’s version added Ukraine to the warning. The discrepancy followed a Ukrainian attack on Russian ships in Libya that killed two Libyan officers and drew conflicting international responses.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "NATO published its joint statement after Trump and Secretary General Mark Rutte met at Mar-a-Lago; Trump’s version also named Ukraine.",
+        "Ukraine attacked the corvette Merkur and freighter Angara in Benghazi on November 22, and two Libyan naval officers died from injuries sustained in the attack and explosions.",
+        "The eastern Libyan government appealed to the United Nations, while the government in Tripoli also condemned the attacks."
+      ],
+      "transcript_notable_claims": [
+        "NATO’s warning to Russia does not describe the full picture when Ukraine is also striking Russian infrastructure and ships in a third country.",
+        "Trump’s addition describes more of the situation but was made afterward under the same joint letterhead.",
+        "Russia began the war on a massive scale and continues to shell Ukrainian cities, while Ukraine is striking Russian refineries, energy facilities and ships.",
+        "The competing versions show how little a joint statement is worth when the parties have different versions."
+      ],
+      "transcript_uncertainties": [
+        "The account that Trump changed the agreed text unilaterally rests on an unnamed NATO representative quoted by Politico; the White House did not respond.",
+        "President Volodymyr Zelenskyy said the Merkur sank, while Libyan officials said it was heavily damaged but did not sink.",
+        "Anonymous legal experts quoted by Politico said the attack may have violated international law.",
+        "Dmitry Peskov’s accusation of terrorist activity and TASS’s portrayal of Moscow as seeking peace are not proven.",
+        "The available sources do not establish how the damage on the two sides compares."
+      ],
+      "important_details": [
+        "French Foreign Minister Jean-Noël Barrot called the attack an exercise of Ukraine’s right to self-defense, while Italian Foreign Minister Antonio Tajani called attacks on Russian ships in Libyan waters wrong.",
+        "Ukrainian Foreign Minister Andrii Sybiha expressed condolences to Libyans and said Kyiv did not want to expand the war into Libya.",
+        "EU states are struggling over a new €45 billion loan for Ukraine alongside an agreed €90 billion loan; Chancellor Friedrich Merz has threatened to hold up the budget without a joint commitment from all member states."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Geopolitik, Krieg & Machtblöcke",
+      "topic": "Geopolitik, Krieg & Machtblöcke",
+      "video_id": "KtnCssRL-BM",
+      "processed_at_utc": "2026-12-07T05:54:44+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@RedactedNews"
+      },
+      "id": "LpfJpJJV-7s",
+      "source": "youtube",
+      "title": "Why Is the CIA Coming Clean About JFK Now?",
+      "channel": "RedactedNews",
+      "url": "https://www.youtube.com/watch?v=LpfJpJJV-7s",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-07T04:30:00+00:00",
+      "screened_at": "2026-12-07T04:30:00+00:00",
+      "expires_at": "2026-12-10T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 13610,
+        "processed_unique_chars": 13610,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "A congressional report on the JFK assassination reveals that the CIA knew more about Lee Harvey Oswald than it disclosed to the Warren Commission. Former CIA officer Kevin Shipp says much of the information was already public and that the release distracts from scrutiny of current CIA activities.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "The congressional report says the CIA compiled at least 180 pages of intelligence on Oswald before the assassination and involved more than 20 employees and officials in reporting on him.",
+        "CIA officer George Yoannides oversaw a Cuban exile organization that encountered Oswald and later worked with congressional investigators without disclosing that connection.",
+        "Kevin Shipp says Congress still maintains the Warren Commission's conclusions that Oswald acted alone and the CIA was not involved."
+      ],
+      "transcript_notable_claims": [
+        "The CIA invented the term \"conspiracy theorist\" for people who linked it to Kennedy's assassination.",
+        "A French OAS assassin assigned by a CIA officer to shoot Kennedy in Europe later traveled to Mexico and was housed in a CIA safe house in Dallas.",
+        "Officials at Parkland Hospital gave witness testimony that Kennedy was shot from both the front and the back.",
+        "The congressional release is political theater that distracts from investigating current CIA activities and demanding reform.",
+        "USAID was a CIA front used to plant spies in foreign countries to overthrow governments and steal private information.",
+        "CIA waterboarding went beyond waterboarding into torture and abuse, and the agency said subpoenaed torture tapes had been lost."
+      ],
+      "transcript_uncertainties": [
+        "Kevin Shipp puts the probability that the CIA crafted the release to protect itself at 70 to 80 percent.",
+        "Kevin Shipp believes his forthcoming documentary will probably appear in March and will provide enough evidence of CIA involvement in Kennedy's assassination to convince a jury."
+      ],
+      "important_details": [
+        "Shipp says the newly released documents were mostly already public, with some redactions removed, including James Angleton's name.",
+        "The CIA monitored Oswald's communications from 1959 to 1963, while the Warren Commission accepted the agency's characterization of him as an unknown quantity.",
+        "The CIA's HT Lingual program opened and scanned about 28.3 million letters, including mail from Oswald, Martin Luther King and Linus Pauling."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Preparedness, Sicherheit & Survival",
+      "topic": "Preparedness, Sicherheit & Survival",
+      "video_id": "LpfJpJJV-7s",
+      "processed_at_utc": "2026-12-07T05:54:44+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@Daily_Dose_Of_Wisdom"
+      },
+      "id": "OifCHlIKemc",
+      "source": "youtube",
+      "title": "The Puritans Knew Something We've Forgotten",
+      "channel": "Daily_Dose_Of_Wisdom",
+      "url": "https://www.youtube.com/watch?v=OifCHlIKemc",
+      "topics": [
+        "Prophetie, Endzeit & Weltdeutung"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-07T04:30:00+00:00",
+      "screened_at": "2026-12-07T04:30:00+00:00",
+      "expires_at": "2026-12-10T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 34394,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "video_id": "OifCHlIKemc",
+      "processed_at_utc": "2026-12-07T05:54:44+00:00",
+      "topic_primary": null,
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@Vermietertagebuch"
+      },
+      "id": "OlLlFNvor-A",
+      "source": "youtube",
+      "title": "Paukenschlag in Sachsen-Anhalt: CDU will Merz abwählen!",
+      "channel": "Vermietertagebuch",
+      "url": "https://www.youtube.com/watch?v=OlLlFNvor-A",
+      "topics": [
+        "Finanzen, Wirtschaft & Krypto"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-07T04:30:00+00:00",
+      "screened_at": "2026-12-07T04:30:00+00:00",
+      "expires_at": "2026-12-10T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 8714,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 3.35,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:8714",
+        "recency"
+      ],
+      "video_id": "OlLlFNvor-A",
+      "processed_at_utc": "2026-12-07T05:54:44+00:00",
+      "topic_primary": null,
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "top_pick": null
     }
   ],
-  "updated_at_utc": "2026-12-04T05:54:24+00:00",
+  "updated_at_utc": "2026-12-07T05:54:44+00:00",
   "version": 1
 }

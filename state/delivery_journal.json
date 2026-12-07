@@ -41526,6 +41526,246 @@
         "approved_after_generation_checks": true,
         "seal": "522b345028bfaf1249ca8d59d441e747c3ffdf5e1fb682012d87e31fc4be959d"
       }
+    },
+    "cyberlurch:daily:2026-12-07:2026-12-07:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-12-07",
+      "period_end": "2026-12-07",
+      "edition_id": "cyberlurch:daily:2026-12-07:2026-12-07:production",
+      "content_version": "d4e569b8ca1207daf599c9cd3af63ae8a11058334e24e833c1e50d44d2ffb74b",
+      "message_id": "<35dffc52deb8a2b59f9c052b6aedfe758163768040b653f1131e89ca99270190@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-07T05:54:48+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "jbhd81ahYfk",
+            "title": "Probably the Best Off-Grid Electric Vehicle I've Tested",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=jbhd81ahYfk"
+          },
+          {
+            "source": "youtube",
+            "id": "-Jgt0RQxxkI",
+            "title": "tagesschau 20:00 Uhr, 06.12.2026",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=-Jgt0RQxxkI"
+          },
+          {
+            "source": "youtube",
+            "id": "4gSVKWqTcWU",
+            "title": "Banks Deny Christian Ministries | Christian World News - December 4, 2026",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=4gSVKWqTcWU"
+          },
+          {
+            "source": "youtube",
+            "id": "83B8UGObedE",
+            "title": "Revelation 13 Prophecy Videos Going Viral Right Now (2026)",
+            "channel": "SlingandStoneVideos",
+            "url": "https://www.youtube.com/watch?v=83B8UGObedE"
+          },
+          {
+            "source": "youtube",
+            "id": "BuFmuwqPDvg",
+            "title": "Videoreportage: AktivKlubb demonstrerar i mitt Stockholm",
+            "channel": "frihetsnytt2745",
+            "url": "https://www.youtube.com/watch?v=BuFmuwqPDvg"
+          },
+          {
+            "source": "youtube",
+            "id": "CoWVQCNJTJ0",
+            "title": "The AI Crisis Ends With A New System",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=CoWVQCNJTJ0"
+          },
+          {
+            "source": "youtube",
+            "id": "FFncEDrl0yI",
+            "title": "Jensen Huang FLAILS To Avoid PERJURY In Senate EVISCERATION",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=FFncEDrl0yI"
+          },
+          {
+            "source": "youtube",
+            "id": "JeymLj6X-88",
+            "title": "Wisdom that Heals: He Restores My Hope",
+            "channel": "BeardedBibleBros",
+            "url": "https://www.youtube.com/watch?v=JeymLj6X-88"
+          },
+          {
+            "source": "youtube",
+            "id": "CfgyyOK1uoM",
+            "title": "Rasar mot Miljöpartiets förslag: vill fjärrstyra din bil",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=CfgyyOK1uoM"
+          },
+          {
+            "source": "youtube",
+            "id": "Ii25NfIg4P0",
+            "title": "Is Netanyahu Dragging the U.S. into World War III?",
+            "channel": "judgingfreedom",
+            "url": "https://www.youtube.com/watch?v=Ii25NfIg4P0"
+          },
+          {
+            "source": "youtube",
+            "id": "KtnCssRL-BM",
+            "title": "🚨 Trump twists NATO's warning to Putin – what's behind those two words? ‼️",
+            "channel": "klartextwinkler",
+            "url": "https://www.youtube.com/watch?v=KtnCssRL-BM"
+          },
+          {
+            "source": "youtube",
+            "id": "LpfJpJJV-7s",
+            "title": "Why Is the CIA Coming Clean About JFK Now?",
+            "channel": "RedactedNews",
+            "url": "https://www.youtube.com/watch?v=LpfJpJJV-7s"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "jbhd81ahYfk",
+            "title": "Probably the Best Off-Grid Electric Vehicle I've Tested",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=jbhd81ahYfk"
+          },
+          {
+            "source": "youtube",
+            "id": "-Jgt0RQxxkI",
+            "title": "tagesschau 20:00 Uhr, 06.12.2026",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=-Jgt0RQxxkI"
+          },
+          {
+            "source": "youtube",
+            "id": "4gSVKWqTcWU",
+            "title": "Banks Deny Christian Ministries | Christian World News - December 4, 2026",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=4gSVKWqTcWU"
+          },
+          {
+            "source": "youtube",
+            "id": "83B8UGObedE",
+            "title": "Revelation 13 Prophecy Videos Going Viral Right Now (2026)",
+            "channel": "SlingandStoneVideos",
+            "url": "https://www.youtube.com/watch?v=83B8UGObedE"
+          },
+          {
+            "source": "youtube",
+            "id": "BuFmuwqPDvg",
+            "title": "Videoreportage: AktivKlubb demonstrerar i mitt Stockholm",
+            "channel": "frihetsnytt2745",
+            "url": "https://www.youtube.com/watch?v=BuFmuwqPDvg"
+          },
+          {
+            "source": "youtube",
+            "id": "CoWVQCNJTJ0",
+            "title": "The AI Crisis Ends With A New System",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=CoWVQCNJTJ0"
+          },
+          {
+            "source": "youtube",
+            "id": "FFncEDrl0yI",
+            "title": "Jensen Huang FLAILS To Avoid PERJURY In Senate EVISCERATION",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=FFncEDrl0yI"
+          },
+          {
+            "source": "youtube",
+            "id": "JeymLj6X-88",
+            "title": "Wisdom that Heals: He Restores My Hope",
+            "channel": "BeardedBibleBros",
+            "url": "https://www.youtube.com/watch?v=JeymLj6X-88"
+          },
+          {
+            "source": "youtube",
+            "id": "CfgyyOK1uoM",
+            "title": "Rasar mot Miljöpartiets förslag: vill fjärrstyra din bil",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=CfgyyOK1uoM"
+          },
+          {
+            "source": "youtube",
+            "id": "Ii25NfIg4P0",
+            "title": "Is Netanyahu Dragging the U.S. into World War III?",
+            "channel": "judgingfreedom",
+            "url": "https://www.youtube.com/watch?v=Ii25NfIg4P0"
+          },
+          {
+            "source": "youtube",
+            "id": "KtnCssRL-BM",
+            "title": "🚨 Trump twists NATO's warning to Putin – what's behind those two words? ‼️",
+            "channel": "klartextwinkler",
+            "url": "https://www.youtube.com/watch?v=KtnCssRL-BM"
+          },
+          {
+            "source": "youtube",
+            "id": "LpfJpJJV-7s",
+            "title": "Why Is the CIA Coming Clean About JFK Now?",
+            "channel": "RedactedNews",
+            "url": "https://www.youtube.com/watch?v=LpfJpJJV-7s"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "jbhd81ahYfk",
+            "title": "Probably the Best Off-Grid Electric Vehicle I've Tested",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=jbhd81ahYfk"
+          },
+          {
+            "source": "youtube",
+            "id": "4gSVKWqTcWU",
+            "title": "Banks Deny Christian Ministries | Christian World News - December 4, 2026",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=4gSVKWqTcWU"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-07T05:54:43+00:00"
+      },
+      "workflow_run_id": "47759211956",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-12-07:2026-12-07:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "58478e7700904a8e1845e302dc5030cbe917b3e45b7cff5235fbd7f2e407f4d8",
+        "finalization_policy": "markers",
+        "content_version": "d4e569b8ca1207daf599c9cd3af63ae8a11058334e24e833c1e50d44d2ffb74b",
+        "message_id": "<35dffc52deb8a2b59f9c052b6aedfe758163768040b653f1131e89ca99270190@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "3164f5b7a82134ec_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "f313d5bb7aba985efd22e56c88b57f63e68542847860ba83d7ec6ec5469c2285"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "5ee9decfeedcc4c3c62848c58ba19d293c8715ee2a12461f65cda2fd81c5fec9"
+      }
     }
   },
   "paper_legacy_unknown": {
