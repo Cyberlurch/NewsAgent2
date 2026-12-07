@@ -41766,6 +41766,313 @@
         "approved_after_generation_checks": true,
         "seal": "5ee9decfeedcc4c3c62848c58ba19d293c8715ee2a12461f65cda2fd81c5fec9"
       }
+    },
+    "cybermed:daily:2026-12-07:2026-12-07:production": {
+      "report_key": "cybermed",
+      "cadence": "daily",
+      "period_start": "2026-12-07",
+      "period_end": "2026-12-07",
+      "edition_id": "cybermed:daily:2026-12-07:2026-12-07:production",
+      "content_version": "0a0117aef2110d30f4a009652ba55045c45add6e0458fb81c010d8ab85d9041e",
+      "message_id": "<4da004b8075d596e56314e3220cd10af03d20a2e1c7791763fce6b35bafb3478@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-07T05:57:12+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "pubmed",
+            "id": "43085574",
+            "title": "Epigenetic Aging and Severity of Nocturnal Intermittent Hypoxia.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43085574/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43085573",
+            "title": "Dehydroepiandrosterone Sulfate in Pulmonary Hypertension: Insights From PVDOMICS.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43085573/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43070803",
+            "title": "Long-Term Cognitive Function Following Haloperidol Vs. Placebo Treatment in ICU Patients With Delirium.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43070803/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43114816",
+            "title": "Efficacy and safety of preoperative intranasal dexmedetomidine for monitored anaesthesia care in patients undergoing breast lumpectomy: A prospective, randomised controlled trial.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43114816/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43114815",
+            "title": "If enhanced recovery after surgery improves outcomes, why is it not consistently applied in clinical practice?: A scoping review.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43114815/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43114811",
+            "title": "Pre-induction echocardiography informed physiological profiles associated with postinduction hypotension: A proof-of-concept clustering analysis.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43114811/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43097150",
+            "title": "Echocardiography in ARDS: beyond imaging, toward bedside decision-making.",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43097150/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43097149",
+            "title": "When better reporting cannot solve the wrong question: Rethinking the diagnostic role of AKI biomarkers.",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43097149/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43086441",
+            "title": "Rare-variant genetic architecture of height in over 1.4 million individuals.",
+            "channel": "PubMed: Nature (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43086441/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43086335",
+            "title": "Clinical landscape of cardiometabolic heart failure with preserved ejection fraction.",
+            "channel": "PubMed: Nature (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43086335/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43057866",
+            "title": "When dye does not reach the nerve: interpreting midline coverage after external oblique intercostal block.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43057866/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43097611",
+            "title": "AI-based digital pathology defines spatial border ecosystems in triple-negative breast cancer.",
+            "channel": "PubMed: Science (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43097611/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43051214",
+            "title": "Children are not small adults: CAD for childhood tuberculosis.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43051214/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43051213",
+            "title": "Closing the logic gap-expanding who we consider for tuberculosis treatment.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43051213/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43016328",
+            "title": "Rethinking Smoking as a Barrier to Biologic Therapy in Asthma.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43016328/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43016322",
+            "title": "Beyond Diagnostic Yield: Validating Aspergillosis Criteria in COPD.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43016322/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43016314",
+            "title": "Optimizing Sepsis Time Zero Definitions Through Associations between Antibiotic Timing and Mortality.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43016314/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://litfl.com/history-of-laryngoscopy-1743-1895/",
+            "title": "History of laryngoscopy (1743–1895)",
+            "channel": "LITFL",
+            "url": "https://litfl.com/history-of-laryngoscopy-1743-1895/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/traumatic-cardiac-arrest-resuscitative-thoracotomy/",
+            "title": "Ep 298 – Traumatic cardiac arrest: when should we open the chest?",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/traumatic-cardiac-arrest-resuscitative-thoracotomy/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.emdocs.net/journal-feed-weekly-wrap-up-195/",
+            "title": "Journal Feed Weekly Wrap-Up",
+            "channel": "emDocs",
+            "url": "https://www.emdocs.net/journal-feed-weekly-wrap-up-195/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://dontforgetthebubbles.com/paediatric-decision-making-cepas/",
+            "title": "Every day is a school day: Don’t Forget the Bubbles at CEPAS",
+            "channel": "Don't Forget the Bubbles",
+            "url": "https://dontforgetthebubbles.com/paediatric-decision-making-cepas/"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "pubmed",
+            "id": "43114815",
+            "title": "If enhanced recovery after surgery improves outcomes, why is it not consistently applied in clinical practice?: A scoping review.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43114815/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43114815",
+              "doi": "10.1097/eja.0000000000002553",
+              "kind": "original",
+              "source_version": "c454b516248fd6f8c7be34f0988cb622fae1439d04362370a4df8a171e896c26",
+              "fields": {
+                "title": "9964903e611d48c116c887145ab387bc8f10fd34f16484adae9dbc3051de269e",
+                "abstract": "8fdaa9217a0002027d63c53a8dcb217ba350fc67071c63a935890940e841b151",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43070803",
+            "title": "Long-Term Cognitive Function Following Haloperidol Vs. Placebo Treatment in ICU Patients With Delirium.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43070803/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43070803",
+              "doi": "10.1097/ccm.0000000000007418",
+              "kind": "original",
+              "source_version": "fc8cd60b8bbb19f7e8e4b7d8ebba6ce9a45628ae3fe2de026426fe29a893f53d",
+              "fields": {
+                "title": "200155eecb04d3930e47275e76457561397338d4dec4ed4890c691733fc66535",
+                "abstract": "1ef42712ea2451ba017aac3da316081638d687063874260b3a7c8e4c68ba1013",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "3d27c000eb62858328782719404446147c02e510afed14c9449d32cee98fe06c",
+                "results_known": false,
+                "numbers": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485",
+                "endpoint": "bc1347e1c4d4989a936da6bd162922428d88e9d205c89828ef882a864633fa32",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "pubmed",
+            "id": "43070803",
+            "title": "Long-Term Cognitive Function Following Haloperidol Vs. Placebo Treatment in ICU Patients With Delirium.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43070803/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43070803",
+              "doi": "10.1097/ccm.0000000000007418",
+              "kind": "original",
+              "source_version": "fc8cd60b8bbb19f7e8e4b7d8ebba6ce9a45628ae3fe2de026426fe29a893f53d",
+              "fields": {
+                "title": "200155eecb04d3930e47275e76457561397338d4dec4ed4890c691733fc66535",
+                "abstract": "1ef42712ea2451ba017aac3da316081638d687063874260b3a7c8e4c68ba1013",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "3d27c000eb62858328782719404446147c02e510afed14c9449d32cee98fe06c",
+                "results_known": false,
+                "numbers": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485",
+                "endpoint": "bc1347e1c4d4989a936da6bd162922428d88e9d205c89828ef882a864633fa32",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "foamed_overview_items": [
+          {
+            "source": "foamed",
+            "id": "https://www.emdocs.net/journal-feed-weekly-wrap-up-195/",
+            "title": "Journal Feed Weekly Wrap-Up",
+            "channel": "emDocs",
+            "url": "https://www.emdocs.net/journal-feed-weekly-wrap-up-195/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://litfl.com/history-of-laryngoscopy-1743-1895/",
+            "title": "History of laryngoscopy (1743–1895)",
+            "channel": "LITFL",
+            "url": "https://litfl.com/history-of-laryngoscopy-1743-1895/"
+          }
+        ],
+        "report_key": "cybermed",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-07T05:57:07+00:00"
+      },
+      "workflow_run_id": "47759215323",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:daily:2026-12-07:2026-12-07:production",
+        "subject": "Cybermed Report",
+        "subject_hash": "e3e70219ffa222660a8b52d73c7e5bb2c9da3f65911b665db752b9cc0216e7b7",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "072a174741e87ea180ebd0c9332df9bbfcd22a2203b0caf4a7cac46a47e9c34c",
+        "finalization_policy": "markers",
+        "content_version": "0a0117aef2110d30f4a009652ba55045c45add6e0458fb81c010d8ab85d9041e",
+        "message_id": "<4da004b8075d596e56314e3220cd10af03d20a2e1c7791763fce6b35bafb3478@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "2172a4f694d4dcad_cybermed_daily_cybermed_daily_generated_delta.json",
+            "sha256": "8f7993fc51d63e371fc20febc306593d79d33c039570ffae47773113a4cbaed1"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "8740f800e68936e7e30328959fd41172803a228b92465f00b3d9a5a668e6f980"
+      }
     }
   },
   "paper_legacy_unknown": {
@@ -42654,6 +42961,7 @@
         "43058746",
         "43058863",
         "43058869",
+        "43065113",
         "43065115",
         "43067377",
         "43067380",
@@ -42664,7 +42972,10 @@
         "43076168",
         "43076208",
         "43076805",
-        "43076807"
+        "43076807",
+        "43078267",
+        "43079667",
+        "43082011"
       ]
     }
   }
