@@ -165780,30 +165780,26 @@
       "published_at": "2026-12-07T04:30:00+00:00",
       "screened_at": "2026-12-07T04:30:00+00:00",
       "expires_at": "2026-12-10T04:30:00+00:00",
-      "attempts": 0,
-      "last_attempt_day": "",
-      "stage": "screened",
-      "selection_reason": "channel_balance",
+      "attempts": 1,
+      "last_attempt_day": "2026-12-07",
+      "stage": "content_processed",
+      "selection_reason": "topic_coverage",
       "source_basis": {
         "version": 1,
-        "kind": "transcript",
-        "provider": "managed_transcript",
-        "available_chars": 34394,
+        "kind": "metadata_only",
+        "provider": "metadata_only",
+        "available_chars": 0,
         "processed_unique_chars": 0,
         "coverage": "none",
         "video_completeness": "unknown"
       },
-      "text_source": "managed_transcript",
-      "content_status": "full_text",
+      "text_source": "metadata_only",
+      "content_status": "metadata_only",
       "temporality": "mixed",
-      "cyberlurch_deep_dive_score": 4.171,
-      "cyberlurch_deep_dive_reasons": [
-        "text_length:12000",
-        "recency"
-      ],
+      "topic_primary": "Prophetie, Endzeit & Weltdeutung",
+      "topic": "Prophetie, Endzeit & Weltdeutung",
       "video_id": "OifCHlIKemc",
-      "processed_at_utc": "2026-12-07T05:54:44+00:00",
-      "topic_primary": null,
+      "processed_at_utc": "2026-12-08T05:54:09+00:00",
       "transcript_processing": null,
       "transcript_full_summary": null,
       "transcript_key_points": null,
@@ -165812,6 +165808,8 @@
       "important_details": null,
       "editorial_relevance": null,
       "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
       "top_pick": null
     },
     {
@@ -165866,8 +165864,862 @@
       "editorial_relevance": null,
       "bottom_line": null,
       "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@CanadianPrepper"
+      },
+      "id": "2_8nXlECBog",
+      "source": "youtube",
+      "title": "⚡ALERT! Bad Things Are About to Happen.",
+      "channel": "CanadianPrepper",
+      "url": "https://www.youtube.com/watch?v=2_8nXlECBog",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-08T04:12:34+00:00",
+      "screened_at": "2026-12-08T04:30:00+00:00",
+      "expires_at": "2026-12-11T04:12:34+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 31478,
+        "processed_unique_chars": 31478,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "breaking_news",
+      "cyberlurch_deep_dive_score": 6.165,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "priority_daily_channel",
+        "recency"
+      ],
+      "transcript_full_summary": "A converging crisis of war, economic pressure, surveillance and technological upheaval is making the world increasingly unstable. Warm Canadian winters also threaten the next growing season by allowing agricultural pests to survive, while preparation and time with family remain priorities.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Russia faces mounting military and financial pressure, while a new Sarmat intercontinental ballistic missile test is expected between December 8 and 12.",
+        "Iranian attacks on shipping near the Strait of Hormuz and the buildup of U.S. forces in the region could precede another, potentially larger offensive against Iran.",
+        "Unusually warm Canadian winter temperatures may allow pests to survive and cause serious problems during the next growing season."
+      ],
+      "transcript_notable_claims": [
+        "Both major U.S. parties serve Israeli interests and want wars with Iran, Russia and China, differing mainly over their strategic sequence.",
+        "Bitcoin's decline appears to be a planned implosion, potentially intended to force MicroStrategy to liquidate holdings and put pressure on Iran and Russia.",
+        "The CIA or another shadowy group created Bitcoin under the Satoshi identity to divert attention from gold after the financial crisis.",
+        "Flock cameras and algorithms are building biometric profiles to predict people's behavior during future crises.",
+        "Elon Musk is a Trojan horse whose shift away from the Cybertruck and politically incorrect AI exemplifies technological centralization and growing tyranny.",
+        "A covert mobilization of police and National Guard forces is putting oppressive systems in place to control people trapped in cities when crises reach a breaking point."
+      ],
+      "transcript_uncertainties": [
+        "The consequences of the exceptionally strong El Niño are unknown.",
+        "Britain and France deny that a reported call between Macron and Burnham about confronting Russia took place, while the significance of Russia's attention to it remains uncertain.",
+        "Russia described an explosion near its nuclear-weapons manufacturing site in Sarov as an ammunition-depot accident with no radiological signature; the cause remains disputed.",
+        "Another attack on Iran could occur before January 3, but an earlier prediction of an attack in late November proved wrong.",
+        "Iran may already possess a nuclear bomb, and another offensive could push it to build one if it does not.",
+        "A cyberattack affecting Canadian debit users could have been a test for a larger future attack.",
+        "The nature of the next major crisis is unknown."
+      ],
+      "important_details": [
+        "The Bundeswehr is reportedly establishing a unit to identify military targets inside Russia and provide coordinates to Kyiv, while Britain plans a large shipment of Storm Shadow missiles.",
+        "Attacks threatening the port of Fujairah could disrupt ship-to-ship transfers that have helped keep Middle Eastern oil flowing.",
+        "A cyberattack prevented U.S. State Department payment systems from working, while an attack on Canada's Interac debit system affected an estimated 8,000 people."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Preparedness, Sicherheit & Survival",
+      "topic": "Preparedness, Sicherheit & Survival",
+      "video_id": "2_8nXlECBog",
+      "processed_at_utc": "2026-12-08T05:54:09+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@MarcFriedrich7"
+      },
+      "id": "4gDNZsp1_6Q",
+      "source": "youtube",
+      "title": "3 Experten – Wann lohnt sich ein Plan B?",
+      "channel": "MarcFriedrich7",
+      "url": "https://www.youtube.com/watch?v=4gDNZsp1_6Q",
+      "topics": [
+        "Finanzen, Wirtschaft & Krypto"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-08T04:30:00+00:00",
+      "screened_at": "2026-12-08T04:30:00+00:00",
+      "expires_at": "2026-12-11T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 156471,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_generation_status": "budget_skipped",
+      "topic_primary": "Finanzen, Wirtschaft & Krypto",
+      "topic": "Finanzen, Wirtschaft & Krypto",
+      "video_id": "4gDNZsp1_6Q",
+      "processed_at_utc": "2026-12-08T05:54:09+00:00",
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@DTBM"
+      },
+      "id": "4ogtgoiEGNE",
+      "source": "youtube",
+      "title": "THE UNIVERSAL MESSAGE--For the Complete Church",
+      "channel": "DTBM",
+      "url": "https://www.youtube.com/watch?v=4ogtgoiEGNE",
+      "topics": [
+        "Christlicher Glaube, Bibel & Apologetik"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-08T04:30:00+00:00",
+      "screened_at": "2026-12-08T04:30:00+00:00",
+      "expires_at": "2026-12-11T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "metadata_only",
+        "provider": "metadata_only",
+        "available_chars": 0,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "metadata_only",
+      "content_status": "metadata_only",
+      "temporality": "evergreen",
+      "topic_primary": "Christlicher Glaube, Bibel & Apologetik",
+      "topic": "Christlicher Glaube, Bibel & Apologetik",
+      "video_id": "4ogtgoiEGNE",
+      "processed_at_utc": "2026-12-08T05:54:09+00:00",
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@CBNnewsonline"
+      },
+      "id": "5qyHTKNf9WA",
+      "source": "youtube",
+      "title": "Israel's Next Government Could Face an Immediate Political Crisis",
+      "channel": "CBNnewsonline",
+      "url": "https://www.youtube.com/watch?v=5qyHTKNf9WA",
+      "topics": [
+        "Israel, Nahost & Sicherheitslage"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-08T04:30:00+00:00",
+      "screened_at": "2026-12-08T04:30:00+00:00",
+      "expires_at": "2026-12-11T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 7456,
+        "processed_unique_chars": 7456,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 3.035,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:7456",
+        "recency"
+      ],
+      "transcript_full_summary": "Eisenkot’s proposed Israeli government faces a Knesset vote and would depend on Arab parties, making it vulnerable to collapse over security decisions. Chris Mitchell describes the effort to replace Netanyahu as the overriding motivation behind a coalition that has reversed campaign promises.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Eisenkot’s bloc has 47 seats and could reach 55 with Ra’am’s eight, compared with 54 for Netanyahu’s coalition; a simple majority would suffice for the government vote.",
+        "Eisenkot’s proposed minority government would rely on Ra’am potentially joining and 11 other Arab lawmakers supporting it from outside.",
+        "Eisenkot’s prospective coalition partners have reversed campaign promises against relying on Arab parties and serving with the ultra-Orthodox."
+      ],
+      "transcript_notable_claims": [
+        "Arab parties’ leverage could constrain Israeli military action against Iran, Hamas or Hezbollah and potentially bring down the government.",
+        "Many Arab parties are anti-Israel and anti-Zionist, and dependence on them is dangerous for the Jewish state.",
+        "Opposition to Netanyahu has overridden objections to cooperation with Arab parties and the ultra-Orthodox.",
+        "An IDF presence in Gaza is the only way to prevent Hamas from resuming rocket fire, building tunnels and launching attacks."
+      ],
+      "transcript_uncertainties": [
+        "The Knesset vote could take place as early as Thursday or as late as Sunday, and attempts to induce defections could affect the outcome.",
+        "The proposed government’s formation and longevity remain uncertain, and Mitchell suggests it may be the first Israeli government inaugurated as a minority government.",
+        "Defense Minister Israel Katz says Eisenkot proceeded with the government despite an Iran security briefing because of concern about angering Arab parties; Eisenkot denies the accusation.",
+        "Arab coalition partners might resign if Israel launches a more active military campaign against Iran.",
+        "A security crisis could lead Eisenkot to seek a unity government with Netanyahu, but that outcome remains uncertain."
+      ],
+      "important_details": [
+        "Some prospective coalition members face pressure because they campaigned against dependence on Arab parties or cooperation with the ultra-Orthodox.",
+        "Arab lawmakers walked out of the Knesset when Israel’s national anthem, Hatikvah, was played during the Knesset’s formation.",
+        "Eisenkot could face immediate decisions on military plans concerning Iran, Gaza, South Lebanon and Judea and Samaria if he becomes prime minister."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Israel, Nahost & Sicherheitslage",
+      "topic": "Israel, Nahost & Sicherheitslage",
+      "video_id": "5qyHTKNf9WA",
+      "processed_at_utc": "2026-12-08T05:54:09+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@Riks"
+      },
+      "id": "8A2Pe_H8ty0",
+      "source": "youtube",
+      "title": "Muslimsk terrorist avrättades i USA: \"Väst måste visa styrka mot islamismen\"",
+      "channel": "Riks",
+      "url": "https://www.youtube.com/watch?v=8A2Pe_H8ty0",
+      "topics": [
+        "Gesellschaft, Medienkritik & Debatte"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-08T04:30:00+00:00",
+      "screened_at": "2026-12-08T04:30:00+00:00",
+      "expires_at": "2026-12-11T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 11490,
+        "processed_unique_chars": 11490,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.044,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:11490",
+        "recency"
+      ],
+      "transcript_full_summary": "Nidal Hassan har avrättats efter masskjutningen på Fort Hood 2009, där 13 personer dödades och omkring 30 skadades. USA-kännaren Ronnie Berggren ser dådet som islamistisk terrorism och avrättningen som ett nödvändigt styrkebesked från väst.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Nidal Hassan arbetade som armépsykiatriker och hade kontakt med al-Qaidapredikanten Anvaralaki före attacken på Fort Hood den 5 november 2009.",
+        "Varningssignaler om Nidal Hassans radikalisering ignorerades av bland annat rädsla för att framstå som islamofobisk.",
+        "Donald Trump godkände verkställandet av dödsstraffet, och Nidal Hassan avrättades genom arkebusering av 13 frivilliga soldater."
+      ],
+      "transcript_notable_claims": [
+        "Skillnader mellan islam och väst innebär att man inte kan ta för givet att muslimer i känsliga positioner går att lita på, även om det inte gäller alla muslimer.",
+        "Rädsla för att kallas islamofob eller rasist kan leda till att varningssignaler ignoreras och människor dör.",
+        "Barack Obama skapade ett politiskt korrekt klimat där Fort Hood-dådet kallades arbetsplatsvåld snarare än terrorism, medan Donald Trump vände utvecklingen.",
+        "Arkebusering är en snabb och smärtfri avrättningsmetod, till skillnad från giftsprutor och elektriska stolen.",
+        "Dödsstraffet mot Nidal Hassan visar västs styrka på ett språk som militanta islamister förstår, men medierna har inte lyft fram dess moraliska betydelse."
+      ],
+      "transcript_uncertainties": [
+        "Ronnie Berggren är osäker på när den senaste arkebuseringen i USA och den senaste militära arkebuseringen ägde rum.",
+        "Flygplansdådet mellan Dubai och Tel Aviv inträffade enligt Ronnie Berggren troligen i slutet av september."
+      ],
+      "important_details": [
+        "Dödsstraff i USA verkställs ofta först efter årtionden av överklaganden, och Nidal Hassans fall behandlades i militärdomstol eftersom dådet skedde på en militärbas.",
+        "Försvarsminister Pete Hegseth ville direktsända avrättningen i avskräckande syfte, men Donald Trump sade senare nej efter negativa reaktioner från allmänheten.",
+        "De 13 frivilliga soldaterna i exekutionspatrullen skulle symbolisera de 13 dödsoffren, och några av dem hade lös ammunition."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Gesellschaft, Medienkritik & Debatte",
+      "topic": "Gesellschaft, Medienkritik & Debatte",
+      "video_id": "8A2Pe_H8ty0",
+      "processed_at_utc": "2026-12-08T05:54:09+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@ZDFheute"
+      },
+      "id": "GnEuEwZLDmE",
+      "source": "youtube",
+      "title": "Election in Saxony-Anhalt: Will the BSW help the AfD into office through abstention?",
+      "channel": "ZDFheute",
+      "url": "https://www.youtube.com/watch?v=GnEuEwZLDmE",
+      "topics": [
+        "Mainstream DE/SE News"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-08T04:30:00+00:00",
+      "screened_at": "2026-12-08T04:30:00+00:00",
+      "expires_at": "2026-12-11T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 10501,
+        "processed_unique_chars": 10501,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "current_affairs",
+      "trend_cluster_size": 2,
+      "trend_keywords": [
+        "afd",
+        "anhalt",
+        "will"
+      ],
+      "transcript_full_summary": "Vor der Ministerpräsidentenwahl in Sachsen-Anhalt will sich das BSW bei allen möglichen Wahlgängen enthalten und weder AfD-Kandidat Ulrich Siegmund noch die als CDU-Kandidatin gehandelte Tamara Zieschang wählen. Die stellvertretende BSW-Fraktionsvorsitzende Claudia Wichitill sieht die Verantwortung für eine mögliche Wahl Siegmunds bei dessen Wählern und Unterstützern, nicht bei ihrer Fraktion.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Ulrich Siegmund benötigt in den ersten beiden Wahlgängen neben den Stimmen seiner AfD-Fraktion drei weitere Stimmen; im dritten genügt eine einfache Mehrheit.",
+        "Die CDU sucht nach ihrer ursprünglichen Entscheidung für die Opposition einen Kandidaten aus der parlamentarischen Mitte; Medien nennen Innenministerin Tamara Zieschang.",
+        "Claudia Wichitill hält Zieschang für ungeeignet und erwartet, dass sich alle fünf BSW-Abgeordneten in jedem Wahlgang enthalten."
+      ],
+      "transcript_notable_claims": [
+        "Eine Enthaltung des BSW im dritten Wahlgang führt laut Wichitill zunächst zu einem Patt; für Siegmunds Wahl wäre noch eine weitere Ja-Stimme oder Enthaltung nötig.",
+        "Eine Nein-Stimme gegen einen Kandidaten wäre für Wichitill zugleich ein Ja zur weiteren geschäftsführenden Ministerpräsidentenschaft von Sven Schulze, der eindeutig abgewählt worden sei.",
+        "Das BSW sieht keine ausreichenden programmatischen Schnittmengen für eine Koalition mit der AfD, will aber für eigene Vorhaben wechselnde Mehrheiten suchen.",
+        "Die Medienberichterstattung hat nach Wichitills Darstellung Gemeinsamkeiten des BSW mit anderen Parteien vernachlässigt und dessen Verhältnis zur AfD einseitig skandalisiert."
+      ],
+      "transcript_uncertainties": [
+        "Die Kandidatur von Tamara Zieschang war laut Medienberichten im Gespräch, aber CDU-Landesvorsitzender Seb Müller hatte sie nicht bestätigt.",
+        "Das Landesverfassungsgericht sollte noch über die Klage der Grünen gegen das Fehlen einer Nein-Option auf dem Stimmzettel entscheiden.",
+        "Die Zahl der BSW-Austritte ist umstritten: Wichitill kannte 35 und einige weitere, während die Interviewerin die genannte Zahl von weit über 1.000 prüfen wollte.",
+        "Eine geheime abweichende Stimme eines BSW-Abgeordneten ist laut Wichitill möglich, obwohl sie keine Zweifel an einem einheitlichen Abstimmungsverhalten hat."
+      ],
+      "important_details": [
+        "Die SPD und die Grünen hatten Sozialministerin Petra Grimm-Benne als Gegenkandidatin präsentiert, die Linke ihre Fraktionsvorsitzende Eva von Angern.",
+        "Claudia Wichitill lehnt eine amtierende Ministerin als Kandidatin ab und hätte eine frühere Verständigung auf einen überparteilichen Bewerber vorgezogen.",
+        "Für BSW-Projekte lassen sich nach Wichitills Einschätzung bei den bestehenden Kräfteverhältnissen Mehrheiten leichter mit der AfD bilden als mit allen anderen Parteien zusammen."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Mainstream DE/SE News",
+      "topic": "Mainstream DE/SE News",
+      "video_id": "GnEuEwZLDmE",
+      "processed_at_utc": "2026-12-08T05:54:09+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@klartextwinkler"
+      },
+      "id": "MuHa--ok7j4",
+      "source": "youtube",
+      "title": "🚨 Zelenskyy compares Putin to Hitler – and takes a jab at Trump: What’s really behind it? ‼️",
+      "channel": "klartextwinkler",
+      "url": "https://www.youtube.com/watch?v=MuHa--ok7j4",
+      "topics": [
+        "Geopolitik, Krieg & Machtblöcke"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-08T04:30:00+00:00",
+      "screened_at": "2026-12-08T04:30:00+00:00",
+      "expires_at": "2026-12-11T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 9595,
+        "processed_unique_chars": 9595,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 3.57,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:9595",
+        "recency"
+      ],
+      "transcript_full_summary": "Volodymyr Zelenskyy compared calling Vladimir Putin a friend to calling Adolf Hitler a friend, targeting Donald Trump’s approach to the Russian president. Europe’s dispute over Ukraine funding exposes a wider imbalance: Washington negotiates with Moscow while European taxpayers bear growing costs with little influence.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Zelenskyy called Putin an aggressor and murderer and compared Trump’s description of Putin as a friend to befriending Hitler during World War II.",
+        "EU leaders postponed a decision on up to €45 billion for Ukraine’s 2027 needs until December, with Hungary, Slovakia and the Czech Republic opposed.",
+        "Friedrich Merz threatened to block the EU’s 2028–2034 budget if all 27 states did not support closing Ukraine’s funding gap."
+      ],
+      "transcript_notable_claims": [
+        "Trump puts the invaded country’s leader and the man who ordered the invasion on the same level by treating their mutual hostility as the main obstacle to a deal.",
+        "US control over Ukraine’s satellite access and Trump’s friendship with Putin give Washington two negotiating levers that point in the same direction, rather than a neutral mediator’s position.",
+        "The cost of Trump’s friendship with Putin falls on Brussels and Berlin, while Germany gains little influence over negotiations with Moscow."
+      ],
+      "transcript_uncertainties": [
+        "Some Ukrainians believed Starshield connections were throttled to pressure Kyiv in peace talks, but SpaceX denied this and Trump said he had not heard about it.",
+        "A connection between the reported Starshield throttling on November 12 and Steve Witkoff and Jared Kushner’s meeting with Putin in Moscow that day is not proven.",
+        "Zelenskyy’s Hitler comparison might be considered excessive, but it reflects Kyiv’s distrust of its most important ally."
+      ],
+      "important_details": [
+        "The proposed €45 billion comprises €25 billion for defense and €20 billion for civilian budget support; Bulgaria wants to participate only in the non-military portion.",
+        "The EU Commission estimates Ukraine’s 2027 financing gap at €70 billion and its total needs at least €115 billion; even two €45 billion European contributions would leave €25 billion uncovered.",
+        "The Commission estimates €45 billion to €55 billion in interest costs for 2028–2034, including the new loan, while Germany is liable for joint EU debt through taxpayers’ money."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Geopolitik, Krieg & Machtblöcke",
+      "topic": "Geopolitik, Krieg & Machtblöcke",
+      "video_id": "MuHa--ok7j4",
+      "processed_at_utc": "2026-12-08T05:54:09+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@IsraelEnglishNews"
+      },
+      "id": "DOoaJ-WLf_k",
+      "source": "youtube",
+      "title": "ILTV On The Hour - December 7, 2026 | Bibi Has 7 Days? Israel Enters Historic Political Showdown",
+      "channel": "IsraelEnglishNews",
+      "url": "https://www.youtube.com/watch?v=DOoaJ-WLf_k",
+      "topics": [
+        "Israel, Nahost & Sicherheitslage"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-08T04:30:00+00:00",
+      "screened_at": "2026-12-08T04:30:00+00:00",
+      "expires_at": "2026-12-11T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "metadata_only",
+        "provider": "metadata_only",
+        "available_chars": 0,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "metadata_only",
+      "content_status": "metadata_only",
+      "temporality": "trend_analysis",
+      "topic_primary": "Israel, Nahost & Sicherheitslage",
+      "topic": "Israel, Nahost & Sicherheitslage",
+      "video_id": "DOoaJ-WLf_k",
+      "processed_at_utc": "2026-12-08T05:54:09+00:00",
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@beholdisrael"
+      },
+      "id": "HVIsYITDufU",
+      "source": "youtube",
+      "title": "Nick Fuentes Admits What's Driving Anti-Israel Content Online",
+      "channel": "beholdisrael",
+      "url": "https://www.youtube.com/watch?v=HVIsYITDufU",
+      "topics": [
+        "Israel, Nahost & Sicherheitslage"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-08T04:30:00+00:00",
+      "screened_at": "2026-12-08T04:30:00+00:00",
+      "expires_at": "2026-12-11T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 7692,
+        "processed_unique_chars": 7692,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 3.094,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:7692",
+        "recency"
+      ],
+      "transcript_full_summary": "Nick Fuentes describes online anti-Israel sentiment and Jewish conspiracy theories as lucrative trends, while Amir Tsarfati portrays Fuentes as a genuine Jew-hater resentful of opportunistic competitors. Tsarfati interprets hostility toward Israel through biblical prophecy, predicting that all nations will turn against Jerusalem before God judges them.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Fuentes says negative commentary about Jews and Israel became popular in 2024 and 2025, rewarding creators with attention and money.",
+        "Tsarfati interprets Fuentes’s call to vote Democratic in the midterm elections as an attempt to drive Americans toward the far right after experiencing radical-left rule.",
+        "Tsarfati cites Zechariah 12 to predict that all nations will turn against Jerusalem and that God will judge them over Israel."
+      ],
+      "transcript_notable_claims": [
+        "Fuentes attributes part, perhaps a large part, of the online trend to the Muslim world’s engagement over Palestine and its conflict with Israel.",
+        "Fuentes describes a progression from criticism of Israel to blaming Jews generally, defending Hitler and blaming Israel for Charlie Kirk’s death and Maduro’s extradition.",
+        "Tsarfati sees Fuentes as angry that financial opportunists, Muslim influence, media and regional countries are competing with genuine Jew-haters to spread anti-Israel narratives.",
+        "Israel is central to world events because God chose its people and the prince of this world hates them, not because Jews control society.",
+        "God is immutable, his promises are irrevocable, and his people Israel are irreplaceable."
+      ],
+      "transcript_uncertainties": [
+        "Fuentes is uncertain whether the Muslim world drove part or a large part of the online trend."
+      ],
+      "important_details": [
+        "Fuentes compares creators’ repeated anti-Israel posts to animals trained to press a button for a reward, with engagement and money reinforcing the behavior.",
+        "Tsarfati says Fuentes considers American conservatives too weak to counter the far left and believes people like himself need power.",
+        "Tsarfati says Jews account for 2% of the American population and 0.2% of the world’s population, contrasting those figures with the power attributed to them."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Israel, Nahost & Sicherheitslage",
+      "topic": "Israel, Nahost & Sicherheitslage",
+      "video_id": "HVIsYITDufU",
+      "processed_at_utc": "2026-12-08T05:54:09+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@3of7Project"
+      },
+      "id": "ILo7p-GYITo",
+      "source": "youtube",
+      "title": "Keep And Bear Arms",
+      "channel": "3of7Project",
+      "url": "https://www.youtube.com/watch?v=ILo7p-GYITo",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-08T04:30:00+00:00",
+      "screened_at": "2026-12-08T04:30:00+00:00",
+      "expires_at": "2026-12-11T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 4624,
+        "processed_unique_chars": 4624,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 2.327,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:4624",
+        "recency"
+      ],
+      "transcript_full_summary": "The Second Amendment upholds all other constitutional rights, and Americans have a duty to keep and bear arms against potential government oppression. Proposed gun restrictions, law enforcement and inadequate education about guns and history threaten that protection.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Some government leaders appear to be trying again to ban AR-15 rifles, and future laws may also restrict handguns.",
+        "Armed citizens deter government oppression, while disarmament would leave Americans exposed to enslavement.",
+        "Law enforcement officers who enforce restrictions on citizens’ right to bear arms deserve particular condemnation."
+      ],
+      "transcript_notable_claims": [
+        "An American citizen who does not keep and bear arms is lower than a sodomite.",
+        "Police officers who enforce gun restrictions are lower than a double dog sodomite.",
+        "Disarmament left people unable to resist COVID lockdowns in Canada, Australia and New Zealand and enabled Muslims to take over in the UK.",
+        "Gun owners should carry their guns despite the risk of being charged, because surrendering their arms would make them slaves.",
+        "The Second Amendment sets the United States apart and upholds every other right; disarming its people would mean it is over."
+      ],
+      "transcript_uncertainties": [
+        "An AR-15 ban appears to be under consideration by some government leaders.",
+        "Americans may no longer want guns in another two generations if children are not taught about them."
+      ],
+      "important_details": [
+        "Some gun owners fear losing their businesses and family lives if charged for carrying a gun where it is prohibited.",
+        "Parents who send their children to state schools allow the state to teach whatever history it chooses rather than real history."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Preparedness, Sicherheit & Survival",
+      "topic": "Preparedness, Sicherheit & Survival",
+      "video_id": "ILo7p-GYITo",
+      "processed_at_utc": "2026-12-08T05:54:09+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@BlackScoutSurvival"
+      },
+      "id": "J0Vwjs1YaLE",
+      "source": "youtube",
+      "title": "Trump Just Committed Treason?!",
+      "channel": "BlackScoutSurvival",
+      "url": "https://www.youtube.com/watch?v=J0Vwjs1YaLE",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-08T04:30:00+00:00",
+      "screened_at": "2026-12-08T04:30:00+00:00",
+      "expires_at": "2026-12-11T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 17052,
+        "processed_unique_chars": 17052,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "Jack Rich condemns Nvidia’s China chip sales and alleged conflicts involving Donald Trump as threats to American national security. He also criticizes an undisclosed influencer campaign promoting the sales and calls for accountability regardless of political affiliation.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Nvidia’s CEO acknowledged that computers containing its advanced chips were smuggled out of China.",
+        "The Trump administration approved shipments of nearly 900,000 Nvidia and AMD AI chips to alleged Chinese military-backed companies.",
+        "More than 80 MAGA influencers promoted Nvidia chip sales to China in an undisclosed paid campaign tied to AI industry dark-money groups."
+      ],
+      "transcript_notable_claims": [
+        "Nvidia technology helped develop Chinese satellite capabilities later acquired by Iran and used in attacks on American military installations.",
+        "Nvidia’s $25 million White House ballroom donation and Trump’s investments in Nvidia and other companies with federal interests created conflicts of interest.",
+        "Trump defended Nvidia’s CEO and urged Congress to conclude its investigation, citing the company’s economic importance and saying he saw no wrongdoing.",
+        "The handling of the Epstein files marked a turning point for Jack Rich because the administration had failed to deliver promised transparency and accountability.",
+        "American national security should not be sacrificed for corporate profits or political loyalty, and Trump, Nvidia’s CEO and influencers who promoted the sales should face punishment."
+      ],
+      "transcript_uncertainties": [
+        "Nvidia’s CEO denied knowingly providing confidential information or believing that the woman with whom he had an affair was a foreign intelligence asset.",
+        "Whether government decisions were made independently of Trump’s financial interests remains a question, though Rich considers it doubtful.",
+        "Whether Trump will sign or veto the Epstein transparency act remains to be seen."
+      ],
+      "important_details": [
+        "Nvidia’s ballroom donation followed an administration solicitation and preceded its decision to allow sales of Nvidia H200 chips to China by a couple of months.",
+        "An unidentified lawmaker said Trump had pressed Nvidia’s CEO for a 50% cut of the chips behind closed doors.",
+        "Vice President JD Vance offered to provide Nvidia’s board assurances that the CEO’s return would not pose a national security risk, despite ongoing investigations."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Preparedness, Sicherheit & Survival",
+      "topic": "Preparedness, Sicherheit & Survival",
+      "video_id": "J0Vwjs1YaLE",
+      "processed_at_utc": "2026-12-08T05:54:09+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@BeardedBibleBros"
+      },
+      "id": "K6ukdk5Kuko",
+      "source": "youtube",
+      "title": "Lights, Camera, Anatolia!",
+      "channel": "BeardedBibleBros",
+      "url": "https://www.youtube.com/watch?v=K6ukdk5Kuko",
+      "topics": [
+        "Christlicher Glaube, Bibel & Apologetik"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-08T04:30:00+00:00",
+      "screened_at": "2026-12-08T04:30:00+00:00",
+      "expires_at": "2026-12-11T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "metadata_only",
+        "provider": "metadata_only",
+        "available_chars": 0,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "metadata_only",
+      "content_status": "metadata_only",
+      "temporality": "evergreen",
+      "video_id": "K6ukdk5Kuko",
+      "processed_at_utc": "2026-12-08T05:54:09+00:00",
+      "topic_primary": null,
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@Vermietertagebuch"
+      },
+      "id": "MOJQrXa4xUw",
+      "source": "youtube",
+      "title": "Paukenschlag in Sachsen-Anhalt: AfD-Landtagspräsident will alle 3 Wahlgänge am Dienstag",
+      "channel": "Vermietertagebuch",
+      "url": "https://www.youtube.com/watch?v=MOJQrXa4xUw",
+      "topics": [
+        "Finanzen, Wirtschaft & Krypto"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-08T04:30:00+00:00",
+      "screened_at": "2026-12-08T04:30:00+00:00",
+      "expires_at": "2026-12-11T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 8684,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "trend_cluster_size": 2,
+      "trend_keywords": [
+        "afd",
+        "anhalt",
+        "will"
+      ],
+      "cyberlurch_deep_dive_score": 4.542,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:8684",
+        "recency",
+        "trend_cluster:2"
+      ],
+      "video_id": "MOJQrXa4xUw",
+      "processed_at_utc": "2026-12-08T05:54:09+00:00",
+      "topic_primary": null,
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "top_pick": null
     }
   ],
-  "updated_at_utc": "2026-12-07T05:54:44+00:00",
+  "updated_at_utc": "2026-12-08T05:54:09+00:00",
   "version": 1
 }

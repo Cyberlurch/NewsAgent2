@@ -42073,6 +42073,239 @@
         "approved_after_generation_checks": true,
         "seal": "8740f800e68936e7e30328959fd41172803a228b92465f00b3d9a5a668e6f980"
       }
+    },
+    "cyberlurch:daily:2026-12-08:2026-12-08:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-12-08",
+      "period_end": "2026-12-08",
+      "edition_id": "cyberlurch:daily:2026-12-08:2026-12-08:production",
+      "content_version": "f0ad099428f252aa46f4057ea6785e04cc9d74fabc8fbcd8e33059babd795760",
+      "message_id": "<a9cd8b961950b70dd9bf78c9d61c0ffe438a1a0a65662beb0d753757b18d529b@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-08T05:54:14+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "2_8nXlECBog",
+            "title": "⚡ALERT! Bad Things Are About to Happen.",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=2_8nXlECBog"
+          },
+          {
+            "source": "youtube",
+            "id": "4gDNZsp1_6Q",
+            "title": "3 Experten – Wann lohnt sich ein Plan B?",
+            "channel": "MarcFriedrich7",
+            "url": "https://www.youtube.com/watch?v=4gDNZsp1_6Q"
+          },
+          {
+            "source": "youtube",
+            "id": "4ogtgoiEGNE",
+            "title": "THE UNIVERSAL MESSAGE--For the Complete Church",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=4ogtgoiEGNE"
+          },
+          {
+            "source": "youtube",
+            "id": "5qyHTKNf9WA",
+            "title": "Israel's Next Government Could Face an Immediate Political Crisis",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=5qyHTKNf9WA"
+          },
+          {
+            "source": "youtube",
+            "id": "8A2Pe_H8ty0",
+            "title": "Muslimsk terrorist avrättades i USA: \"Väst måste visa styrka mot islamismen\"",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=8A2Pe_H8ty0"
+          },
+          {
+            "source": "youtube",
+            "id": "GnEuEwZLDmE",
+            "title": "Election in Saxony-Anhalt: Will the BSW help the AfD into office through abstention?",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=GnEuEwZLDmE"
+          },
+          {
+            "source": "youtube",
+            "id": "MuHa--ok7j4",
+            "title": "🚨 Zelenskyy compares Putin to Hitler – and takes a jab at Trump: What’s really behind it? ‼️",
+            "channel": "klartextwinkler",
+            "url": "https://www.youtube.com/watch?v=MuHa--ok7j4"
+          },
+          {
+            "source": "youtube",
+            "id": "OifCHlIKemc",
+            "title": "The Puritans Knew Something We've Forgotten",
+            "channel": "Daily_Dose_Of_Wisdom",
+            "url": "https://www.youtube.com/watch?v=OifCHlIKemc"
+          },
+          {
+            "source": "youtube",
+            "id": "DOoaJ-WLf_k",
+            "title": "ILTV On The Hour - December 7, 2026 | Bibi Has 7 Days? Israel Enters Historic Political Showdown",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=DOoaJ-WLf_k"
+          },
+          {
+            "source": "youtube",
+            "id": "HVIsYITDufU",
+            "title": "Nick Fuentes Admits What's Driving Anti-Israel Content Online",
+            "channel": "beholdisrael",
+            "url": "https://www.youtube.com/watch?v=HVIsYITDufU"
+          },
+          {
+            "source": "youtube",
+            "id": "ILo7p-GYITo",
+            "title": "Keep And Bear Arms",
+            "channel": "3of7Project",
+            "url": "https://www.youtube.com/watch?v=ILo7p-GYITo"
+          },
+          {
+            "source": "youtube",
+            "id": "J0Vwjs1YaLE",
+            "title": "Trump Just Committed Treason?!",
+            "channel": "BlackScoutSurvival",
+            "url": "https://www.youtube.com/watch?v=J0Vwjs1YaLE"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "2_8nXlECBog",
+            "title": "⚡ALERT! Bad Things Are About to Happen.",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=2_8nXlECBog"
+          },
+          {
+            "source": "youtube",
+            "id": "4gDNZsp1_6Q",
+            "title": "3 Experten – Wann lohnt sich ein Plan B?",
+            "channel": "MarcFriedrich7",
+            "url": "https://www.youtube.com/watch?v=4gDNZsp1_6Q"
+          },
+          {
+            "source": "youtube",
+            "id": "4ogtgoiEGNE",
+            "title": "THE UNIVERSAL MESSAGE--For the Complete Church",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=4ogtgoiEGNE"
+          },
+          {
+            "source": "youtube",
+            "id": "5qyHTKNf9WA",
+            "title": "Israel's Next Government Could Face an Immediate Political Crisis",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=5qyHTKNf9WA"
+          },
+          {
+            "source": "youtube",
+            "id": "8A2Pe_H8ty0",
+            "title": "Muslimsk terrorist avrättades i USA: \"Väst måste visa styrka mot islamismen\"",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=8A2Pe_H8ty0"
+          },
+          {
+            "source": "youtube",
+            "id": "GnEuEwZLDmE",
+            "title": "Election in Saxony-Anhalt: Will the BSW help the AfD into office through abstention?",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=GnEuEwZLDmE"
+          },
+          {
+            "source": "youtube",
+            "id": "MuHa--ok7j4",
+            "title": "🚨 Zelenskyy compares Putin to Hitler – and takes a jab at Trump: What’s really behind it? ‼️",
+            "channel": "klartextwinkler",
+            "url": "https://www.youtube.com/watch?v=MuHa--ok7j4"
+          },
+          {
+            "source": "youtube",
+            "id": "OifCHlIKemc",
+            "title": "The Puritans Knew Something We've Forgotten",
+            "channel": "Daily_Dose_Of_Wisdom",
+            "url": "https://www.youtube.com/watch?v=OifCHlIKemc"
+          },
+          {
+            "source": "youtube",
+            "id": "DOoaJ-WLf_k",
+            "title": "ILTV On The Hour - December 7, 2026 | Bibi Has 7 Days? Israel Enters Historic Political Showdown",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=DOoaJ-WLf_k"
+          },
+          {
+            "source": "youtube",
+            "id": "HVIsYITDufU",
+            "title": "Nick Fuentes Admits What's Driving Anti-Israel Content Online",
+            "channel": "beholdisrael",
+            "url": "https://www.youtube.com/watch?v=HVIsYITDufU"
+          },
+          {
+            "source": "youtube",
+            "id": "ILo7p-GYITo",
+            "title": "Keep And Bear Arms",
+            "channel": "3of7Project",
+            "url": "https://www.youtube.com/watch?v=ILo7p-GYITo"
+          },
+          {
+            "source": "youtube",
+            "id": "J0Vwjs1YaLE",
+            "title": "Trump Just Committed Treason?!",
+            "channel": "BlackScoutSurvival",
+            "url": "https://www.youtube.com/watch?v=J0Vwjs1YaLE"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "2_8nXlECBog",
+            "title": "⚡ALERT! Bad Things Are About to Happen.",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=2_8nXlECBog"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-08T05:54:08+00:00"
+      },
+      "workflow_run_id": "47997334972",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-12-08:2026-12-08:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "024f7e488964a266ca15db3158a960bf2aa1537b61cc832739ca24bf8951ed4b",
+        "finalization_policy": "markers",
+        "content_version": "f0ad099428f252aa46f4057ea6785e04cc9d74fabc8fbcd8e33059babd795760",
+        "message_id": "<a9cd8b961950b70dd9bf78c9d61c0ffe438a1a0a65662beb0d753757b18d529b@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "d22377d666f4a7f8_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "c9b7eece973eaf6a0fe78f8f8532444fa463b8ffc5fabbdda1d6cad21135d7f7"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "06c227521d118f6160cf2d2f63ab467e4cd323a56f7086352097961e1b54affc"
+      }
     }
   },
   "paper_legacy_unknown": {
