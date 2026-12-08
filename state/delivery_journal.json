@@ -42306,6 +42306,297 @@
         "approved_after_generation_checks": true,
         "seal": "06c227521d118f6160cf2d2f63ab467e4cd323a56f7086352097961e1b54affc"
       }
+    },
+    "cybermed:daily:2026-12-08:2026-12-08:production": {
+      "report_key": "cybermed",
+      "cadence": "daily",
+      "period_start": "2026-12-08",
+      "period_end": "2026-12-08",
+      "edition_id": "cybermed:daily:2026-12-08:2026-12-08:production",
+      "content_version": "b95ce032a5d58e03d8fb0ea9a5ab681e3eec5c89b23c973a6261be107acdddf5",
+      "message_id": "<35d967f35c602529dfbde5165e12c14f7f7c4c0790393ce4ee0e25da3468852c@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-08T05:56:27+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "pubmed",
+            "id": "43074020",
+            "title": "The sepsis trial landscape: a domain-specific systematic review and meta-analysis of adult sepsis randomized controlled trials.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43074020/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43083658",
+            "title": "Clinical Features and Outcomes of Adenovirus Infections in Critically Ill Patients: A Retrospective Multicenter Case-Matched Analysis.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43083658/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43111547",
+            "title": "Inflammation of a Canal of Nuck Cyst Owing to Incarcerated Appendicitis.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43111547/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43111541",
+            "title": "The \"Food Is Medicine\" Movement - Historical Roots and Current Approaches.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43111541/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43111530",
+            "title": "Metabolic Liver Disease and Alcohol-Related Semaglutide Coverage Restrictions.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43111530/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43111519",
+            "title": "Unmatched.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43111519/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43111416",
+            "title": "Selective Estrogen Receptor Degraders for Early-Stage ER-Positive Breast Cancer - Dawn of a New Era?",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43111416/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43111415",
+            "title": "Giredestrant in the Treatment of ER-Positive, HER2-Negative Early Breast Cancer.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43111415/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43063959",
+            "title": "2027 GOLD COPD report.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063959/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43021589",
+            "title": "Reply to Gong: Beyond Diagnostic Yield: Validating Aspergillosis Criteria in COPD.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43021589/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://rebelem.com/rebel-mind-adaptive-archetypes-part-2/",
+            "title": "REBEL MIND – Adaptive Archetypes: Part 2",
+            "channel": "REBEL EM",
+            "url": "https://rebelem.com/rebel-mind-adaptive-archetypes-part-2/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/basics-2026-at-st-emlyns-part-1-clinical-practice-and-prehospital-care/",
+            "title": "BASICS 2026 at St Emlyn’s. Part 1: Clinical practice and prehospital care",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/basics-2026-at-st-emlyns-part-1-clinical-practice-and-prehospital-care/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://journalfeed.org/article-a-day/category/critical-care/",
+            "title": "Advances in Critical Care Medicine Insights - JournalFeed",
+            "channel": "JournalFeed (Critical Care)",
+            "url": "https://journalfeed.org/article-a-day/category/critical-care/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://first10em.com/there-is-nothing-fisshy-about-normal-saline/",
+            "title": "There is nothing FISSHy about normal saline",
+            "channel": "First10EM",
+            "url": "https://first10em.com/there-is-nothing-fisshy-about-normal-saline/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://dontforgetthebubbles.com/glycerol-intoxication-syndrome/",
+            "title": "Glycerol Intoxication Syndrome: Just the tip of the Slushie iceberg?",
+            "channel": "Don't Forget the Bubbles",
+            "url": "https://dontforgetthebubbles.com/glycerol-intoxication-syndrome/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43104024",
+            "title": "Author Correction: Artificial intelligence-enabled clinical phenotyping of human brown fat.",
+            "channel": "PubMed: Nature (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43104024/"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "pubmed",
+            "id": "43074020",
+            "title": "The sepsis trial landscape: a domain-specific systematic review and meta-analysis of adult sepsis randomized controlled trials.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43074020/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43074020",
+              "doi": "10.1186/s13054-026-06393-z",
+              "kind": "original",
+              "source_version": "67ecd3f5e37f6819d8eba4e008333de217423bb910a0b74468c6831aac13ce1d",
+              "fields": {
+                "title": "36d2b363ebbe440ce4314893871bd2a21462c3fde4d063e326391e78c56f9680",
+                "abstract": "09389b4fae6e0de078a8f51f33e8430276a7777c54e1582ecd7d138abfb039a7",
+                "types": "c009d3987e728c4454cd1469c57b6795bac8b08f9694e6fb0c8f04a0c2678fd2",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "52e5be6c27d4bc68e39b0948b1d3808de235606ef826e28f5f234b89bbe09842",
+                "results_known": false,
+                "numbers": "89485bf904775228d27dc1901a02dca87c018b1d8abb5ea663eeb3a21d0104b7",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "68ebda114eb1416dec58824de9d794d2ee913b524ba6fc575a3af9aee6a28028",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43104024",
+            "title": "Author Correction: Artificial intelligence-enabled clinical phenotyping of human brown fat.",
+            "channel": "PubMed: Nature (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43104024/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43104024",
+              "doi": "10.1038/s41586-026-11411-9",
+              "kind": "correction_notice",
+              "source_version": "ce7bee75385f9f18c9d9a1814991fa17855b0fbc16af0078b8989d539af9ec8b",
+              "fields": {
+                "title": "2c981d76f7b0c0315704349f1a6d893547e0b001785a016d343f46b34e954261",
+                "abstract": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "types": "daec62f417fde342369cc4fe13c37aef781ae637b3d95b320312b89c98b995d9",
+                "relations": "60a47e204d3e05d5e8572168959088100c72dd969103852f154c19444c08d8fa"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": [
+                {
+                  "ref_type": "ErratumFor",
+                  "pmid": "42875491"
+                }
+              ]
+            }
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "pubmed",
+            "id": "43074020",
+            "title": "The sepsis trial landscape: a domain-specific systematic review and meta-analysis of adult sepsis randomized controlled trials.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43074020/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43074020",
+              "doi": "10.1186/s13054-026-06393-z",
+              "kind": "original",
+              "source_version": "67ecd3f5e37f6819d8eba4e008333de217423bb910a0b74468c6831aac13ce1d",
+              "fields": {
+                "title": "36d2b363ebbe440ce4314893871bd2a21462c3fde4d063e326391e78c56f9680",
+                "abstract": "09389b4fae6e0de078a8f51f33e8430276a7777c54e1582ecd7d138abfb039a7",
+                "types": "c009d3987e728c4454cd1469c57b6795bac8b08f9694e6fb0c8f04a0c2678fd2",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "52e5be6c27d4bc68e39b0948b1d3808de235606ef826e28f5f234b89bbe09842",
+                "results_known": false,
+                "numbers": "89485bf904775228d27dc1901a02dca87c018b1d8abb5ea663eeb3a21d0104b7",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "68ebda114eb1416dec58824de9d794d2ee913b524ba6fc575a3af9aee6a28028",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "foamed_overview_items": [
+          {
+            "source": "foamed",
+            "id": "https://journalfeed.org/article-a-day/category/critical-care/",
+            "title": "Advances in Critical Care Medicine Insights - JournalFeed",
+            "channel": "JournalFeed (Critical Care)",
+            "url": "https://journalfeed.org/article-a-day/category/critical-care/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://first10em.com/there-is-nothing-fisshy-about-normal-saline/",
+            "title": "There is nothing FISSHy about normal saline",
+            "channel": "First10EM",
+            "url": "https://first10em.com/there-is-nothing-fisshy-about-normal-saline/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://dontforgetthebubbles.com/glycerol-intoxication-syndrome/",
+            "title": "Glycerol Intoxication Syndrome: Just the tip of the Slushie iceberg?",
+            "channel": "Don't Forget the Bubbles",
+            "url": "https://dontforgetthebubbles.com/glycerol-intoxication-syndrome/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/basics-2026-at-st-emlyns-part-1-clinical-practice-and-prehospital-care/",
+            "title": "BASICS 2026 at St Emlyn’s. Part 1: Clinical practice and prehospital care",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/basics-2026-at-st-emlyns-part-1-clinical-practice-and-prehospital-care/"
+          }
+        ],
+        "report_key": "cybermed",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-08T05:56:23+00:00"
+      },
+      "workflow_run_id": "47997338051",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:daily:2026-12-08:2026-12-08:production",
+        "subject": "Cybermed Report",
+        "subject_hash": "e3e70219ffa222660a8b52d73c7e5bb2c9da3f65911b665db752b9cc0216e7b7",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "414ffe1a51a2bfd753c2ca51bcf98e8e78ad73b4a61558d9a4c8e7daae912a34",
+        "finalization_policy": "markers",
+        "content_version": "b95ce032a5d58e03d8fb0ea9a5ab681e3eec5c89b23c973a6261be107acdddf5",
+        "message_id": "<35d967f35c602529dfbde5165e12c14f7f7c4c0790393ce4ee0e25da3468852c@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "8ba134a577427a09_cybermed_daily_cybermed_daily_generated_delta.json",
+            "sha256": "aa5cb2002beeb76092fef303bd11649ad7062b91f4351eb575bd461d5a384f04"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "b21be59aeedd3634411e0b4596c82289887c4813d66552c0035385c6ef59049e"
+      }
     }
   },
   "paper_legacy_unknown": {
@@ -43201,6 +43492,7 @@
         "43068127",
         "43068145",
         "43070723",
+        "43070803",
         "43072799",
         "43076168",
         "43076208",
@@ -43208,7 +43500,8 @@
         "43076807",
         "43078267",
         "43079667",
-        "43082011"
+        "43082011",
+        "43114815"
       ]
     }
   }
