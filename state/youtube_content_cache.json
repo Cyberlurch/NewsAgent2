@@ -36313,5 +36313,213 @@
     "fetched_at_utc": "2026-12-08T05:52:38.802068+00:00",
     "text_hash": "55d6f18daa801166729f55272e0dd9ee07cae377ab940cf530c84d03d62be4dd",
     "text": ""
+  },
+  "38m7SME5TDA::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 14766,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-09T05:51:19.500916+00:00",
+    "text_hash": "cfdb966a3ebfcbc6361773c991e90fc448ce5fe3b4bfaafa4dc7ea1c70642631",
+    "text": ""
+  },
+  "1RCKcZRd6Tw::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 6582,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-09T05:51:20.506281+00:00",
+    "text_hash": "56df2051b1530b4730b170f336d759f068ab2b6cdd1f0eacf3470724c04ae9be",
+    "text": ""
+  },
+  "2GmBBjTnmns::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 18481,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-09T05:51:25.073274+00:00",
+    "text_hash": "bf4426620077eb752adc241fca2ec5f013eccb17c2e7a93b9ba6bb9de6f55f19",
+    "text": ""
+  },
+  "6dKgt1-WdwE::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 17033,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-09T05:51:34.716546+00:00",
+    "text_hash": "1bc921ea9559ecae3a0dbb3cc8d9851e3863f506d8a2b6a39df1338f07877d2d",
+    "text": ""
+  },
+  "IBvdb5dtCt8::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 48929,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-09T05:51:37.523820+00:00",
+    "text_hash": "3d25f2e881894f5f0b4b4b4057fac31129f24a0d8e5dc6878e4bb764aad73eb3",
+    "text": ""
+  },
+  "KvMFkl9xSqU::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 17588,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-09T05:51:45.579497+00:00",
+    "text_hash": "9bf2233d2bfc9ba6f15a5dd749200a2a2088566707e5cafd00025ec2dee97088",
+    "text": ""
+  },
+  "WeaQ0P1sjUY::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 106611,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-09T05:51:52.890369+00:00",
+    "text_hash": "6edc1be4e85b93f6259d6434dfe1ddf311ffd6d64c596419ef0ca92f6d36985f",
+    "text": ""
+  },
+  "lzDsZcXpV-0::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 85639,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-09T05:51:54.107327+00:00",
+    "text_hash": "ea01c71e17ac87e1f35602e1df47d695d16abec57e5084f1f22be05595834aa2",
+    "text": ""
+  },
+  "ABHtAmtX9Xs::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 2923,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-09T05:51:55.277413+00:00",
+    "text_hash": "195019a3e933bbad2f58820da9943deda954252462a4c88d880700d117b9fa49",
+    "text": ""
+  },
+  "APvmbjAob_g::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 7624,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-09T05:51:56.155201+00:00",
+    "text_hash": "b2aa2cf6aaf9b264143e2eead1dfe52da79d7e5215de12486cbbafb3ec1a0aad",
+    "text": ""
+  },
+  "BfVDb0nK5lI::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 28346,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-09T05:51:56.864427+00:00",
+    "text_hash": "55014ba59440df72c13b7a66f6b5a9d7a6de8383954cf5a83c78f7c296197d74",
+    "text": ""
+  },
+  "DOy4B1n1i1M::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 18146,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-09T05:52:01.501626+00:00",
+    "text_hash": "90aad92854d92d5eb07360483b4899f310a27955a270ae94960cd3de6fccff5c",
+    "text": ""
+  },
+  "J8ODaj0P1_4::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 17728,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-09T05:52:13.281213+00:00",
+    "text_hash": "3ab7b6d61cf2db56d4a99cabe8238d39014c9b6db9814fe9974949b91e8bbda2",
+    "text": ""
   }
 }

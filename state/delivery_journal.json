@@ -42597,6 +42597,246 @@
         "approved_after_generation_checks": true,
         "seal": "b21be59aeedd3634411e0b4596c82289887c4813d66552c0035385c6ef59049e"
       }
+    },
+    "cyberlurch:daily:2026-12-09:2026-12-09:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-12-09",
+      "period_end": "2026-12-09",
+      "edition_id": "cyberlurch:daily:2026-12-09:2026-12-09:production",
+      "content_version": "ecfae146ce8131c5d6dcc3cfde0815ac4f74384bdbb5caaf7e2fb8002acc7426",
+      "message_id": "<2711400c4b1438f8f06947b680a3cf8a19667d82749786cc8c3f2e8f9cb41533@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-09T05:53:59+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "38m7SME5TDA",
+            "title": "The First 3 Months of Collapse: How to Survive It",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=38m7SME5TDA"
+          },
+          {
+            "source": "youtube",
+            "id": "1RCKcZRd6Tw",
+            "title": "Government's Nativity Display Ban Overturned in Christmas Victory",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=1RCKcZRd6Tw"
+          },
+          {
+            "source": "youtube",
+            "id": "2GmBBjTnmns",
+            "title": "Chang Frick: \"Målet med gröna omställningen är att bli ett u-land\"",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=2GmBBjTnmns"
+          },
+          {
+            "source": "youtube",
+            "id": "6dKgt1-WdwE",
+            "title": "🚨🚨ALERT: Millions Of AMERICANS AFFECTED- Watchmen Updates",
+            "channel": "ThePoplarReport",
+            "url": "https://www.youtube.com/watch?v=6dKgt1-WdwE"
+          },
+          {
+            "source": "youtube",
+            "id": "IBvdb5dtCt8",
+            "title": "You Do You? Nope! 5 Undeniable Clues Morality is Objective with Phoenix Hayes",
+            "channel": "CrossExamined",
+            "url": "https://www.youtube.com/watch?v=IBvdb5dtCt8"
+          },
+          {
+            "source": "youtube",
+            "id": "KvMFkl9xSqU",
+            "title": "AfD regiert in Sachsen-Anhalt: De Maizière fordert Härte und Ausdauer | maischberger",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=KvMFkl9xSqU"
+          },
+          {
+            "source": "youtube",
+            "id": "WeaQ0P1sjUY",
+            "title": "Global Meet-Up #9 (Toyko):  Enter the Kabbalah",
+            "channel": "PredictiveHistory",
+            "url": "https://www.youtube.com/watch?v=WeaQ0P1sjUY"
+          },
+          {
+            "source": "youtube",
+            "id": "lzDsZcXpV-0",
+            "title": "Wir stehen ganz am Anfang des Superzyklus (Hoffmann & Peiffer)",
+            "channel": "MarcFriedrich7",
+            "url": "https://www.youtube.com/watch?v=lzDsZcXpV-0"
+          },
+          {
+            "source": "youtube",
+            "id": "ABHtAmtX9Xs",
+            "title": "The End of the Netanyahu Era: What You Need to Know",
+            "channel": "judgingfreedom",
+            "url": "https://www.youtube.com/watch?v=ABHtAmtX9Xs"
+          },
+          {
+            "source": "youtube",
+            "id": "APvmbjAob_g",
+            "title": "The Knights Templar Were Right (The Lie You've Been Told)",
+            "channel": "THEALPHAPATHYT",
+            "url": "https://www.youtube.com/watch?v=APvmbjAob_g"
+          },
+          {
+            "source": "youtube",
+            "id": "BfVDb0nK5lI",
+            "title": "ILTV On The Hour - December 8, 2026 | Israel's Leadership Battle Intensifies as Iran Tensions Rise",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=BfVDb0nK5lI"
+          },
+          {
+            "source": "youtube",
+            "id": "DOy4B1n1i1M",
+            "title": "Jürgen and Paul AfD ministers",
+            "channel": "COMPACTTV",
+            "url": "https://www.youtube.com/watch?v=DOy4B1n1i1M"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "38m7SME5TDA",
+            "title": "The First 3 Months of Collapse: How to Survive It",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=38m7SME5TDA"
+          },
+          {
+            "source": "youtube",
+            "id": "1RCKcZRd6Tw",
+            "title": "Government's Nativity Display Ban Overturned in Christmas Victory",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=1RCKcZRd6Tw"
+          },
+          {
+            "source": "youtube",
+            "id": "2GmBBjTnmns",
+            "title": "Chang Frick: \"Målet med gröna omställningen är att bli ett u-land\"",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=2GmBBjTnmns"
+          },
+          {
+            "source": "youtube",
+            "id": "6dKgt1-WdwE",
+            "title": "🚨🚨ALERT: Millions Of AMERICANS AFFECTED- Watchmen Updates",
+            "channel": "ThePoplarReport",
+            "url": "https://www.youtube.com/watch?v=6dKgt1-WdwE"
+          },
+          {
+            "source": "youtube",
+            "id": "IBvdb5dtCt8",
+            "title": "You Do You? Nope! 5 Undeniable Clues Morality is Objective with Phoenix Hayes",
+            "channel": "CrossExamined",
+            "url": "https://www.youtube.com/watch?v=IBvdb5dtCt8"
+          },
+          {
+            "source": "youtube",
+            "id": "KvMFkl9xSqU",
+            "title": "AfD regiert in Sachsen-Anhalt: De Maizière fordert Härte und Ausdauer | maischberger",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=KvMFkl9xSqU"
+          },
+          {
+            "source": "youtube",
+            "id": "WeaQ0P1sjUY",
+            "title": "Global Meet-Up #9 (Toyko):  Enter the Kabbalah",
+            "channel": "PredictiveHistory",
+            "url": "https://www.youtube.com/watch?v=WeaQ0P1sjUY"
+          },
+          {
+            "source": "youtube",
+            "id": "lzDsZcXpV-0",
+            "title": "Wir stehen ganz am Anfang des Superzyklus (Hoffmann & Peiffer)",
+            "channel": "MarcFriedrich7",
+            "url": "https://www.youtube.com/watch?v=lzDsZcXpV-0"
+          },
+          {
+            "source": "youtube",
+            "id": "ABHtAmtX9Xs",
+            "title": "The End of the Netanyahu Era: What You Need to Know",
+            "channel": "judgingfreedom",
+            "url": "https://www.youtube.com/watch?v=ABHtAmtX9Xs"
+          },
+          {
+            "source": "youtube",
+            "id": "APvmbjAob_g",
+            "title": "The Knights Templar Were Right (The Lie You've Been Told)",
+            "channel": "THEALPHAPATHYT",
+            "url": "https://www.youtube.com/watch?v=APvmbjAob_g"
+          },
+          {
+            "source": "youtube",
+            "id": "BfVDb0nK5lI",
+            "title": "ILTV On The Hour - December 8, 2026 | Israel's Leadership Battle Intensifies as Iran Tensions Rise",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=BfVDb0nK5lI"
+          },
+          {
+            "source": "youtube",
+            "id": "DOy4B1n1i1M",
+            "title": "Jürgen and Paul AfD ministers",
+            "channel": "COMPACTTV",
+            "url": "https://www.youtube.com/watch?v=DOy4B1n1i1M"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "38m7SME5TDA",
+            "title": "The First 3 Months of Collapse: How to Survive It",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=38m7SME5TDA"
+          },
+          {
+            "source": "youtube",
+            "id": "2GmBBjTnmns",
+            "title": "Chang Frick: \"Målet med gröna omställningen är att bli ett u-land\"",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=2GmBBjTnmns"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-09T05:53:54+00:00"
+      },
+      "workflow_run_id": "48239019599",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-12-09:2026-12-09:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "7dcd8c244e6f2f1f4e2b8929bd355f370a50b074f78674220377922207c86718",
+        "finalization_policy": "markers",
+        "content_version": "ecfae146ce8131c5d6dcc3cfde0815ac4f74384bdbb5caaf7e2fb8002acc7426",
+        "message_id": "<2711400c4b1438f8f06947b680a3cf8a19667d82749786cc8c3f2e8f9cb41533@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "a526e9a5bfe8e261_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "a645862b8132461f2fcc1a48866524e3633bd8221b7e307ad04c28342f30adf3"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "cda25d84aeec819d72fa0ad8a585ce8930d65465ebf4e61c9876ba391a1a8376"
+      }
     }
   },
   "paper_legacy_unknown": {
