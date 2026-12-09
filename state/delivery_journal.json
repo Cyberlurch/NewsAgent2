@@ -42837,6 +42837,719 @@
         "approved_after_generation_checks": true,
         "seal": "cda25d84aeec819d72fa0ad8a585ce8930d65465ebf4e61c9876ba391a1a8376"
       }
+    },
+    "cybermed:daily:2026-12-09:2026-12-09:production": {
+      "report_key": "cybermed",
+      "cadence": "daily",
+      "period_start": "2026-12-09",
+      "period_end": "2026-12-09",
+      "edition_id": "cybermed:daily:2026-12-09:2026-12-09:production",
+      "content_version": "89562080e66d8669698a5e432ffdb171fba23d9417a25aa7e686dc3e78c1d982",
+      "message_id": "<5207d3eee51b961244ff98d25afacc1a5dc42bf21c94e5b1a2f0693c66bfd6ef@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-09T05:56:34+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "pubmed",
+            "id": "43138621",
+            "title": "Model selection and clinical utility considerations for the Open-DREAM postoperative delirium prediction tool.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43138621/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43138620",
+            "title": "General anaesthesia and postpartum depression after caesarean section: Defining the exposure before attributing causality.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43138620/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43138619",
+            "title": "Advances in obstetric anaesthesia 2024-2025: a narrative review of influential publications.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43138619/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43138618",
+            "title": "2026 ESAIC consensus document: end of life care, palliative medicine, and the anaesthetist. Paper 1: an ethical overview: In collaboration with the European Geriatric Medicine Society.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43138618/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43138617",
+            "title": "Peri-operative pain management for oesophagectomy: A systematic review and procedure-specific postoperative pain management (PROSPECT) recommendations.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43138617/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43117132",
+            "title": "Biomedical Prevention of HIV and Sexually Transmitted Infections: 2026 Recommendations of the International Antiviral Society-USA Panel.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43117132/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43114621",
+            "title": "Commentary on: Recorded body height and sex differences in lung-protective ventilation among adults with ARDS: an 11-year single-centre cohort study.",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43114621/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43114620",
+            "title": "What does successful weaning mean after tracheostomy? The importance of interface-specific reporting.",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43114620/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43114604",
+            "title": "Response to the commentary on \"Recorded body height and sex differences in lung-protective ventilation among adults with ARDS: an 11-year single-centre cohort study\".",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43114604/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43114600",
+            "title": "Response to the commentary on successful weaning after tracheostomy.",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43114600/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43114615",
+            "title": "Remimazolam safety in critically ill patients: are we overlooking rare but life-threatening hypersensitivity reactions?",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43114615/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43109942",
+            "title": "Development of a Machine Learning Model to Predict Oxygen Desaturation During One-Lung Ventilation Based on Preoperative Data.",
+            "channel": "PubMed: KI in Anästhesie/ICU (breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43109942/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125630",
+            "title": "Treatment Decisions in Multiple Myeloma. Reply.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125630/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125629",
+            "title": "Treatment Decisions in Multiple Myeloma.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125629/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125628",
+            "title": "Talquetamab-Daratumumab in Relapsed or Refractory Myeloma. Reply.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125628/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125627",
+            "title": "Talquetamab-Daratumumab in Relapsed or Refractory Myeloma.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125627/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125626",
+            "title": "Talquetamab-Daratumumab in Relapsed or Refractory Myeloma.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125626/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125625",
+            "title": "Daraxonrasib for RAS-Mutant Non-Small-Cell Lung Cancer. Reply.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125625/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125624",
+            "title": "Daraxonrasib for RAS-Mutant Non-Small-Cell Lung Cancer.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125624/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125623",
+            "title": "Daraxonrasib for RAS-Mutant Non-Small-Cell Lung Cancer.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125623/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125622",
+            "title": "IVUS or Angiography to Guide Complex High-Risk PCI. Reply.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125622/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125621",
+            "title": "IVUS or Angiography to Guide Complex High-Risk PCI.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125621/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125620",
+            "title": "IVUS or Angiography to Guide Complex High-Risk PCI.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125620/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125619",
+            "title": "IVUS or Angiography to Guide Complex High-Risk PCI.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125619/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125618",
+            "title": "Fatal Anaphylaxis from Occult Alpha-Gal Allergy.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125618/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125617",
+            "title": "Restrict Calories or Time? Choosing an Initial Dietary Strategy for Weight Loss.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125617/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125616",
+            "title": "The Case for Shorter Antibiotic Therapy in Orthopedic Infections.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125616/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125615",
+            "title": "Collateral Damage.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125615/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125614",
+            "title": "At the Heart of the Matter.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125614/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125613",
+            "title": "Acute Retinal Necrosis Due to Varicella-Zoster Virus.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125613/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125612",
+            "title": "Comprehensive Cancer Pain Management.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125612/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43125604",
+            "title": "Fatal Cerebral Edema after Blood-Brain Barrier-Targeted Gene Therapy.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43125604/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43098506",
+            "title": "When AI gets CPR wrong: why clinicians must stay in the loop.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098506/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43098505",
+            "title": "Opioid administration prior to in-hospital cardiac arrest.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098505/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43098504",
+            "title": "MRI-derived spatial patterns of post-cardiac arrest brain injury are associated with cerebral oxygenation dynamics.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098504/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43098503",
+            "title": "Reversed airflow during asynchronous volume controlled mechanical ventilation in out-of-hospital cardiac arrest: a physiological observational study.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098503/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43098502",
+            "title": "Improvement in peak oxygen consumption following cardiac rehabilitation in out-of-hospital cardiac arrest (OHCA) survivors: a comparative study with ST-elevation myocardial infarction (STEMI) patients.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098502/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43103749",
+            "title": "Flu: Hospital and intensive care admissions up 80% as trusts declare critical incidents.",
+            "channel": "PubMed: The BMJ (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43103749/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064524",
+            "title": "Postoperative Acute Kidney Injury in Children Undergoing Major Non-Cardiac Surgery: Protocol for a Multicentre Study (POAKIDS).",
+            "channel": "PubMed: Acta Anaesthesiologica Scandinavica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064524/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43062059",
+            "title": "Paediatric Sedation With Intranasal Dexmedetomidine for Magnetic Resonance Imaging.",
+            "channel": "PubMed: Acta Anaesthesiologica Scandinavica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43062059/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43031358",
+            "title": "From concurrent sampling to integrated discovery: linear EBUS-TBNA and liquid biopsy in non-small cell lung cancer.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43031358/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43065122",
+            "title": "Opioid-free vs. opioid-inclusive anaesthesia in laparoscopic cholecystectomy: a multicentre randomised controlled trial.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43065122/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43065085",
+            "title": "Incidence of pain, supplemental analgesia and conversion to general anaesthesia during intrapartum caesarean delivery using converted epidural anaesthesia: a meta-analysis.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43065085/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://emcrit.org/emnerd/the-case-of-the-errant-timepiece/",
+            "title": "The Case of the Errant Timepiece",
+            "channel": "EMCrit",
+            "url": "https://emcrit.org/emnerd/the-case-of-the-errant-timepiece/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://litfl.com/history-of-laryngoscopy-1897-1947/",
+            "title": "History of laryngoscopy (1897–1947)",
+            "channel": "LITFL",
+            "url": "https://litfl.com/history-of-laryngoscopy-1897-1947/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.thebottomline.org.uk/blog/ebm/intraoperative-dobutamine-plus-norepinephrine-to-prevent-postoperative-acute-kidney-injury-in-septic-shock/",
+            "title": "Intraoperative Dobutamine Plus Norepinephrine to Prevent Postoperative Acute Kidney Injury in Septic Shock",
+            "channel": "The Bottom Line",
+            "url": "https://www.thebottomline.org.uk/blog/ebm/intraoperative-dobutamine-plus-norepinephrine-to-prevent-postoperative-acute-kidney-injury-in-septic-shock/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/ttp-tip-26-team-selection-confidence-is-not-competence/",
+            "title": "TTP tip 26. Team selection: confidence is not competence",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/ttp-tip-26-team-selection-confidence-is-not-competence/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.criticalcarepractitioner.co.uk/rocket-on-scene-race-cars-dapt-shock-ami-and-save-icu/",
+            "title": "ROCKet, ON-SCENE, RACE-CARS, DAPT-SHOCK-AMI and SAVE-ICU",
+            "channel": "Critical Care Practitioner",
+            "url": "https://www.criticalcarepractitioner.co.uk/rocket-on-scene-race-cars-dapt-shock-ami-and-save-icu/"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "pubmed",
+            "id": "43062059",
+            "title": "Paediatric Sedation With Intranasal Dexmedetomidine for Magnetic Resonance Imaging.",
+            "channel": "PubMed: Acta Anaesthesiologica Scandinavica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43062059/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43062059",
+              "doi": "10.1111/aas.70398",
+              "kind": "original",
+              "source_version": "e882646215cb5d355035f2c554e7c10e53440ff64f076683ef671715c7561402",
+              "fields": {
+                "title": "f8d33a53fa18295392855833042de2c458b56bf86228c1cb8a985e0e40eed091",
+                "abstract": "cd5d82d3fa51fd0e3cce147c6b837dc508f427b53802ca61fee64bc66f7ed4d7",
+                "types": "e61d3ab301dfa1ef529605250b29ee676f06a081b326e5f5c612b8c95cf07a54",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "cb215c697be21a8ecbbbfc8a9f73c95e248afceb8f819829be8bb12181100df5",
+                "results_known": false,
+                "numbers": "5524d2c9e2d5a85c7ba0fcc21b6a01b6a41f9444b2352174d0ad12c2dbe701c1",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "c748d00b978cdc5d35daf57123541c5fe0e2bdc3671e3645e89fb2be65f4f712",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43064524",
+            "title": "Postoperative Acute Kidney Injury in Children Undergoing Major Non-Cardiac Surgery: Protocol for a Multicentre Study (POAKIDS).",
+            "channel": "PubMed: Acta Anaesthesiologica Scandinavica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064524/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43064524",
+              "doi": "10.1111/aas.70396",
+              "kind": "original",
+              "source_version": "668a41bac5ffd628340f7b0696e202b7bbae67e62580774ec12daba927d077f9",
+              "fields": {
+                "title": "4551ed34324891f8c08855dd6a0c087f8c0c52f271ef468cd389e8ad784f7ac7",
+                "abstract": "305bf69cb38e1dd2d83ee61070ebdce812a2cdde78c3b51e71f3429ad6a094cb",
+                "types": "1b2bf7337687c774059822a6b51fa7464505327d964be42d910426004bf8087a",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "92b11fa837d2a291913857b1a3df11583da4b4c8246b9451862483058ecb1a77",
+                "methods": "40b80789f973bedc6034c06abb85e99fcfde4f2ff1f998fd3570ee8d9bf60552",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43138617",
+            "title": "Peri-operative pain management for oesophagectomy: A systematic review and procedure-specific postoperative pain management (PROSPECT) recommendations.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43138617/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43138617",
+              "doi": "10.1097/eja.0000000000002452",
+              "kind": "original",
+              "source_version": "89a8ee10859bfe103153d7836f20eadd7659bb358ebacc799121c97643dec0a9",
+              "fields": {
+                "title": "b32137fbe48fd079668af4ef9878948d7ebad1064cd9ddd0ab99eb50f62bab80",
+                "abstract": "88ba0e624ca8187b2acdea73561e5bcba97bf98789da0d72a3c8aee4513feb89",
+                "types": "1b9c55d824ca75aeccfbcb407c650fdf0374532f323653f3d413cf1adaec7d6a",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "60ef73a6c693af8f9b0a0d32a7b7125619cb9babf19214a74639871a22d63b9f",
+                "results_known": false,
+                "numbers": "9ca7352231c10665d3f00219206ef94e393121dcd26eec8e398ffaa3f31a5497",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43117132",
+            "title": "Biomedical Prevention of HIV and Sexually Transmitted Infections: 2026 Recommendations of the International Antiviral Society-USA Panel.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43117132/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43117132",
+              "doi": "10.1001/jama.2026.19750",
+              "kind": "original",
+              "source_version": "08aabc447d92002de81a5989d5f4c336017904ffe28faa9dbc954d2962f51cd6",
+              "fields": {
+                "title": "2b4b9cf111079d92d18cf1de70941f48932800de924adb10f73774934cba7ad6",
+                "abstract": "9475e3f41c48123dc0e8354dffbc8f223200661ae58c7fa37009e00dcadbef1c",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "878b7eb97fe70276b495c27bde23db0d80ab3ae86858d133b575a215ef1055c2",
+                "results_known": false,
+                "numbers": "5e3322c682b4e46a737ec3a18be48fc20ba87309ae7f942cef08eb51f2a6537e",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43098503",
+            "title": "Reversed airflow during asynchronous volume controlled mechanical ventilation in out-of-hospital cardiac arrest: a physiological observational study.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098503/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43098503",
+              "doi": "10.1016/j.resuscitation.2026.111415",
+              "kind": "original",
+              "source_version": "ff0ea655a4c1bb74fa1c593e84f74a09cd4730da5d360f5262a9ae2646c0516a",
+              "fields": {
+                "title": "ce7264256678fa3718f90540d4b697c719c6a8b10ea09ac378e70f097bce7232",
+                "abstract": "57080957ce5800b89cdf983bca79944b2e2afc741bf6c5b139fdc90f4e6d244e",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "63ea9365947cb7a5161eb1931ee07dfcaa79fdd4709342cb619e7bce660c7fd6",
+                "results_known": false,
+                "numbers": "c3c044065bd03335ef477c9b706f11e488680715c0c629a54ddd925a6be28c57",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "1d8df83f42d68fe083201351c913832b41184629f3c23aa1bb25dd82ef7a13d8",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43098505",
+            "title": "Opioid administration prior to in-hospital cardiac arrest.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098505/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43098505",
+              "doi": "10.1016/j.resuscitation.2026.111414",
+              "kind": "original",
+              "source_version": "4c1e5c6287e255f27fc4000e667572a65d55e7ee9326ce4ae2fc51f742e5f1ca",
+              "fields": {
+                "title": "37424744e8f7dae89d682a00dbe44b5253e6e3595172d4f0ff97f9524a2e2d07",
+                "abstract": "72e9afa86fce24105ba05774d8cec6a848481a025673428313bef724ddc3b390",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "4c4e2f9efeb4803bbedc751445e1771fd15bbf3a0d52d8846abbcf755fa14f08",
+                "results_known": false,
+                "numbers": "fbca7f8cb26b03c5621a0e6afe589921226b666f305f8a04b31e42c9d33d526a",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "2bb335775b4fd96030a6b904ce893fd625ccb7380452d1b2cd8319f2ba6f676f",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43098504",
+            "title": "MRI-derived spatial patterns of post-cardiac arrest brain injury are associated with cerebral oxygenation dynamics.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098504/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43098504",
+              "doi": "10.1016/j.resuscitation.2026.111412",
+              "kind": "original",
+              "source_version": "746f85326117e1541a774907576b4448a2996b49cc61cf33724247627996eb2c",
+              "fields": {
+                "title": "d8b4c25a37b4311cbd9ad424cf0c6f9adb77e13b8deeb304e918ea1957e59c73",
+                "abstract": "e6cf2628e5d995ef3d0b9918ef6ff21d9ab214807b2034530679228322105c6e",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "95e78aed07267f9a1f559f77a2dcbb5e508a7c3b02fc25d4421667bd42475300",
+                "results_known": false,
+                "numbers": "207ca769fc80eff56d7f85d665d50f2fdc81f8d5c54b5e6a63199f9590416ff3",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "57b3504898fb79c62fda81fa82f8b229cc0b0e72bdad620fb4ab528efc4e6a7b",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43065085",
+            "title": "Incidence of pain, supplemental analgesia and conversion to general anaesthesia during intrapartum caesarean delivery using converted epidural anaesthesia: a meta-analysis.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43065085/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43065085",
+              "doi": "10.1111/anae.70457",
+              "kind": "original",
+              "source_version": "5e9846a65b6f8cad8db060c1d21585e974d8dc5feba4b7f3fc76c40bea09798b",
+              "fields": {
+                "title": "9101b23723efe29ee5b5a7884f7596fefadf776ce88072289458de3d2346a943",
+                "abstract": "be0dd57dbe5564f3838deb6a1595a60cc8f84d327cb421a3673b2ccbeeec0d17",
+                "types": "59a0a9d997bedbc69089190fcc3505a78cd0ede8329f80f029c90af0ed6b08dc",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "8bf1422e3f8d70f8240443fce9eb2b32292b864b39987d79600005ea05ba71e3",
+                "results_known": false,
+                "numbers": "7fdaa6e5673ae265c76e16afc9996e0fc872bbfe1d166a82dfd7556479dfdd2d",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "16a0bc81eea4b1d5ed50f6609da89f49b2cf5a74281183ba327b32a36a1b26e0",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43138619",
+            "title": "Advances in obstetric anaesthesia 2024-2025: a narrative review of influential publications.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43138619/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43138619",
+              "doi": "10.1097/eja.0000000000002469",
+              "kind": "original",
+              "source_version": "a0b10631928286644ed8703aa3e61e5fe81552f045ae44a5e78023eed92ed750",
+              "fields": {
+                "title": "084d3ca4b11422a12db1328138a2f5f1a866a3339725fa7598404eb91b07b25b",
+                "abstract": "11e84c3c86fab843b6b14e20540aa61c7829598399f43414f50de8eaab89b860",
+                "types": "59a0a9d997bedbc69089190fcc3505a78cd0ede8329f80f029c90af0ed6b08dc",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "pubmed",
+            "id": "43138617",
+            "title": "Peri-operative pain management for oesophagectomy: A systematic review and procedure-specific postoperative pain management (PROSPECT) recommendations.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43138617/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43138617",
+              "doi": "10.1097/eja.0000000000002452",
+              "kind": "original",
+              "source_version": "89a8ee10859bfe103153d7836f20eadd7659bb358ebacc799121c97643dec0a9",
+              "fields": {
+                "title": "b32137fbe48fd079668af4ef9878948d7ebad1064cd9ddd0ab99eb50f62bab80",
+                "abstract": "88ba0e624ca8187b2acdea73561e5bcba97bf98789da0d72a3c8aee4513feb89",
+                "types": "1b9c55d824ca75aeccfbcb407c650fdf0374532f323653f3d413cf1adaec7d6a",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "60ef73a6c693af8f9b0a0d32a7b7125619cb9babf19214a74639871a22d63b9f",
+                "results_known": false,
+                "numbers": "9ca7352231c10665d3f00219206ef94e393121dcd26eec8e398ffaa3f31a5497",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "foamed_overview_items": [
+          {
+            "source": "foamed",
+            "id": "https://www.thebottomline.org.uk/blog/ebm/intraoperative-dobutamine-plus-norepinephrine-to-prevent-postoperative-acute-kidney-injury-in-septic-shock/",
+            "title": "Intraoperative Dobutamine Plus Norepinephrine to Prevent Postoperative Acute Kidney Injury in Septic Shock",
+            "channel": "The Bottom Line",
+            "url": "https://www.thebottomline.org.uk/blog/ebm/intraoperative-dobutamine-plus-norepinephrine-to-prevent-postoperative-acute-kidney-injury-in-septic-shock/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.criticalcarepractitioner.co.uk/rocket-on-scene-race-cars-dapt-shock-ami-and-save-icu/",
+            "title": "ROCKet, ON-SCENE, RACE-CARS, DAPT-SHOCK-AMI and SAVE-ICU",
+            "channel": "Critical Care Practitioner",
+            "url": "https://www.criticalcarepractitioner.co.uk/rocket-on-scene-race-cars-dapt-shock-ami-and-save-icu/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://emcrit.org/emnerd/the-case-of-the-errant-timepiece/",
+            "title": "The Case of the Errant Timepiece",
+            "channel": "EMCrit",
+            "url": "https://emcrit.org/emnerd/the-case-of-the-errant-timepiece/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/ttp-tip-26-team-selection-confidence-is-not-competence/",
+            "title": "TTP tip 26. Team selection: confidence is not competence",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/ttp-tip-26-team-selection-confidence-is-not-competence/"
+          }
+        ],
+        "report_key": "cybermed",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-09T05:56:29+00:00"
+      },
+      "workflow_run_id": "48239022880",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:daily:2026-12-09:2026-12-09:production",
+        "subject": "Cybermed Report",
+        "subject_hash": "e3e70219ffa222660a8b52d73c7e5bb2c9da3f65911b665db752b9cc0216e7b7",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "025cf3b02d28dc69e98ba4e2910fc2a67fb35375bf4afba41da0d006652d141c",
+        "finalization_policy": "markers",
+        "content_version": "89562080e66d8669698a5e432ffdb171fba23d9417a25aa7e686dc3e78c1d982",
+        "message_id": "<5207d3eee51b961244ff98d25afacc1a5dc42bf21c94e5b1a2f0693c66bfd6ef@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "442ae68ad77b747c_cybermed_daily_cybermed_daily_generated_delta.json",
+            "sha256": "0453d0ad185d6298fd21df7357b0b0d8d4e3682c8d6825d05e4a99a482b49a93"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "9ffb4fe29e7fd2e8c7465b6fdde8786da5e2fc73aa764c611b16293aa6434ba4"
+      }
     }
   },
   "paper_legacy_unknown": {
@@ -43734,6 +44447,7 @@
         "43070723",
         "43070803",
         "43072799",
+        "43074020",
         "43076168",
         "43076208",
         "43076805",
@@ -43741,6 +44455,7 @@
         "43078267",
         "43079667",
         "43082011",
+        "43104024",
         "43114815"
       ]
     }
