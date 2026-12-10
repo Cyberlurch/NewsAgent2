@@ -43550,6 +43550,246 @@
         "approved_after_generation_checks": true,
         "seal": "9ffb4fe29e7fd2e8c7465b6fdde8786da5e2fc73aa764c611b16293aa6434ba4"
       }
+    },
+    "cyberlurch:daily:2026-12-10:2026-12-10:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-12-10",
+      "period_end": "2026-12-10",
+      "edition_id": "cyberlurch:daily:2026-12-10:2026-12-10:production",
+      "content_version": "e94fb2e5fbe421f5a079bf1df99eb2ef08fbc9a50fed752b7292d4b8d82c896f",
+      "message_id": "<f14d2fdd14c626976669096ab6fb6c11188ca141a27906b30627c7250cbe1889@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-10T05:54:33+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "4jtduNeHyUE",
+            "title": "Get These Before the Government Buys Them All",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=4jtduNeHyUE"
+          },
+          {
+            "source": "youtube",
+            "id": "3Io8pc9Z39Y",
+            "title": "ILTV On The Hour - December 9, 2026 | Netanyahu Fights Back as Houthis Strike Saudi Arabia",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=3Io8pc9Z39Y"
+          },
+          {
+            "source": "youtube",
+            "id": "3R064ZTBBO4",
+            "title": "First AfD State Premier with help from the CDU? | Markus Lanz from December 8, 2026",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=3R064ZTBBO4"
+          },
+          {
+            "source": "youtube",
+            "id": "3gBOQ0Dyv8s",
+            "title": "Rädsla håller dig fången – så bryter du dig fri - Nina Valerie - Vintertal 2026",
+            "channel": "frihetsnytt2745",
+            "url": "https://www.youtube.com/watch?v=3gBOQ0Dyv8s"
+          },
+          {
+            "source": "youtube",
+            "id": "DZ6UbbWtMKo",
+            "title": "It’s a Wonderful Life",
+            "channel": "BeardedBibleBros",
+            "url": "https://www.youtube.com/watch?v=DZ6UbbWtMKo"
+          },
+          {
+            "source": "youtube",
+            "id": "NtPrKPThsnU",
+            "title": "Keine 24 Stunden nach dem AfD-Sieg: Schlimmste Szenen in Magdeburg !",
+            "channel": "Vermietertagebuch",
+            "url": "https://www.youtube.com/watch?v=NtPrKPThsnU"
+          },
+          {
+            "source": "youtube",
+            "id": "YOTPk7t-IwA",
+            "title": "Ukraine, Iran, and The Collapse of US Foreign Policy Strategy",
+            "channel": "judgingfreedom",
+            "url": "https://www.youtube.com/watch?v=YOTPk7t-IwA"
+          },
+          {
+            "source": "youtube",
+            "id": "BsdK3BekJZs",
+            "title": "Kabbalah #1:  In the Beginning",
+            "channel": "PredictiveHistory",
+            "url": "https://www.youtube.com/watch?v=BsdK3BekJZs"
+          },
+          {
+            "source": "youtube",
+            "id": "BcTjzDp2OGw",
+            "title": "Jimmie Åkesson: Vi ska komma tillbaka, större och starkare än någonsin",
+            "channel": "sdwebbtv",
+            "url": "https://www.youtube.com/watch?v=BcTjzDp2OGw"
+          },
+          {
+            "source": "youtube",
+            "id": "GZrJ1naPr7E",
+            "title": "Umgang mit der AfD: Zusammenarbeit oder Abgrenzung? Sahra Wagenknecht & Thorsten Frei | maischberger",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=GZrJ1naPr7E"
+          },
+          {
+            "source": "youtube",
+            "id": "N8CRz31ns9k",
+            "title": "Henrik Sundström: Magdalena Andersson avgår innan nyår",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=N8CRz31ns9k"
+          },
+          {
+            "source": "youtube",
+            "id": "V4b_E95A5M4",
+            "title": "THE INNER CIRCLE MYSTERY--THE 24 THRONES AROUND GOD IN HEAVEN",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=V4b_E95A5M4"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "4jtduNeHyUE",
+            "title": "Get These Before the Government Buys Them All",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=4jtduNeHyUE"
+          },
+          {
+            "source": "youtube",
+            "id": "3Io8pc9Z39Y",
+            "title": "ILTV On The Hour - December 9, 2026 | Netanyahu Fights Back as Houthis Strike Saudi Arabia",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=3Io8pc9Z39Y"
+          },
+          {
+            "source": "youtube",
+            "id": "3R064ZTBBO4",
+            "title": "First AfD State Premier with help from the CDU? | Markus Lanz from December 8, 2026",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=3R064ZTBBO4"
+          },
+          {
+            "source": "youtube",
+            "id": "3gBOQ0Dyv8s",
+            "title": "Rädsla håller dig fången – så bryter du dig fri - Nina Valerie - Vintertal 2026",
+            "channel": "frihetsnytt2745",
+            "url": "https://www.youtube.com/watch?v=3gBOQ0Dyv8s"
+          },
+          {
+            "source": "youtube",
+            "id": "DZ6UbbWtMKo",
+            "title": "It’s a Wonderful Life",
+            "channel": "BeardedBibleBros",
+            "url": "https://www.youtube.com/watch?v=DZ6UbbWtMKo"
+          },
+          {
+            "source": "youtube",
+            "id": "NtPrKPThsnU",
+            "title": "Keine 24 Stunden nach dem AfD-Sieg: Schlimmste Szenen in Magdeburg !",
+            "channel": "Vermietertagebuch",
+            "url": "https://www.youtube.com/watch?v=NtPrKPThsnU"
+          },
+          {
+            "source": "youtube",
+            "id": "YOTPk7t-IwA",
+            "title": "Ukraine, Iran, and The Collapse of US Foreign Policy Strategy",
+            "channel": "judgingfreedom",
+            "url": "https://www.youtube.com/watch?v=YOTPk7t-IwA"
+          },
+          {
+            "source": "youtube",
+            "id": "BsdK3BekJZs",
+            "title": "Kabbalah #1:  In the Beginning",
+            "channel": "PredictiveHistory",
+            "url": "https://www.youtube.com/watch?v=BsdK3BekJZs"
+          },
+          {
+            "source": "youtube",
+            "id": "BcTjzDp2OGw",
+            "title": "Jimmie Åkesson: Vi ska komma tillbaka, större och starkare än någonsin",
+            "channel": "sdwebbtv",
+            "url": "https://www.youtube.com/watch?v=BcTjzDp2OGw"
+          },
+          {
+            "source": "youtube",
+            "id": "GZrJ1naPr7E",
+            "title": "Umgang mit der AfD: Zusammenarbeit oder Abgrenzung? Sahra Wagenknecht & Thorsten Frei | maischberger",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=GZrJ1naPr7E"
+          },
+          {
+            "source": "youtube",
+            "id": "N8CRz31ns9k",
+            "title": "Henrik Sundström: Magdalena Andersson avgår innan nyår",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=N8CRz31ns9k"
+          },
+          {
+            "source": "youtube",
+            "id": "V4b_E95A5M4",
+            "title": "THE INNER CIRCLE MYSTERY--THE 24 THRONES AROUND GOD IN HEAVEN",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=V4b_E95A5M4"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "4jtduNeHyUE",
+            "title": "Get These Before the Government Buys Them All",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=4jtduNeHyUE"
+          },
+          {
+            "source": "youtube",
+            "id": "3Io8pc9Z39Y",
+            "title": "ILTV On The Hour - December 9, 2026 | Netanyahu Fights Back as Houthis Strike Saudi Arabia",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=3Io8pc9Z39Y"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-10T05:54:28+00:00"
+      },
+      "workflow_run_id": "48482555809",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-12-10:2026-12-10:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "286850d5bcf3fec7400a26d693593af8a9edd121fd3cf6c1cfc2e648e42ac51c",
+        "finalization_policy": "markers",
+        "content_version": "e94fb2e5fbe421f5a079bf1df99eb2ef08fbc9a50fed752b7292d4b8d82c896f",
+        "message_id": "<f14d2fdd14c626976669096ab6fb6c11188ca141a27906b30627c7250cbe1889@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "98f80ad5ffa92c98_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "735a7c89d811b2030e0f8141f8e437e3cd947519da1028944b43c4cab09dbd54"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "a32fbefae67f38abfb7b627f6c710ef8d4834ae2ac49546cd67f335d28d8195a"
+      }
     }
   },
   "paper_legacy_unknown": {
