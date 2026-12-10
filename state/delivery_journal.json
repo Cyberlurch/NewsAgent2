@@ -43790,6 +43790,710 @@
         "approved_after_generation_checks": true,
         "seal": "a32fbefae67f38abfb7b627f6c710ef8d4834ae2ac49546cd67f335d28d8195a"
       }
+    },
+    "cybermed:daily:2026-12-10:2026-12-10:production": {
+      "report_key": "cybermed",
+      "cadence": "daily",
+      "period_start": "2026-12-10",
+      "period_end": "2026-12-10",
+      "edition_id": "cybermed:daily:2026-12-10:2026-12-10:production",
+      "content_version": "7a551b09b20e450f4b0128de6494558ffa6fccb8e163cd696851024111efad1c",
+      "message_id": "<079648660bea58f180475094bf441d7f3d66bc3863615c7d5dabc86a91d4b79b@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-10T05:57:39+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "pubmed",
+            "id": "43142723",
+            "title": "The London Declaration: High-quality perioperative care transforms lives.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43142723/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43117365",
+            "title": "Cuff-pressure targets and tracheal sealing in MICROINHALO.",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43117365/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43117364",
+            "title": "Interpreting the early reintubation benefit of high-flow oxygen during breaks from noninvasive ventilation.",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43117364/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43117363",
+            "title": "European ICU data space-a federated, living and scalable European ICU ecosystem.",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43117363/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43127653",
+            "title": "Detected delirium after starting a proton pump inhibitor versus famotidine in critically ill adults: a multi-database target trial emulation.",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43127653/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43119835",
+            "title": "Transparent and reproducible models can lack physiological understanding.",
+            "channel": "PubMed: KI in Anästhesie/ICU (breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43119835/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43120611",
+            "title": "Artificial intelligence-assisted point-of-care ultrasound training in novice learners: a systematic review and quality appraisal of controlled trials.",
+            "channel": "PubMed: KI in Anästhesie/ICU (breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43120611/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43078575",
+            "title": "Effect of esketamine on postoperative sleep disturbance in patients undergoing spine surgery: a randomized, double-blinded, placebo-controlled clinical trial.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43078575/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43078574",
+            "title": "Beyond adding blocks: rethinking regional analgesia for anterior cruciate ligament reconstruction.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43078574/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43103577",
+            "title": "Coronary artery disease severity in patients with refractory out-of-hospital cardiac arrest: a secondary analysis of the INCEPTION trial.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43103577/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43103576",
+            "title": "Prevalence and Patterns of Acute Cerebral Infarctions in Comatose Survivors of Cardiac Arrest.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43103576/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43103575",
+            "title": "Trends in Temperature Control after Cardiac Arrest in Cardiac Intensive Care Units: An Analysis from the Critical Care Cardiology Trials Network.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43103575/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43103574",
+            "title": "Psychological outcomes of spouses of out-of-hospital cardiac arrest survivors according to witnessing and cardiopulmonary resuscitation performance: Results from the cross-sectional DANCAS study.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43103574/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43103573",
+            "title": "Sex differences in neurological outcomes after out-of-hospital cardiac arrest: sequential adjusted analysis from the JAAM registry.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43103573/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43132082",
+            "title": "Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial.",
+            "channel": "PubMed: The Lancet (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43132082/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43078115",
+            "title": "Ringer's lactate versus saline in the fluids in septic shock (FISSH) trial: a multicentre, blinded, parallel-group, randomised controlled trial.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43078115/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43068852",
+            "title": "Effects of Iloprost on Nitric Oxide Biomarkers in Patients With Septic Shock and Severe Endotheliopathy.",
+            "channel": "PubMed: Acta Anaesthesiologica Scandinavica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43068852/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43035945",
+            "title": "The Effect of Telemedicine-Based APAP Management on 24-Hour Ambulatory Blood Pressure in Patients with Obstructive Sleep Apnea: A Randomized Clinical Trial.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43035945/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43066529",
+            "title": "Antimicrobial stewardship and resistance in intensive care units in the UK: a prospective national audit.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43066529/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43066523",
+            "title": "Patient-reported outcomes, postoperative pain and pain relief after day-case surgery (POPPY): persistent postoperative opioid use prevalence and associations.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43066523/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43035148",
+            "title": "Imaging Subphenotypes in Acute Respiratory Distress Syndrome: From Characterization to Treatment-Effect Modification.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43035148/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43035147",
+            "title": "Sugammadex Use In Severe Renal Dysfunction Despite Regulatory Recommendations: A Secondary Analysis Of The Prospective Multicentre DELPO Cohort.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43035147/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43044152",
+            "title": "Erratum: Analgesic Effect of a Thromboxane A2 Receptor Agonist on Multiple Pain Models in Mice.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43044152/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43044151",
+            "title": "Private Equity: Anesthesia in the Age of Consolidation.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43044151/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43044150",
+            "title": "Does Size Matter? PDPH Risk During DPE and CSE Labor Analgesia.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43044150/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43044149",
+            "title": "Lighting the Way: Joseph Cichon, Inaugural Emery N. Brown Award Recipient.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43044149/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.pulmccm.org/p/new-massive-transfusion-guidelines",
+            "title": "New Massive Transfusion Guidelines (ACS)",
+            "channel": "PulmCCM",
+            "url": "https://www.pulmccm.org/p/new-massive-transfusion-guidelines"
+          },
+          {
+            "source": "foamed",
+            "id": "https://dontforgetthebubbles.com/ncepod-time-to-stabilise/",
+            "title": "Time to Stabilise: what NCEPOD found, and what it didn’t say",
+            "channel": "Don't Forget the Bubbles",
+            "url": "https://dontforgetthebubbles.com/ncepod-time-to-stabilise/"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "pubmed",
+            "id": "43068852",
+            "title": "Effects of Iloprost on Nitric Oxide Biomarkers in Patients With Septic Shock and Severe Endotheliopathy.",
+            "channel": "PubMed: Acta Anaesthesiologica Scandinavica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43068852/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43068852",
+              "doi": "10.1111/aas.70397",
+              "kind": "original",
+              "source_version": "3a1037ec128154754273dc0051db270bd97668e02137d09e850a248037e1938b",
+              "fields": {
+                "title": "73002e32edf877460df2da789f2b280b4f6ca54c334593e8625590046a20025c",
+                "abstract": "ae3eccd92f9ecfebdc6f302cf349e5a277440d7b36a28632762e840e87728c69",
+                "types": "03e6e7dda889c6a4ffe4b30aa87ac4621a739ab724a02732d6f76de964213130",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "aa8ada85aa38150a1d43381b0cdc0ad0039529a342697539fad62b52076b1590",
+                "results_known": false,
+                "numbers": "744d549b0b93ad88e8b6c57542fb90c9f889591558677c4205b012f7c34c1d96",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "cee7f1a9385ed7b5313d9afd5e2204f0c7db808c788d3f1ba8f6f36c74847e31",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43132082",
+            "title": "Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial.",
+            "channel": "PubMed: The Lancet (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43132082/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43132082",
+              "doi": "10.1016/s0140-6736(26)01764-2",
+              "kind": "original",
+              "source_version": "38714a516099266f09b6fc522a06dae8f252467b21a43cec832c21118d4470e6",
+              "fields": {
+                "title": "b23bc3f92334d410c018b49bb7d8283202d15d302acc12af23c37da84015847f",
+                "abstract": "932a91dfc2b229df4f7471a37451a9098cda8e2da9be5e31aa4cb27d01fcfb8b",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "20ee70eb48fe98dfa7d0058f60712709e1fad94b372e3015c88c3367cbb1d636",
+                "results_known": false,
+                "numbers": "2ff110f862116f4479d2c5c4739c115f3ba972ecea23dbb0e8e2ad7e0106d1d8",
+                "endpoint": "7f8e68fae874c61849d6a305cfb95feb96ad04e18dc7034265eccae8800374ef",
+                "methods": "725e8879418fcb9960b065fe5796eaa23e3328db30fce86cfc538a9f40e4f29d",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43103577",
+            "title": "Coronary artery disease severity in patients with refractory out-of-hospital cardiac arrest: a secondary analysis of the INCEPTION trial.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43103577/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43103577",
+              "doi": "10.1016/j.resuscitation.2026.111417",
+              "kind": "original",
+              "source_version": "44c7354644317c5be33c92fee69c89d17d399d38efdcf734f4f1fccb377d00fe",
+              "fields": {
+                "title": "4e0e2e0e7bb621e81ca90a11ec7be43e185b9dac452bc5471e6104ba9a0c094c",
+                "abstract": "76e23c57dd0716b9a837ec59f64ebefc53784ad029734dc6e4989dfa40230714",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "392cc720717dcd7812186736065b0975dbf77da814cb831d673a0926c033ff5a",
+                "results_known": false,
+                "numbers": "bfb4476ffea7c48a321ca711b8925c2a47c2198b27cca948c2e51bae589a1b29",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "e9c9a172066bdc6d5a230fe2ab0ec989c2e6067b571b4876c5e4d31721d59d7a",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43103575",
+            "title": "Trends in Temperature Control after Cardiac Arrest in Cardiac Intensive Care Units: An Analysis from the Critical Care Cardiology Trials Network.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43103575/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43103575",
+              "doi": "10.1016/j.resuscitation.2026.111416",
+              "kind": "original",
+              "source_version": "e8c1d37eef278c8e37b2312c2026be8371ee02264f2f3ff1d9a484c536fe9bdf",
+              "fields": {
+                "title": "effc47a20063d3319d5d1e1d9d6bd8b3d61581f2f54a1eca369980beae704d04",
+                "abstract": "fb6c4097ef3dee9f1fa2205f29ac34e099f137c25282d96cc9c13e8ce5926d38",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "d4b4308038cd84b06b5ff85968af997112cae16840b6bbc446a3a2e770d8bad9",
+                "results_known": false,
+                "numbers": "8eccc43f1b0a23d0b1f365ba1d79c5d78a1a82cf1314e7b9344a43edf53fe5ec",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "097aab99a111fbabc7de2ca1706f262f72ebb14da32b9f045ab553a1be492851",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43103573",
+            "title": "Sex differences in neurological outcomes after out-of-hospital cardiac arrest: sequential adjusted analysis from the JAAM registry.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43103573/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43103573",
+              "doi": "10.1016/j.resuscitation.2026.111420",
+              "kind": "original",
+              "source_version": "d2aa577ad0eb25b54d31c6f827d1f2eb053f038ab2c90dce20c540d2c5671f75",
+              "fields": {
+                "title": "d7975ac14c2969ece5d716eeb3fab283f88bbd58abf3acb24064666f387b4920",
+                "abstract": "28628caf752f40e1d3066edcc79954caed163160fa882973e5a835407472efc6",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "a9554227afbd85510d37bdd130004b1b2a8ad90dc49b985dfca879e8cadf0e1b",
+                "results_known": true,
+                "numbers": "a08c43749732b41d974ce60100afe48c8b791365bf36e8e63b5d3862531dc480",
+                "endpoint": "9632bc2195af4853ccc2a75b290ff95cac9a28bc22020d9901699703485cdb20",
+                "methods": "d8736285f5ff161bcbd217a572c01bd8f4155d22b5bdc36c4c2f2b1bc2a4971c",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43078575",
+            "title": "Effect of esketamine on postoperative sleep disturbance in patients undergoing spine surgery: a randomized, double-blinded, placebo-controlled clinical trial.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43078575/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43078575",
+              "doi": "10.1136/rapm-2026-108374",
+              "kind": "original",
+              "source_version": "0fa1fe1806963dc2a3435b73cd9e4fa642d9e41905b5cc26cc451f595b045c9c",
+              "fields": {
+                "title": "3e697b5412d546446a5d6a1b7cfc7ba0a964d272af35587268750f5ca0936ea3",
+                "abstract": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43066529",
+            "title": "Antimicrobial stewardship and resistance in intensive care units in the UK: a prospective national audit.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43066529/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43066529",
+              "doi": "10.1111/anae.70460",
+              "kind": "original",
+              "source_version": "a13c4682419fa5acd0af812bcde9225d8840dd761b438549080971b1a9c0c63b",
+              "fields": {
+                "title": "3709bd58eaf88231f388449592e1332b890db8a656a3dd702c129f64462cf965",
+                "abstract": "7e0b375d60940ffd4d64d09049768788e8c8bef0bf17df476eef4c6adc83ea6c",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "38ce203a574369ef65e88a501624f8e58155b5eab0abcf6218c154751d0eb9c7",
+                "results_known": false,
+                "numbers": "5812d659a0a4f5c83764c01c38bccf4f57a3b17fd37509c9db503ff93bbb9d6d",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "c2b8f1e38471c2169023a5485c93d61b743c68621059cbbeb7a2899147899888",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43066523",
+            "title": "Patient-reported outcomes, postoperative pain and pain relief after day-case surgery (POPPY): persistent postoperative opioid use prevalence and associations.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43066523/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43066523",
+              "doi": "10.1111/anae.70447",
+              "kind": "original",
+              "source_version": "34b80dda14ed366050f59bbf71c62a7c6362dbc18452518ceaa95e8fa3fd7a08",
+              "fields": {
+                "title": "23ae52fc807dc29275b1b691579b6b56fec4161eaf2b118098e2f6a01b77b477",
+                "abstract": "c6cce991e553a674c8aa3c553f3a25a6ce48774c5bfbcb4ff974ccefb5d4dd24",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "1a4440471c7392f8af83fee82a4cceae4dd4fdbc0110e02bf09b0d00c4e077a6",
+                "results_known": false,
+                "numbers": "e0ce141249da32799a80e7c9508021cd6ec62b5c1ec254e918dc608556b7807d",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "ea7a3173ed699d3add5043ea5cd1e8ef875973d93f435e433bac3cf7d22609dd",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43035147",
+            "title": "Sugammadex Use In Severe Renal Dysfunction Despite Regulatory Recommendations: A Secondary Analysis Of The Prospective Multicentre DELPO Cohort.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43035147/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43035147",
+              "doi": "10.1016/j.accpm.2026.101993",
+              "kind": "original",
+              "source_version": "8390ede6cf08f699ee477ac8895a9d2fae7b952b13c0dc5528caa300a72b3294",
+              "fields": {
+                "title": "69a6b083c9ca4e455c399a7435ca23fdddcba0d04d590db784c121379893ec85",
+                "abstract": "8a1d6305389c5d72c3c1f3a41a90956487ef3d0f4bb8d3269ebfdb49c12f1db4",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "1070598f3db8c7501aa0a281367a1e6dfa336b14bdfa609fd363859dd6712836",
+                "results_known": false,
+                "numbers": "0cf688164ca5ac75b0c6155e1442d0d09624809451b3627b5ef90ccae544ba8e",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "6680f8fe91bd2f09cfcbeeddccbc58985a59a665145cc8a6f1861a2c50c5f1b4",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43035945",
+            "title": "The Effect of Telemedicine-Based APAP Management on 24-Hour Ambulatory Blood Pressure in Patients with Obstructive Sleep Apnea: A Randomized Clinical Trial.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43035945/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43035945",
+              "doi": "10.1093/ajrccm/aamag627",
+              "kind": "original",
+              "source_version": "5de3da344bb502107b344e33d9a1be48562010d8d9e065ff8d52c5693615062d",
+              "fields": {
+                "title": "bee962783774960664beaace3464a6b56e7e241282645814bb92957613588929",
+                "abstract": "ceb304245a3a31f863d288ba0fd2ff90359aef93368257939d708c43059c16fd",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "daaa6dc3c59725a3d70e1d40a2034d9672a3ce5243bda505d7577939433dea77",
+                "results_known": true,
+                "numbers": "76c27d16edb37be9265921719ec4b925f3dd95234953d02681772f60cbb81206",
+                "endpoint": "ff5cf1c5cd28945dd5961193c88d56a49bcb0f34227ab7a7fd05de695efb2a31",
+                "methods": "9a7c5ca4ca86bf816ee74bc57245e2ac9a22838e18a47782a82893df170b432e",
+                "direction": "noninferiority"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43120611",
+            "title": "Artificial intelligence-assisted point-of-care ultrasound training in novice learners: a systematic review and quality appraisal of controlled trials.",
+            "channel": "PubMed: KI in Anästhesie/ICU (breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43120611/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43120611",
+              "doi": "10.1186/s13054-026-06296-z",
+              "kind": "original",
+              "source_version": "318e26d04efc5ea3d00311228a86604bfc01cb8abbfff7ab34821c42e5d4b413",
+              "fields": {
+                "title": "ad5fcf975dc8d2d94e2afb916a3295f12a1a447875487b7548fa91ab1c59864f",
+                "abstract": "61ad63e5615f13be0262e3a24ead8fe6950bfc6df3d4cbd22ff2969685002c8b",
+                "types": "510a396e41d7d3a801dbb6bb6738cb7b34538a480f92e5e6789fe5009818319b",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "08bffb429c98e47c86da476a1a4a660704de3305c3e2b5716e52433f5d7f3f82",
+                "results_known": false,
+                "numbers": "2b683b0c9c6bdb2fa8b7640cad2f40511f2770c8d8856d2894700d40def4ff40",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "4f95c3e6cce58ff136e1ed097617d9f3d6e1c5f9107a7240b78976687023fd3f",
+                "direction": "noninferiority"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "pubmed",
+            "id": "43132082",
+            "title": "Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial.",
+            "channel": "PubMed: The Lancet (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43132082/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43132082",
+              "doi": "10.1016/s0140-6736(26)01764-2",
+              "kind": "original",
+              "source_version": "38714a516099266f09b6fc522a06dae8f252467b21a43cec832c21118d4470e6",
+              "fields": {
+                "title": "b23bc3f92334d410c018b49bb7d8283202d15d302acc12af23c37da84015847f",
+                "abstract": "932a91dfc2b229df4f7471a37451a9098cda8e2da9be5e31aa4cb27d01fcfb8b",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "20ee70eb48fe98dfa7d0058f60712709e1fad94b372e3015c88c3367cbb1d636",
+                "results_known": false,
+                "numbers": "2ff110f862116f4479d2c5c4739c115f3ba972ecea23dbb0e8e2ad7e0106d1d8",
+                "endpoint": "7f8e68fae874c61849d6a305cfb95feb96ad04e18dc7034265eccae8800374ef",
+                "methods": "725e8879418fcb9960b065fe5796eaa23e3328db30fce86cfc538a9f40e4f29d",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43068852",
+            "title": "Effects of Iloprost on Nitric Oxide Biomarkers in Patients With Septic Shock and Severe Endotheliopathy.",
+            "channel": "PubMed: Acta Anaesthesiologica Scandinavica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43068852/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43068852",
+              "doi": "10.1111/aas.70397",
+              "kind": "original",
+              "source_version": "3a1037ec128154754273dc0051db270bd97668e02137d09e850a248037e1938b",
+              "fields": {
+                "title": "73002e32edf877460df2da789f2b280b4f6ca54c334593e8625590046a20025c",
+                "abstract": "ae3eccd92f9ecfebdc6f302cf349e5a277440d7b36a28632762e840e87728c69",
+                "types": "03e6e7dda889c6a4ffe4b30aa87ac4621a739ab724a02732d6f76de964213130",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "aa8ada85aa38150a1d43381b0cdc0ad0039529a342697539fad62b52076b1590",
+                "results_known": false,
+                "numbers": "744d549b0b93ad88e8b6c57542fb90c9f889591558677c4205b012f7c34c1d96",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "cee7f1a9385ed7b5313d9afd5e2204f0c7db808c788d3f1ba8f6f36c74847e31",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43035945",
+            "title": "The Effect of Telemedicine-Based APAP Management on 24-Hour Ambulatory Blood Pressure in Patients with Obstructive Sleep Apnea: A Randomized Clinical Trial.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43035945/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43035945",
+              "doi": "10.1093/ajrccm/aamag627",
+              "kind": "original",
+              "source_version": "5de3da344bb502107b344e33d9a1be48562010d8d9e065ff8d52c5693615062d",
+              "fields": {
+                "title": "bee962783774960664beaace3464a6b56e7e241282645814bb92957613588929",
+                "abstract": "ceb304245a3a31f863d288ba0fd2ff90359aef93368257939d708c43059c16fd",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "daaa6dc3c59725a3d70e1d40a2034d9672a3ce5243bda505d7577939433dea77",
+                "results_known": true,
+                "numbers": "76c27d16edb37be9265921719ec4b925f3dd95234953d02681772f60cbb81206",
+                "endpoint": "ff5cf1c5cd28945dd5961193c88d56a49bcb0f34227ab7a7fd05de695efb2a31",
+                "methods": "9a7c5ca4ca86bf816ee74bc57245e2ac9a22838e18a47782a82893df170b432e",
+                "direction": "noninferiority"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43066529",
+            "title": "Antimicrobial stewardship and resistance in intensive care units in the UK: a prospective national audit.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43066529/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43066529",
+              "doi": "10.1111/anae.70460",
+              "kind": "original",
+              "source_version": "a13c4682419fa5acd0af812bcde9225d8840dd761b438549080971b1a9c0c63b",
+              "fields": {
+                "title": "3709bd58eaf88231f388449592e1332b890db8a656a3dd702c129f64462cf965",
+                "abstract": "7e0b375d60940ffd4d64d09049768788e8c8bef0bf17df476eef4c6adc83ea6c",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "38ce203a574369ef65e88a501624f8e58155b5eab0abcf6218c154751d0eb9c7",
+                "results_known": false,
+                "numbers": "5812d659a0a4f5c83764c01c38bccf4f57a3b17fd37509c9db503ff93bbb9d6d",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "c2b8f1e38471c2169023a5485c93d61b743c68621059cbbeb7a2899147899888",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "foamed_overview_items": [
+          {
+            "source": "foamed",
+            "id": "https://dontforgetthebubbles.com/ncepod-time-to-stabilise/",
+            "title": "Time to Stabilise: what NCEPOD found, and what it didn’t say",
+            "channel": "Don't Forget the Bubbles",
+            "url": "https://dontforgetthebubbles.com/ncepod-time-to-stabilise/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.pulmccm.org/p/new-massive-transfusion-guidelines",
+            "title": "New Massive Transfusion Guidelines (ACS)",
+            "channel": "PulmCCM",
+            "url": "https://www.pulmccm.org/p/new-massive-transfusion-guidelines"
+          }
+        ],
+        "report_key": "cybermed",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-10T05:57:33+00:00"
+      },
+      "workflow_run_id": "48482559265",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:daily:2026-12-10:2026-12-10:production",
+        "subject": "Cybermed Report",
+        "subject_hash": "e3e70219ffa222660a8b52d73c7e5bb2c9da3f65911b665db752b9cc0216e7b7",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "d23db4f2828a47354ae3eb31061a772599870c5c4ffe8945fedcfcb50a8227ff",
+        "finalization_policy": "markers",
+        "content_version": "7a551b09b20e450f4b0128de6494558ffa6fccb8e163cd696851024111efad1c",
+        "message_id": "<079648660bea58f180475094bf441d7f3d66bc3863615c7d5dabc86a91d4b79b@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "028e08f2bfab5e05_cybermed_daily_cybermed_daily_generated_delta.json",
+            "sha256": "48a2b5629a849ccff7ede04a63bdcc5b1a56fefcc305df7b41b53c6a1c4efe96"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "d9e75d65208f23461d56d6e237e1809a56b96252207dbb6e360e9b94c02bf1c1"
+      }
     }
   },
   "paper_legacy_unknown": {
@@ -44678,6 +45382,9 @@
         "43058746",
         "43058863",
         "43058869",
+        "43062059",
+        "43064524",
+        "43065085",
         "43065113",
         "43065115",
         "43067377",
@@ -44695,8 +45402,14 @@
         "43078267",
         "43079667",
         "43082011",
+        "43098503",
+        "43098504",
+        "43098505",
         "43104024",
-        "43114815"
+        "43114815",
+        "43117132",
+        "43138617",
+        "43138619"
       ]
     }
   }
