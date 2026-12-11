@@ -45458,6 +45458,791 @@
         "approved_after_generation_checks": true,
         "seal": "afdd5fba7a88470fc9861fe5f56a6d078cb886fe9e42fe0d9cda007afb62e857"
       }
+    },
+    "cybermed:daily:2026-12-11:2026-12-11:production": {
+      "report_key": "cybermed",
+      "cadence": "daily",
+      "period_start": "2026-12-11",
+      "period_end": "2026-12-11",
+      "edition_id": "cybermed:daily:2026-12-11:2026-12-11:production",
+      "content_version": "0fc196c3fc361a11480640cbde90c6462ac5cfa6b259af7d08f159e55d6df09b",
+      "message_id": "<4390305fbcf0d2130886c33ceb94f935281381027343d6b41558439d3c92f3fc@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-11T05:58:29+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "pubmed",
+            "id": "43123328",
+            "title": "West Nile neuroinvasive disease in the ICU: more than encephalitis.",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43123328/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43123327",
+            "title": "Time to move beyond a fixed haemoglobin threshold for RBC transfusion along ICU stay in non-bleeding critically patients? Comments on the TRANSPORT trial.",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43123327/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43123326",
+            "title": "Uncommon cause of meningoencephalomyelitis in immunocompromised patient.",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43123326/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43133558",
+            "title": "Urine output and dialysis vintage at CKRT initiation: survivor selection, estimands, and differential censoring.",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43133558/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43127502",
+            "title": "Artificial intelligence-assisted gastric antral rhythm phenotyping and heart rate variability for assessment of gastrointestinal dysfunction after acute brain injury: a multicentre prospective cohort study.",
+            "channel": "PubMed: KI in Anästhesie/ICU (breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43127502/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43127044",
+            "title": "Prion strain evolution across a species barrier viewed at molecular scale.",
+            "channel": "PubMed: Nature (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43127044/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43127041",
+            "title": "Dopamine reward transients calibrate movement timing via next-trial updates.",
+            "channel": "PubMed: Nature (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43127041/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43127037",
+            "title": "Global inequalities in clinical trial participation.",
+            "channel": "PubMed: Nature (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43127037/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43126943",
+            "title": "Clinical trials happen where the resources are, not where the diseases are.",
+            "channel": "PubMed: Nature (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43126943/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43098163",
+            "title": "Association of BMI with type 2 biomarkers, asthma burden, and severe asthma attack risk: an analysis of control groups of the ORACLE2 patient-level meta-analysis.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098163/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43098162",
+            "title": "Precision medicine in the prognostic evaluation of idiopathic pulmonary fibrosis.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098162/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43098160",
+            "title": "Multi-biomarker risk score for idiopathic pulmonary fibrosis based on serum proteins by the Prognostic Lung Fibrosis Consortium (PROLIFIC): a risk score development and validation study.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098160/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43098159",
+            "title": "Obesity and asthma: rethinking the type 2 immune landscape.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098159/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43098158",
+            "title": "Weathering the STORM: treatment de-escalation in CF.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098158/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43072999",
+            "title": "Work-Related Fatigue Among Norwegian Anaesthesiologists With a Focus on Shift Work: A National Cross-Sectional Survey.",
+            "channel": "PubMed: Acta Anaesthesiologica Scandinavica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43072999/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43045670",
+            "title": "Effect of PEEP on Diaphragm Is Associated with Lung Recruitability in ARDS: A Physiological Study.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43045670/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43068886",
+            "title": "Gender-related differences in attitudes to and self-reported practice of awake tracheal intubation: a secondary analysis of an international survey.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43068886/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43039077",
+            "title": "Sugammadex versus neostigmine in adults aged 60 years and older undergoing surgery: a systematic review and meta-analysis of postoperative recovery and clinical outcomes.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039077/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43039076",
+            "title": "Empiric Antifungal Therapy in Critically Ill Patients Undergoing Surgery for Severe Intra-Abdominal Infection: a Large Retrospective Single-Center Cohort Study.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039076/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43039075",
+            "title": "Monitoring of Venous Excess Ultrasound Score (VExUS) During Continuous Renal Replacement Therapy in the ICU: the MAVERIC pilot study.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039075/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43039074",
+            "title": "Accuracy and Precision of Acceleromyography and Electromyography at the Adductor Pollicis Muscle in Restricted Thumb Movement Positions: An Observational Study.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039074/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43039073",
+            "title": "Correspondence on \"Opioid-free versus opioid-based anesthesia for quality of recovery following laparoscopic hysterectomy: a randomized controlled non-inferiority trial\".",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039073/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43038374",
+            "title": "Calm in Crisis: Lessons from My First Intraoperative Emergency.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43038374/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43038373",
+            "title": "Perioperative Right Heart Failure in Cardiac Surgery: Reply.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43038373/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43038372",
+            "title": "Rethinking the Responsible Adult Requirement after Ambulatory Anesthesia: Toward Risk-stratified Discharge.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43038372/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43038371",
+            "title": "I Told You So! Scientists Who Were Ridiculed, Exiled, and Imprisoned for Being Right.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43038371/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43038359",
+            "title": "Perioperative Right Heart Failure in Cardiac Surgery: Comment.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43038359/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43038351",
+            "title": "Advanced Heterotopic Pregnancy with Invasive Extrauterine Placentation.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43038351/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43038347",
+            "title": "Value of Magnetic Resonance Imaging before Cesarean Delivery in Klippel-Feil Syndrome.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43038347/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43038346",
+            "title": "Trends in Women Entering Anesthesiology and Other High-compensation Specialties Relative to the U.S. Doctor of Medicine Graduate Pipeline, 2010 to 2024.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43038346/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43038343",
+            "title": "Tegileridine versus Sufentanil for Postoperative Nausea and Vomiting after Gynecological Laparoscopic Surgery: A Randomized, Double-Blind Superiority Trial.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43038343/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43038377",
+            "title": "Feasibility of a Multicomponent Protocol to Promote Dreaming during Surgical Anesthesia: Erratum.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43038377/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://litfl.com/the-critical-debrief-paediatric-life-support-with-dr-andi-christoff/",
+            "title": "The Critical Debrief: Paediatric Life Support",
+            "channel": "LITFL",
+            "url": "https://litfl.com/the-critical-debrief-paediatric-life-support-with-dr-andi-christoff/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://litfl.com/ecg-case-143/",
+            "title": "ECG Case 143",
+            "channel": "LITFL",
+            "url": "https://litfl.com/ecg-case-143/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43098161",
+            "title": "Stopping versus continuing nebulised mucoactive therapy in people with cystic fibrosis established on elexacaftor-tezacaftor-ivacaftor (CF STORM): a multicentre, registry-based, randomised, controlled, non-inferiority trial.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098161/"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "pubmed",
+            "id": "43098163",
+            "title": "Association of BMI with type 2 biomarkers, asthma burden, and severe asthma attack risk: an analysis of control groups of the ORACLE2 patient-level meta-analysis.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098163/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43098163",
+              "doi": "10.1016/s2213-2600(26)00290-0",
+              "kind": "original",
+              "source_version": "3fbe78ded34be7a4f77f2263ba19c67783bfb97ef83d2189765986f34b52a641",
+              "fields": {
+                "title": "ef26966ebda18db35b07a7361922986fa22637c9653a6e3313f3636fa4f4e355",
+                "abstract": "22c6722f9f9763284fcdc67bda3318d260cc8cf9295ad8c37c7b7697dc45661b",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "f2fed043ab290601ac63ee9924a770fe20a9c40d4dd2da1a71c0a27a8b9d8053",
+                "results_known": false,
+                "numbers": "2376c493cd0e3ed0ea408f7774741687deddc08773cadcdaa9ef94bb525639bb",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "58e4ad421bdb95bce835478daa8322f726d86e621194ebe213de48d4bed2349e",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43098160",
+            "title": "Multi-biomarker risk score for idiopathic pulmonary fibrosis based on serum proteins by the Prognostic Lung Fibrosis Consortium (PROLIFIC): a risk score development and validation study.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098160/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43098160",
+              "doi": "10.1016/s2213-2600(26)00297-3",
+              "kind": "original",
+              "source_version": "6cb92ca10aabb6c67e3c9aa1cd7f70ed7ca5cca2efc534dbfe34b2c341e04a0e",
+              "fields": {
+                "title": "0a7d34b841683c18435c9c446273a5501621912fc6f3495c0d1dfbb69dc97f60",
+                "abstract": "ea6b05aa52eda74a7205ad068796dc85310ab6e9e10a8e3dd3cf07fd8731cb6f",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "898f7ab023f79f6c0ec2e5509a92c1a1634f6251885adc44e55cee2dc1bc4768",
+                "results_known": false,
+                "numbers": "3b29a63b29d244dbcac742bffe2f8e7aa2dc3db2f47ba8e15143981abbe93848",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "22f2372585a6eb709eea43b46b8273de7c5273421d7957609ade59c5a66581ee",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43068886",
+            "title": "Gender-related differences in attitudes to and self-reported practice of awake tracheal intubation: a secondary analysis of an international survey.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43068886/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43068886",
+              "doi": "10.1111/anae.70468",
+              "kind": "original",
+              "source_version": "03fcf08c8949ded83b4ed3425390749bac1181a8f145b85da6dc8cb406e2dad4",
+              "fields": {
+                "title": "d19197aa2df2d140435066685c2ffa0663f8cc4d7d758c196fed15bd9d8cea24",
+                "abstract": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43039077",
+            "title": "Sugammadex versus neostigmine in adults aged 60 years and older undergoing surgery: a systematic review and meta-analysis of postoperative recovery and clinical outcomes.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039077/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43039077",
+              "doi": "10.1016/j.accpm.2026.101996",
+              "kind": "original",
+              "source_version": "d946e3c198f12327f730c3f24c2ddea44013ce3e764b7d58b8994cbdabb243ff",
+              "fields": {
+                "title": "bf73b161addc3fe0354f6c3923f2e6e656eac8496909dfc6a39aba16fc08a647",
+                "abstract": "666c06da9b91992dfffeac792f6df7fcdd07fe2159cf89a6ce41263af9007905",
+                "types": "59a0a9d997bedbc69089190fcc3505a78cd0ede8329f80f029c90af0ed6b08dc",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "b98625330373f4ef3817dfa0bf95cd84da3e4342d464575c390ba2d965e4d329",
+                "results_known": true,
+                "numbers": "b66ca349a8d4fec4b39759a7ec24e02e5073503fc51523da1b814ee9a8dd278d",
+                "endpoint": "40a74681aeea385af38414b535824d152173a8b3060db0b5868f86b5f811d228",
+                "methods": "6ed34861bcc2e803524f28a19629352ff6b2de92e8f03facbeec0fcd962dbaae",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43039074",
+            "title": "Accuracy and Precision of Acceleromyography and Electromyography at the Adductor Pollicis Muscle in Restricted Thumb Movement Positions: An Observational Study.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039074/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43039074",
+              "doi": "10.1016/j.accpm.2026.101960",
+              "kind": "original",
+              "source_version": "cd9cdb37975ab6811b25e88b1bfeb0a199edbaad5619698b8bfa5fed509b2ddf",
+              "fields": {
+                "title": "8cc2273f61dc11f12a247ae5d713c87a2db371833170d3bb17eeca12d463e04b",
+                "abstract": "a0cb702cad143b21d09c930b0274317c35e84bab98d990e57b7117cab2086a9c",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "5dd1027fc4b2b1269bf9e1ee56d751bedf3c8b49d721114a8d90d0428f2607b3",
+                "results_known": false,
+                "numbers": "1321f40246111a2b7d328958ffcd83fe9b7666b5dc709b122e1ef8e766c0896a",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "358a87c350b59f287b9cfbe44f965d0a6b72be01740d03470bc353753d79d4dc",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43038372",
+            "title": "Rethinking the Responsible Adult Requirement after Ambulatory Anesthesia: Toward Risk-stratified Discharge.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43038372/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43038372",
+              "doi": "10.1097/aln.0000000000006439",
+              "kind": "original",
+              "source_version": "917cd4866e9a61c90da8ed02ed734cd46fca7336258cfb5e7e105098de276e0d",
+              "fields": {
+                "title": "6ce58b45ad849b5d3f4c496a9ad3af1478c1dc01335bcf106da07bb14e25a942",
+                "abstract": "baed5ecdcc045be322e0aa85148046b3295acf368a793e921b9bf5f2667bdcba",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43038343",
+            "title": "Tegileridine versus Sufentanil for Postoperative Nausea and Vomiting after Gynecological Laparoscopic Surgery: A Randomized, Double-Blind Superiority Trial.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43038343/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43038343",
+              "doi": "10.1097/aln.0000000000006404",
+              "kind": "original",
+              "source_version": "6e1b583051b926948e0cc56bbbaa3600dc2deaf574aac2a2dede611ce870db7c",
+              "fields": {
+                "title": "6d072db8e29bf9830c331426259df97b3b77eaac35f5680820e79d6daa78a8a4",
+                "abstract": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43039075",
+            "title": "Monitoring of Venous Excess Ultrasound Score (VExUS) During Continuous Renal Replacement Therapy in the ICU: the MAVERIC pilot study.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039075/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43039075",
+              "doi": "10.1016/j.accpm.2026.101994",
+              "kind": "original",
+              "source_version": "2703e333ab1ba53106c73ca8d5272b60e9d52b6f9c9ba249b2122ccf7b53a0b6",
+              "fields": {
+                "title": "778ff48397500a815b621095fb6d6c2c8c84e028b174266faaa145f15a980da8",
+                "abstract": "8f52cebcd7d377760880aab6002eccbb3edec168e04317889d87941df477e6f8",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "22e822359f648eccdcc40119461023444205557f7ce737920ad5f689fd047754",
+                "results_known": false,
+                "numbers": "b3af498ebc2c398cf03ad4a72ad86899ca1d3a2135f893702fcf595ae682e42a",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "7a676274a47197c6e2311696dd0e45cafd5693ba1076eb845cb7304453b4d9ef",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43127502",
+            "title": "Artificial intelligence-assisted gastric antral rhythm phenotyping and heart rate variability for assessment of gastrointestinal dysfunction after acute brain injury: a multicentre prospective cohort study.",
+            "channel": "PubMed: KI in Anästhesie/ICU (breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43127502/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43127502",
+              "doi": "10.1186/s13054-026-06324-y",
+              "kind": "original",
+              "source_version": "95be740e9d8c677f0a3d760c2b7d9745511445aadc66eaa94ee3c6f46d6fb2fb",
+              "fields": {
+                "title": "34c46b58f983bf20e46b5f4bc8da075aba332a3641bf704b3cc6590464e1ff0b",
+                "abstract": "1e7b23a409b3554ec620999150aafbfa82b1f9c99113097f22b7b3f154909d57",
+                "types": "0706729bc0e528950d6a29c7bcdbb349596d9c10d6e4c3fae42490592b699b9f",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "db0edd49db70d8ef58c5dd1d947bd8b2f041832a0eda05dcc02c91b7e1cef3bc",
+                "results_known": false,
+                "numbers": "2b2fd0e9f4c5977d81214a8a908983ea692b76f972da31590f7f6b2ede0a55c1",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "838c746fa49f6dd1bd8bcf58e5a939f94ad7f326beca92a08f50ad9e1758880c",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43098161",
+            "title": "Stopping versus continuing nebulised mucoactive therapy in people with cystic fibrosis established on elexacaftor-tezacaftor-ivacaftor (CF STORM): a multicentre, registry-based, randomised, controlled, non-inferiority trial.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098161/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43098161",
+              "doi": "10.1016/s2213-2600(26)00328-0",
+              "kind": "original",
+              "source_version": "7d0c425325ef1c899b52a9928f02503875c81abf474f044ff5b08ef6112f9d53",
+              "fields": {
+                "title": "48aa4c83f57a5b09206f3e4b57541fb370634a1dc596c86d519e47990421f2b0",
+                "abstract": "bdeb8f0dfce138b865d73e191c44f547fd4f853f500fa184eabe5c37a15b52b8",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4ddf932ea7bf36b690bdb351ad66c2712f067caeeef9771eb4782748cd0d469d"
+              },
+              "evidence": {
+                "results": "db427d28adb78607ab060d3c6ed5199b2f3175fb5ab0668a3b39fd3f2b8916b6",
+                "results_known": false,
+                "numbers": "36e40e0ea8a52111a5afe43c6db31f66a66e7be8b962c5243121e2f30f99eab4",
+                "endpoint": "5cd98a7db40498760cb684a6ede1e85d99edef438bdda66d5de26341b7b914f2",
+                "methods": "99e016655b0b9550c8318d676a878301089c48080f91c72c6e057eec6d4ca915",
+                "direction": "noninferiority"
+              },
+              "relations": [
+                {
+                  "ref_type": "ErratumIn",
+                  "pmid": "43118978"
+                }
+              ]
+            }
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "pubmed",
+            "id": "43098160",
+            "title": "Multi-biomarker risk score for idiopathic pulmonary fibrosis based on serum proteins by the Prognostic Lung Fibrosis Consortium (PROLIFIC): a risk score development and validation study.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098160/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43098160",
+              "doi": "10.1016/s2213-2600(26)00297-3",
+              "kind": "original",
+              "source_version": "6cb92ca10aabb6c67e3c9aa1cd7f70ed7ca5cca2efc534dbfe34b2c341e04a0e",
+              "fields": {
+                "title": "0a7d34b841683c18435c9c446273a5501621912fc6f3495c0d1dfbb69dc97f60",
+                "abstract": "ea6b05aa52eda74a7205ad068796dc85310ab6e9e10a8e3dd3cf07fd8731cb6f",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "898f7ab023f79f6c0ec2e5509a92c1a1634f6251885adc44e55cee2dc1bc4768",
+                "results_known": false,
+                "numbers": "3b29a63b29d244dbcac742bffe2f8e7aa2dc3db2f47ba8e15143981abbe93848",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "22f2372585a6eb709eea43b46b8273de7c5273421d7957609ade59c5a66581ee",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43039077",
+            "title": "Sugammadex versus neostigmine in adults aged 60 years and older undergoing surgery: a systematic review and meta-analysis of postoperative recovery and clinical outcomes.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43039077/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43039077",
+              "doi": "10.1016/j.accpm.2026.101996",
+              "kind": "original",
+              "source_version": "d946e3c198f12327f730c3f24c2ddea44013ce3e764b7d58b8994cbdabb243ff",
+              "fields": {
+                "title": "bf73b161addc3fe0354f6c3923f2e6e656eac8496909dfc6a39aba16fc08a647",
+                "abstract": "666c06da9b91992dfffeac792f6df7fcdd07fe2159cf89a6ce41263af9007905",
+                "types": "59a0a9d997bedbc69089190fcc3505a78cd0ede8329f80f029c90af0ed6b08dc",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "b98625330373f4ef3817dfa0bf95cd84da3e4342d464575c390ba2d965e4d329",
+                "results_known": true,
+                "numbers": "b66ca349a8d4fec4b39759a7ec24e02e5073503fc51523da1b814ee9a8dd278d",
+                "endpoint": "40a74681aeea385af38414b535824d152173a8b3060db0b5868f86b5f811d228",
+                "methods": "6ed34861bcc2e803524f28a19629352ff6b2de92e8f03facbeec0fcd962dbaae",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43127502",
+            "title": "Artificial intelligence-assisted gastric antral rhythm phenotyping and heart rate variability for assessment of gastrointestinal dysfunction after acute brain injury: a multicentre prospective cohort study.",
+            "channel": "PubMed: KI in Anästhesie/ICU (breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43127502/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43127502",
+              "doi": "10.1186/s13054-026-06324-y",
+              "kind": "original",
+              "source_version": "95be740e9d8c677f0a3d760c2b7d9745511445aadc66eaa94ee3c6f46d6fb2fb",
+              "fields": {
+                "title": "34c46b58f983bf20e46b5f4bc8da075aba332a3641bf704b3cc6590464e1ff0b",
+                "abstract": "1e7b23a409b3554ec620999150aafbfa82b1f9c99113097f22b7b3f154909d57",
+                "types": "0706729bc0e528950d6a29c7bcdbb349596d9c10d6e4c3fae42490592b699b9f",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "db0edd49db70d8ef58c5dd1d947bd8b2f041832a0eda05dcc02c91b7e1cef3bc",
+                "results_known": false,
+                "numbers": "2b2fd0e9f4c5977d81214a8a908983ea692b76f972da31590f7f6b2ede0a55c1",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "838c746fa49f6dd1bd8bcf58e5a939f94ad7f326beca92a08f50ad9e1758880c",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "foamed_overview_items": [
+          {
+            "source": "foamed",
+            "id": "https://litfl.com/ecg-case-143/",
+            "title": "ECG Case 143",
+            "channel": "LITFL",
+            "url": "https://litfl.com/ecg-case-143/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://litfl.com/the-critical-debrief-paediatric-life-support-with-dr-andi-christoff/",
+            "title": "The Critical Debrief: Paediatric Life Support",
+            "channel": "LITFL",
+            "url": "https://litfl.com/the-critical-debrief-paediatric-life-support-with-dr-andi-christoff/"
+          }
+        ],
+        "report_key": "cybermed",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-11T05:58:23+00:00"
+      },
+      "workflow_run_id": "48723643321",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:daily:2026-12-11:2026-12-11:production",
+        "subject": "Cybermed Report",
+        "subject_hash": "e3e70219ffa222660a8b52d73c7e5bb2c9da3f65911b665db752b9cc0216e7b7",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "8669a4c3811068bbac274faf33c49838337af11e6b7cacb75cc40377b417c4cb",
+        "finalization_policy": "markers",
+        "content_version": "0fc196c3fc361a11480640cbde90c6462ac5cfa6b259af7d08f159e55d6df09b",
+        "message_id": "<4390305fbcf0d2130886c33ceb94f935281381027343d6b41558439d3c92f3fc@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "115d546cb6a34e86_cybermed_daily_cybermed_daily_generated_delta.json",
+            "sha256": "65b46f57856607beeb15780219a65a040ac975268f0003aae3bc849cbcbf754a"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "9d3bf275a3320ea90d06fdc036d1b1f090ba47c148d90d3e8a2791ec7c0957ab"
+      }
+    },
+    "cybermed:weekly:2026-12-07:2026-12-11:production": {
+      "report_key": "cybermed",
+      "cadence": "weekly",
+      "period_start": "2026-12-07",
+      "period_end": "2026-12-11",
+      "edition_id": "cybermed:weekly:2026-12-07:2026-12-11:production",
+      "content_version": "04bf49ea8bc23431e63a17a4c17d3033881b9bc107c94eb2a886779b605e4534",
+      "message_id": "<52b7486af9e27eb38ac98f5a1c9b23c9ff7ac4619f3dd104e6ede91537042737@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "0a3617c18305b79f481aa4db17cc9d2d52857ad31b5d8941ea0a7f30aecdcfb5",
+        "158b67d915d8f299796465a58e3eef346cae4518f295cdccec7de9fa3e367979",
+        "3b80a52692a2f4750dfe7fa2379271b837170c81f8a48a2e2727ddef36b3949f",
+        "40a9c9be9703f45f4c2f66d15d5937d2148d0dcd61caaf41ceb516ae4c490da4",
+        "4730159ff254044ed36a771821a2595a4190c27311af1fc1f0b83fb18410ac6f",
+        "4b982e4bc932e21e542ead90a71754d8468a91ece324374f97d2190b6bd00b0c",
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0",
+        "57e8c45c90d88728e519cd1864f08ad12c07f47c51d2105530b8bdde4b016b76",
+        "6991b9ca69023b04904c22d421cd44c186aa90d5c8ebbaa588d8ceab14472bf6",
+        "7a201bd9599b7486b546c27e7afb019ed2cdff930650ab5b1e380d6cbadf7d6e",
+        "97e4359c8b22c62acfede26b1a666b817ab4ab31f12bf8e3bc806a44934855ff",
+        "ae054757510d3e3c43adbde5c4862e1129c9df27276422be7011fc8d45adc3eb",
+        "bd8e34f1c0a02c1f95d5ed5425bc43f6d47bcbd168cc2b9f773e92096df16b0e",
+        "c4e86cdab9cd108c64efba651e8e9637f196769c7c176d46eda1816e6d945bf6",
+        "c8b008e1b45fc5b67fe652333af0d7f1a66323b1ddbb27747cb1e18370eb88c8",
+        "d1b337ad4681950ab0a5adf7297c1cf71dafb7a65d8fc7486cd878309e177c37",
+        "ecb8abfb004628f75cf734acecdac9fde12f442e926b7002a6573422895971f0",
+        "f093385f8f5774648d399375a741c713cff47e808c801203e25c5202096abb71",
+        "f1cef6842d1537497c7a80230a73af12133e8cbbdf4bb1eafe07f81eff77b15c",
+        "f2cc85be67701ba9a01750b798550ba89a000cd86df3fd5f54465f840926e04f"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-11T05:58:40+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {},
+      "workflow_run_id": "48723643321",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:weekly:2026-12-07:2026-12-11:production",
+        "subject": "Cybermed Report — Weekly",
+        "subject_hash": "59caac393c86891f5aad81b365380b5ae9cfac256d74c54ddd101b92beb9258e",
+        "audience": [
+          "0a3617c18305b79f481aa4db17cc9d2d52857ad31b5d8941ea0a7f30aecdcfb5",
+          "158b67d915d8f299796465a58e3eef346cae4518f295cdccec7de9fa3e367979",
+          "3b80a52692a2f4750dfe7fa2379271b837170c81f8a48a2e2727ddef36b3949f",
+          "40a9c9be9703f45f4c2f66d15d5937d2148d0dcd61caaf41ceb516ae4c490da4",
+          "4730159ff254044ed36a771821a2595a4190c27311af1fc1f0b83fb18410ac6f",
+          "4b982e4bc932e21e542ead90a71754d8468a91ece324374f97d2190b6bd00b0c",
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0",
+          "57e8c45c90d88728e519cd1864f08ad12c07f47c51d2105530b8bdde4b016b76",
+          "6991b9ca69023b04904c22d421cd44c186aa90d5c8ebbaa588d8ceab14472bf6",
+          "7a201bd9599b7486b546c27e7afb019ed2cdff930650ab5b1e380d6cbadf7d6e",
+          "97e4359c8b22c62acfede26b1a666b817ab4ab31f12bf8e3bc806a44934855ff",
+          "ae054757510d3e3c43adbde5c4862e1129c9df27276422be7011fc8d45adc3eb",
+          "bd8e34f1c0a02c1f95d5ed5425bc43f6d47bcbd168cc2b9f773e92096df16b0e",
+          "c4e86cdab9cd108c64efba651e8e9637f196769c7c176d46eda1816e6d945bf6",
+          "c8b008e1b45fc5b67fe652333af0d7f1a66323b1ddbb27747cb1e18370eb88c8",
+          "d1b337ad4681950ab0a5adf7297c1cf71dafb7a65d8fc7486cd878309e177c37",
+          "ecb8abfb004628f75cf734acecdac9fde12f442e926b7002a6573422895971f0",
+          "f093385f8f5774648d399375a741c713cff47e808c801203e25c5202096abb71",
+          "f1cef6842d1537497c7a80230a73af12133e8cbbdf4bb1eafe07f81eff77b15c",
+          "f2cc85be67701ba9a01750b798550ba89a000cd86df3fd5f54465f840926e04f"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "finalization_policy": "no_markers",
+        "content_version": "04bf49ea8bc23431e63a17a4c17d3033881b9bc107c94eb2a886779b605e4534",
+        "message_id": "<52b7486af9e27eb38ac98f5a1c9b23c9ff7ac4619f3dd104e6ede91537042737@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "134a2777836dde0b_cybermed_weekly_cybermed_weekly_generated_delta.json",
+            "sha256": "1f72faf8ddd7a24023ffb730fb27b6da3353a2fcda95425a8ef25f190151c1aa"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "dc8822333fd15cdff7a16f45a1eb6e9ff993da673f5a95a5c503364615295f24"
+      }
     }
   },
   "paper_legacy_unknown": {
@@ -46324,6 +47109,8 @@
         "43033843",
         "43033844",
         "43033846",
+        "43035147",
+        "43035945",
         "43039095",
         "43039646",
         "43040367",
@@ -46351,10 +47138,13 @@
         "43065085",
         "43065113",
         "43065115",
+        "43066523",
+        "43066529",
         "43067377",
         "43067380",
         "43068127",
         "43068145",
+        "43068852",
         "43070723",
         "43070803",
         "43072799",
@@ -46364,14 +47154,20 @@
         "43076805",
         "43076807",
         "43078267",
+        "43078575",
         "43079667",
         "43082011",
         "43098503",
         "43098504",
         "43098505",
+        "43103573",
+        "43103575",
+        "43103577",
         "43104024",
         "43114815",
         "43117132",
+        "43120611",
+        "43132082",
         "43138617",
         "43138619"
       ]
