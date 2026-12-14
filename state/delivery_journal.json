@@ -46483,6 +46483,662 @@
         "approved_after_generation_checks": true,
         "seal": "e0d39b50de1e044ac4a6ddb693dfa326713dfc7e2c45b3e643dec004ee0711ca"
       }
+    },
+    "cybermed:daily:2026-12-14:2026-12-14:production": {
+      "report_key": "cybermed",
+      "cadence": "daily",
+      "period_start": "2026-12-14",
+      "period_end": "2026-12-14",
+      "edition_id": "cybermed:daily:2026-12-14:2026-12-14:production",
+      "content_version": "0e415e9828f391616c01a50f632ae9d127556ff1a71843310fa98ee11ac7bda6",
+      "message_id": "<98afec599908bb8064c4d31201bcc826d498686388e83d11f2ba5e1941f03644@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-14T05:58:38+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "pubmed",
+            "id": "43132691",
+            "title": "Dysfunctional resting state network connectivity predicts postoperative delirium after major surgery: considerations in interpreting classification accuracy. Comment on Br J Anaesth 2026; 136: 1509-17.",
+            "channel": "PubMed: KI in Anästhesie/ICU (breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43132691/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43147047",
+            "title": "Bring Back the Storytellers.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43147047/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43147046",
+            "title": "Beyond a Single Tragedy - Rethinking Postpartum Care in the United States.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43147046/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43147043",
+            "title": "Covering Clinical Trial Costs - Challenging Proposed Boundaries.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43147043/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43147033",
+            "title": "Chemical Ocular Injury from Acid.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43147033/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43103806",
+            "title": "Balancing evidence, uncertainty, and Patient safety: a response to Ramos et al.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43103806/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43109973",
+            "title": "Impact of the 2021 Resuscitation Council UK anaphylaxis guideline on hospital admissions for anaphylaxis in England.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43109973/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43126568",
+            "title": "Emergency department visits due to cannabis and risk of subsequent visits for falls: population based cohort study.",
+            "channel": "PubMed: The BMJ (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43126568/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43126524",
+            "title": "Tell me what to expect post-sepsis.",
+            "channel": "PubMed: The BMJ (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43126524/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43080164",
+            "title": "Prevalence and Predictors of Dysphagia Following Prolonged Intubation in ICU Patients, and the Association With Voice Impairment and Laryngeal Injury.",
+            "channel": "PubMed: Acta Anaesthesiologica Scandinavica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43080164/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43055364",
+            "title": "Reply to Huang and Liu: From Prognostic Enrichment to Predictive Validation.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43055364/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43055354",
+            "title": "From Prognostic Enrichment to Predictive Validation.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43055354/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43055350",
+            "title": "Charcot-Leyden crystals drive a localized inflammatory niche around mucus plugs in Allergic Bronchopulmonary Aspergillosis.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43055350/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43074469",
+            "title": "Impact of ozone on paediatric peri-operative adverse events in the context of the 'Fremantle Doctor': a prospective cohort study.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43074469/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43074408",
+            "title": "Evaluation of cranial-caudal block spread in children using MRI: a dosage comparison.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43074408/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43045037",
+            "title": "Association between early self-reported quality of recovery and postoperative complications after non-cardiac surgery: A secondary analysis of three prospective cohort studies.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43045037/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43045036",
+            "title": "Plasma mitochondrial-associated proteins overlap with the hyperinflammatory phenotype in acute respiratory failure.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43045036/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43045035",
+            "title": "Cardiac output monitoring during PEEP titration in ARDS: beyond oxygen delivery.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43045035/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43045034",
+            "title": "Continuous erector spinae plane block versus thoracic epidural analgesia after open hepatectomy: a small randomized comparison.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43045034/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43045033",
+            "title": "Interpreting the POSSUM trial: The challenge of composite respiratory endpoints.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43045033/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43045032",
+            "title": "Perioperative Dexamethasone for Chronic Postsurgical Pain.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43045032/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43045031",
+            "title": "Comment on Comparative Epidemiology of Intraoperative Hypotension and Hypoxemia Across Three Large Retrospective Cohorts.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43045031/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43045030",
+            "title": "Effects of pneumoperitoneum pressure on perioperative atelectasis assessed using lung ultrasonography in patients undergoing robotic-assisted laparoscopic gynaecological surgery: A prospective, randomised controlled trial.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43045030/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43045029",
+            "title": "A 20-year SOS regional anesthesia Hotline registry: consultation patterns, complication reports, and severe adverse events.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43045029/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43063979",
+            "title": "Anesthesia Care-Team Staffing Ratios in the United States: Anesthesia Time and Billing Units: A Retrospective Observational Study.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063979/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43063978",
+            "title": "Etomidate vs Propofol for Anesthetic Induction: Association With 30-Day Mortality and Postoperative Complications in a Propensity Score-Matched Retrospective Cohort Study.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063978/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43063972",
+            "title": "Accelerated Biological Aging and Postoperative Complications After Major Orthopedic Surgery: A Single-Center Retrospective Study.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063972/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43063977",
+            "title": "Balancing Feasibility and Validity: A Delphi Consensus on Frailty Assessment Tools in Perioperative Care.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063977/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43063976",
+            "title": "A Machine Learning-Based Early Warning System for Renal Replacement Therapy in the Intensive Care Unit.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063976/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43063971",
+            "title": "Peripheral Warming Versus Earlobe Measurement for Pulse Oximetry in Critically Ill Patients With Impaired Peripheral Perfusion.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063971/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43063968",
+            "title": "Left Paratracheal Pressure versus Cricoid Pressure During Airway Management: A Focused Synthesis of Randomized Evidence.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063968/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43063967",
+            "title": "Dual Guidance in Regional Anesthesia: Influence of Needle Electrode Configuration on Stimulation Success at the Sciatic Nerve: A Randomized, Controlled Pilot Trial.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063967/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43063966",
+            "title": "Perioperative Pharmacokinetics of Levobupivacaine for Thoracic Paravertebral Block in Cardiac Surgery.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063966/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43063965",
+            "title": "Disparities in Regional Analgesia Utilization for Rib Fractures: Hospital-Level Variation, Trends, and Clinical Outcomes in a Nationwide Retrospective Cohort Study 2016 to 2022.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063965/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43063954",
+            "title": "Real-Time Mean Arterial Pressure Forecasting During Cesarean Delivery: A Prospective Feasibility Study With Matched Nonconcurrent Controls.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063954/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43063951",
+            "title": "The Development and Implementation of an Academic Mentorship Program.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063951/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43043776",
+            "title": "A Second Major Change in Jehovah's Witness Blood Transfusion Policy within 6 Months.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43043776/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://emcrit.org/emcrit/compartment-syndrome/",
+            "title": "EMCrit 440 – Compartment Syndrome",
+            "channel": "EMCrit",
+            "url": "https://emcrit.org/emcrit/compartment-syndrome/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://accrac.com/episode-349-keywords-part-37-physics-of-the-anesthesia-machine/",
+            "title": "Episode 349: Keywords Part 37: Physics of the Anesthesia Machine",
+            "channel": "ACCRAC",
+            "url": "https://accrac.com/episode-349-keywords-part-37-physics-of-the-anesthesia-machine/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/basics-2026-at-st-emlyns-part-2-education-research-and-the-complexity-of-prehospital-care/",
+            "title": "BASICS 2026 at St Emlyn’s. Part 2: Education, research and the complexity of prehospital care",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/basics-2026-at-st-emlyns-part-2-education-research-and-the-complexity-of-prehospital-care/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/education-news/injection-pressure-monitoring-how-reliable-is-the-15-psi-threshold/",
+            "title": "Injection pressure monitoring: How reliable is the 15-psi threshold?",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/education-news/injection-pressure-monitoring-how-reliable-is-the-15-psi-threshold/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.emdocs.net/em3am-hemorrhoids/",
+            "title": "EM@3AM: Hemorrhoids",
+            "channel": "emDocs",
+            "url": "https://www.emdocs.net/em3am-hemorrhoids/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://dontforgetthebubbles.com/the-107th-bubblewrap-x-birmingham-childrens-hospital-emergency-department-round-up-of-2026/",
+            "title": "The 107th Bubblewrap x Birmingham Children’s Hospital Emergency Department- Round up of 2026",
+            "channel": "Don't Forget the Bubbles",
+            "url": "https://dontforgetthebubbles.com/the-107th-bubblewrap-x-birmingham-childrens-hospital-emergency-department-round-up-of-2026/"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "pubmed",
+            "id": "43126568",
+            "title": "Emergency department visits due to cannabis and risk of subsequent visits for falls: population based cohort study.",
+            "channel": "PubMed: The BMJ (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43126568/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43126568",
+              "doi": "10.1136/bmj-2026-101251",
+              "kind": "original",
+              "source_version": "1a64bd3dd8f32bd13a67318e828cab94058117bc6ceeaa0a1e80584de6c893d6",
+              "fields": {
+                "title": "69afdca5502a3f5f5e6fa2c8636f42fa7783251730c821f149a84f7c35be6cd9",
+                "abstract": "b3377612d1ad014a10a98d888a35f52d0e4ff5e31f786b08c30092c80df85aa9",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "18feaf910f4423a5a0f1880d3bcfbd5a41f2c8f23bb16068e89c6c65673d101d",
+                "results_known": false,
+                "numbers": "d2488ae2d08feb0e119fd119a5b5a3dff720bb3dd1843e88560987cdc66bfad9",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43074469",
+            "title": "Impact of ozone on paediatric peri-operative adverse events in the context of the 'Fremantle Doctor': a prospective cohort study.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43074469/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43074469",
+              "doi": "10.1111/anae.70466",
+              "kind": "original",
+              "source_version": "801204497000bf51a89ed24bb4b7cf96cf2b9d84944c78584b9e556acae79b17",
+              "fields": {
+                "title": "3a06f00021f0fdcafc20c7e45dd5add403214003cfebb34113e2ee673a4c1436",
+                "abstract": "e049f449b85da664cf846b6ffe7fc3743451303a4c4b262169355e97783d26e0",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "349fb59af3464ba527273560cf4694f3eeeb655330bfd361570de2b94a591dbb",
+                "results_known": false,
+                "numbers": "0c6361ab0756ea595eb9b55293829fad5f1422823659abfad91cebbc56c3287a",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "59e780e7f16d8d092f0ba57da76c7e2e351700e1abbe0ed2048900fea87a30da",
+                "direction": "mixed_or_unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43063978",
+            "title": "Etomidate vs Propofol for Anesthetic Induction: Association With 30-Day Mortality and Postoperative Complications in a Propensity Score-Matched Retrospective Cohort Study.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063978/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43063978",
+              "doi": "10.1213/ane.0000000000008407",
+              "kind": "original",
+              "source_version": "e56b1be929e2365602ecc0c2433931208713cd7707587a283bae4635eb8ac20d",
+              "fields": {
+                "title": "43fbf0b80971a5a6d07e0069e87a96895207fb1fb2fd006a47f2e667740cb1a4",
+                "abstract": "f931579c637505bbdb252fcb3b05d614d74ae5953858a48fac428249f55c8c30",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "072c7786d60a88091fb380b33ccc8b51c8e2197b3b8933d1a866d169595ad2d9",
+                "results_known": true,
+                "numbers": "1062c226068e575171ab60d21a2a3142509ae0d1bb0e5cdbed81ecb22a6a264f",
+                "endpoint": "c176e59e33c828bfe355509ca6c5c37daed1f247d858c2261fba8f2565ab041d",
+                "methods": "6c38654a099a88167086c2e9d04716abd5e27ff78bad9bd2438faf42edebe2ea",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43063979",
+            "title": "Anesthesia Care-Team Staffing Ratios in the United States: Anesthesia Time and Billing Units: A Retrospective Observational Study.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063979/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43063979",
+              "doi": "10.1213/ane.0000000000008399",
+              "kind": "original",
+              "source_version": "ca17d5d7a5410d5afd1d437c64c604c8abc66bd09e74a6ecdb7fc2ef4c905337",
+              "fields": {
+                "title": "052e5a62935488c43c97000f732f127083038b5f9bc98949b49d03f3da997893",
+                "abstract": "4ed6e1fa0b88eb378c7296fe76522460798948c72476676ad4c7dc961ae0dd89",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "376b7657d68a433d6a4c993358875f3ed33d67b7a27840295520b07836a4ede1",
+                "results_known": false,
+                "numbers": "a0b3c114a1dfe576c2ff54ea53e6dd157352764b49c67d908912483a7ed6854c",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "616239606806c939a8c24fd250e457409bd081f9f99aa0845c3c3ff707ba2893",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43045030",
+            "title": "Effects of pneumoperitoneum pressure on perioperative atelectasis assessed using lung ultrasonography in patients undergoing robotic-assisted laparoscopic gynaecological surgery: A prospective, randomised controlled trial.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43045030/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43045030",
+              "doi": "10.1016/j.accpm.2026.102007",
+              "kind": "original",
+              "source_version": "133080f1ebdc959bc802416049b100be5d0fbd7b50d76259c5ca7ba192543e70",
+              "fields": {
+                "title": "abce33dd3a4639bd17887513b6f371dc35f4db249913ba86e43ffe1ed49db508",
+                "abstract": "3e309c10cc59c3f582ee74d589f566f3a4d59e5e8bed6d13d49c0e3d178920dc",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "d25e36d053ae9691b03df5f32881c8233c8db6b8859d62663387a514a5c6c9af",
+                "results_known": true,
+                "numbers": "89ac39b78345864f1c68ae43c98d85b31e580215f5878fc440ab4bf11b243ba4",
+                "endpoint": "566f94db133f8a82341ed408aad3b5cafdc03cf8d11dc17f67fb3b5fb3e2f398",
+                "methods": "28a43b02ae0faba15f1131e18936e4da22f0fe16aa434b915e31e0bd65119b00",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43063965",
+            "title": "Disparities in Regional Analgesia Utilization for Rib Fractures: Hospital-Level Variation, Trends, and Clinical Outcomes in a Nationwide Retrospective Cohort Study 2016 to 2022.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063965/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43063965",
+              "doi": "10.1213/ane.0000000000008394",
+              "kind": "original",
+              "source_version": "adee9d989c3107776b1073490f50c620ce2ba8d2772ce9c7cd2b680997e1bc8f",
+              "fields": {
+                "title": "2f591ee0cc9dc8c87965bbb6a92ec244591aef2aa3be928be63bcbbc85f455a5",
+                "abstract": "e922800757b7c8034cb9faf008e209eed0f1561efcc12a6c98f6898207c27632",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "e0ba0858dd8d9e968881f942fd6b50364c9e85ba6c5fa214e3072924d3d94c13",
+                "results_known": true,
+                "numbers": "fe028a8f21b15bf4b2ff217a3ff680308075df520dede33ae3250fb8d70cad13",
+                "endpoint": "6b35d291f73a3a83b37a5b4c772a02f80337f88e584dd452ad768d4cd441f2de",
+                "methods": "93b8beadee2407ec9a2bdbd9305db6804bfaa40e1b486046213b72bd1df7a47e",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43063967",
+            "title": "Dual Guidance in Regional Anesthesia: Influence of Needle Electrode Configuration on Stimulation Success at the Sciatic Nerve: A Randomized, Controlled Pilot Trial.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43063967/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43063967",
+              "doi": "10.1213/ane.0000000000008411",
+              "kind": "original",
+              "source_version": "ed1971e9653a6d45ee9066777de11c9ab25af184086b3c848b0b1219a5104bfd",
+              "fields": {
+                "title": "a283a0567e1bd674e2ffc50ad3fbe5177eacfd68391be55131e8bfaf74f2d9ca",
+                "abstract": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43045037",
+            "title": "Association between early self-reported quality of recovery and postoperative complications after non-cardiac surgery: A secondary analysis of three prospective cohort studies.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43045037/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43045037",
+              "doi": "10.1016/j.accpm.2026.102006",
+              "kind": "original",
+              "source_version": "363b7ff70ca258838adf0c211e69b2f2764cd0d014c80f45c7f18685558fef12",
+              "fields": {
+                "title": "d09563b38b70772a6cd8c4a23ae7416fbe3edba784fc34cc6e85f6509fde5a20",
+                "abstract": "f1b5e71d3f961f048227720fa11b1bc8b2d32565d2799d5f7c33c7e0b1225e24",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "345c719c4976115d3f465c604f25be3f12474b058619f05263a4e27a499a780a",
+                "results_known": false,
+                "numbers": "f1c676fb5ee2b2d5e399831827ae839b0be87922857a91ee8b116748857ba6a8",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "5a0158bad55c1caee4b6cdaa50b1910aa40b0d5a9513fa98b17ca0f42851c102",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "pubmed",
+            "id": "43045030",
+            "title": "Effects of pneumoperitoneum pressure on perioperative atelectasis assessed using lung ultrasonography in patients undergoing robotic-assisted laparoscopic gynaecological surgery: A prospective, randomised controlled trial.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43045030/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43045030",
+              "doi": "10.1016/j.accpm.2026.102007",
+              "kind": "original",
+              "source_version": "133080f1ebdc959bc802416049b100be5d0fbd7b50d76259c5ca7ba192543e70",
+              "fields": {
+                "title": "abce33dd3a4639bd17887513b6f371dc35f4db249913ba86e43ffe1ed49db508",
+                "abstract": "3e309c10cc59c3f582ee74d589f566f3a4d59e5e8bed6d13d49c0e3d178920dc",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "d25e36d053ae9691b03df5f32881c8233c8db6b8859d62663387a514a5c6c9af",
+                "results_known": true,
+                "numbers": "89ac39b78345864f1c68ae43c98d85b31e580215f5878fc440ab4bf11b243ba4",
+                "endpoint": "566f94db133f8a82341ed408aad3b5cafdc03cf8d11dc17f67fb3b5fb3e2f398",
+                "methods": "28a43b02ae0faba15f1131e18936e4da22f0fe16aa434b915e31e0bd65119b00",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "foamed_overview_items": [
+          {
+            "source": "foamed",
+            "id": "https://emcrit.org/emcrit/compartment-syndrome/",
+            "title": "EMCrit 440 – Compartment Syndrome",
+            "channel": "EMCrit",
+            "url": "https://emcrit.org/emcrit/compartment-syndrome/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/basics-2026-at-st-emlyns-part-2-education-research-and-the-complexity-of-prehospital-care/",
+            "title": "BASICS 2026 at St Emlyn’s. Part 2: Education, research and the complexity of prehospital care",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/basics-2026-at-st-emlyns-part-2-education-research-and-the-complexity-of-prehospital-care/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.emdocs.net/em3am-hemorrhoids/",
+            "title": "EM@3AM: Hemorrhoids",
+            "channel": "emDocs",
+            "url": "https://www.emdocs.net/em3am-hemorrhoids/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://dontforgetthebubbles.com/the-107th-bubblewrap-x-birmingham-childrens-hospital-emergency-department-round-up-of-2026/",
+            "title": "The 107th Bubblewrap x Birmingham Children’s Hospital Emergency Department- Round up of 2026",
+            "channel": "Don't Forget the Bubbles",
+            "url": "https://dontforgetthebubbles.com/the-107th-bubblewrap-x-birmingham-childrens-hospital-emergency-department-round-up-of-2026/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/education-news/injection-pressure-monitoring-how-reliable-is-the-15-psi-threshold/",
+            "title": "Injection pressure monitoring: How reliable is the 15-psi threshold?",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/education-news/injection-pressure-monitoring-how-reliable-is-the-15-psi-threshold/"
+          }
+        ],
+        "report_key": "cybermed",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-14T05:58:32+00:00"
+      },
+      "workflow_run_id": "49222389800",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:daily:2026-12-14:2026-12-14:production",
+        "subject": "Cybermed Report",
+        "subject_hash": "e3e70219ffa222660a8b52d73c7e5bb2c9da3f65911b665db752b9cc0216e7b7",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "938559432906cc5f7d3e057ffce7fd39f8ef26eee4c09363dfefcc822884766d",
+        "finalization_policy": "markers",
+        "content_version": "0e415e9828f391616c01a50f632ae9d127556ff1a71843310fa98ee11ac7bda6",
+        "message_id": "<98afec599908bb8064c4d31201bcc826d498686388e83d11f2ba5e1941f03644@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "00344968c092a9e3_cybermed_daily_cybermed_daily_generated_delta.json",
+            "sha256": "fe114633cb8184a9eefe2ec37bb994e6ccca47e568141a040e2b0e1747c31278"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "974f3a3fce43a543b608bf3f9ec5fd2739b3e3c7b2fe09d2ce13bdefb9b97c64"
+      }
     }
   },
   "paper_legacy_unknown": {
@@ -47351,6 +48007,11 @@
         "43033846",
         "43035147",
         "43035945",
+        "43038343",
+        "43038372",
+        "43039074",
+        "43039075",
+        "43039077",
         "43039095",
         "43039646",
         "43040367",
@@ -47385,6 +48046,7 @@
         "43068127",
         "43068145",
         "43068852",
+        "43068886",
         "43070723",
         "43070803",
         "43072799",
@@ -47397,6 +48059,9 @@
         "43078575",
         "43079667",
         "43082011",
+        "43098160",
+        "43098161",
+        "43098163",
         "43098503",
         "43098504",
         "43098505",
@@ -47407,6 +48072,7 @@
         "43114815",
         "43117132",
         "43120611",
+        "43127502",
         "43132082",
         "43138617",
         "43138619"
