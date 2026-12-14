@@ -46243,6 +46243,246 @@
         "approved_after_generation_checks": true,
         "seal": "dc8822333fd15cdff7a16f45a1eb6e9ff993da673f5a95a5c503364615295f24"
       }
+    },
+    "cyberlurch:daily:2026-12-14:2026-12-14:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-12-14",
+      "period_end": "2026-12-14",
+      "edition_id": "cyberlurch:daily:2026-12-14:2026-12-14:production",
+      "content_version": "5af27f2194ffed2790fddfd202206fe3678379d656b2e202c5d462f3778c4212",
+      "message_id": "<cb8b601db35deacfb027b997a359f779bd649da84928a1de8f9684d0315b8fbe@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-14T05:55:53+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "0vUaXpNaMEw",
+            "title": "WW3 Tech: New Nuclear Radiation Detection Drone for Fallout",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=0vUaXpNaMEw"
+          },
+          {
+            "source": "youtube",
+            "id": "-Qk3rkBwgtA",
+            "title": "Happy Hanukkah 2026!",
+            "channel": "BeardedBibleBros",
+            "url": "https://www.youtube.com/watch?v=-Qk3rkBwgtA"
+          },
+          {
+            "source": "youtube",
+            "id": "0B0EigMQfBo",
+            "title": "tagesschau 20:00 Uhr, 13.12.2026",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=0B0EigMQfBo"
+          },
+          {
+            "source": "youtube",
+            "id": "317EEk08I8k",
+            "title": "Väljarna sågar Magdalena Andersson: Hon borde avgå",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=317EEk08I8k"
+          },
+          {
+            "source": "youtube",
+            "id": "40qtvKUGEtQ",
+            "title": "Putin’s View on Stalin: What They Aren't Telling You",
+            "channel": "judgingfreedom",
+            "url": "https://www.youtube.com/watch?v=40qtvKUGEtQ"
+          },
+          {
+            "source": "youtube",
+            "id": "7cax-BpHhjo",
+            "title": "ILTV News Flash – December 13, 2026",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=7cax-BpHhjo"
+          },
+          {
+            "source": "youtube",
+            "id": "EMr7f0ns3RA",
+            "title": "Tesla kommt nach Sachsen-Anhalt + Verfassungsschutz-Dokumente offen gelegt + NGO-Geld gestrichen!",
+            "channel": "Vermietertagebuch",
+            "url": "https://www.youtube.com/watch?v=EMr7f0ns3RA"
+          },
+          {
+            "source": "youtube",
+            "id": "uAD41FBMdvw",
+            "title": "Nora AI Glitches After Saying \"Jesus Is Lord\"",
+            "channel": "SlingandStoneVideos",
+            "url": "https://www.youtube.com/watch?v=uAD41FBMdvw"
+          },
+          {
+            "source": "youtube",
+            "id": "4Dm3RRXPG0Y",
+            "title": "The Charlie Kirk Video They DON'T Want You to See",
+            "channel": "CrossExamined",
+            "url": "https://www.youtube.com/watch?v=4Dm3RRXPG0Y"
+          },
+          {
+            "source": "youtube",
+            "id": "4eamJIWzkzU",
+            "title": "Detta har AfD uppnått på bara 2 dagar! Lovar ännu mer inom 100 dagar!",
+            "channel": "frihetsnytt2745",
+            "url": "https://www.youtube.com/watch?v=4eamJIWzkzU"
+          },
+          {
+            "source": "youtube",
+            "id": "4uFpIUD2Dbk",
+            "title": "Vladimir Solovyov threatens Germany and Europe at large",
+            "channel": "russianmediamonitor",
+            "url": "https://www.youtube.com/watch?v=4uFpIUD2Dbk"
+          },
+          {
+            "source": "youtube",
+            "id": "8AEIfM8Mt4E",
+            "title": "Author’s Corner: God’s Irreplaceable People",
+            "channel": "beholdisrael",
+            "url": "https://www.youtube.com/watch?v=8AEIfM8Mt4E"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "0vUaXpNaMEw",
+            "title": "WW3 Tech: New Nuclear Radiation Detection Drone for Fallout",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=0vUaXpNaMEw"
+          },
+          {
+            "source": "youtube",
+            "id": "-Qk3rkBwgtA",
+            "title": "Happy Hanukkah 2026!",
+            "channel": "BeardedBibleBros",
+            "url": "https://www.youtube.com/watch?v=-Qk3rkBwgtA"
+          },
+          {
+            "source": "youtube",
+            "id": "0B0EigMQfBo",
+            "title": "tagesschau 20:00 Uhr, 13.12.2026",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=0B0EigMQfBo"
+          },
+          {
+            "source": "youtube",
+            "id": "317EEk08I8k",
+            "title": "Väljarna sågar Magdalena Andersson: Hon borde avgå",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=317EEk08I8k"
+          },
+          {
+            "source": "youtube",
+            "id": "40qtvKUGEtQ",
+            "title": "Putin’s View on Stalin: What They Aren't Telling You",
+            "channel": "judgingfreedom",
+            "url": "https://www.youtube.com/watch?v=40qtvKUGEtQ"
+          },
+          {
+            "source": "youtube",
+            "id": "7cax-BpHhjo",
+            "title": "ILTV News Flash – December 13, 2026",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=7cax-BpHhjo"
+          },
+          {
+            "source": "youtube",
+            "id": "EMr7f0ns3RA",
+            "title": "Tesla kommt nach Sachsen-Anhalt + Verfassungsschutz-Dokumente offen gelegt + NGO-Geld gestrichen!",
+            "channel": "Vermietertagebuch",
+            "url": "https://www.youtube.com/watch?v=EMr7f0ns3RA"
+          },
+          {
+            "source": "youtube",
+            "id": "uAD41FBMdvw",
+            "title": "Nora AI Glitches After Saying \"Jesus Is Lord\"",
+            "channel": "SlingandStoneVideos",
+            "url": "https://www.youtube.com/watch?v=uAD41FBMdvw"
+          },
+          {
+            "source": "youtube",
+            "id": "4Dm3RRXPG0Y",
+            "title": "The Charlie Kirk Video They DON'T Want You to See",
+            "channel": "CrossExamined",
+            "url": "https://www.youtube.com/watch?v=4Dm3RRXPG0Y"
+          },
+          {
+            "source": "youtube",
+            "id": "4eamJIWzkzU",
+            "title": "Detta har AfD uppnått på bara 2 dagar! Lovar ännu mer inom 100 dagar!",
+            "channel": "frihetsnytt2745",
+            "url": "https://www.youtube.com/watch?v=4eamJIWzkzU"
+          },
+          {
+            "source": "youtube",
+            "id": "4uFpIUD2Dbk",
+            "title": "Vladimir Solovyov threatens Germany and Europe at large",
+            "channel": "russianmediamonitor",
+            "url": "https://www.youtube.com/watch?v=4uFpIUD2Dbk"
+          },
+          {
+            "source": "youtube",
+            "id": "8AEIfM8Mt4E",
+            "title": "Author’s Corner: God’s Irreplaceable People",
+            "channel": "beholdisrael",
+            "url": "https://www.youtube.com/watch?v=8AEIfM8Mt4E"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "0vUaXpNaMEw",
+            "title": "WW3 Tech: New Nuclear Radiation Detection Drone for Fallout",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=0vUaXpNaMEw"
+          },
+          {
+            "source": "youtube",
+            "id": "uAD41FBMdvw",
+            "title": "Nora AI Glitches After Saying \"Jesus Is Lord\"",
+            "channel": "SlingandStoneVideos",
+            "url": "https://www.youtube.com/watch?v=uAD41FBMdvw"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-14T05:55:48+00:00"
+      },
+      "workflow_run_id": "49222386174",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-12-14:2026-12-14:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "a32c990b95407563f4d0f976ad004e2e56b61343ebf77123f4a5db6515675186",
+        "finalization_policy": "markers",
+        "content_version": "5af27f2194ffed2790fddfd202206fe3678379d656b2e202c5d462f3778c4212",
+        "message_id": "<cb8b601db35deacfb027b997a359f779bd649da84928a1de8f9684d0315b8fbe@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "de69f2c35e985ea8_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "b86dfd6679866073dfb7a2a43beef692862689fb274f875a7c3d4b108da9a2c9"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "e0d39b50de1e044ac4a6ddb693dfa326713dfc7e2c45b3e643dec004ee0711ca"
+      }
     }
   },
   "paper_legacy_unknown": {

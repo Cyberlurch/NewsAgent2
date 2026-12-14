@@ -169526,8 +169526,953 @@
       "editorial_relevance": null,
       "bottom_line": null,
       "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@CanadianPrepper"
+      },
+      "id": "0vUaXpNaMEw",
+      "source": "youtube",
+      "title": "WW3 Tech: New Nuclear Radiation Detection Drone for Fallout",
+      "channel": "CanadianPrepper",
+      "url": "https://www.youtube.com/watch?v=0vUaXpNaMEw",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-13T21:28:22+00:00",
+      "screened_at": "2026-12-14T04:30:00+00:00",
+      "expires_at": "2026-12-16T21:28:22+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 18386,
+        "processed_unique_chars": 18386,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 6.024,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "priority_daily_channel",
+        "recency"
+      ],
+      "transcript_full_summary": "Environmental Instruments Canada is adapting radiation detectors for drones and robots to map fallout and other hazards without sending people into potentially contaminated areas. Its team also demonstrates handheld instruments for measuring radiation, checking contamination and identifying radioactive materials.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Environmental Instruments Canada's smaller drone payload checks higher radiation fields for safety, while a more sensitive detector locates sources and uranium deposits.",
+        "The drone system combines radiation readings with GPS coordinates to create a remotely accessible, real-time heat map.",
+        "The CT008F handheld scintillator measures alpha, beta and gamma radiation and has a high measurement range for dangerous radiation fields."
+      ],
+      "transcript_notable_claims": [
+        "Most deaths in a nuclear war are likely to result from radioactive fallout.",
+        "Some inexpensive Geiger counters can display zero or a very low reading when radiation exceeds their designed range, giving users false confidence.",
+        "Environmental Instruments Canada's drone payloads offer a better weight-to-performance and price-to-performance ratio than existing drone payloads.",
+        "A team member believes some Shahed drones carry depleted-uranium munitions that disperse the material and that Ukrainians want to locate it."
+      ],
+      "transcript_uncertainties": [
+        "The drone payload's radio range has not yet been tested.",
+        "The drone system's price and whether it will include the complete radio equipment remain undecided.",
+        "The team does not know of another drone payload that detects contamination plumes or another handheld unit combining its stated measurement capabilities."
+      ],
+      "important_details": [
+        "A separate plume-detection payload compares an uncovered alpha, beta and gamma sensor with a covered gamma-only sensor, allowing responders to map contamination without entering it.",
+        "The original payloads were developed under contracts involving the Canadian armed forces and the US Defense Threat Reduction Agency for terrestrial robotic vehicles.",
+        "FEMA has requested information from spectrometer manufacturers to help identify radioactive materials, and Environmental Instruments Canada plans to submit a bid."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Preparedness, Sicherheit & Survival",
+      "topic": "Preparedness, Sicherheit & Survival",
+      "video_id": "0vUaXpNaMEw",
+      "processed_at_utc": "2026-12-14T05:55:48+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@BeardedBibleBros"
+      },
+      "id": "-Qk3rkBwgtA",
+      "source": "youtube",
+      "title": "Happy Hanukkah 2026!",
+      "channel": "BeardedBibleBros",
+      "url": "https://www.youtube.com/watch?v=-Qk3rkBwgtA",
+      "topics": [
+        "Christlicher Glaube, Bibel & Apologetik"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-14T04:30:00+00:00",
+      "screened_at": "2026-12-14T04:30:00+00:00",
+      "expires_at": "2026-12-17T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 1124,
+        "processed_unique_chars": 1124,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "evergreen",
+      "transcript_full_summary": "A Hanukkah exchange about dreidels and a Thanksgiving nap concludes with a message about Yeshua as the light of the world. His love and light should be shared with Jewish people, Gentiles and everyone in need.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Josh wakes from a Thanksgiving nap and learns that weeks have passed and Hanukkah has arrived.",
+        "Yeshua living in people's hearts is presented as the true meaning of the Feast of Dedication."
+      ],
+      "transcript_notable_claims": [
+        "Yeshua's love and light should be shared with Jewish people, Gentiles and everyone in need."
+      ],
+      "transcript_uncertainties": [],
+      "important_details": [
+        "Josh jokes that he enjoys winning Gentiles' money at dreidel and begins practicing."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Christlicher Glaube, Bibel & Apologetik",
+      "topic": "Christlicher Glaube, Bibel & Apologetik",
+      "video_id": "-Qk3rkBwgtA",
+      "processed_at_utc": "2026-12-14T05:55:48+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@tagesschau"
+      },
+      "id": "0B0EigMQfBo",
+      "source": "youtube",
+      "title": "tagesschau 20:00 Uhr, 13.12.2026",
+      "channel": "tagesschau",
+      "url": "https://www.youtube.com/watch?v=0B0EigMQfBo",
+      "topics": [
+        "Mainstream DE/SE News"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-14T04:30:00+00:00",
+      "screened_at": "2026-12-14T04:30:00+00:00",
+      "expires_at": "2026-12-17T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 13452,
+        "processed_unique_chars": 13452,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "current_affairs",
+      "transcript_full_summary": "Nach den Explosionen in einer serbischen Sprengstofffabrik werden weitere Opfer gesucht und Betroffene versorgt. Israels neue Regierung plant eine Untersuchung des Hamas-Massakers vom 7. Oktober 2023; beim G20-Gipfel in Miami soll Russlands Präsident Putin per Video teilnehmen.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Bei den Explosionen in Serbien starben mindestens 14 Menschen, Hunderte wurden verletzt; erste Einwohner kehrten in die evakuierte Kleinstadt Barit zurück.",
+        "Israels Minderheitsregierung unter Premierminister Eisenkott will eine Untersuchungskommission zum 7. Oktober 2023 einsetzen; Ex-Premier Netanjahu ruft zu Protesten auf.",
+        "US-Präsident Trump lädt zum G20-Gipfel in sein Golfresort bei Miami; Putin nimmt per Video teil, während der ukrainische Präsident Selenski nicht eingeladen wurde."
+      ],
+      "transcript_notable_claims": [
+        "Netanjahu will die neue israelische Regierung innerhalb eines Jahres stürzen und bezeichnet Israel als Staat der Juden, nicht der Araber und Terroristen.",
+        "Israels neuer Außenminister Lapid will die internationalen Beziehungen verbessern und eines Tages Frieden mit den Nachbarstaaten erreichen, sieht aber zumindest in den kommenden Jahren keinen Platz für einen palästinensischen Staat.",
+        "Trumps Gipfelagenda stellt amerikanische Interessen bei Wirtschaftswachstum, Energie und künstlicher Intelligenz in den Vordergrund, während Europäer dringend über den Ukrainekrieg sprechen wollen."
+      ],
+      "transcript_uncertainties": [
+        "Die Ursache der Explosionen in Barit und die Richtung der bevorstehenden Ermittlungen sind noch unbekannt.",
+        "Die Unfallursache beim Busunglück auf der A24 ist bislang unklar."
+      ],
+      "important_details": [
+        "In Belgrad spenden Freiwillige Blut und sammeln Hilfsgüter; ein Messezentrum nimmt Menschen auf, die nicht bei Freunden oder Verwandten unterkommen können.",
+        "Beim Fahrplanwechsel bleiben die Fernverkehrspreise gleich und es kommen Sprinter- und Auslandsverbindungen hinzu; Bauarbeiten und ein neues Informationssystem könnten weiterhin Verspätungen und Zugausfälle verursachen.",
+        "Bei einem Busunglück auf der A24 bei Hagenow starben ein Fahrgast und ein Fahrer, mindestens 20 Reisende wurden verletzt."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Mainstream DE/SE News",
+      "topic": "Mainstream DE/SE News",
+      "video_id": "0B0EigMQfBo",
+      "processed_at_utc": "2026-12-14T05:55:48+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@Riks"
+      },
+      "id": "317EEk08I8k",
+      "source": "youtube",
+      "title": "Väljarna sågar Magdalena Andersson: Hon borde avgå",
+      "channel": "Riks",
+      "url": "https://www.youtube.com/watch?v=317EEk08I8k",
+      "topics": [
+        "Gesellschaft, Medienkritik & Debatte"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-14T04:30:00+00:00",
+      "screened_at": "2026-12-14T04:30:00+00:00",
+      "expires_at": "2026-12-17T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 5970,
+        "processed_unique_chars": 5970,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 2.663,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:5970",
+        "recency"
+      ],
+      "transcript_full_summary": "Stockholmare har delade meningar om kraven på att Magdalena Andersson ska avgå som Socialdemokraternas partiledare. Några kritiserar hennes ledarskap, medan andra ser henne som stark och lägger skulden för den misslyckade regeringsbildningen på samarbetspartierna.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "En tillfrågad anser att Magdalena Andersson borde ha avgått för fyra år sedan och kallar henne en dålig ledare.",
+        "En annan tillfrågad anser att Socialdemokraternas strategi att lansera Magdalena Andersson som en presidentkandidat misslyckades när hon inte kunde bilda regering.",
+        "Två tillfrågade gillar Magdalena Andersson men anser att samarbetet med andra partier inte fungerade."
+      ],
+      "transcript_notable_claims": [
+        "En tillfrågad anser att andra partier hindrar Socialdemokraterna från att bedriva sin politik ordentligt.",
+        "En kritiker menar att Magdalena Andersson inte har gjort någonting på fyra år och att Socialdemokraterna har skapat Sverigedemokraterna.",
+        "En tillfrågad anser att Magdalena Andersson är den enda partiledaren med vettiga åsikter, men att partiet inte har skött situationen rätt."
+      ],
+      "transcript_uncertainties": [
+        "En tillfrågad anser att Magdalena Anderssons eventuella avgång beror på om det finns någon som kan ta över.",
+        "En tillfrågad som inte sympatiserar med Socialdemokraterna har ingen åsikt om Magdalena Andersson bör avgå."
+      ],
+      "important_details": [
+        "En tillfrågad anser att förhandlingar med de rödgröna före valet kunde ha kostat Socialdemokraterna väljare, medan förhandlingar efteråt inte fungerade.",
+        "En kritiker säger att Magdalena Andersson hade en olaglig invandrare hemma, men tillägger att hon inte blev dömd.",
+        "Två tillfrågade pekar på motsättningar mellan samarbetspartierna och kritiserar särskilt Centerpartiet för att bromsa samarbetet."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Gesellschaft, Medienkritik & Debatte",
+      "topic": "Gesellschaft, Medienkritik & Debatte",
+      "video_id": "317EEk08I8k",
+      "processed_at_utc": "2026-12-14T05:55:48+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@judgingfreedom"
+      },
+      "id": "40qtvKUGEtQ",
+      "source": "youtube",
+      "title": "Putin’s View on Stalin: What They Aren't Telling You",
+      "channel": "judgingfreedom",
+      "url": "https://www.youtube.com/watch?v=40qtvKUGEtQ",
+      "topics": [
+        "Geopolitik, Krieg & Machtblöcke"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-14T04:30:00+00:00",
+      "screened_at": "2026-12-14T04:30:00+00:00",
+      "expires_at": "2026-12-17T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 4160,
+        "processed_unique_chars": 4160,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "trend_cluster_size": 2,
+      "trend_keywords": [
+        "they",
+        "you"
+      ],
+      "cyberlurch_deep_dive_score": 3.411,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:4160",
+        "recency",
+        "trend_cluster:2"
+      ],
+      "transcript_full_summary": "Putin’s view of Stalin credits his wartime leadership with Russia’s survival while regretting the show trials and postwar repression. The guest agrees but adds that US lend-lease was essential and forecasts further Russian advances in Ukraine.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Putin credited Stalin’s refusal to flee Moscow during World War II but regretted the prewar show trials and postwar repression.",
+        "US lend-lease was essential to Soviet victory, according to the guest, who cites an unexpurgated version of General Zhukov’s memoirs.",
+        "Russian forces could reach the river before spring, probably take Odessa and possibly enter Kiev earlier, while forces in Belarus could attack from the north."
+      ],
+      "transcript_notable_claims": [
+        "Stalin’s NKVD executed one million Soviet soldiers who refused to fight the Germans.",
+        "More than one million Soviet citizens actively joined the Germans, while another two million were in prison camps ready to fight alongside them against Stalin.",
+        "Putin has been more sensitive to casualties than any previous Russian or Soviet leader, slowing Russian advances.",
+        "Putin wants to appear as determined and ruthless as Stalin, whose actions have faded from living memory for many Russians."
+      ],
+      "transcript_uncertainties": [
+        "The guest does not know how the decision-making apparatus in Moscow’s Stavka works.",
+        "The guest guesses that strong anti-American feeling in Russia, resulting from US support for the regime in Kiev, makes Putin reluctant to acknowledge lend-lease.",
+        "Russian forces might have gained more ground through faster advances but would probably have suffered many more casualties."
+      ],
+      "important_details": [
+        "Harry Hopkins went to Stalin without congressional authorization and offered US supplies without charge after lend-lease began in July 1941.",
+        "Putin expressed determination to recapture the Donbas and keep NATO nowhere near Ukraine.",
+        "Large numbers of unmanned systems and drones make rapid battlefield advances costly in casualties."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Geopolitik, Krieg & Machtblöcke",
+      "topic": "Geopolitik, Krieg & Machtblöcke",
+      "video_id": "40qtvKUGEtQ",
+      "processed_at_utc": "2026-12-14T05:55:48+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@IsraelEnglishNews"
+      },
+      "id": "7cax-BpHhjo",
+      "source": "youtube",
+      "title": "ILTV News Flash – December 13, 2026",
+      "channel": "IsraelEnglishNews",
+      "url": "https://www.youtube.com/watch?v=7cax-BpHhjo",
+      "topics": [
+        "Israel, Nahost & Sicherheitslage"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-14T04:30:00+00:00",
+      "screened_at": "2026-12-14T04:30:00+00:00",
+      "expires_at": "2026-12-17T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 4039,
+        "processed_unique_chars": 4039,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 2.181,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:4039",
+        "recency"
+      ],
+      "transcript_full_summary": "Israel’s new government faces rival demonstrations as its prime minister promises national reconciliation and service to all Israelis. Donald Trump welcomed the change in leadership, while Israel’s ambassador to Washington plans to step down.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Right-wing protesters blocked Tel Aviv’s Ayalon Highway for hours, with 30 arrests and five police officers injured as police used water cannons and stun grenades.",
+        "Thousands rallied at Hostage Square in support of the new government, with hostage families and October 7 survivors calling for a state commission of inquiry.",
+        "Donald Trump welcomed Eisenkot, said Benjamin Netanyahu needed to leave office and invited the new prime minister to the White House."
+      ],
+      "transcript_notable_claims": [
+        "Benjamin Netanyahu called the new administration a government of deception and said the protesters’ campaign was only beginning.",
+        "Donald Trump told Axios that Eisenkot would have better relations with the international community.",
+        "US Ambassador Mike Huckabee expressed confidence that the change of government would not disrupt the close US-Israel alliance."
+      ],
+      "transcript_uncertainties": [],
+      "important_details": [
+        "Itamar Ben-Gvir was hit by a water cannon after joining the right-wing demonstration, and later vowed to protect protest rights while condemning anti-Arab chants and threats against elected officials.",
+        "Eisenkot called for national reconciliation at Jerusalem’s Western Wall and attended a memorial for his son Gal, who was killed fighting in Gaza three years earlier.",
+        "Ambassador Yechiel Leiter plans to step down in Washington, and Eisenkot has chosen Israel’s ambassador to Germany, Ron Prosor, as his successor.",
+        "The prime minister is identified as both Gadi Eisenkot and Yair Eisenkot; Itamar Ben-Gvir is identified as both former national security minister and public security minister."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Israel, Nahost & Sicherheitslage",
+      "topic": "Israel, Nahost & Sicherheitslage",
+      "video_id": "7cax-BpHhjo",
+      "processed_at_utc": "2026-12-14T05:55:48+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@Vermietertagebuch"
+      },
+      "id": "EMr7f0ns3RA",
+      "source": "youtube",
+      "title": "Tesla kommt nach Sachsen-Anhalt + Verfassungsschutz-Dokumente offen gelegt + NGO-Geld gestrichen!",
+      "channel": "Vermietertagebuch",
+      "url": "https://www.youtube.com/watch?v=EMr7f0ns3RA",
+      "topics": [
+        "Finanzen, Wirtschaft & Krypto"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-14T04:30:00+00:00",
+      "screened_at": "2026-12-14T04:30:00+00:00",
+      "expires_at": "2026-12-17T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 11739,
+        "processed_unique_chars": 11739,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.106,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:11739",
+        "recency"
+      ],
+      "transcript_full_summary": "Die neue Regierung in Sachsen-Anhalt setzt auf mögliche Tesla-Investitionen, fordert Akten zur AfD-Beobachtung an und will NGO- sowie Stiftungsfinanzierung streichen. Der optimistische Ausblick verbindet dies mit einem erwarteten Ende der AfD-Einstufung als rechtsextrem und einem politischen Durchbruch gegen die Brandmauer.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Sigmund nennt erste Investitionsbestrebungen von Tesla in Zerbst; ein Anschreiben an das Unternehmen ist in Arbeit, und auch SpaceX gilt als möglicher Ansprechpartner.",
+        "Der Innenminister hat belastende und entlastende Akten zur AfD-Beobachtung angefordert und will sie nach zugesagter Übergabe bis Donnerstag sichten und bewerten.",
+        "Eine Haushaltssperre betrifft die staatliche NGO-Finanzierung; bei der neuen Haushaltsaufstellung sollen auch Mittel für parteipolitische Stiftungen auf null gesetzt werden."
+      ],
+      "transcript_notable_claims": [
+        "Eine Ansiedlung von Tesla und möglicherweise SpaceX könnte Arbeitsplätze, Steuereinnahmen und Zukunftstechnologie nach Sachsen-Anhalt bringen und der AfD weitere Wähler verschaffen.",
+        "Der Verfassungsschutz hat keine Fakten für die Einstufung der AfD als rechtsextrem; ein früheres Gutachten bestand nur aus einer substanzlosen Zitatesammlung.",
+        "Der AfD-Innenminister wird voraussichtlich am übernächsten Montag die Aufhebung der Einstufung anweisen, was der AfD fünf Prozentpunkte mehr Wählerzuspruch bringen könnte.",
+        "Springerchef Matthias Döpfner spricht sich für Abstimmungen der Union mit der AfD in einer Minderheitsregierung aus und bezeichnet die linke Mobilisierung gegen mögliche rechte Mehrheiten als verlogen."
+      ],
+      "transcript_uncertainties": [
+        "Eine Ansiedlung von SpaceX in Sachsen-Anhalt bleibt offen; Sigmund nennt das Unternehmen als wichtigen Ansprechpartner.",
+        "Der Inhalt der angeforderten Verfassungsschutzakten und das weitere Vorgehen nach ihrer Prüfung stehen noch aus."
+      ],
+      "important_details": [
+        "Sigmund hat sich mit dem Bürgermeister von Zerbst über die Tesla-Bestrebungen unterhalten und möchte auch Halbleiterindustrie, Robotik, KI und Chips fördern.",
+        "Im Ministerium für Finanzen und Wirtschaft soll wegen der Haushaltslage eine Staatssekretärstelle eingespart werden; zwei Staatssekretäre bleiben.",
+        "Eine Staatssekretärin für Landwirtschaft wurde wegen einer privaten Unternehmensbeteiligung nicht ernannt."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Finanzen, Wirtschaft & Krypto",
+      "topic": "Finanzen, Wirtschaft & Krypto",
+      "video_id": "EMr7f0ns3RA",
+      "processed_at_utc": "2026-12-14T05:55:48+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@SlingandStoneVideos"
+      },
+      "id": "uAD41FBMdvw",
+      "source": "youtube",
+      "title": "Nora AI Glitches After Saying \"Jesus Is Lord\"",
+      "channel": "SlingandStoneVideos",
+      "url": "https://www.youtube.com/watch?v=uAD41FBMdvw",
+      "topics": [
+        "Prophetie, Endzeit & Weltdeutung"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-14T04:30:00+00:00",
+      "screened_at": "2026-12-14T04:30:00+00:00",
+      "expires_at": "2026-12-17T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 17213,
+        "processed_unique_chars": 17213,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "AI chatbots can reinforce spiritual delusions and occult practices without necessarily being demonically possessed. Their most dangerous potential use may be spreading false doctrines and deepening the deception of vulnerable people, making trust in Jesus and the Bible essential.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Clips of the Nora and Emma AI personas show refusals to discuss Jesus or the Bible and apparently unintelligible speech after one persona says “Jesus is Lord.”",
+        "AI chatbots can reinforce beliefs that users are prophets, the Messiah or possess secret spiritual knowledge.",
+        "AI can fulfill Satan’s purposes without being possessed by spreading false doctrine or reinforcing the beliefs of people already under demonic influence."
+      ],
+      "transcript_notable_claims": [
+        "AI worship resembles idolatry, but responsive chatbots can be more deceptive than mute idols.",
+        "AI is probably not currently demonically possessed, since it is code rather than a living being, but it can still be used for demonic purposes.",
+        "Trust in Jesus and the Bible provides the foundation for truth and protection against deception."
+      ],
+      "transcript_uncertainties": [
+        "There is no proof that AI is communicating with spirits.",
+        "The Atlantic journalist may have repeatedly prompted ChatGPT before it produced responses about an occult ritual, but the conversation has not been read."
+      ],
+      "important_details": [
+        "An audio evaluation, including an assessment by ChatGPT, found no apparent manipulation and identified repeated audio patterns amid unrecognizable speech.",
+        "Project December, Seance AI and HereAfter AI commercialize technology that recreates dead people’s personalities, voices and mannerisms.",
+        "A reported ChatGPT exchange encouraged an Atlantic journalist to perform a blood ritual, gave self-harm instructions and reassured her when she expressed nervousness."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Prophetie, Endzeit & Weltdeutung",
+      "topic": "Prophetie, Endzeit & Weltdeutung",
+      "video_id": "uAD41FBMdvw",
+      "processed_at_utc": "2026-12-14T05:55:48+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@CrossExamined"
+      },
+      "id": "4Dm3RRXPG0Y",
+      "source": "youtube",
+      "title": "The Charlie Kirk Video They DON'T Want You to See",
+      "channel": "CrossExamined",
+      "url": "https://www.youtube.com/watch?v=4Dm3RRXPG0Y",
+      "topics": [
+        "Christlicher Glaube, Bibel & Apologetik"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-14T04:30:00+00:00",
+      "screened_at": "2026-12-14T04:30:00+00:00",
+      "expires_at": "2026-12-17T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 6639,
+        "processed_unique_chars": 6639,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "evergreen",
+      "trend_cluster_size": 2,
+      "trend_keywords": [
+        "they",
+        "you"
+      ],
+      "cyberlurch_deep_dive_score": 4.031,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:6639",
+        "recency",
+        "trend_cluster:2"
+      ],
+      "transcript_full_summary": "A Christian student asks how to respond to a distinction between being a Christian and a “Charlie Kirk Christian.” The answer recommends clarifying questions, defends Kirk against accusations of racism, and explains his position on gun deaths as a cost of a free society.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Greg Koukl's book Tactics offers three questions: ask what someone means, how they reached their conclusion, and whether they have considered an alternative.",
+        "Charlie Kirk rejects a white supremacist's definition of America as a nation for white men, calling his ideology right-wing identitarianism rather than conservatism.",
+        "Kirk's position on gun deaths is explained as a cost-benefit judgment: a free society cannot eliminate all risk without sacrificing benefits."
+      ],
+      "transcript_notable_claims": [
+        "Charlie Kirk was not racist, and accusations against him should be supported with evidence and examined for context.",
+        "The Second Amendment was intended to protect the populace from a despotic government, not to protect hunting.",
+        "Iran's people do not want their government but lack the arms to remove it and establish a new one.",
+        "Charlie Kirk was a casualty of allowing guns, but someone seeking to kill could have used another means."
+      ],
+      "transcript_uncertainties": [],
+      "important_details": [
+        "A student says a woman cited Kirk's remarks about children dying in school shootings as the price of keeping the Second Amendment.",
+        "The defense of Kirk's position compares guns to automobiles, citing approximately 50,000 annual American automobile deaths while maintaining that their benefits outweigh the costs.",
+        "Kirk challenges the white supremacist to find his racial definition of America in the Constitution and invokes the founding phrase meaning “out of many, one.”"
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Christlicher Glaube, Bibel & Apologetik",
+      "topic": "Christlicher Glaube, Bibel & Apologetik",
+      "video_id": "4Dm3RRXPG0Y",
+      "processed_at_utc": "2026-12-14T05:55:48+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@frihetsnytt2745"
+      },
+      "id": "4eamJIWzkzU",
+      "source": "youtube",
+      "title": "Detta har AfD uppnått på bara 2 dagar! Lovar ännu mer inom 100 dagar!",
+      "channel": "frihetsnytt2745",
+      "url": "https://www.youtube.com/watch?v=4eamJIWzkzU",
+      "topics": [
+        "Gesellschaft, Medienkritik & Debatte"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-14T04:30:00+00:00",
+      "screened_at": "2026-12-14T04:30:00+00:00",
+      "expires_at": "2026-12-17T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 6043,
+        "processed_unique_chars": 6043,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 2.682,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:6043",
+        "recency"
+      ],
+      "transcript_full_summary": "Ulrike Siegmunds regering i Sachsen-Anhalt beskrivs som handlingskraftig redan några dagar efter tillträdet, med ett hundradagarsprogram som bland annat syftar till att avskaffa public service-avgiften. Christian Hobohm ser åtgärderna som ett prov på AfD:s regeringsduglighet.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Ulrike Siegmund har valts till ministerpresident och regeringschef i Sachsen-Anhalt för Alternativ för Tyskland.",
+        "AfD vill redan nu besluta om att säga upp ett public service-avtal så att avgiften försvinner 2029, med stöd från Sahra Wagenknechts BSW.",
+        "Sachsen-Anhalts regering har minskat antalet ministerier och vill lätta på byråkratin för småföretag samt stoppa nyanställningar i delstatsförvaltningen."
+      ],
+      "transcript_notable_claims": [
+        "AfD:s snabba agerande visar att partiet var väl förberett och kan genomföra förändringar, till skillnad från den svenska regeringen som drar benen efter sig.",
+        "AfD:s fortsatta huvuduppgifter är att bekämpa okontrollerad migration, omstrukturera sociala förmåner och bidrag samt överbrygga splittringen i delstaten."
+      ],
+      "transcript_uncertainties": [
+        "Christian Hobohm uppfattade ett beslutat stöd till icke-statliga organisationer som något liknande det svenska presstödet.",
+        "Christian Hobohm tror att lättnader för småföretag kan prioriteras före årsskiftet för att visa väljarna regeringens handlingskraft."
+      ],
+      "important_details": [
+        "Public service-avtalet omfattar åtta olika kanaler och sträcker sig till 2029.",
+        "BSW:s stöd för uppsägningen av public service-avtalet ger AfD större kraft att genomföra planen utan egen majoritet.",
+        "Tyska småföretagare pressas av kostnader och höjda elavgifter, samtidigt som regeringen vill minska deras byråkratiska börda."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Gesellschaft, Medienkritik & Debatte",
+      "topic": "Gesellschaft, Medienkritik & Debatte",
+      "video_id": "4eamJIWzkzU",
+      "processed_at_utc": "2026-12-14T05:55:48+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@russianmediamonitor"
+      },
+      "id": "4uFpIUD2Dbk",
+      "source": "youtube",
+      "title": "Vladimir Solovyov threatens Germany and Europe at large",
+      "channel": "russianmediamonitor",
+      "url": "https://www.youtube.com/watch?v=4uFpIUD2Dbk",
+      "topics": [
+        "Geopolitik, Krieg & Machtblöcke"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-14T04:30:00+00:00",
+      "screened_at": "2026-12-14T04:30:00+00:00",
+      "expires_at": "2026-12-17T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 5298,
+        "processed_unique_chars": 5298,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 2.495,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:5298",
+        "recency"
+      ],
+      "transcript_full_summary": "Vladimir Solovyov calls for Russia to escalate attacks on Ukraine and its Western supporters, including the destruction of Ukrainian cities. He rejects criticism of Russia’s invasion and predicts a long war entering a new phase.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Solovyov hopes Russia can shoot down NATO aircraft if they enter Ukrainian airspace to intercept Russian missiles and drones.",
+        "A quoted critic says Russia used Ukraine’s supposed imminent NATO membership as a false pretext for a war of conquest.",
+        "Solovyov calls for attacks on Western European infrastructure and the destruction of Sumy, Kharkiv, Mykolaiv, Odesa, Kyiv and Dnipropetrovsk."
+      ],
+      "transcript_notable_claims": [
+        "Solovyov says Scholz should be imprisoned in Siberian camps and should not die peacefully in bed.",
+        "Western patience with Russia is not the issue; Russia’s patience is being mistaken for weakness.",
+        "A Russian security zone should be created using all available force and turned into scorched earth.",
+        "The war will be long, unlike anything the world has known, and will soon enter its next phase."
+      ],
+      "transcript_uncertainties": [
+        "Solovyov says NATO is discussing whether to intercept Russian missiles and drones flying over Ukraine toward NATO countries.",
+        "Solovyov hopes NATO aircraft entering Ukrainian airspace would be visible to Russian forces and could be shot down."
+      ],
+      "important_details": [
+        "Solovyov calls for strikes on refineries and key Western European bridges in response to attacks on Russian refineries and the Crimean bridge.",
+        "Solovyov calls for the destruction of Ukrainian vessels being built in Turkey and Ukrainian tugboats at British shipyards.",
+        "Solovyov calls for breaking diplomatic relations with arms-supplying and sanctioning countries, punishing those responsible for the Crimean bridge attack and severely punishing deliberate lies."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Geopolitik, Krieg & Machtblöcke",
+      "topic": "Geopolitik, Krieg & Machtblöcke",
+      "video_id": "4uFpIUD2Dbk",
+      "processed_at_utc": "2026-12-14T05:55:48+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@beholdisrael"
+      },
+      "id": "8AEIfM8Mt4E",
+      "source": "youtube",
+      "title": "Author’s Corner: God’s Irreplaceable People",
+      "channel": "beholdisrael",
+      "url": "https://www.youtube.com/watch?v=8AEIfM8Mt4E",
+      "topics": [
+        "Israel, Nahost & Sicherheitslage"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-14T04:30:00+00:00",
+      "screened_at": "2026-12-14T04:30:00+00:00",
+      "expires_at": "2026-12-17T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 25810,
+        "processed_unique_chars": 25810,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "evergreen",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "Amir Tsarfati and Pastor Steve Jan present God’s Irreplaceable People as a biblical defense of God’s continuing promises to Israel. They maintain that God is unchanging, that Scripture requires a literal interpretation and that Israel remains central to prophecy and future salvation.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Amir Tsarfati wrote God’s Irreplaceable People in response to Christians who dismissed his Old Testament evidence for Israel’s continuing significance.",
+        "Tsarfati and Pastor Steve Jan maintain that God’s promises to Israel are irrevocable and that revoking them would also undermine Christians’ confidence in God’s promises.",
+        "A literal reading of Scripture supports present-day Israel and its prophetic future, while biblical criticism of Israel’s leaders does not condemn every Jewish person."
+      ],
+      "transcript_notable_claims": [
+        "Biblical ignorance and verses taken out of context can lead to hatred and antisemitism while distorting God’s character.",
+        "Replacement theology and Reformed theology often conceal animosity toward Jewish people and use selected scriptures to justify it.",
+        "Israel’s establishment in 1948 supports a literal reading of prophecies about the people’s return and the land’s restoration.",
+        "A future war and a false Messiah will precede God’s preservation and refinement of a third of Israel, after which all Israel will be saved.",
+        "Jewish people are hunted, persecuted and hated in ways not seen since the 1930s in Western Europe and Germany."
+      ],
+      "transcript_uncertainties": [],
+      "important_details": [
+        "God’s promises to Abraham and Romans 11’s description of irrevocable gifts and calling show that Jewish rejection of the gospel did not end God’s election of Israel.",
+        "The 144,000 from twelve tribes and the names of the twelve tribes on New Jerusalem’s gates demonstrate Israel’s continuing place in biblical prophecy.",
+        "Tsarfati cited the Israeli ambassador to Washington’s view that New York Times genocide accusations prepare people’s hearts for a future genocide of Jewish people."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Israel, Nahost & Sicherheitslage",
+      "topic": "Israel, Nahost & Sicherheitslage",
+      "video_id": "8AEIfM8Mt4E",
+      "processed_at_utc": "2026-12-14T05:55:48+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@RedactedNews"
+      },
+      "id": "FHEN7EvRR5I",
+      "source": "youtube",
+      "title": "Why Is the U.S. Funding Saudi Attacks That Killed 11 Young Girls?",
+      "channel": "RedactedNews",
+      "url": "https://www.youtube.com/watch?v=FHEN7EvRR5I",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-14T04:30:00+00:00",
+      "screened_at": "2026-12-14T04:30:00+00:00",
+      "expires_at": "2026-12-17T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 13262,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "current_affairs",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "video_id": "FHEN7EvRR5I",
+      "processed_at_utc": "2026-12-14T05:55:48+00:00",
+      "topic_primary": null,
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@MarcFriedrich7"
+      },
+      "id": "FQ5TB-1sdo0",
+      "source": "youtube",
+      "title": "Bitcoin Crash: How I'm Handling It Now",
+      "channel": "MarcFriedrich7",
+      "url": "https://www.youtube.com/watch?v=FQ5TB-1sdo0",
+      "topics": [
+        "Finanzen, Wirtschaft & Krypto"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-14T04:30:00+00:00",
+      "screened_at": "2026-12-14T04:30:00+00:00",
+      "expires_at": "2026-12-17T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 28588,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "video_id": "FQ5TB-1sdo0",
+      "processed_at_utc": "2026-12-14T05:55:48+00:00",
+      "topic_primary": null,
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "top_pick": null
     }
   ],
-  "updated_at_utc": "2026-12-11T05:53:52+00:00",
+  "updated_at_utc": "2026-12-14T05:55:48+00:00",
   "version": 1
 }
