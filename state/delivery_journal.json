@@ -47379,6 +47379,597 @@
         "approved_after_generation_checks": true,
         "seal": "d9b5c2f1cfa4fae100ad4485f4525061ec07d78fcbf0d0ad47bb7a833c5e98b2"
       }
+    },
+    "cybermed:daily:2026-12-15:2026-12-15:production": {
+      "report_key": "cybermed",
+      "cadence": "daily",
+      "period_start": "2026-12-15",
+      "period_end": "2026-12-15",
+      "edition_id": "cybermed:daily:2026-12-15:2026-12-15:production",
+      "content_version": "840c2ccbe27d122aa832ef51996b85e64fa2636a93ee314e876f93c0bbecbd92",
+      "message_id": "<d8f8a0d3bdfb37e5192a9d86f4182d3fd6e7efcb1334d9166fe99cfedddce175@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-15T05:56:51+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "pubmed",
+            "id": "43159665",
+            "title": "Functional Coronary Angiography in STEMI. Reply.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43159665/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43159664",
+            "title": "Functional Coronary Angiography in STEMI.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43159664/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43159663",
+            "title": "Functional Coronary Angiography in STEMI.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43159663/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43159662",
+            "title": "In Vivo Base Editing of PCSK9 with VERVE-102 for Hypercholesterolemia. Reply.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43159662/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43159661",
+            "title": "In Vivo Base Editing of PCSK9 with VERVE-102 for Hypercholesterolemia.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43159661/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43159660",
+            "title": "In Vivo Base Editing of PCSK9 with VERVE-102 for Hypercholesterolemia.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43159660/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43159659",
+            "title": "In Vivo Base Editing of PCSK9 with VERVE-102 for Hypercholesterolemia.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43159659/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43159658",
+            "title": "Blue Diaper Syndrome, Absorptive Hypercalciuria, and ACE2 Variants.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43159658/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43159657",
+            "title": "Early Clinical Manifestations of IEC-HS after CAR T-Cell Therapy.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43159657/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43159656",
+            "title": "Mitigating Toxic Effects of CAR T-Cell Therapy for Autoimmune Disease.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43159656/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43159655",
+            "title": "The Valve before the Stent - Sequencing Coronary Revascularization and TAVI.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43159655/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43159654",
+            "title": "Perioperative Enfortumab Vedotin in Bladder Cancer.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43159654/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43159653",
+            "title": "Case 35-2026: A 76-Year-Old Woman with Vertigo and a Left Atrial Mass.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43159653/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43159652",
+            "title": "Mature Cystic Teratoma of the Ovary.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43159652/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43159651",
+            "title": "Coronary-Artery Bypass Grafting.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43159651/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43159668",
+            "title": "Azithromycin to Prevent Infection in Child Contacts of Patients with Cholera.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43159668/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43158512",
+            "title": "Sacituzumab Tirumotecan in Untreated Advanced Triple-Negative Breast Cancer.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43158512/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43096778",
+            "title": "Risk Factors, Survival and Discharge After Cardiac Surgery Across Age Groups: A Multicenter Retrospective Cohort Study.",
+            "channel": "PubMed: Acta Anaesthesiologica Scandinavica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43096778/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064680",
+            "title": "Reply to Tashkin and Volkmann: Immunomodulatory therapy in some CTD-ILD subtypes has been shown to improve lung function trajectory.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064680/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064678",
+            "title": "Immunomodulatory therapy in some CTD-ILD subtypes has been shown to improve lung function trajectory.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064678/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064676",
+            "title": "Finding tuberculosis and tracking progress: lessons from repeated screening.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064676/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064673",
+            "title": "Subtyping Physician Practice Patterns in the Intensive Care Unit.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064673/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43059008",
+            "title": "Glucagon-Like Peptide-1 Agonists or Tezepelumab for Obesity-Associated Asthma: A Cohort Study.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43059008/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43051537",
+            "title": "Correspondence on \"Efficacy of Standard Meropenem Dosing in Healthcare-Associated Meningitis: Is It Universal?\".",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43051537/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43051536",
+            "title": "Prophylactic Intraoperative Norepinephrine Infusion during Major Noncardiac Surgery: A Systematic Review and GRADE assessed Meta-analysis.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43051536/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43051535",
+            "title": "An absent or weak cough doubles the odds of extubation failure after acute brain injury: an updated systematic review and Bayesian meta-analysis.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43051535/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43051534",
+            "title": "Prognostic performance of the Simplified Acute Physiology Score models II and 3 in critical care: a systematic review and meta-analysis of external validation studies.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43051534/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43051533",
+            "title": "Scoping review on dosing of anaesthetic and perioperative drugs in patients with obesity: which body weight for which molecule.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43051533/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43050236",
+            "title": "Posttraumatic Growth and Postoperative Status: Reply.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43050236/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43050234",
+            "title": "Posttraumatic Growth and Postoperative Status: Comment.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43050234/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43050233",
+            "title": "Posttraumatic Growth and Postoperative Status: Comment.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43050233/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43050215",
+            "title": "A Lesson in Two Clinical Vignettes: Comment.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43050215/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43050180",
+            "title": "Fetiform Epignathus Requiring Emergent Ex Utero Intrapartum Treatment.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43050180/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.thebottomline.org.uk/blog/critical-care-evidence-updates-november-2026/",
+            "title": "Critical Care Evidence Updates – November 2026",
+            "channel": "The Bottom Line",
+            "url": "https://www.thebottomline.org.uk/blog/critical-care-evidence-updates-november-2026/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.thebottomline.org.uk/blog/emergency-evidence-updates-november-2026/",
+            "title": "Emergency Evidence Updates – November 2026",
+            "channel": "The Bottom Line",
+            "url": "https://www.thebottomline.org.uk/blog/emergency-evidence-updates-november-2026/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://rebelem.com/epi-in-trauma/",
+            "title": "Epinephrine in Pre-Hospital Trauma – Helpful or Harmful?",
+            "channel": "REBEL EM",
+            "url": "https://rebelem.com/epi-in-trauma/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/crowding-glossary-lack-of-slack/",
+            "title": "A winter urgent care glossary on crowding",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/crowding-glossary-lack-of-slack/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://theresusroom.libsyn.com/upper-gi-bleeds-roadside-to-resus",
+            "title": "Upper GI Bleeds; Roadside to Resus",
+            "channel": "The Resus Room",
+            "url": "https://theresusroom.libsyn.com/upper-gi-bleeds-roadside-to-resus"
+          },
+          {
+            "source": "foamed",
+            "id": "https://journalfeed.org/article-a-day/2026/does-ai-scribe-really-reduce-charting-workload/",
+            "title": "Does AI Scribe Really Reduce Charting Workload? - JournalFeed",
+            "channel": "JournalFeed (Critical Care)",
+            "url": "https://journalfeed.org/article-a-day/2026/does-ai-scribe-really-reduce-charting-workload/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.emdocs.net/emdocs-podcast-episode-154-clinical-decision-support-systems/",
+            "title": "emDOCs Podcast – Episode 154: Clinical Decision Support Systems",
+            "channel": "emDocs",
+            "url": "https://www.emdocs.net/emdocs-podcast-episode-154-clinical-decision-support-systems/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://first10em.com/think-faster-is-better-in-sepsis-you-need-a-pitstop/",
+            "title": "Think faster is better in sepsis? You need a PITSTOP",
+            "channel": "First10EM",
+            "url": "https://first10em.com/think-faster-is-better-in-sepsis-you-need-a-pitstop/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://dontforgetthebubbles.com/juvenile-myasthenia-gravis/",
+            "title": "Juvenile Myasthenia Gravis",
+            "channel": "Don't Forget the Bubbles",
+            "url": "https://dontforgetthebubbles.com/juvenile-myasthenia-gravis/"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "pubmed",
+            "id": "43096778",
+            "title": "Risk Factors, Survival and Discharge After Cardiac Surgery Across Age Groups: A Multicenter Retrospective Cohort Study.",
+            "channel": "PubMed: Acta Anaesthesiologica Scandinavica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43096778/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43096778",
+              "doi": "10.1111/aas.70399",
+              "kind": "original",
+              "source_version": "fb4656073b2f147df19021d9cbc03f8929615c4c25c6af8ee702f1996a4128d9",
+              "fields": {
+                "title": "b7dbd804aa1dbd23a981775d01fce8fba7bf23d645cfebf2e318fa440feed8b4",
+                "abstract": "2277429a121388a558b84831b10df0d7ed76fedb265b17962318b6f587d6691e",
+                "types": "cfaa5fee7b9d3fb424f2bd6ce09ac150c162dd767455e11cd908d57560dc63c8",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "62b1ecbcf9ac00e63ee8229e718e86c68d3c47aeddcccde0a274777ecf30f937",
+                "results_known": false,
+                "numbers": "222cc8c1f1c56cdbfee092f41079535ee838cd69897a7234ce9f902a18c2d524",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "e855ccdff3ad718b70b6c0c4ce9512f5917547a3252a969a44a9833de846685d",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43059008",
+            "title": "Glucagon-Like Peptide-1 Agonists or Tezepelumab for Obesity-Associated Asthma: A Cohort Study.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43059008/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43059008",
+              "doi": "10.1093/ajrccm/aamag613",
+              "kind": "original",
+              "source_version": "129eecf32e96a361339f4ae61d4bb4313d9f4b93cf67b1963d9ff304f11e9f6c",
+              "fields": {
+                "title": "0f6e023ea0a4ac6266334f883806ce3877a06e8c78dcd5c56cd7d6ed5d8e0fa0",
+                "abstract": "d0d932848c692ba93aa59a2ed3821a46ebd2b79086a826a7a91af79645633db1",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "b6ba79ec445e1d02eb99b883e621625b7439a4ba1a6b0ac9205f9f6f3e17fa5a",
+                "results_known": false,
+                "numbers": "82129c32a4ada9bccedd7c8d51dcb9ef3b293cf6ef15b7790e851e40bd77f9c6",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "1dc1a0b9a66492fab2e493067b52a035c6788e6b65f17164ba7faca000d9fb96",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43051536",
+            "title": "Prophylactic Intraoperative Norepinephrine Infusion during Major Noncardiac Surgery: A Systematic Review and GRADE assessed Meta-analysis.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43051536/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43051536",
+              "doi": "10.1016/j.accpm.2026.102004",
+              "kind": "original",
+              "source_version": "04ef29be4f54249370b8607f08d81e3040abf290b100788e6e1e088e32ffb47e",
+              "fields": {
+                "title": "7c15acf61851af8de2aeee27bd9f92b8fad3d976a18d538db16647fe363ac74f",
+                "abstract": "1a49a018a0ec67e9636fd8b1661b7f683be19a73377d5a4224718b221a9f9831",
+                "types": "59a0a9d997bedbc69089190fcc3505a78cd0ede8329f80f029c90af0ed6b08dc",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "4e8e774c24c7b88553477dee12ee9e964608958ace1a39d2d5e8ded430575164",
+                "results_known": false,
+                "numbers": "5e03d23f055ce96787ed37ba36ccaa6f7e5f456f6959dbe12461ef919d86d6b8",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "e639339f3677254d76260c3353f99db5c67cea09ea97061df616eec19ee93518",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43051535",
+            "title": "An absent or weak cough doubles the odds of extubation failure after acute brain injury: an updated systematic review and Bayesian meta-analysis.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43051535/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43051535",
+              "doi": "10.1016/j.accpm.2026.102005",
+              "kind": "original",
+              "source_version": "7178f22c7434067fdbca0711c99fb88e53578e5dd406ebdf708b68c9c678e807",
+              "fields": {
+                "title": "db5e18842359a801e7a5fc9255398e3a8863497b671aa98de402e2f4a1cda7d8",
+                "abstract": "7884622377a5b90ffc8252e67d0612061bfe66d5058352c594c40b4067e77b77",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "475919203af7e1df60a0d8b536b1a10d1b436c7f1ad2e814cd22f6227bb3621d",
+                "results_known": false,
+                "numbers": "8f93a2a69f293e4bd2b85b3ff8fe8c4bd2cce6bd36a34cad86e55c7e8f87359d",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "2f2188807f620ac3dbc5c8b2be84a9fd967d709416edf2b0b614037fe98286cb",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43051533",
+            "title": "Scoping review on dosing of anaesthetic and perioperative drugs in patients with obesity: which body weight for which molecule.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43051533/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43051533",
+              "doi": "10.1016/j.accpm.2026.102002",
+              "kind": "original",
+              "source_version": "a91c12fbc80936e57bda455504c3c1842923e3439510e3bf0434396f2dec2a75",
+              "fields": {
+                "title": "985d213b791964d6d9a6e67027ce5e3432cadb07ae21d45b2235669ae709d566",
+                "abstract": "681ad1dbd89466eee61f16f7449aa083fe425b28a8746a090f801f7620e6453c",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "99b5bf07a1278d86d78cd5101ee7ac54666883030b9a832882c74bfd5330e0d4",
+                "results_known": false,
+                "numbers": "68a90152c04505f5f2f397b31c13447056085e8176be9daa43b182b9d731b2e4",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "044a06c40f06630dd305ae63321627fe7ca91d071a5cc30fa3ff994d7cad2eac",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43051534",
+            "title": "Prognostic performance of the Simplified Acute Physiology Score models II and 3 in critical care: a systematic review and meta-analysis of external validation studies.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43051534/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43051534",
+              "doi": "10.1016/j.accpm.2026.101959",
+              "kind": "original",
+              "source_version": "8f178fba8e19e70a93cee5040e08eedad585392fd285c6f2061b3d0aa51e386e",
+              "fields": {
+                "title": "eb91864402fa76ae1736e037a6afbe6cefa68814b18065e8e8a1b37fb1b24dca",
+                "abstract": "f553684625b0399d0ae005bfd013c6fade8d0eea36b53625978d82a901e40a1b",
+                "types": "59a0a9d997bedbc69089190fcc3505a78cd0ede8329f80f029c90af0ed6b08dc",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "27c3fa6acf18d25abf11cd72776e87ecb40bb013699b7fb71baefbd06bc811ef",
+                "results_known": false,
+                "numbers": "b1139479ff1c488c43326a7de3256c7f555a7d8bec7b526d0209abf61d83d869",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "d6ba0ccddf4bc08da3aee829e854c8edf8592f04b99c03bfbcc8b1eb2b32cb46",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "pubmed",
+            "id": "43059008",
+            "title": "Glucagon-Like Peptide-1 Agonists or Tezepelumab for Obesity-Associated Asthma: A Cohort Study.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43059008/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43059008",
+              "doi": "10.1093/ajrccm/aamag613",
+              "kind": "original",
+              "source_version": "129eecf32e96a361339f4ae61d4bb4313d9f4b93cf67b1963d9ff304f11e9f6c",
+              "fields": {
+                "title": "0f6e023ea0a4ac6266334f883806ce3877a06e8c78dcd5c56cd7d6ed5d8e0fa0",
+                "abstract": "d0d932848c692ba93aa59a2ed3821a46ebd2b79086a826a7a91af79645633db1",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "b6ba79ec445e1d02eb99b883e621625b7439a4ba1a6b0ac9205f9f6f3e17fa5a",
+                "results_known": false,
+                "numbers": "82129c32a4ada9bccedd7c8d51dcb9ef3b293cf6ef15b7790e851e40bd77f9c6",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "1dc1a0b9a66492fab2e493067b52a035c6788e6b65f17164ba7faca000d9fb96",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "foamed_overview_items": [
+          {
+            "source": "foamed",
+            "id": "https://www.thebottomline.org.uk/blog/critical-care-evidence-updates-november-2026/",
+            "title": "Critical Care Evidence Updates – November 2026",
+            "channel": "The Bottom Line",
+            "url": "https://www.thebottomline.org.uk/blog/critical-care-evidence-updates-november-2026/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.thebottomline.org.uk/blog/emergency-evidence-updates-november-2026/",
+            "title": "Emergency Evidence Updates – November 2026",
+            "channel": "The Bottom Line",
+            "url": "https://www.thebottomline.org.uk/blog/emergency-evidence-updates-november-2026/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/crowding-glossary-lack-of-slack/",
+            "title": "A winter urgent care glossary on crowding",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/crowding-glossary-lack-of-slack/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://dontforgetthebubbles.com/juvenile-myasthenia-gravis/",
+            "title": "Juvenile Myasthenia Gravis",
+            "channel": "Don't Forget the Bubbles",
+            "url": "https://dontforgetthebubbles.com/juvenile-myasthenia-gravis/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://rebelem.com/epi-in-trauma/",
+            "title": "Epinephrine in Pre-Hospital Trauma – Helpful or Harmful?",
+            "channel": "REBEL EM",
+            "url": "https://rebelem.com/epi-in-trauma/"
+          }
+        ],
+        "report_key": "cybermed",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-15T05:56:46+00:00"
+      },
+      "workflow_run_id": "49474191945",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:daily:2026-12-15:2026-12-15:production",
+        "subject": "Cybermed Report",
+        "subject_hash": "e3e70219ffa222660a8b52d73c7e5bb2c9da3f65911b665db752b9cc0216e7b7",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "ca0650267361b4b755a52b79b58feb90f586865042a72994df6ccc9a9f2a32fe",
+        "finalization_policy": "markers",
+        "content_version": "840c2ccbe27d122aa832ef51996b85e64fa2636a93ee314e876f93c0bbecbd92",
+        "message_id": "<d8f8a0d3bdfb37e5192a9d86f4182d3fd6e7efcb1334d9166fe99cfedddce175@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "a5c5e5a33a1fbd47_cybermed_daily_cybermed_daily_generated_delta.json",
+            "sha256": "6a8cfcfef845e2e2679364f5df23f7b58c506fe0ce5775f3237f394f84622d23"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "ae9135511f9f9689c68302c6bd046c060a76f03137f4d6ba781378a6695287d8"
+      }
     }
   },
   "paper_legacy_unknown": {
@@ -48264,6 +48855,8 @@
         "43044724",
         "43044726",
         "43044727",
+        "43045030",
+        "43045037",
         "43049457",
         "43049459",
         "43049460",
@@ -48275,6 +48868,10 @@
         "43058863",
         "43058869",
         "43062059",
+        "43063965",
+        "43063967",
+        "43063978",
+        "43063979",
         "43064524",
         "43065085",
         "43065113",
@@ -48291,6 +48888,7 @@
         "43070803",
         "43072799",
         "43074020",
+        "43074469",
         "43076168",
         "43076208",
         "43076805",
@@ -48312,6 +48910,7 @@
         "43114815",
         "43117132",
         "43120611",
+        "43126568",
         "43127502",
         "43132082",
         "43138617",
