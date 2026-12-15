@@ -170471,8 +170471,882 @@
       "editorial_relevance": null,
       "bottom_line": null,
       "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@CanadianPrepper"
+      },
+      "id": "7hNVNxxEeRE",
+      "source": "youtube",
+      "title": "The Day the World Went Quiet: After the Blackout",
+      "channel": "CanadianPrepper",
+      "url": "https://www.youtube.com/watch?v=7hNVNxxEeRE",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-15T04:30:00+00:00",
+      "screened_at": "2026-12-15T04:30:00+00:00",
+      "expires_at": "2026-12-18T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 8090,
+        "processed_unique_chars": 8090,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 5.194,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:8090",
+        "priority_daily_channel",
+        "recency"
+      ],
+      "transcript_full_summary": "After nuclear war and societal collapse, survivors would face a world of profound darkness and silence, where sharpened senses and renewed instincts become essential to survival. The loss of modern infrastructure would also transform communication and people’s experience of time.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Without artificial lighting, survivors would learn to navigate darkness and use concealment to avoid threats.",
+        "In quiet cities and wilderness, survivors would listen for marauders, thieves and animals while approaching resources such as water with stealth.",
+        "Word of mouth would replace digital communication, while survivors would rely on natural cycles rather than clocks and calendars."
+      ],
+      "transcript_notable_claims": [
+        "Modern life’s constant noise, lights and information have dulled human senses and innate animal instincts.",
+        "Silence and darkness after societal collapse would bring both serenity and an incessant struggle for survival.",
+        "Reconnecting with primal instincts would help survivors preserve both their lives and their sanity."
+      ],
+      "transcript_uncertainties": [],
+      "important_details": [
+        "Discipline over light, sound and scent would help survivors remain unseen in a landscape where threats could lurk in darkness.",
+        "Rumors and stories would pass between people and change with each telling, making information valuable amid paranoia and distrust.",
+        "Survivors would become more attuned to natural scents and the smell of decay, while the sun, moon and seasons would mark time."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Preparedness, Sicherheit & Survival",
+      "topic": "Preparedness, Sicherheit & Survival",
+      "video_id": "7hNVNxxEeRE",
+      "processed_at_utc": "2026-12-15T05:54:19+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@ZDFheute"
+      },
+      "id": "0DKYEZ5pcsg",
+      "source": "youtube",
+      "title": "Rent prices, personal use, subletting: Recommended changes to tenancy law | ZDFheute live",
+      "channel": "ZDFheute",
+      "url": "https://www.youtube.com/watch?v=0DKYEZ5pcsg",
+      "topics": [
+        "Mainstream DE/SE News"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-15T04:30:00+00:00",
+      "screened_at": "2026-12-15T04:30:00+00:00",
+      "expires_at": "2026-12-18T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 15334,
+        "processed_unique_chars": 15334,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "current_affairs",
+      "transcript_full_summary": "Eine Expertenkommission empfiehlt rund 30 Änderungen im Mietrecht, darunter Regeln zu Mietwucher, Eigenbedarf und Untervermietung. Der Wohnungswirtschaftsexperte Volker Eichener hält die Vorschläge für unzureichend, um Wohnen insgesamt bezahlbarer zu machen: Entscheidend sei eine Wohnungsbauoffensive gegen den Mangel.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Laut Wohnarmutsbericht des Paritätischen Wohlfahrtsverbands gelten unter Berücksichtigung der Wohnkosten rund 18 Millionen Menschen in Deutschland als arm.",
+        "Die Expertenkommission empfiehlt, den Nachweis ausgenutzter Wohnungsnot bei Mietwucher abzuschaffen, die Schwelle aber von 20 auf 30 Prozent über der ortsüblichen Vergleichsmiete anzuheben.",
+        "Volker Eichener beziffert den bundesweiten Wohnungsmangel auf rund 1,6 Millionen Wohnungen und hält mehr Neubau für entscheidend gegen steigende Mieten."
+      ],
+      "transcript_notable_claims": [
+        "Die Mietwucher-Empfehlung erleichtert zwar den Nachweis, verschlechtert aber die Lage von Mietern, deren Miete zwischen 20 und 30 Prozent über der Vergleichsmiete liegt.",
+        "Die Empfehlungen betreffen nur vergleichsweise wenige Fälle und werden das allgemeine Mietniveau nicht senken.",
+        "Der sich verschärfende Wohnungsmangel bringt soziale Unruhe und politische Verwerfungen."
+      ],
+      "transcript_uncertainties": [
+        "Die Vertreter von Mieter- und Vermieterverbänden konnten sich nicht darauf einigen, ob Verstöße gegen die Mietpreisbremse mit Bußgeldern geahndet werden sollen.",
+        "Ein späteres Gesetz kann deutlich von den Empfehlungen der Kommission abweichen."
+      ],
+      "important_details": [
+        "Vermieter sollen eine lange unveränderte Miete einmalig über die Kappungsgrenze hinaus auf bis zu zwei Drittel der ortsüblichen Vergleichsmiete anheben können.",
+        "Eigenbedarfskündigungen sollen ausgeschlossen werden, wenn Vermieter oder Angehörige die Wohnung nur als Zweit- oder Ferienwohnung statt als Lebensmittelpunkt nutzen wollen.",
+        "Gewinnorientierte Untervermietung soll ausgeschlossen werden, nachdem insbesondere Migranten und Arbeitsmigranten einzelne Zimmer oder Betten zu insgesamt vielfach höheren Mieten angeboten wurden."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Mainstream DE/SE News",
+      "topic": "Mainstream DE/SE News",
+      "video_id": "0DKYEZ5pcsg",
+      "processed_at_utc": "2026-12-15T05:54:19+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@CBNnewsonline"
+      },
+      "id": "4m35iB36uCM",
+      "source": "youtube",
+      "title": "'We're in the End Times': Mike Signorelli's Urgent Message Amid Supernatural Events, Chaos",
+      "channel": "CBNnewsonline",
+      "url": "https://www.youtube.com/watch?v=4m35iB36uCM",
+      "topics": [
+        "Israel, Nahost & Sicherheitslage"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-15T04:30:00+00:00",
+      "screened_at": "2026-12-15T04:30:00+00:00",
+      "expires_at": "2026-12-18T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 17177,
+        "processed_unique_chars": 17177,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "Mike Signorelli connects forgiveness and spiritual deliverance in his book The Unoffendable Heart. He believes susceptibility to offense makes Christians vulnerable to deception and falling away in what he sees as the end times.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Signorelli says a woman with neuropathy regained the use of her hands at his Huntington Beach event after he led the crowd in asking the Holy Spirit for help forgiving.",
+        "Signorelli believes offense will contribute to Christians falling away before Christ returns, contrasting Judas's reaction to Jesus with Peter's acceptance of rebuke.",
+        "Signorelli advises distinguishing evil, foolish and wise people, imposing consequences for abuse, setting boundaries with foolish people and confronting wise people constructively."
+      ],
+      "transcript_notable_claims": [
+        "Unforgiveness is a frequent barrier to healing and deliverance, and demons manifest when people forgive because they are losing authority over their lives.",
+        "Physical conditions can have natural or demonic causes, so medicine has an appropriate place and not every illness requires deliverance or prayer for healing.",
+        "The Unoffendable Heart will help reconcile families and marriages, restore churches and bring readers healing and peace."
+      ],
+      "transcript_uncertainties": [
+        "Signorelli believes humanity is in the end times but does not know the day or hour of Christ's return.",
+        "Signorelli understood the instruction to lead the crowd in forgiveness as an impression from the Holy Spirit, not an audible voice."
+      ],
+      "important_details": [
+        "The woman with neuropathy had asked Signorelli to pray for her before the event, but he led a general forgiveness exercise rather than praying specifically for her healing.",
+        "Signorelli connects bitterness and unforgiveness with physical conditions, including high blood pressure, while acknowledging a biological component to the woman's condition.",
+        "Signorelli's forgiveness exercise asks people to let the Holy Spirit bring to mind those they need to forgive and then say their names aloud."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Israel, Nahost & Sicherheitslage",
+      "topic": "Israel, Nahost & Sicherheitslage",
+      "video_id": "4m35iB36uCM",
+      "processed_at_utc": "2026-12-15T05:54:19+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@THEALPHAPATHYT"
+      },
+      "id": "63aluUb-9mI",
+      "source": "youtube",
+      "title": "The Colonizers Were Right (Sometimes)",
+      "channel": "THEALPHAPATHYT",
+      "url": "https://www.youtube.com/watch?v=63aluUb-9mI",
+      "topics": [
+        "Gesellschaft, Medienkritik & Debatte"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-15T04:30:00+00:00",
+      "screened_at": "2026-12-15T04:30:00+00:00",
+      "expires_at": "2026-12-18T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 20544,
+        "processed_unique_chars": 20544,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:11999",
+        "recency"
+      ],
+      "transcript_full_summary": "European colonialism produced different outcomes depending on whether it established property rights and laws binding rulers or concentrated wealth and power through extraction. Its lasting benefits are linked to Christian ideas about equal dignity and rulers’ accountability, while forced labor, slavery and dispossession caused enduring harm.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Settler colonies developed prosperous institutions for property ownership and representative government, while Indigenous people paid a real price through the loss of their land.",
+        "Extractive colonial systems left lasting damage, including poverty around former silver mines in Peru and Bolivia and rubber-producing areas in the Congo.",
+        "Christian teachings helped shape equal treatment under law, property rights and missionary education, even as Christian nations and institutions participated in slavery and oppression."
+      ],
+      "transcript_notable_claims": [
+        "The most important distinction in colonial outcomes is whether ordinary people can own land and keep what they produce and whether rulers are bound by law.",
+        "Disease influenced colonial institutions because Europeans who faced high mortality from malaria and yellow fever tended to extract wealth rather than settle with their families.",
+        "Slavery was an extreme form of elite ownership of land and people, and the African regions that lost the most people remain among the poorest today.",
+        "Colonial rule was sometimes brutal, but in many places it replaced rulers who were just as brutal or worse.",
+        "The Christian conviction that every person bears God’s image helped produce the principle that rulers and ordinary people should answer to the same law.",
+        "Christian faith condemned the enslavement and brutality committed by Christians, and resisting the tyranny of the few requires people who live under God’s law."
+      ],
+      "transcript_uncertainties": [
+        "Historians estimate that between 1 million and 10 million Congolese died under Leopold II, most likely from diseases, while a smaller number were killed in raids and punishments.",
+        "The extent to which forced labor caused deaths from hunger in Leopold’s Congo is difficult to measure more than a century later.",
+        "No one can prove whether formerly colonized countries would be better off if Europeans had never arrived.",
+        "Some estimates put the enslaved population of the Sokoto Caliphate at a quarter of its people in the 1800s."
+      ],
+      "important_details": [
+        "Melissa Dell’s 2010 comparison found that families in former forced-labor mining districts spent about 25% less and their children were more likely to experience stunted growth from poor nutrition.",
+        "Indian princely states had more schools and clinics than directly ruled areas for decades after independence, while British rule through African chiefs often increased chiefs’ power over local people.",
+        "Robert Woodberry’s study of more than 140 countries linked colonial-era Protestant missions to greater literacy and education and often more democracy; towns near former Jesuit missions also showed higher schooling and incomes."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Gesellschaft, Medienkritik & Debatte",
+      "topic": "Gesellschaft, Medienkritik & Debatte",
+      "video_id": "63aluUb-9mI",
+      "processed_at_utc": "2026-12-15T05:54:19+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@ThePoplarReport"
+      },
+      "id": "9zmauq08X1k",
+      "source": "youtube",
+      "title": "🚨🚨7 States Issue CRITICAL Update- Watchmen Updates",
+      "channel": "ThePoplarReport",
+      "url": "https://www.youtube.com/watch?v=9zmauq08X1k",
+      "topics": [
+        "Geopolitik, Krieg & Machtblöcke"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-15T04:30:00+00:00",
+      "screened_at": "2026-12-15T04:30:00+00:00",
+      "expires_at": "2026-12-18T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "metadata_only",
+        "provider": "metadata_only",
+        "available_chars": 0,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "metadata_only",
+      "content_status": "metadata_only",
+      "temporality": "trend_analysis",
+      "topic_primary": "Geopolitik, Krieg & Machtblöcke",
+      "topic": "Geopolitik, Krieg & Machtblöcke",
+      "video_id": "9zmauq08X1k",
+      "processed_at_utc": "2026-12-15T05:54:19+00:00",
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@DTBM"
+      },
+      "id": "FuxGtXYnqPY",
+      "source": "youtube",
+      "title": "ANY MAY ENTER--Come to Jesus Today",
+      "channel": "DTBM",
+      "url": "https://www.youtube.com/watch?v=FuxGtXYnqPY",
+      "topics": [
+        "Christlicher Glaube, Bibel & Apologetik"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-15T04:30:00+00:00",
+      "screened_at": "2026-12-15T04:30:00+00:00",
+      "expires_at": "2026-12-18T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 4365,
+        "processed_unique_chars": 4365,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "current_affairs",
+      "cyberlurch_deep_dive_score": 2.263,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:4365",
+        "recency"
+      ],
+      "transcript_full_summary": "Jesus is the only entrance to salvation, and anyone may enter through him. Christians should offer the gospel to everyone without trying to determine who is elect, because drawing and choosing belong to God.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "John 10:9 presents Jesus as the only door to salvation and extends the invitation to anyone.",
+        "John 6:44 says no one can come to Jesus unless the Father draws them, but Christians are responsible for sharing the gospel rather than identifying the elect.",
+        "The Apostle Paul spent his life telling everyone about Christ and, knowing the terror of the Lord, begged people to come to him."
+      ],
+      "transcript_notable_claims": [
+        "Uncertainty about whether someone is elect should not prevent Christians from sharing the gospel with them.",
+        "Jesus travelled from city to city to demonstrate that his followers should preach to every creature."
+      ],
+      "transcript_uncertainties": [],
+      "important_details": [
+        "The distinction between God's work and human responsibility is compared to sending a document without understanding the computer code behind it.",
+        "The church risks neglecting its task by focusing on God's hidden work instead of giving out the gospel."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Christlicher Glaube, Bibel & Apologetik",
+      "topic": "Christlicher Glaube, Bibel & Apologetik",
+      "video_id": "FuxGtXYnqPY",
+      "processed_at_utc": "2026-12-15T05:54:19+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@jamiewalden756"
+      },
+      "id": "M7HEj7ojJcM",
+      "source": "youtube",
+      "title": "Intelligence Update, Current Events & Faith   Dr  Stephen Inocencio & Jamie Walden",
+      "channel": "jamiewalden756",
+      "url": "https://www.youtube.com/watch?v=M7HEj7ojJcM",
+      "topics": [
+        "Prophetie, Endzeit & Weltdeutung"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-15T04:30:00+00:00",
+      "screened_at": "2026-12-15T04:30:00+00:00",
+      "expires_at": "2026-12-18T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 105349,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "",
+      "transcript_key_points": [],
+      "transcript_notable_claims": [],
+      "transcript_uncertainties": [],
+      "important_details": [],
+      "editorial_relevance": "",
+      "transcript_generation_status": "unavailable",
+      "topic_primary": "Prophetie, Endzeit & Weltdeutung",
+      "topic": "Prophetie, Endzeit & Weltdeutung",
+      "video_id": "M7HEj7ojJcM",
+      "processed_at_utc": "2026-12-15T05:54:19+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@AndreiJikh"
+      },
+      "id": "U1A_-l6WJU8",
+      "source": "youtube",
+      "title": "Bitcoin Is Crashing, AI Threatens Encryption",
+      "channel": "AndreiJikh",
+      "url": "https://www.youtube.com/watch?v=U1A_-l6WJU8",
+      "topics": [
+        "Finanzen, Wirtschaft & Krypto"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-15T04:30:00+00:00",
+      "screened_at": "2026-12-15T04:30:00+00:00",
+      "expires_at": "2026-12-18T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "metadata_only",
+        "provider": "metadata_only",
+        "available_chars": 0,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "metadata_only",
+      "content_status": "metadata_only",
+      "temporality": "trend_analysis",
+      "topic_primary": "Finanzen, Wirtschaft & Krypto",
+      "topic": "Finanzen, Wirtschaft & Krypto",
+      "video_id": "U1A_-l6WJU8",
+      "processed_at_utc": "2026-12-15T05:54:19+00:00",
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@frihetsnytt2745"
+      },
+      "id": "8ii-Xoddw9I",
+      "source": "youtube",
+      "title": "Folket måste få bestämma – inte politikerna! - Ulf Beijerstrand - Vintertal 2026",
+      "channel": "frihetsnytt2745",
+      "url": "https://www.youtube.com/watch?v=8ii-Xoddw9I",
+      "topics": [
+        "Gesellschaft, Medienkritik & Debatte"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-15T04:30:00+00:00",
+      "screened_at": "2026-12-15T04:30:00+00:00",
+      "expires_at": "2026-12-18T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 35110,
+        "processed_unique_chars": 35110,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:11999",
+        "recency"
+      ],
+      "transcript_full_summary": "Ulf Beyerstrand förespråkar fler folkomröstningar och ett starkare folkstyre i stället för dagens representativa demokrati. Han kritiserar också att högkostnadsskyddet för CBD- och THC-produkter upphör, mediernas urval och maktkoncentration, och tar upp bland annat elpriser, AI och vädermanipulation.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Ulf Beyerstrand och andra startade Knapptryckarna Folkets röst för att verka för direktdemokrati och fler folkomröstningar.",
+        "Knapptryckarna fick nästan 6 000 röster i valet 2022, och Beyerstrand anser att Sveriges sex folkomröstningar på över 100 år är för få.",
+        "TLV:s beslut att ta bort CBD och THC från högkostnadsskyddet träder enligt Beyerstrand i kraft den 1 december."
+      ],
+      "transcript_notable_claims": [
+        "Representativ demokrati låter politiker följa en egen agenda och fatta beslut som kan tvinga människor att offra sina liv.",
+        "SVT väljer bort alternativ, mörkar och propagerar i stället för att visa väljare en mångfald av alternativ.",
+        "AI sammanfattar nätets dominerande narrativ som sanning, och ett framtida beroende av AI kan göra att människor slutar tänka själva.",
+        "Fluor är skadligt för hela kroppen, trots att många använder det två gånger om dagen.",
+        "Chemtrails är synliga spår av ämnen som sprutas ut vid vädermanipulation, och stora företag arbetar med geoengineering.",
+        "Vattenfalls stora vinster och utdelningar är orimliga samtidigt som människor behöver reserver för vinterns elkostnader."
+      ],
+      "transcript_uncertainties": [
+        "Ulf Beyerstrand vet inte om politikernas agenda är nedskriven, uttänkt eller uppkommen genom dumhet.",
+        "Ulf Beyerstrand tror att riksdagens system kan få ledamöter att ändra sig efter att de valts in.",
+        "Ulf Beyerstrand tror att bombningarna över Palestina påverkar miljön och klimatet negativt, men uttrycker osäkerhet om klimatpåverkan.",
+        "Ulf Beyerstrand säger först att människor kan komma att förlita sig på AI i nästan varje fråga, men tror senare att AI aldrig kommer att slå igenom."
+      ],
+      "important_details": [
+        "Patienter som inte har råd med kostnader på 5 000–10 000 kronor kan enligt Beyerstrand tvingas sluta med behandling som lindrar smärta och kan läka.",
+        "Beyerstrands syster har svår Parkinson, och utan behandlingen kan hennes skakningar förvärras och julen bli hennes värsta hittills.",
+        "Vattenfall uppmanade enligt Beyerstrand människor i Kalmar att ha en elbuffert på 50 000 kronor, samtidigt som han uppger att Anna Borg får 1,9 miljoner kronor i månaden inklusive tillägg."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Gesellschaft, Medienkritik & Debatte",
+      "topic": "Gesellschaft, Medienkritik & Debatte",
+      "video_id": "8ii-Xoddw9I",
+      "processed_at_utc": "2026-12-15T05:54:19+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@IsraelEnglishNews"
+      },
+      "id": "8xCC7j7mLEU",
+      "source": "youtube",
+      "title": "ILTV News Flash – December 14, 2026",
+      "channel": "IsraelEnglishNews",
+      "url": "https://www.youtube.com/watch?v=8xCC7j7mLEU",
+      "topics": [
+        "Israel, Nahost & Sicherheitslage"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-15T04:30:00+00:00",
+      "screened_at": "2026-12-15T04:30:00+00:00",
+      "expires_at": "2026-12-18T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "metadata_only",
+        "provider": "metadata_only",
+        "available_chars": 0,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "metadata_only",
+      "content_status": "metadata_only",
+      "temporality": "trend_analysis",
+      "topic_primary": "Israel, Nahost & Sicherheitslage",
+      "topic": "Israel, Nahost & Sicherheitslage",
+      "video_id": "8xCC7j7mLEU",
+      "processed_at_utc": "2026-12-15T05:54:19+00:00",
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@LIONMediaNews"
+      },
+      "id": "F-uQMG5tqXk",
+      "source": "youtube",
+      "title": "NSA sounds the alarm: Is AI now cracking every encryption?",
+      "channel": "LIONMediaNews",
+      "url": "https://www.youtube.com/watch?v=F-uQMG5tqXk",
+      "topics": [
+        "Geopolitik, Krieg & Machtblöcke"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-15T04:30:00+00:00",
+      "screened_at": "2026-12-15T04:30:00+00:00",
+      "expires_at": "2026-12-18T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 13059,
+        "processed_unique_chars": 13059,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "AI-assisted cryptography research has prompted security warnings and intensified fears about Bitcoin, although no Bitcoin wallet has been credibly shown to be compromised. The danger is real but less immediate than the panic suggests, while major AI companies could use that fear to advance regulation that disadvantages smaller competitors.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "The NSA urged national security system operators to switch immediately to new encryption methods after leading AI companies reported findings affecting current systems.",
+        "Bitcoin briefly fell to $40,000, approximately half its November 4 value, as concerns grew about the elliptic-curve signatures protecting its transactions.",
+        "Nine Bitcoin developers made secure signatures their top priority and intend to present proposals by the end of January 2027."
+      ],
+      "transcript_notable_claims": [
+        "AI has found a genuine security vulnerability overlooked by mathematicians, but the danger is less acute than the panic and Bitcoin price decline suggest.",
+        "Major AI labs benefit from fear of cyber risks while lobbying for rules that could exclude smaller competitors and create dangerous monopolies.",
+        "A dominant AI company could have an interest in making its technology as dangerous as possible to prompt restrictive government regulation."
+      ],
+      "transcript_uncertainties": [
+        "The findings reported to authorities and the encryption methods affected have not been publicly identified, although experts consulted by Science suspect elliptic curves.",
+        "Germany's Federal Office for Information Security cannot reliably rule out a future compromise of current methods and considers a final risk assessment difficult.",
+        "Bitcoin developers are unaware of any concrete attacks, and no one has credibly demonstrated a break into a Bitcoin wallet using elliptic-curve encryption.",
+        "DeepSeek said it might stop freely releasing its most powerful models, partly because of cyberattack risks."
+      ],
+      "important_details": [
+        "Anthropic presented research on future quantum attacks against newer encryption methods, but independent cryptographers estimated that one attack would require around 2 to the power of 1000 computing units.",
+        "A Glassnode analysis estimated that exposed public keys affect about 6 million Bitcoin, including 1.1 million attributed to Satoshi Nakamoto.",
+        "A proposed Bitcoin update could add secure addresses, but unmoved coins may eventually have to be frozen or remain vulnerable to anyone who cracks their keys."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Geopolitik, Krieg & Machtblöcke",
+      "topic": "Geopolitik, Krieg & Machtblöcke",
+      "video_id": "F-uQMG5tqXk",
+      "processed_at_utc": "2026-12-15T05:54:19+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@COMPACTTV"
+      },
+      "id": "Kf28iVo6FyA",
+      "source": "youtube",
+      "title": "The Siegmund Administration: The Müllermilch Secret Plan!💥",
+      "channel": "COMPACTTV",
+      "url": "https://www.youtube.com/watch?v=Kf28iVo6FyA",
+      "topics": [
+        "Geopolitik, Krieg & Machtblöcke"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-15T04:30:00+00:00",
+      "screened_at": "2026-12-15T04:30:00+00:00",
+      "expires_at": "2026-12-18T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 14456,
+        "processed_unique_chars": 14456,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "Ulrich Siegmund’s new Saxony-Anhalt government faces plant closures and a difficult economic situation as it seeks to attract investment. Jürgen Elsässer calls for tax relief and, if necessary, borrowing to save existing businesses, ahead of a proposed meeting about the threatened Homann plant.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Ulrich Siegmund was elected Saxony-Anhalt’s first AfD state premier on December 8, 2026, and held an initial cabinet meeting instead of celebrating.",
+        "Economy and finance minister Peter Kort plans to meet a shareholder on Sunday about saving a company site, with Siegmund expected to attend.",
+        "Siegmund has begun establishing a State Chancellery task force to coordinate investment projects, consolidate contacts and speed up decisions."
+      ],
+      "transcript_notable_claims": [
+        "Jürgen Elsässer recommends deferring taxes for companies facing insolvency and, if necessary, taking out new state loans to preserve jobs.",
+        "Existing businesses should be saved before courting new investors because their buildings, machinery and trained workers are already in place.",
+        "High energy costs, attributed to the loss of Russian gas, are the main economic problem and leave the state government with limited room to act."
+      ],
+      "transcript_uncertainties": [
+        "Peter Kort believes Siegmund will attend Sunday’s meeting and hopes it will produce good news for the site.",
+        "The Homann plant’s approximately 160 jobs could possibly be saved on Sunday, but no agreement has been announced.",
+        "A possible investment connection involving Elon Musk or Tesla remains speculation."
+      ],
+      "important_details": [
+        "The Bohai aluminum foundry is set to close at the end of January 2027, with more than 700 jobs dependent on the plant.",
+        "Homann, a Müller-Milch Group food producer, is set to close a site in the Börde district where approximately 160 jobs are at stake.",
+        "A Würzburg Edeka owner says anti-AfD stickers have made Müller products unsellable and that political magazines have been hidden or damaged."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Geopolitik, Krieg & Machtblöcke",
+      "topic": "Geopolitik, Krieg & Machtblöcke",
+      "video_id": "Kf28iVo6FyA",
+      "processed_at_utc": "2026-12-15T05:54:19+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@sdwebbtv"
+      },
+      "id": "MTjCxOtpVXc",
+      "source": "youtube",
+      "title": "Henrik Vinge briljerar i riksdagskammaren",
+      "channel": "sdwebbtv",
+      "url": "https://www.youtube.com/watch?v=MTjCxOtpVXc",
+      "topics": [
+        "Gesellschaft, Medienkritik & Debatte"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-15T04:30:00+00:00",
+      "screened_at": "2026-12-15T04:30:00+00:00",
+      "expires_at": "2026-12-18T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 25319,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "video_id": "MTjCxOtpVXc",
+      "processed_at_utc": "2026-12-15T05:54:19+00:00",
+      "topic_primary": null,
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@DrJamesTour"
+      },
+      "id": "NWwRlAKalsE",
+      "source": "youtube",
+      "title": "Evolution Myths Part 03: Lizard or the Egg",
+      "channel": "DrJamesTour",
+      "url": "https://www.youtube.com/watch?v=NWwRlAKalsE",
+      "topics": [
+        "Christlicher Glaube, Bibel & Apologetik"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-15T04:30:00+00:00",
+      "screened_at": "2026-12-15T04:30:00+00:00",
+      "expires_at": "2026-12-18T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "metadata_only",
+        "provider": "metadata_only",
+        "available_chars": 0,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "metadata_only",
+      "content_status": "metadata_only",
+      "temporality": "evergreen",
+      "video_id": "NWwRlAKalsE",
+      "processed_at_utc": "2026-12-15T05:54:19+00:00",
+      "topic_primary": null,
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
     }
   ],
-  "updated_at_utc": "2026-12-14T05:55:48+00:00",
+  "updated_at_utc": "2026-12-15T05:54:19+00:00",
   "version": 1
 }

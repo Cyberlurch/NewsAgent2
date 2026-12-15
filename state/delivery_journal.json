@@ -47139,6 +47139,246 @@
         "approved_after_generation_checks": true,
         "seal": "974f3a3fce43a543b608bf3f9ec5fd2739b3e3c7b2fe09d2ce13bdefb9b97c64"
       }
+    },
+    "cyberlurch:daily:2026-12-15:2026-12-15:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-12-15",
+      "period_end": "2026-12-15",
+      "edition_id": "cyberlurch:daily:2026-12-15:2026-12-15:production",
+      "content_version": "94ea6602a7faf06087d1fa8b046126f8b707f0e3c78ff356eb08b7b5f3e91e1b",
+      "message_id": "<7cb953082f5a5b466e950a5c3ab4183d3a9904fe6ae33918c0d8011751f22177@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-15T05:54:24+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "7hNVNxxEeRE",
+            "title": "The Day the World Went Quiet: After the Blackout",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=7hNVNxxEeRE"
+          },
+          {
+            "source": "youtube",
+            "id": "0DKYEZ5pcsg",
+            "title": "Rent prices, personal use, subletting: Recommended changes to tenancy law | ZDFheute live",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=0DKYEZ5pcsg"
+          },
+          {
+            "source": "youtube",
+            "id": "4m35iB36uCM",
+            "title": "'We're in the End Times': Mike Signorelli's Urgent Message Amid Supernatural Events, Chaos",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=4m35iB36uCM"
+          },
+          {
+            "source": "youtube",
+            "id": "63aluUb-9mI",
+            "title": "The Colonizers Were Right (Sometimes)",
+            "channel": "THEALPHAPATHYT",
+            "url": "https://www.youtube.com/watch?v=63aluUb-9mI"
+          },
+          {
+            "source": "youtube",
+            "id": "9zmauq08X1k",
+            "title": "🚨🚨7 States Issue CRITICAL Update- Watchmen Updates",
+            "channel": "ThePoplarReport",
+            "url": "https://www.youtube.com/watch?v=9zmauq08X1k"
+          },
+          {
+            "source": "youtube",
+            "id": "FuxGtXYnqPY",
+            "title": "ANY MAY ENTER--Come to Jesus Today",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=FuxGtXYnqPY"
+          },
+          {
+            "source": "youtube",
+            "id": "M7HEj7ojJcM",
+            "title": "Intelligence Update, Current Events & Faith   Dr  Stephen Inocencio & Jamie Walden",
+            "channel": "jamiewalden756",
+            "url": "https://www.youtube.com/watch?v=M7HEj7ojJcM"
+          },
+          {
+            "source": "youtube",
+            "id": "U1A_-l6WJU8",
+            "title": "Bitcoin Is Crashing, AI Threatens Encryption",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=U1A_-l6WJU8"
+          },
+          {
+            "source": "youtube",
+            "id": "8ii-Xoddw9I",
+            "title": "Folket måste få bestämma – inte politikerna! - Ulf Beijerstrand - Vintertal 2026",
+            "channel": "frihetsnytt2745",
+            "url": "https://www.youtube.com/watch?v=8ii-Xoddw9I"
+          },
+          {
+            "source": "youtube",
+            "id": "8xCC7j7mLEU",
+            "title": "ILTV News Flash – December 14, 2026",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=8xCC7j7mLEU"
+          },
+          {
+            "source": "youtube",
+            "id": "F-uQMG5tqXk",
+            "title": "NSA sounds the alarm: Is AI now cracking every encryption?",
+            "channel": "LIONMediaNews",
+            "url": "https://www.youtube.com/watch?v=F-uQMG5tqXk"
+          },
+          {
+            "source": "youtube",
+            "id": "Kf28iVo6FyA",
+            "title": "The Siegmund Administration: The Müllermilch Secret Plan!💥",
+            "channel": "COMPACTTV",
+            "url": "https://www.youtube.com/watch?v=Kf28iVo6FyA"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "7hNVNxxEeRE",
+            "title": "The Day the World Went Quiet: After the Blackout",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=7hNVNxxEeRE"
+          },
+          {
+            "source": "youtube",
+            "id": "0DKYEZ5pcsg",
+            "title": "Rent prices, personal use, subletting: Recommended changes to tenancy law | ZDFheute live",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=0DKYEZ5pcsg"
+          },
+          {
+            "source": "youtube",
+            "id": "4m35iB36uCM",
+            "title": "'We're in the End Times': Mike Signorelli's Urgent Message Amid Supernatural Events, Chaos",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=4m35iB36uCM"
+          },
+          {
+            "source": "youtube",
+            "id": "63aluUb-9mI",
+            "title": "The Colonizers Were Right (Sometimes)",
+            "channel": "THEALPHAPATHYT",
+            "url": "https://www.youtube.com/watch?v=63aluUb-9mI"
+          },
+          {
+            "source": "youtube",
+            "id": "9zmauq08X1k",
+            "title": "🚨🚨7 States Issue CRITICAL Update- Watchmen Updates",
+            "channel": "ThePoplarReport",
+            "url": "https://www.youtube.com/watch?v=9zmauq08X1k"
+          },
+          {
+            "source": "youtube",
+            "id": "FuxGtXYnqPY",
+            "title": "ANY MAY ENTER--Come to Jesus Today",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=FuxGtXYnqPY"
+          },
+          {
+            "source": "youtube",
+            "id": "M7HEj7ojJcM",
+            "title": "Intelligence Update, Current Events & Faith   Dr  Stephen Inocencio & Jamie Walden",
+            "channel": "jamiewalden756",
+            "url": "https://www.youtube.com/watch?v=M7HEj7ojJcM"
+          },
+          {
+            "source": "youtube",
+            "id": "U1A_-l6WJU8",
+            "title": "Bitcoin Is Crashing, AI Threatens Encryption",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=U1A_-l6WJU8"
+          },
+          {
+            "source": "youtube",
+            "id": "8ii-Xoddw9I",
+            "title": "Folket måste få bestämma – inte politikerna! - Ulf Beijerstrand - Vintertal 2026",
+            "channel": "frihetsnytt2745",
+            "url": "https://www.youtube.com/watch?v=8ii-Xoddw9I"
+          },
+          {
+            "source": "youtube",
+            "id": "8xCC7j7mLEU",
+            "title": "ILTV News Flash – December 14, 2026",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=8xCC7j7mLEU"
+          },
+          {
+            "source": "youtube",
+            "id": "F-uQMG5tqXk",
+            "title": "NSA sounds the alarm: Is AI now cracking every encryption?",
+            "channel": "LIONMediaNews",
+            "url": "https://www.youtube.com/watch?v=F-uQMG5tqXk"
+          },
+          {
+            "source": "youtube",
+            "id": "Kf28iVo6FyA",
+            "title": "The Siegmund Administration: The Müllermilch Secret Plan!💥",
+            "channel": "COMPACTTV",
+            "url": "https://www.youtube.com/watch?v=Kf28iVo6FyA"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "7hNVNxxEeRE",
+            "title": "The Day the World Went Quiet: After the Blackout",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=7hNVNxxEeRE"
+          },
+          {
+            "source": "youtube",
+            "id": "4m35iB36uCM",
+            "title": "'We're in the End Times': Mike Signorelli's Urgent Message Amid Supernatural Events, Chaos",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=4m35iB36uCM"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-15T05:54:18+00:00"
+      },
+      "workflow_run_id": "49474188928",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-12-15:2026-12-15:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "ca22d454c84a288f64d7bbdd71b0c76d2564b895b2b1c93d110211b4d87ad9b5",
+        "finalization_policy": "markers",
+        "content_version": "94ea6602a7faf06087d1fa8b046126f8b707f0e3c78ff356eb08b7b5f3e91e1b",
+        "message_id": "<7cb953082f5a5b466e950a5c3ab4183d3a9904fe6ae33918c0d8011751f22177@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "791e252e8db89cfd_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "6308e2b56d0fa404e30eeb513c42bc07991d1362363175852ae7f9f5aa888d34"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "d9b5c2f1cfa4fae100ad4485f4525061ec07d78fcbf0d0ad47bb7a833c5e98b2"
+      }
     }
   },
   "paper_legacy_unknown": {
