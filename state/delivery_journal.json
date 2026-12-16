@@ -48210,6 +48210,436 @@
         "approved_after_generation_checks": true,
         "seal": "e5439629ccec3edef2866c5b7d64d5b242e75473c7ac54c026c0d24da53e7aac"
       }
+    },
+    "cybermed:daily:2026-12-16:2026-12-16:production": {
+      "report_key": "cybermed",
+      "cadence": "daily",
+      "period_start": "2026-12-16",
+      "period_end": "2026-12-16",
+      "edition_id": "cybermed:daily:2026-12-16:2026-12-16:production",
+      "content_version": "bfc9104caa8838e768b7dd523dc9e10f63d018c3fbd41a38a27c5f93f6baf41d",
+      "message_id": "<507514077a85eae97d8bf6dd670cc09ba21f7d3cc7992c6e4aaf338cefa75b6a@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-16T05:56:32+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "pubmed",
+            "id": "43147239",
+            "title": "From data to decisions: machine learning for real-time hemodynamic control in the ICU.",
+            "channel": "PubMed: KI in Anästhesie/ICU (breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43147239/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43154588",
+            "title": "A universal log for medical AI.",
+            "channel": "PubMed: Nature (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154588/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43155156",
+            "title": "Clinical guidelines should flag pivotal trials.",
+            "channel": "PubMed: Nature (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43155156/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43113325",
+            "title": "Surprisingly negative take on predominantly positive findings: erector spinae plane blocks in ambulatory breast surgery.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43113325/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43113324",
+            "title": "STING signaling in the DRG and spinal cord contributes to bone cancer-induced mirror-image pain.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43113324/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43139155",
+            "title": "Duration of resuscitation and outcomes in in-hospital cardiac arrest in the United States.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139155/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43139154",
+            "title": "Beyond the thermometer: have we gone too far in moving away from therapeutic hypothermia?",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139154/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43139153",
+            "title": "Mechanical circulatory support in cardiogenic shock and cardiac arrest - towards a phenotype-driven approach.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139153/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43118948",
+            "title": "Lung ultrasonography has moved beyond an emerging technology in rheumatoid arthritis-associated interstitial lung disease screening.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43118948/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43118947",
+            "title": "Interpreting global meta-analyses in influenza.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43118947/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43118946",
+            "title": "Designing clinical trials begins with listening to patients.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43118946/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43069440",
+            "title": "B cell depletion at one year is associated with rituximab treatment response in patients with CTD-ILD: an analysis of the RECITAL trial.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43069440/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43100056",
+            "title": "Subarachnoid administration of hyperbaric prilocaine compared with hyperbaric bupivacaine for cervical cerclage (PRILOCC) in pregnant women: a multicentre, double-blind randomised controlled trial.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43100056/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43070801",
+            "title": "Anesthetic Technique and Hospital Length of Stay in Modern Transcatheter Aortic Valve Replacement: A Randomized Controlled Trial.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43070801/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43055373",
+            "title": "Prefrontal hemodynamic fluctuations and functional connectivity during propofol and sevoflurane anesthesia: A functional near-infrared spectroscopy study.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43055373/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43052107",
+            "title": "Genotype-phenotype relationships in butyrylcholinesterase deficiency: a genotypic approach should be the gold standard. Comment on Br J Anaesth 2026; 137: 450-9.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43052107/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43052106",
+            "title": "Negative pressure ventilation during induction of general anaesthesia in predicted difficult airways: seal-independent pressure generation requires pharyngeal patency. Comment on Br J Anaesth 2026; 137: 1532-4.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43052106/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43052105",
+            "title": "Low cardiac index during periods of arterial hypotension and risk of acute kidney injury in cardiac surgery: from odds to actionable estimates. Comment on Br J Anaesth Advance access published on May 6, 2026, doi:10.1016/j.bja.2026.02.037.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43052105/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://litfl.com/history-of-laryngoscopy-1967-2010/",
+            "title": "History of laryngoscopy (1967–2010)",
+            "channel": "LITFL",
+            "url": "https://litfl.com/history-of-laryngoscopy-1967-2010/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43118949",
+            "title": "Correction to Lancet Respir Med 2026; 14: 1087-97.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43118949/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43118950",
+            "title": "Correction to Lancet Respir Med 2025; 13: 967-77.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43118950/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43118951",
+            "title": "Correction to Lancet Respir Med 2026; 14: 1053-64.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43118951/"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "pubmed",
+            "id": "43139155",
+            "title": "Duration of resuscitation and outcomes in in-hospital cardiac arrest in the United States.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139155/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43139155",
+              "doi": "10.1016/j.resuscitation.2026.111410",
+              "kind": "original",
+              "source_version": "1394ba4353862ff249f24d251f3dda5d8a0f8161deb00c696dac884c7a946d1e",
+              "fields": {
+                "title": "8290a26d30bae5a203366af357c2908ba84a83582513d596172b8bc85f3d61a9",
+                "abstract": "74e269fdab82637282e9559b9f41fbff39ce5408c1cb13b2365e938739de62be",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "235d5eb14222d523ae92fa9ee9379a68aee6c2d6d10e8ea060c77ae6b0753f22",
+                "results_known": true,
+                "numbers": "9e286f399ba90b4306c81f08dac5ec1fe69fc1d68114356c4c3171946a4c2aaa",
+                "endpoint": "13a3bb9c278d33530363595573e1775b3f541d9021e557a2aa106a6b6d768976",
+                "methods": "38b22b20b2bd6ef95f3d0238984559602051dbd01cea58c428fc7404caf4a2e3",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43055373",
+            "title": "Prefrontal hemodynamic fluctuations and functional connectivity during propofol and sevoflurane anesthesia: A functional near-infrared spectroscopy study.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43055373/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43055373",
+              "doi": "10.1097/aln.0000000000006486",
+              "kind": "original",
+              "source_version": "1eb4b4a451fb50312bb97c1348f1b846c5bd5d9e6669f2d5050e761e3149bb0c",
+              "fields": {
+                "title": "213f1fd5295031e5a5af279c75c9b8ef34cb4e78f8bf4d5450b6f8445514ed4d",
+                "abstract": "352487f8e1946245949fcb104c0388ff89a75eb2539ee856b3a17ec40cc5ed54",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "9d706a992adb4cef4ae9e5b398185bc46c4bfe21f062e40eeeb899eaf58a8170",
+                "results_known": false,
+                "numbers": "30f3a1bb65a4905713cf1e2a6a95dae37f71aa440c82b31893c15dcae7b45d55",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "0931c75fd74e02c34706b5f2b5cb80a13ec832213d0df86a72f3947793015e92",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43070801",
+            "title": "Anesthetic Technique and Hospital Length of Stay in Modern Transcatheter Aortic Valve Replacement: A Randomized Controlled Trial.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43070801/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43070801",
+              "doi": "10.1213/ane.0000000000008395",
+              "kind": "original",
+              "source_version": "d333a136096c407eb7b163881324ffca043d64bb401fc74d6935cae61d2f0eaf",
+              "fields": {
+                "title": "a0821b1256f950b0120e2cb9b974058c7637aa2767ef8b675b06d0a9db452d96",
+                "abstract": "60ccc04ee9fb32fb3f538840d1769e007a6b22861171bc4e09292be9616a261a",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "83d685dceae907402f6fe22291a4fc7d47540899ba545efbedb61876a200b105",
+                "results_known": true,
+                "numbers": "eb5f973dd7b2859c4a27ce611c67620cd2407d23042e69112fc9380a8246614e",
+                "endpoint": "217a2a88cba6fc9a60f6186b78bdb3263f7fd1b6bc2cb0f6c2358511598af4ce",
+                "methods": "848805c3554e8ed10f8c1a64544ca381b34b8fe9f0f1ff701668bd625ef36e86",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43118949",
+            "title": "Correction to Lancet Respir Med 2026; 14: 1087-97.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43118949/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43118949",
+              "doi": "10.1016/s2213-2600(26)00362-0",
+              "kind": "correction_notice",
+              "source_version": "36ac760009118c66114a94427e82aed466c270a44931c376a5e0608f1fa0d988",
+              "fields": {
+                "title": "be320fa441246b08fe1b3507fadc12f4cc4c140ed898ee95e3b0808802908cbc",
+                "abstract": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "types": "daec62f417fde342369cc4fe13c37aef781ae637b3d95b320312b89c98b995d9",
+                "relations": "429de962f824aee9c5acab3b136f48c54865dc967be15f8e16ea9265e6d46ffa"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": [
+                {
+                  "ref_type": "ErratumFor",
+                  "pmid": "42710511"
+                }
+              ]
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43118950",
+            "title": "Correction to Lancet Respir Med 2025; 13: 967-77.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43118950/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43118950",
+              "doi": "10.1016/s2213-2600(26)00358-9",
+              "kind": "correction_notice",
+              "source_version": "ca875bf0b0ae2ff8a7473010fc12db3ff14340d5d7ac15f7c9ccd1c24b4785c5",
+              "fields": {
+                "title": "ffcee2810934e0447cd1f5b8ff4444f7295a77b2257b3daae0490263a3546131",
+                "abstract": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "types": "daec62f417fde342369cc4fe13c37aef781ae637b3d95b320312b89c98b995d9",
+                "relations": "ba7a8991faad3624660b76be39dfc4f834e791cb12888d32dc40b2d59e41e7d5"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": [
+                {
+                  "ref_type": "ErratumFor",
+                  "pmid": "41033333"
+                }
+              ]
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43118951",
+            "title": "Correction to Lancet Respir Med 2026; 14: 1053-64.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43118951/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43118951",
+              "doi": "10.1016/s2213-2600(26)00316-4",
+              "kind": "correction_notice",
+              "source_version": "d8434209b6441b6d57bcfb20b4242b80b38537b6165d55e5b53980f44a88f742",
+              "fields": {
+                "title": "9b9c7a90c140783eddbc9f8566b900aad7efaf01576cd6be4d375c0b5424dc4e",
+                "abstract": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "types": "daec62f417fde342369cc4fe13c37aef781ae637b3d95b320312b89c98b995d9",
+                "relations": "5f3f65e6a23657e16ef6b5cd3a06c6bb27a07189fb2b8357b5c5ec55dd7c53c5"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": [
+                {
+                  "ref_type": "ErratumFor",
+                  "pmid": "42710513"
+                }
+              ]
+            }
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "pubmed",
+            "id": "43070801",
+            "title": "Anesthetic Technique and Hospital Length of Stay in Modern Transcatheter Aortic Valve Replacement: A Randomized Controlled Trial.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43070801/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43070801",
+              "doi": "10.1213/ane.0000000000008395",
+              "kind": "original",
+              "source_version": "d333a136096c407eb7b163881324ffca043d64bb401fc74d6935cae61d2f0eaf",
+              "fields": {
+                "title": "a0821b1256f950b0120e2cb9b974058c7637aa2767ef8b675b06d0a9db452d96",
+                "abstract": "60ccc04ee9fb32fb3f538840d1769e007a6b22861171bc4e09292be9616a261a",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "83d685dceae907402f6fe22291a4fc7d47540899ba545efbedb61876a200b105",
+                "results_known": true,
+                "numbers": "eb5f973dd7b2859c4a27ce611c67620cd2407d23042e69112fc9380a8246614e",
+                "endpoint": "217a2a88cba6fc9a60f6186b78bdb3263f7fd1b6bc2cb0f6c2358511598af4ce",
+                "methods": "848805c3554e8ed10f8c1a64544ca381b34b8fe9f0f1ff701668bd625ef36e86",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cybermed",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-16T05:56:25+00:00"
+      },
+      "workflow_run_id": "49729653875",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:daily:2026-12-16:2026-12-16:production",
+        "subject": "Cybermed Report",
+        "subject_hash": "e3e70219ffa222660a8b52d73c7e5bb2c9da3f65911b665db752b9cc0216e7b7",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "3365ed6766995be357453e33c9896ad2c479c5c945f7928be5f0d803b9c36a5c",
+        "finalization_policy": "markers",
+        "content_version": "bfc9104caa8838e768b7dd523dc9e10f63d018c3fbd41a38a27c5f93f6baf41d",
+        "message_id": "<507514077a85eae97d8bf6dd670cc09ba21f7d3cc7992c6e4aaf338cefa75b6a@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "c44658d58993ce0d_cybermed_daily_cybermed_daily_generated_delta.json",
+            "sha256": "3df5603949158ac8d5925ac2834f7ca902405cfaa50116fb96ef995898a8eda0"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "60c4477d3c02a089315d52e75dfd0a91b629afded125b2a7f1d873f5c1399ebe"
+      }
     }
   },
   "paper_legacy_unknown": {
@@ -49102,11 +49532,16 @@
         "43049460",
         "43049463",
         "43049476",
+        "43051533",
+        "43051534",
+        "43051535",
+        "43051536",
         "43053147",
         "43055546",
         "43058746",
         "43058863",
         "43058869",
+        "43059008",
         "43062059",
         "43063965",
         "43063967",
@@ -49137,6 +49572,7 @@
         "43078575",
         "43079667",
         "43082011",
+        "43096778",
         "43098160",
         "43098161",
         "43098163",
