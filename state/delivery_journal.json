@@ -47970,6 +47970,246 @@
         "approved_after_generation_checks": true,
         "seal": "ae9135511f9f9689c68302c6bd046c060a76f03137f4d6ba781378a6695287d8"
       }
+    },
+    "cyberlurch:daily:2026-12-16:2026-12-16:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-12-16",
+      "period_end": "2026-12-16",
+      "edition_id": "cyberlurch:daily:2026-12-16:2026-12-16:production",
+      "content_version": "3763bfe2be223534aadbceb81a441789ee60e234d1814393fd98937d34baa067",
+      "message_id": "<804a9fc5e84671e1e2064601baa63ae1c942d724cf6600742fc1a709d69fd3ee@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-16T05:54:15+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "jBMjl584Qag",
+            "title": "⚡ALERT! \"WE HAVE 60 DAYS\", Canadian Gov Issues ANOTHER WARNING to Prepare for CYBER GRID DOWN EVENT",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=jBMjl584Qag"
+          },
+          {
+            "source": "youtube",
+            "id": "0TNv7e12Eag",
+            "title": "ORDINARY CHRISTMAS SAINTS GOD USES",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=0TNv7e12Eag"
+          },
+          {
+            "source": "youtube",
+            "id": "2H3thKobtQI",
+            "title": "Bombshell: BSW wants to go to Moscow with Siegmund!💥",
+            "channel": "COMPACTTV",
+            "url": "https://www.youtube.com/watch?v=2H3thKobtQI"
+          },
+          {
+            "source": "youtube",
+            "id": "3JFfoo2cJ2M",
+            "title": "G20 Summit in the US: How Europe Stands Up to Putin and Trump | ZDF-Mittagsmagazin",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=3JFfoo2cJ2M"
+          },
+          {
+            "source": "youtube",
+            "id": "3edVAtBuD1U",
+            "title": "ILTV News Flash – December 15, 2026",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=3edVAtBuD1U"
+          },
+          {
+            "source": "youtube",
+            "id": "DcM4vHqWAyo",
+            "title": "Därför kan man inte jämföra islam med andra religioner",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=DcM4vHqWAyo"
+          },
+          {
+            "source": "youtube",
+            "id": "TN-7fFryJd8",
+            "title": "The Fed Raises Rates: How to Protect Your Money Now",
+            "channel": "MarcFriedrich7",
+            "url": "https://www.youtube.com/watch?v=TN-7fFryJd8"
+          },
+          {
+            "source": "youtube",
+            "id": "dd3dXZcgJ0o",
+            "title": "Substack Founding Members Livestream#:3  My Personal Journey",
+            "channel": "PredictiveHistory",
+            "url": "https://www.youtube.com/watch?v=dd3dXZcgJ0o"
+          },
+          {
+            "source": "youtube",
+            "id": "AgpCtdYplsI",
+            "title": "Choked with emotion, MK Zvika Mor addressed his son Eitan, who returned from Hamas captivity",
+            "channel": "IsraelNationalTV",
+            "url": "https://www.youtube.com/watch?v=AgpCtdYplsI"
+          },
+          {
+            "source": "youtube",
+            "id": "AiBNjvbGmKs",
+            "title": "Is Prophet Samuel’s Tomb Empty?! Israel com Aline",
+            "channel": "IsraelwithAline",
+            "url": "https://www.youtube.com/watch?v=AiBNjvbGmKs"
+          },
+          {
+            "source": "youtube",
+            "id": "AizA1nB4SCA",
+            "title": "Krystal And Ryan: WHO WILL BE Dem 2028 Nominee?",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=AizA1nB4SCA"
+          },
+          {
+            "source": "youtube",
+            "id": "J4yELNxN3N8",
+            "title": "tagesthemen 22:15 Uhr, 15.12.2026",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=J4yELNxN3N8"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "jBMjl584Qag",
+            "title": "⚡ALERT! \"WE HAVE 60 DAYS\", Canadian Gov Issues ANOTHER WARNING to Prepare for CYBER GRID DOWN EVENT",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=jBMjl584Qag"
+          },
+          {
+            "source": "youtube",
+            "id": "0TNv7e12Eag",
+            "title": "ORDINARY CHRISTMAS SAINTS GOD USES",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=0TNv7e12Eag"
+          },
+          {
+            "source": "youtube",
+            "id": "2H3thKobtQI",
+            "title": "Bombshell: BSW wants to go to Moscow with Siegmund!💥",
+            "channel": "COMPACTTV",
+            "url": "https://www.youtube.com/watch?v=2H3thKobtQI"
+          },
+          {
+            "source": "youtube",
+            "id": "3JFfoo2cJ2M",
+            "title": "G20 Summit in the US: How Europe Stands Up to Putin and Trump | ZDF-Mittagsmagazin",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=3JFfoo2cJ2M"
+          },
+          {
+            "source": "youtube",
+            "id": "3edVAtBuD1U",
+            "title": "ILTV News Flash – December 15, 2026",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=3edVAtBuD1U"
+          },
+          {
+            "source": "youtube",
+            "id": "DcM4vHqWAyo",
+            "title": "Därför kan man inte jämföra islam med andra religioner",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=DcM4vHqWAyo"
+          },
+          {
+            "source": "youtube",
+            "id": "TN-7fFryJd8",
+            "title": "The Fed Raises Rates: How to Protect Your Money Now",
+            "channel": "MarcFriedrich7",
+            "url": "https://www.youtube.com/watch?v=TN-7fFryJd8"
+          },
+          {
+            "source": "youtube",
+            "id": "dd3dXZcgJ0o",
+            "title": "Substack Founding Members Livestream#:3  My Personal Journey",
+            "channel": "PredictiveHistory",
+            "url": "https://www.youtube.com/watch?v=dd3dXZcgJ0o"
+          },
+          {
+            "source": "youtube",
+            "id": "AgpCtdYplsI",
+            "title": "Choked with emotion, MK Zvika Mor addressed his son Eitan, who returned from Hamas captivity",
+            "channel": "IsraelNationalTV",
+            "url": "https://www.youtube.com/watch?v=AgpCtdYplsI"
+          },
+          {
+            "source": "youtube",
+            "id": "AiBNjvbGmKs",
+            "title": "Is Prophet Samuel’s Tomb Empty?! Israel com Aline",
+            "channel": "IsraelwithAline",
+            "url": "https://www.youtube.com/watch?v=AiBNjvbGmKs"
+          },
+          {
+            "source": "youtube",
+            "id": "AizA1nB4SCA",
+            "title": "Krystal And Ryan: WHO WILL BE Dem 2028 Nominee?",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=AizA1nB4SCA"
+          },
+          {
+            "source": "youtube",
+            "id": "J4yELNxN3N8",
+            "title": "tagesthemen 22:15 Uhr, 15.12.2026",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=J4yELNxN3N8"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "jBMjl584Qag",
+            "title": "⚡ALERT! \"WE HAVE 60 DAYS\", Canadian Gov Issues ANOTHER WARNING to Prepare for CYBER GRID DOWN EVENT",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=jBMjl584Qag"
+          },
+          {
+            "source": "youtube",
+            "id": "0TNv7e12Eag",
+            "title": "ORDINARY CHRISTMAS SAINTS GOD USES",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=0TNv7e12Eag"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-16T05:54:10+00:00"
+      },
+      "workflow_run_id": "49729650810",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-12-16:2026-12-16:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "6695c5ed8d3cc35876fcd4d595b9c8d9ad19764519dd5669f79677d11b53e4ac",
+        "finalization_policy": "markers",
+        "content_version": "3763bfe2be223534aadbceb81a441789ee60e234d1814393fd98937d34baa067",
+        "message_id": "<804a9fc5e84671e1e2064601baa63ae1c942d724cf6600742fc1a709d69fd3ee@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "171fbe4b82e2ca1f_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "8af9d4124fe75a304823b6f879e146d9d2732e719e51fa4eb09b7b3c8f0874cd"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "e5439629ccec3edef2866c5b7d64d5b242e75473c7ac54c026c0d24da53e7aac"
+      }
     }
   },
   "paper_legacy_unknown": {
