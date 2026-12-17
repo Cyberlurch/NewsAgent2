@@ -172295,8 +172295,920 @@
       "editorial_relevance": null,
       "bottom_line": null,
       "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@CanadianPrepper"
+      },
+      "id": "_6hqU9K83RY",
+      "source": "youtube",
+      "title": "Surviving the First 90 Days: The Supplies You'll Need",
+      "channel": "CanadianPrepper",
+      "url": "https://www.youtube.com/watch?v=_6hqU9K83RY",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-17T04:30:00+00:00",
+      "screened_at": "2026-12-17T04:30:00+00:00",
+      "expires_at": "2026-12-20T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 24774,
+        "processed_unique_chars": 24774,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 6.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "priority_daily_channel",
+        "recency"
+      ],
+      "transcript_full_summary": "A community preparing for a three-month grid failure needs stored fuel and water, renewable power, transport, repair supplies and medical resources. Food preservation, hygiene, waste disposal, heating and access to paper records also become essential as services and supply chains falter.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Fuel supplies will shrink as refinery output and distribution decline; stored fuel, solar panels and batteries can power vehicles, tools and generators.",
+        "A person needs at least 90–100 gallons of water for three months, with a gravity filter and calcium hypochlorite recommended for purification.",
+        "A three-month medical kit should include prescription medicines, contraceptives and advanced equipment for use when professional care is unavailable."
+      ],
+      "transcript_notable_claims": [
+        "Electric vehicles may outnumber combustion vehicles three months into a collapse because solar panels can recharge them, provided they survive the initial electromagnetic pulse.",
+        "E-bikes conserve calories, travel quietly and can navigate narrow routes, while ordinary bicycles provide a backup if batteries or components fail.",
+        "Barter is a luxury for a 90-day emergency and should come after essential preparations are covered.",
+        "GPS satellites will no longer be accurately calibrated after three months of blackout, making regional maps important."
+      ],
+      "transcript_uncertainties": [
+        "Electric vehicles may not survive the initial electromagnetic pulse.",
+        "Emergency and medical services may not be readily available after three months without power.",
+        "The need for full protective equipment during body recovery depends on the hazards present."
+      ],
+      "important_details": [
+        "Spare batteries, belts, filters, tires and hand tools can keep equipment working when mechanics and replacement parts are unavailable.",
+        "Paper copies of identification, property deeds, medical information and maps can establish identity and ownership when digital records are inaccessible.",
+        "Communities may need to bury their dead, manage waste and maintain hygiene; poorly ventilated spaces with decomposing remains can contain hazardous gases and insufficient oxygen."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Preparedness, Sicherheit & Survival",
+      "topic": "Preparedness, Sicherheit & Survival",
+      "video_id": "_6hqU9K83RY",
+      "processed_at_utc": "2026-12-17T05:55:12+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@breakingpoints"
+      },
+      "id": "2V2HCpoFcVE",
+      "source": "youtube",
+      "title": "\"MOHAMMED, BE SAFE\": Trump Reassures Visibly DISTRAUGHT MBS Amid COUP FEARS",
+      "channel": "breakingpoints",
+      "url": "https://www.youtube.com/watch?v=2V2HCpoFcVE",
+      "topics": [
+        "Geopolitik, Krieg & Machtblöcke"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-17T04:30:00+00:00",
+      "screened_at": "2026-12-17T04:30:00+00:00",
+      "expires_at": "2026-12-20T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 16605,
+        "processed_unique_chars": 16605,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "breaking_news",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:11999",
+        "recency"
+      ],
+      "transcript_full_summary": "Ansar Allah’s attacks on Riyadh have exposed Crown Prince Mohammed bin Salman to the consequences of a Yemen war that helped propel him to power. Meanwhile, US senators are considering a resolution to block a bomb sale to Saudi Arabia and negotiating restrictions on offensive operations against Iran.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Ansar Allah attacks have hit Saudi oil infrastructure and financial buildings, making Riyadh a danger zone and exposing Mohammed bin Salman to a war he launched.",
+        "Senators Jeff Merkley and Ed Markey introduced a privileged resolution to block a planned US sale of 10,000 bombs to Saudi Arabia.",
+        "Ansar Allah platforms announced that Yemen’s Saudi-backed Islah party rejected a Hamas offer to mediate, as Saudi Arabia bombed Houthi positions around Taiz."
+      ],
+      "transcript_notable_claims": [
+        "Saudi Arabia forced Reuters to remove footage of attack damage after the news agency cited increasing digital restrictions in the kingdom.",
+        "Mohammed bin Salman fears a negotiated resolution to the Yemen war could leave him vulnerable to a coup, and rumors suggest royal family members are seeking a moment of weakness.",
+        "A Senate vote with more than 40 opponents of the bomb sale could signal that Trump will not break his ceasefire with Ansar Allah or bail out Mohammed bin Salman.",
+        "Saudi Arabia’s bombing around Taiz and the rejection of mediation suggest Mohammed bin Salman intends to keep fighting rather than negotiate."
+      ],
+      "transcript_uncertainties": [
+        "The timing of a Senate vote on the resolution to block the bomb sale remains uncertain, and outright defeat of the shipment appears unlikely.",
+        "A reported loss of roughly $1 trillion on Saudi projects was attributed uncertainly to the Financial Times or another outlet.",
+        "Democrats and Republicans remain in dispute over spending as they negotiate proposed restrictions on offensive operations against Iran."
+      ],
+      "important_details": [
+        "Advances in ballistic missiles and drones have allowed Ansar Allah to strike Riyadh during the decade since Saudi Arabia launched its Yemen war.",
+        "Ansar Allah’s blockade of Taiz is creating a major humanitarian crisis for civilians, while Saudi Arabia is bombing positions around the city.",
+        "Democrats maintain that a blockade of Iran would count as an offensive action even if the word is removed from proposed restrictions."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Geopolitik, Krieg & Machtblöcke",
+      "topic": "Geopolitik, Krieg & Machtblöcke",
+      "video_id": "2V2HCpoFcVE",
+      "processed_at_utc": "2026-12-17T05:55:12+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@sdwebbtv"
+      },
+      "id": "2k-C0plrCPI",
+      "source": "youtube",
+      "title": "Emil Eneblad (SD) ställer Gunnar Strömmer (M) mot väggen om mängdrabatten",
+      "channel": "sdwebbtv",
+      "url": "https://www.youtube.com/watch?v=2k-C0plrCPI",
+      "topics": [
+        "Gesellschaft, Medienkritik & Debatte"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-17T04:30:00+00:00",
+      "screened_at": "2026-12-17T04:30:00+00:00",
+      "expires_at": "2026-12-20T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 4165,
+        "processed_unique_chars": 4165,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 2.212,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:4165",
+        "recency"
+      ],
+      "transcript_full_summary": "Emil Eneblad (SD) pressar justitieminister Gunnar Strömmer (M) om varför regeringen inte har angett ett datum för att avskaffa mängdrabatten. Strömmer hänvisar till brett stöd för straffreformen och säger att flera kriminalpolitiska reformer är redo att genomföras.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Eneblad säger att SD, M, KD och L för några veckor sedan var överens om att avskaffa mängdrabatten den 1 januari 2029.",
+        "Strömmer säger att regeringsförklaringen inte anger något datum för straffreformen, men att ambitionsnivån är hög och stödet i riksdagen brett.",
+        "Eneblad frågar om reformer för att kriminalisera deltagande i gäng och införa brottsprovokation kommer att genomföras."
+      ],
+      "transcript_notable_claims": [
+        "Eneblad ser en risk för att regeringen öppnar för höjd straffbarhetsålder för mördare och överväger att avskaffa säkerhetszonerna.",
+        "Sverigedemokraterna var motorn i den tidigare kriminalpolitiska omläggningen, men tycks nu ha ersatts av en broms, enligt Eneblad.",
+        "Strömmer framhåller att M, L och KD också drev omläggningen och att Centerpartiet nu ger ytterligare motorkraft.",
+        "De reformer som Eneblad tar upp ligger redo på Justitiedepartementets bord och kan enligt Strömmer genomföras med bred majoritet i riksdagen."
+      ],
+      "transcript_uncertainties": [
+        "Strömmer säger att den tidsbegränsade lagstiftningen om straffbarhetsåldern måste utvärderas innan beslut fattas om den ska permanentas eller ändras.",
+        "Eneblad frågar vilka ytterligare eftergifter till Centerpartiet som kan bli aktuella om mängdrabatten inte avskaffas den 1 januari 2029."
+      ],
+      "important_details": [
+        "Strömmer säger att beslutet om straffbarhetsåldern också beror på hur brottsligheten utvecklas under de kommande åren.",
+        "Säkerhetszonerna skulle enligt den gemensamma propositionen utvärderas efter ungefär tre år, en tidpunkt som enligt Strömmer nu närmar sig.",
+        "Eneblad beskriver den tidigare kriminalpolitiska omläggningen som ett skifte från gärningsmannens väl till brottsofferperspektivet."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Gesellschaft, Medienkritik & Debatte",
+      "topic": "Gesellschaft, Medienkritik & Debatte",
+      "video_id": "2k-C0plrCPI",
+      "processed_at_utc": "2026-12-17T05:55:12+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@EndTimesProductions"
+      },
+      "id": "3FNKboej_xA",
+      "source": "youtube",
+      "title": "The UFO Phenomenon Doesn't Stay in the Sky, Witnesses Say",
+      "channel": "EndTimesProductions",
+      "url": "https://www.youtube.com/watch?v=3FNKboej_xA",
+      "topics": [
+        "Prophetie, Endzeit & Weltdeutung"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-17T04:30:00+00:00",
+      "screened_at": "2026-12-17T04:30:00+00:00",
+      "expires_at": "2026-12-20T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "metadata_only",
+        "provider": "metadata_only",
+        "available_chars": 0,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "metadata_only",
+      "content_status": "metadata_only",
+      "temporality": "mixed",
+      "topic_primary": "Prophetie, Endzeit & Weltdeutung",
+      "topic": "Prophetie, Endzeit & Weltdeutung",
+      "video_id": "3FNKboej_xA",
+      "processed_at_utc": "2026-12-17T05:55:12+00:00",
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@DTBM"
+      },
+      "id": "4liw-3Sonpo",
+      "source": "youtube",
+      "title": "CHRISTMAS & HOW TO GIVE JESUS SOMETHING THAT WILL LAST FOREVER",
+      "channel": "DTBM",
+      "url": "https://www.youtube.com/watch?v=4liw-3Sonpo",
+      "topics": [
+        "Christlicher Glaube, Bibel & Apologetik"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-17T04:30:00+00:00",
+      "screened_at": "2026-12-17T04:30:00+00:00",
+      "expires_at": "2026-12-20T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 4032,
+        "processed_unique_chars": 4032,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "evergreen",
+      "cyberlurch_deep_dive_score": 2.179,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:4032",
+        "recency"
+      ],
+      "transcript_full_summary": "At a candlelit Christmas service, believers are called to worship Jesus and offer him a lasting gift. The Magi’s journey and worship contrast with the indifference of Herod’s theologians and Herod’s attempt to kill the child.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "The Magi traveled several hundred miles to find the Messiah and worshiped Jesus when they saw him.",
+        "Herod’s theologians knew the scriptures pointed to Bethlehem but did not travel there to see the child.",
+        "Herod sent killers to Bethlehem to destroy a rival to his throne, but Jesus was safely in Egypt."
+      ],
+      "transcript_notable_claims": [
+        "Only Christ’s blood, shed through his substitutionary sacrifice as a lamb, allows believers to approach God.",
+        "The Magi gave Jesus more than presents: they fell before God in human flesh and offered him worship.",
+        "Born-again, regenerated believers can give Jesus the gift of worship."
+      ],
+      "transcript_uncertainties": [
+        "The Magi appear to have been instructed by Daniel the prophet, as their ancestors had been."
+      ],
+      "important_details": [
+        "God welcomed the shepherds, outcasts of society, to greet God in human flesh.",
+        "A supernatural celestial phenomenon and the scriptures guided the Magi to Bethlehem.",
+        "Herod’s theologians knew the scriptures but did not believe them, while Herod believed them and sought to kill the child."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Christlicher Glaube, Bibel & Apologetik",
+      "topic": "Christlicher Glaube, Bibel & Apologetik",
+      "video_id": "4liw-3Sonpo",
+      "processed_at_utc": "2026-12-17T05:55:12+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@tagesschau"
+      },
+      "id": "6H46wqGxTd8",
+      "source": "youtube",
+      "title": "Welche Rolle spielt Deutschland auf der Weltbühne? Annalena Baerbock im Gespräch | maischberger",
+      "channel": "tagesschau",
+      "url": "https://www.youtube.com/watch?v=6H46wqGxTd8",
+      "topics": [
+        "Mainstream DE/SE News"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-17T04:30:00+00:00",
+      "screened_at": "2026-12-17T04:30:00+00:00",
+      "expires_at": "2026-12-20T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 20647,
+        "processed_unique_chars": 20647,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "current_affairs",
+      "transcript_full_summary": "Annalena Baerbock lobt Friedrich Merz dafür, Russland beim G20-Gipfel als Urheber des Angriffskriegs gegen die Ukraine benannt zu haben, und fordert eine starke europäische Rolle bei Friedensverhandlungen. Zugleich spricht sie über den Aufstieg der AfD, politische Fehler und die Gefahr paralleler Realitäten durch soziale Medien.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Baerbock hält den G20-Gipfel für gut für Europa, weil Bundeskanzler Friedrich Merz Russlands Darstellung des Kriegsbeginns widersprochen habe.",
+        "Europäische Staaten und Deutschland müssen nach Baerbocks Einschätzung an einem Friedensplan mitwirken, weil Putin nur aus einer Position der Schwäche heraus verhandle.",
+        "Baerbock sieht im Aufstieg der AfD auch eine Folge paralleler Realitäten in sozialen Medien und fordert deren Regulierung sowie mehr Begegnungsräume."
+      ],
+      "transcript_notable_claims": [
+        "Ein Ende der russischen Kämpfe würde den Krieg beenden; ein Ende der ukrainischen Verteidigung würde die Ukraine und die europäische Friedensordnung beenden.",
+        "Amerikanische Verhandler unterschätzen, dass es Putin nicht allein um Geld geht, und hören fortwährend das russische Narrativ über die Ukraine.",
+        "Kritik an Windrädern und Heizungsgesetz erklärt für Baerbock nicht die Wahl einer Partei, die Gleichberechtigung und Menschenwürde infrage stellt.",
+        "Der Verlust gemeinsamer Fakten und einer gemeinsamen Wahrheit bedeutet das Ende der Demokratie."
+      ],
+      "transcript_uncertainties": [
+        "Baerbock weiß nicht, ob sie später in die Politik zurückkehrt; derzeit haben ihre Kinder und deren Schulbesuch in den USA für sie Priorität.",
+        "Baerbock bezweifelt, dass es einen deutsch-amerikanischen Friedensplan gibt, und verweist auf Trumps spätere Pressekonferenz.",
+        "Der Ausgang kommender Wahlen in Frankreich, Deutschland und anderen Ländern ist nach Baerbocks Einschätzung offen."
+      ],
+      "important_details": [
+        "Nach zeitweiligen amerikanischen Einschränkungen bei Starlink und anderer Unterstützung für die Ukraine gab es laut Baerbock keine Feuerpause, sondern mehr Angriffe.",
+        "Afrikanische Vermittlungsreisen nach Kyjiw und St. Petersburg führten laut Baerbock zu Initiativen zur Rückholung verschleppter ukrainischer Kinder.",
+        "Baerbock räumt ein, dass die Grünen mancherorts keine Kandidaten aufstellten und die Ampelkoalition kleine Kompromisse zum Schutz des Koalitionsfriedens als große Erfolge verkaufte."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Mainstream DE/SE News",
+      "topic": "Mainstream DE/SE News",
+      "video_id": "6H46wqGxTd8",
+      "processed_at_utc": "2026-12-17T05:55:12+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@CBNnewsonline"
+      },
+      "id": "LyM4u9yfRgc",
+      "source": "youtube",
+      "title": "2,800-Year-Old Biblical Mystery Uncovered Beneath Jerusalem",
+      "channel": "CBNnewsonline",
+      "url": "https://www.youtube.com/watch?v=LyM4u9yfRgc",
+      "topics": [
+        "Israel, Nahost & Sicherheitslage"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-17T04:30:00+00:00",
+      "screened_at": "2026-12-17T04:30:00+00:00",
+      "expires_at": "2026-12-20T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 5425,
+        "processed_unique_chars": 5425,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 2.527,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:5425",
+        "recency"
+      ],
+      "transcript_full_summary": "Israeli tour guide Yoav Rotem describes a 2,800-year-old tunnel beneath Jerusalem that probably carried rainwater from the Temple Mount area toward the Pool of Siloam. He sees the find as evidence of an earlier, more populous city and a sophisticated water system that expands and validates the biblical account.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "The Israel Antiquities Authority identified the tunnel as part of a probable water system leading toward a large pool announced the previous year.",
+        "The tunnel ran through the Central Valley beneath an affluent neighborhood near the former palace of the kings of Judah.",
+        "Rotem places the system before Hezekiah and links it to the period from Jehoash to Uzziah, around 800 BC to the 720s BC."
+      ],
+      "transcript_notable_claims": [
+        "The water system indicates that Jerusalem included the Central Valley and had a strong authority capable of building complex infrastructure before Hezekiah.",
+        "The system was designed to support a large population living in Jerusalem.",
+        "Archaeological discoveries validate biblical descriptions while revealing more about life in First Temple Jerusalem than the written text alone."
+      ],
+      "transcript_uncertainties": [
+        "The tunnel probably collected water from the Temple Mount area and carried it toward the Pool of Siloam.",
+        "The gutters may have collected water from roofs or streets."
+      ],
+      "important_details": [
+        "The newly described system focused on rainwater in the Central Valley, unlike the previously discussed tunnels collecting water from the Gihon Spring.",
+        "Uzziah is known for building water facilities even in the desert, and the Jerusalem discovery adds to that biblical picture."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Israel, Nahost & Sicherheitslage",
+      "topic": "Israel, Nahost & Sicherheitslage",
+      "video_id": "LyM4u9yfRgc",
+      "processed_at_utc": "2026-12-17T05:55:12+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@Vermietertagebuch"
+      },
+      "id": "y61GfPx5dtk",
+      "source": "youtube",
+      "title": "Bundesregierung löst Strom-Alarm UND Gas-Alarm aus",
+      "channel": "Vermietertagebuch",
+      "url": "https://www.youtube.com/watch?v=y61GfPx5dtk",
+      "topics": [
+        "Finanzen, Wirtschaft & Krypto"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-17T04:24:34+00:00",
+      "screened_at": "2026-12-17T04:30:00+00:00",
+      "expires_at": "2026-12-20T04:24:34+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 9961,
+        "processed_unique_chars": 9961,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 3.66,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:9961",
+        "recency"
+      ],
+      "transcript_full_summary": "Die Bundesregierung hat nach dieser Darstellung wegen drohender Engpässe Strom- und Gasalarm ausgelöst. Der Versorgungssicherheitsbericht, geplante Netzregeln und eine zusätzliche Gasausschreibung zeigen demnach die Folgen einer gescheiterten Energiewende und einer verfehlten Gasbeschaffung.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Bis 2035 werden laut Versorgungssicherheitsbericht zusätzliche 25,3 Gigawatt Kraftwerksleistung benötigt; selbst damit wird der Zuverlässigkeitsstandard insbesondere 2032 nicht eingehalten.",
+        "Ein Entwurf der Bundesnetzagentur sieht vor, dass Unternehmen ihre benötigte Netzleistung ein Jahr im Voraus festlegen und bei Mehrbedarf höhere Netzentgelte zahlen.",
+        "Für Januar wurde eine zusätzliche Gasausschreibung über bis zu 21.300 Megawatt pro Stunde und insgesamt maximal 3,6 Terawattstunden veranlasst."
+      ],
+      "transcript_notable_claims": [
+        "Die Energiewende und der Atomausstieg haben Deutschlands Versorgungssicherheit zerstört, während Merz sein Versprechen einer Kursumkehr gebrochen hat.",
+        "Die Bundesregierung veröffentlicht den Versorgungsbericht, um sich bei späteren Problemen auf eine vorherige Warnung berufen zu können.",
+        "Die geplante Anmeldung der Netzleistung führt zu einer sozialistischen Planwirtschaft, in der Unternehmen Strom zugeteilt wird.",
+        "Die stillgelegten Atomkraftwerke hätten mit 21 Gigawatt Leistung rund 85 Prozent der benötigten neuen Kraftwerksleistung bereitgestellt.",
+        "Die frühere Gasbestellung fiel wegen linkgrüner Ideologie um 60 Prozent zu niedrig aus."
+      ],
+      "transcript_uncertainties": [
+        "Ob die benötigten Kraftwerke finanziert und rechtzeitig fertiggestellt werden, ist ungewiss.",
+        "Die zusätzliche Gasbestellung garantiert nicht, dass genügend Gas geliefert werden kann.",
+        "Eine Gasmangellage könnte zur Abschaltung der Industrie und zur Rationierung von Gasheizungen führen."
+      ],
+      "important_details": [
+        "Die Gasspeicher sind unter 45 Prozent gefüllt, und der Abstand zu den Füllständen der Vorjahre wächst.",
+        "Für Januar waren regulär 14.350 Megawatt bestellt worden; mit der zusätzlichen Ausschreibung ergibt sich ein Bedarf von 36.650 Megawatt, ohne Februar und März einzurechnen.",
+        "Die EU-Kommission forderte vor einem Treffen am 15. Januar Nachweise der Mitgliedstaaten über eine ausreichende Energieversorgung an, um die Risiken für die kommenden Monate einzuschätzen."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Finanzen, Wirtschaft & Krypto",
+      "topic": "Finanzen, Wirtschaft & Krypto",
+      "video_id": "y61GfPx5dtk",
+      "processed_at_utc": "2026-12-17T05:55:12+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@DrJamesTour"
+      },
+      "id": "AhmwMlZm9Bk",
+      "source": "youtube",
+      "title": "Jewish Scientist Finds Jesus",
+      "channel": "DrJamesTour",
+      "url": "https://www.youtube.com/watch?v=AhmwMlZm9Bk",
+      "topics": [
+        "Christlicher Glaube, Bibel & Apologetik"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-17T04:30:00+00:00",
+      "screened_at": "2026-12-17T04:30:00+00:00",
+      "expires_at": "2026-12-20T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 8600,
+        "processed_unique_chars": 8600,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "evergreen",
+      "cyberlurch_deep_dive_score": 3.321,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:8600",
+        "recency"
+      ],
+      "transcript_full_summary": "James Tour describes growing up in a secular Jewish home and encountering Christianity at Syracuse University. After a fellow student connected Jesus’s teaching on lust to his pornography addiction, Tour prayed for forgiveness on November 7, 1977, and experienced Jesus’s presence, peace and release from that addiction.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Tour grew up in a predominantly Jewish neighborhood outside New York City and attended synagogue only a few times a year.",
+        "At Syracuse University, a football player named Mickey explained the gospel and showed Tour Matthew 5:28, which equates lustful looking with adultery in the heart.",
+        "On November 7, 1977, Tour prayed for forgiveness and experienced Jesus’s presence as overwhelming love, without condemnation or judgment."
+      ],
+      "transcript_notable_claims": [
+        "God prophetically showed Tour his future through recurring dreams in which he urged people to meet Jesus.",
+        "Tour considers a week wasted if he does not lead someone to the Lord."
+      ],
+      "transcript_uncertainties": [],
+      "important_details": [
+        "Tour’s pornography addiction began at age 14 after he found magazines while cleaning parking lots and restrooms at gas stations.",
+        "Tour says his pornography addiction disappeared after his prayer, although he continued to struggle with other sins.",
+        "Mickey advised Tour that daily Bible reading would keep him close to God, and Tour says he has not missed a day in almost 50 years."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Christlicher Glaube, Bibel & Apologetik",
+      "topic": "Christlicher Glaube, Bibel & Apologetik",
+      "video_id": "AhmwMlZm9Bk",
+      "processed_at_utc": "2026-12-17T05:55:12+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@russianmediamonitor"
+      },
+      "id": "GXif_wYMRto",
+      "source": "youtube",
+      "title": "Alexei Naumov says Russia is winning the war of political attrition",
+      "channel": "russianmediamonitor",
+      "url": "https://www.youtube.com/watch?v=GXif_wYMRto",
+      "topics": [
+        "Geopolitik, Krieg & Machtblöcke"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-17T04:30:00+00:00",
+      "screened_at": "2026-12-17T04:30:00+00:00",
+      "expires_at": "2026-12-20T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "metadata_only",
+        "provider": "metadata_only",
+        "available_chars": 0,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "metadata_only",
+      "content_status": "metadata_only",
+      "temporality": "trend_analysis",
+      "topic_primary": "Geopolitik, Krieg & Machtblöcke",
+      "topic": "Geopolitik, Krieg & Machtblöcke",
+      "video_id": "GXif_wYMRto",
+      "processed_at_utc": "2026-12-17T05:55:12+00:00",
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@Riks"
+      },
+      "id": "LpJvjbFQiXc",
+      "source": "youtube",
+      "title": "Palestinaaktivisten attackerade Jessica Stegrud (SD) – nu skjuts rättegången upp",
+      "channel": "Riks",
+      "url": "https://www.youtube.com/watch?v=LpJvjbFQiXc",
+      "topics": [
+        "Gesellschaft, Medienkritik & Debatte"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-17T04:30:00+00:00",
+      "screened_at": "2026-12-17T04:30:00+00:00",
+      "expires_at": "2026-12-20T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 5588,
+        "processed_unique_chars": 5588,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "current_affairs",
+      "cyberlurch_deep_dive_score": 2.568,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:5588",
+        "recency"
+      ],
+      "transcript_full_summary": "Rättegången mot en Palestinaaktivist som misstänks ha angripit och hotat riksdagsledamoten Jessica Stegrud (SD) har skjutits upp. Målsägandebiträdet beskriver brister i hanteringen av försvarets bevisning och anser att åklagarens bevisning styrker brottet.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Den planerade huvudförhandlingen sköts upp efter att försvaret åberopat nytt bevismaterial och ett nytt vittne som målsägandebiträdet inte hade kunnat ta del av.",
+        "Målsägandebiträdet säger att tingsrätten inte hade skickat bevismaterialet till henne eller åklagaren, trots att försvaret åberopat det i ganska god tid.",
+        "Den misstänkta aktivisten säger att hon inte vill bli förföljd och upplever att personerna som följer efter henne ofredar henne."
+      ],
+      "transcript_notable_claims": [
+        "Målsägandebiträdet anser att åklagarens bevisning styrker brottet och att en annan dom än en fällande dom skulle vara politisk snarare än juridisk.",
+        "Den privata försvararen Silas Aliki har kostnadsfritt företrätt Sveriges unga muslimer och studieförbundet Ibn Rushd efter att de förlorat sina statsbidrag.",
+        "Silas Aliki har samarbetat med Fånggruppen Stockholm och föreläst för organisationen om hur man undviker att dömas för brott."
+      ],
+      "transcript_uncertainties": [
+        "Målsägandebiträdet vet inte om tidpunkten för försvarets inlämning av filmen berodde på processtaktik eller slarv.",
+        "Något nytt datum för rättegången har ännu inte meddelats, men målsägandebiträdet hoppas att huvudförhandlingen sätts ut i början av nästa år."
+      ],
+      "important_details": [
+        "Målsägandebiträdet säger att hon behöver ta del av försvarets material före huvudförhandlingen och eventuellt åberopa motbevisning.",
+        "Målsägandebiträdet säger att förundersökningen först lades ned utan ytterligare förhör eller identifiering av den misstänkta och återupptogs efter att målsäganden åberopat bevismaterial.",
+        "Den misstänkta har önskat Silas Aliki som privat försvarare, eftersom den som misstänks för ofredande inte har rätt till en offentlig försvarare."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Gesellschaft, Medienkritik & Debatte",
+      "topic": "Gesellschaft, Medienkritik & Debatte",
+      "video_id": "LpJvjbFQiXc",
+      "processed_at_utc": "2026-12-17T05:55:12+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@IsraelEnglishNews"
+      },
+      "id": "OWMUu0bHIfs",
+      "source": "youtube",
+      "title": "ILTV 2PM LIVE – Dec. 16, 2026 | Trump, Erdogan and Eisenkot: A New Middle East Power Game",
+      "channel": "IsraelEnglishNews",
+      "url": "https://www.youtube.com/watch?v=OWMUu0bHIfs",
+      "topics": [
+        "Israel, Nahost & Sicherheitslage"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-17T04:30:00+00:00",
+      "screened_at": "2026-12-17T04:30:00+00:00",
+      "expires_at": "2026-12-20T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 25523,
+        "processed_unique_chars": 25523,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "current_affairs",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "Israel’s new government faces security decisions on Iran and Gaza, European diplomatic pressure and violent domestic protests. Guests Ruthie Blum and Alon Liel differ in focus: Blum fears concessions to Israel’s adversaries, while Liel sees potential for a limited recovery in relations with Turkey despite growing rivalry.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Israel’s security cabinet reviewed Iran, Gaza, Lebanon and Syria ahead of an expected meeting between the new prime minister and President Donald Trump.",
+        "About 300 right-wing protesters gathered near Jerusalem’s Chords Bridge against the new government and its reliance on Arab-led parties; police arrested three people.",
+        "Trump said Turkey’s F-35 and F-16 purchases were ready to move forward, although legal hurdles remain before an F-35 sale."
+      ],
+      "transcript_notable_claims": [
+        "Ruthie Blum considers European demands for changes in Israeli behavior threats that could pressure the new government into concessions endangering Israel’s security.",
+        "Blum considers Palestinian Authority participation in technocratic rule in Gaza dangerous because Fatah leaders educated generations to want to kill Jews.",
+        "Blum supports the anti-government protest movement but opposes blocking roads and burning tires, and says police treated earlier left-wing protesters more leniently.",
+        "Alon Liel sees Turkey as a growing regional rival whose ties with Hamas and stronger position in Syria have deepened tensions with Israel."
+      ],
+      "transcript_uncertainties": [
+        "Blum is concerned that the new government could make concessions over Gaza, the Palestinian Authority and Judea and Samaria to improve European relations, but does not know whether it will.",
+        "Blum says it remains to be seen whether Ra’am will join the government after requesting a ministry.",
+        "Liel believes some Turkish-Israeli tensions can be handled quietly, but says Turkey must first greet the new government before a foundation for renewed trust can be built."
+      ],
+      "important_details": [
+        "Palestinian Authority Vice President Hussein Al-Sheikh urged European pressure on Israel over Gaza aid, Palestinian tax revenues, settler violence and movement restrictions.",
+        "The EU is reviewing proposed restrictions on funding for certain Israeli startups under Horizon Europe; the proposal was never implemented.",
+        "Liel says Israeli military officials fear Turkish access to advanced fighters could weaken Israel’s control of Syrian skies."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Israel, Nahost & Sicherheitslage",
+      "topic": "Israel, Nahost & Sicherheitslage",
+      "video_id": "OWMUu0bHIfs",
+      "processed_at_utc": "2026-12-17T05:55:12+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@BeardedBibleBros"
+      },
+      "id": "XgCny5f2N8w",
+      "source": "youtube",
+      "title": "Freedom from Disembodied Nephilim Spirits with Daniel Adams",
+      "channel": "BeardedBibleBros",
+      "url": "https://www.youtube.com/watch?v=XgCny5f2N8w",
+      "topics": [
+        "Christlicher Glaube, Bibel & Apologetik"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-17T04:30:00+00:00",
+      "screened_at": "2026-12-17T04:30:00+00:00",
+      "expires_at": "2026-12-20T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 57559,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "evergreen",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:11999",
+        "recency"
+      ],
+      "video_id": "XgCny5f2N8w",
+      "processed_at_utc": "2026-12-17T05:55:12+00:00",
+      "topic_primary": null,
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "unresolved",
+        "channel_id": "",
+        "evidence": "none",
+        "source_url": "https://www.youtube.com/@CrossExamined"
+      },
+      "id": "YMdqWzT3Qao",
+      "source": "youtube",
+      "title": "Do Skeptic Scientists' BEST Theories Point to God? with @DrStephenMeyer",
+      "channel": "CrossExamined",
+      "url": "https://www.youtube.com/watch?v=YMdqWzT3Qao",
+      "topics": [
+        "Christlicher Glaube, Bibel & Apologetik"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-17T04:30:00+00:00",
+      "screened_at": "2026-12-17T04:30:00+00:00",
+      "expires_at": "2026-12-20T04:30:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 48605,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "evergreen",
+      "cyberlurch_deep_dive_score": 4.171,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "video_id": "YMdqWzT3Qao",
+      "processed_at_utc": "2026-12-17T05:55:12+00:00",
+      "topic_primary": null,
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "top_pick": null
     }
   ],
-  "updated_at_utc": "2026-12-16T05:54:10+00:00",
+  "updated_at_utc": "2026-12-17T05:55:12+00:00",
   "version": 1
 }

@@ -48640,6 +48640,246 @@
         "approved_after_generation_checks": true,
         "seal": "60c4477d3c02a089315d52e75dfd0a91b629afded125b2a7f1d873f5c1399ebe"
       }
+    },
+    "cyberlurch:daily:2026-12-17:2026-12-17:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-12-17",
+      "period_end": "2026-12-17",
+      "edition_id": "cyberlurch:daily:2026-12-17:2026-12-17:production",
+      "content_version": "38a7081b689c80158bae62541329ae00010a71ad5374f2ca6b25fe7d2e656a23",
+      "message_id": "<b0c508fdc6171491daf70402d072ab5124d60fca09c283cfbc479593fe125189@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-17T05:55:17+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "_6hqU9K83RY",
+            "title": "Surviving the First 90 Days: The Supplies You'll Need",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=_6hqU9K83RY"
+          },
+          {
+            "source": "youtube",
+            "id": "2V2HCpoFcVE",
+            "title": "\"MOHAMMED, BE SAFE\": Trump Reassures Visibly DISTRAUGHT MBS Amid COUP FEARS",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=2V2HCpoFcVE"
+          },
+          {
+            "source": "youtube",
+            "id": "2k-C0plrCPI",
+            "title": "Emil Eneblad (SD) ställer Gunnar Strömmer (M) mot väggen om mängdrabatten",
+            "channel": "sdwebbtv",
+            "url": "https://www.youtube.com/watch?v=2k-C0plrCPI"
+          },
+          {
+            "source": "youtube",
+            "id": "3FNKboej_xA",
+            "title": "The UFO Phenomenon Doesn't Stay in the Sky, Witnesses Say",
+            "channel": "EndTimesProductions",
+            "url": "https://www.youtube.com/watch?v=3FNKboej_xA"
+          },
+          {
+            "source": "youtube",
+            "id": "4liw-3Sonpo",
+            "title": "CHRISTMAS & HOW TO GIVE JESUS SOMETHING THAT WILL LAST FOREVER",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=4liw-3Sonpo"
+          },
+          {
+            "source": "youtube",
+            "id": "6H46wqGxTd8",
+            "title": "Welche Rolle spielt Deutschland auf der Weltbühne? Annalena Baerbock im Gespräch | maischberger",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=6H46wqGxTd8"
+          },
+          {
+            "source": "youtube",
+            "id": "LyM4u9yfRgc",
+            "title": "2,800-Year-Old Biblical Mystery Uncovered Beneath Jerusalem",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=LyM4u9yfRgc"
+          },
+          {
+            "source": "youtube",
+            "id": "y61GfPx5dtk",
+            "title": "Bundesregierung löst Strom-Alarm UND Gas-Alarm aus",
+            "channel": "Vermietertagebuch",
+            "url": "https://www.youtube.com/watch?v=y61GfPx5dtk"
+          },
+          {
+            "source": "youtube",
+            "id": "AhmwMlZm9Bk",
+            "title": "Jewish Scientist Finds Jesus",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=AhmwMlZm9Bk"
+          },
+          {
+            "source": "youtube",
+            "id": "GXif_wYMRto",
+            "title": "Alexei Naumov says Russia is winning the war of political attrition",
+            "channel": "russianmediamonitor",
+            "url": "https://www.youtube.com/watch?v=GXif_wYMRto"
+          },
+          {
+            "source": "youtube",
+            "id": "LpJvjbFQiXc",
+            "title": "Palestinaaktivisten attackerade Jessica Stegrud (SD) – nu skjuts rättegången upp",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=LpJvjbFQiXc"
+          },
+          {
+            "source": "youtube",
+            "id": "OWMUu0bHIfs",
+            "title": "ILTV 2PM LIVE – Dec. 16, 2026 | Trump, Erdogan and Eisenkot: A New Middle East Power Game",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=OWMUu0bHIfs"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "_6hqU9K83RY",
+            "title": "Surviving the First 90 Days: The Supplies You'll Need",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=_6hqU9K83RY"
+          },
+          {
+            "source": "youtube",
+            "id": "2V2HCpoFcVE",
+            "title": "\"MOHAMMED, BE SAFE\": Trump Reassures Visibly DISTRAUGHT MBS Amid COUP FEARS",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=2V2HCpoFcVE"
+          },
+          {
+            "source": "youtube",
+            "id": "2k-C0plrCPI",
+            "title": "Emil Eneblad (SD) ställer Gunnar Strömmer (M) mot väggen om mängdrabatten",
+            "channel": "sdwebbtv",
+            "url": "https://www.youtube.com/watch?v=2k-C0plrCPI"
+          },
+          {
+            "source": "youtube",
+            "id": "3FNKboej_xA",
+            "title": "The UFO Phenomenon Doesn't Stay in the Sky, Witnesses Say",
+            "channel": "EndTimesProductions",
+            "url": "https://www.youtube.com/watch?v=3FNKboej_xA"
+          },
+          {
+            "source": "youtube",
+            "id": "4liw-3Sonpo",
+            "title": "CHRISTMAS & HOW TO GIVE JESUS SOMETHING THAT WILL LAST FOREVER",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=4liw-3Sonpo"
+          },
+          {
+            "source": "youtube",
+            "id": "6H46wqGxTd8",
+            "title": "Welche Rolle spielt Deutschland auf der Weltbühne? Annalena Baerbock im Gespräch | maischberger",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=6H46wqGxTd8"
+          },
+          {
+            "source": "youtube",
+            "id": "LyM4u9yfRgc",
+            "title": "2,800-Year-Old Biblical Mystery Uncovered Beneath Jerusalem",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=LyM4u9yfRgc"
+          },
+          {
+            "source": "youtube",
+            "id": "y61GfPx5dtk",
+            "title": "Bundesregierung löst Strom-Alarm UND Gas-Alarm aus",
+            "channel": "Vermietertagebuch",
+            "url": "https://www.youtube.com/watch?v=y61GfPx5dtk"
+          },
+          {
+            "source": "youtube",
+            "id": "AhmwMlZm9Bk",
+            "title": "Jewish Scientist Finds Jesus",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=AhmwMlZm9Bk"
+          },
+          {
+            "source": "youtube",
+            "id": "GXif_wYMRto",
+            "title": "Alexei Naumov says Russia is winning the war of political attrition",
+            "channel": "russianmediamonitor",
+            "url": "https://www.youtube.com/watch?v=GXif_wYMRto"
+          },
+          {
+            "source": "youtube",
+            "id": "LpJvjbFQiXc",
+            "title": "Palestinaaktivisten attackerade Jessica Stegrud (SD) – nu skjuts rättegången upp",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=LpJvjbFQiXc"
+          },
+          {
+            "source": "youtube",
+            "id": "OWMUu0bHIfs",
+            "title": "ILTV 2PM LIVE – Dec. 16, 2026 | Trump, Erdogan and Eisenkot: A New Middle East Power Game",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=OWMUu0bHIfs"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "_6hqU9K83RY",
+            "title": "Surviving the First 90 Days: The Supplies You'll Need",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=_6hqU9K83RY"
+          },
+          {
+            "source": "youtube",
+            "id": "2V2HCpoFcVE",
+            "title": "\"MOHAMMED, BE SAFE\": Trump Reassures Visibly DISTRAUGHT MBS Amid COUP FEARS",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=2V2HCpoFcVE"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-17T05:55:12+00:00"
+      },
+      "workflow_run_id": "49986860611",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-12-17:2026-12-17:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "3586aac40923ec3b7e75612e9967e3380e5e2552fddf007522bfaa9fbdfe9ee8",
+        "finalization_policy": "markers",
+        "content_version": "38a7081b689c80158bae62541329ae00010a71ad5374f2ca6b25fe7d2e656a23",
+        "message_id": "<b0c508fdc6171491daf70402d072ab5124d60fca09c283cfbc479593fe125189@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "4635f12e77e4e9d0_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "b3c80250da30f9d466d21cb8902c3ab7d04f2926d61cef36ab0184125d458245"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "18fae6181995e869b3eb7290b565381460798caa567996604d06605b99419399"
+      }
     }
   },
   "paper_legacy_unknown": {
