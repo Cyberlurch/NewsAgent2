@@ -49319,6 +49319,984 @@
         "approved_after_generation_checks": true,
         "seal": "044e8445cbf678b8e3d42fe125de0b810d7ed2e2c846ef2859c8c51707fcf092"
       }
+    },
+    "cyberlurch:daily:2026-12-18:2026-12-18:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-12-18",
+      "period_end": "2026-12-18",
+      "edition_id": "cyberlurch:daily:2026-12-18:2026-12-18:production",
+      "content_version": "4dd98117b3bc08dcf3d605021f37428c5adf2f1ab73fee9bfecbdddba45c907b",
+      "message_id": "<40f858041642fbd50c4decad7705528fb224b69e8ed265c8407c6eb24d660800@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-18T05:53:38+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "-V0KG7qI2fU",
+            "title": "⚡ALERT! 11 SHIPS in 48 Hours!!! Cyberattacks Will START WW3, Russian NUCLEAR Survey...",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=-V0KG7qI2fU"
+          },
+          {
+            "source": "youtube",
+            "id": "-LDptgMixbE",
+            "title": "What I'm Thankful For This Thanksgiving (And My Challenge to You)",
+            "channel": "DLMChristianLifestyle",
+            "url": "https://www.youtube.com/watch?v=-LDptgMixbE"
+          },
+          {
+            "source": "youtube",
+            "id": "0WeTIsPidPw",
+            "title": "Trump Faces a New Washington as Democrats Prepare to Flex Their Power",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=0WeTIsPidPw"
+          },
+          {
+            "source": "youtube",
+            "id": "57NxmzLdpGQ",
+            "title": "Carl Eos: Samarbete mellan SD och S är inte så konstigt som det låter",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=57NxmzLdpGQ"
+          },
+          {
+            "source": "youtube",
+            "id": "ADWW-Hi7Y58",
+            "title": "„Bittere Niederlage“: US-Kongress stellt sich gegen Donald Trump",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=ADWW-Hi7Y58"
+          },
+          {
+            "source": "youtube",
+            "id": "BG_TWTwDfPQ",
+            "title": "ENDTIMES MINISTRY: THE FINAL TEST",
+            "channel": "jamiewalden756",
+            "url": "https://www.youtube.com/watch?v=BG_TWTwDfPQ"
+          },
+          {
+            "source": "youtube",
+            "id": "C-a9-5z7YLQ",
+            "title": "🚨🚨RED ALERT: Reports FLOODING In- Watchmen Updates",
+            "channel": "ThePoplarReport",
+            "url": "https://www.youtube.com/watch?v=C-a9-5z7YLQ"
+          },
+          {
+            "source": "youtube",
+            "id": "aXyQk1po__g",
+            "title": "BITCOIN continues to crash 📉 QUICK ASSESSMENT of the explosive NSA WARNING! 🚨",
+            "channel": "Blocktrainer",
+            "url": "https://www.youtube.com/watch?v=aXyQk1po__g"
+          },
+          {
+            "source": "youtube",
+            "id": "7GmH6zZK9z4",
+            "title": "Isaiah, Part 139 | Shrewd & Gentle",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=7GmH6zZK9z4"
+          },
+          {
+            "source": "youtube",
+            "id": "89m-q8gyauQ",
+            "title": "Vinge (SD): Vi kommer inte att vara ett stödparti åt regeringen",
+            "channel": "sdwebbtv",
+            "url": "https://www.youtube.com/watch?v=89m-q8gyauQ"
+          },
+          {
+            "source": "youtube",
+            "id": "8Q_uL3A8TqA",
+            "title": "CHRISTMAS GIFTS AND SALVATION",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=8Q_uL3A8TqA"
+          },
+          {
+            "source": "youtube",
+            "id": "Bf_-Lv8GlHg",
+            "title": "ILTV News Flash – December 17, 2026",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=Bf_-Lv8GlHg"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "-V0KG7qI2fU",
+            "title": "⚡ALERT! 11 SHIPS in 48 Hours!!! Cyberattacks Will START WW3, Russian NUCLEAR Survey...",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=-V0KG7qI2fU"
+          },
+          {
+            "source": "youtube",
+            "id": "-LDptgMixbE",
+            "title": "What I'm Thankful For This Thanksgiving (And My Challenge to You)",
+            "channel": "DLMChristianLifestyle",
+            "url": "https://www.youtube.com/watch?v=-LDptgMixbE"
+          },
+          {
+            "source": "youtube",
+            "id": "0WeTIsPidPw",
+            "title": "Trump Faces a New Washington as Democrats Prepare to Flex Their Power",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=0WeTIsPidPw"
+          },
+          {
+            "source": "youtube",
+            "id": "57NxmzLdpGQ",
+            "title": "Carl Eos: Samarbete mellan SD och S är inte så konstigt som det låter",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=57NxmzLdpGQ"
+          },
+          {
+            "source": "youtube",
+            "id": "ADWW-Hi7Y58",
+            "title": "„Bittere Niederlage“: US-Kongress stellt sich gegen Donald Trump",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=ADWW-Hi7Y58"
+          },
+          {
+            "source": "youtube",
+            "id": "BG_TWTwDfPQ",
+            "title": "ENDTIMES MINISTRY: THE FINAL TEST",
+            "channel": "jamiewalden756",
+            "url": "https://www.youtube.com/watch?v=BG_TWTwDfPQ"
+          },
+          {
+            "source": "youtube",
+            "id": "C-a9-5z7YLQ",
+            "title": "🚨🚨RED ALERT: Reports FLOODING In- Watchmen Updates",
+            "channel": "ThePoplarReport",
+            "url": "https://www.youtube.com/watch?v=C-a9-5z7YLQ"
+          },
+          {
+            "source": "youtube",
+            "id": "aXyQk1po__g",
+            "title": "BITCOIN continues to crash 📉 QUICK ASSESSMENT of the explosive NSA WARNING! 🚨",
+            "channel": "Blocktrainer",
+            "url": "https://www.youtube.com/watch?v=aXyQk1po__g"
+          },
+          {
+            "source": "youtube",
+            "id": "7GmH6zZK9z4",
+            "title": "Isaiah, Part 139 | Shrewd & Gentle",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=7GmH6zZK9z4"
+          },
+          {
+            "source": "youtube",
+            "id": "89m-q8gyauQ",
+            "title": "Vinge (SD): Vi kommer inte att vara ett stödparti åt regeringen",
+            "channel": "sdwebbtv",
+            "url": "https://www.youtube.com/watch?v=89m-q8gyauQ"
+          },
+          {
+            "source": "youtube",
+            "id": "8Q_uL3A8TqA",
+            "title": "CHRISTMAS GIFTS AND SALVATION",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=8Q_uL3A8TqA"
+          },
+          {
+            "source": "youtube",
+            "id": "Bf_-Lv8GlHg",
+            "title": "ILTV News Flash – December 17, 2026",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=Bf_-Lv8GlHg"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "-V0KG7qI2fU",
+            "title": "⚡ALERT! 11 SHIPS in 48 Hours!!! Cyberattacks Will START WW3, Russian NUCLEAR Survey...",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=-V0KG7qI2fU"
+          },
+          {
+            "source": "youtube",
+            "id": "57NxmzLdpGQ",
+            "title": "Carl Eos: Samarbete mellan SD och S är inte så konstigt som det låter",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=57NxmzLdpGQ"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-18T05:53:33+00:00"
+      },
+      "workflow_run_id": "50235223877",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-12-18:2026-12-18:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "ffa5de554da2dc794444294b01dc5de96d08c9ffba52b8a925b9496e285535be",
+        "finalization_policy": "markers",
+        "content_version": "4dd98117b3bc08dcf3d605021f37428c5adf2f1ab73fee9bfecbdddba45c907b",
+        "message_id": "<40f858041642fbd50c4decad7705528fb224b69e8ed265c8407c6eb24d660800@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "2a2ac33402c14f4f_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "3af162292296f313570ba36191742f9921b5446f7b84f0895c8a17b152feea78"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "02935fcf9f94f06ec2c902c71722cb686e1ce42037a2d9d6e2b96cf8b4bc3925"
+      }
+    },
+    "cyberlurch:weekly:2026-12-11:2026-12-18:production": {
+      "report_key": "cyberlurch",
+      "cadence": "weekly",
+      "period_start": "2026-12-11",
+      "period_end": "2026-12-18",
+      "edition_id": "cyberlurch:weekly:2026-12-11:2026-12-18:production",
+      "content_version": "70fb199b7942d1277813065fcc712c456dde81c81c3f005a6fc6159c08293e19",
+      "message_id": "<aab39d78ffb14b7972cc915ddda0d74de211bacdc21efce4392134a811be550a@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-18T05:55:08+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "-LDptgMixbE",
+            "title": "What I'm Thankful For This Thanksgiving (And My Challenge to You)",
+            "channel": "DLMChristianLifestyle",
+            "url": "https://www.youtube.com/watch?v=-LDptgMixbE"
+          },
+          {
+            "source": "youtube",
+            "id": "0WeTIsPidPw",
+            "title": "Trump Faces a New Washington as Democrats Prepare to Flex Their Power",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=0WeTIsPidPw"
+          },
+          {
+            "source": "youtube",
+            "id": "57NxmzLdpGQ",
+            "title": "Carl Eos: Samarbete mellan SD och S är inte så konstigt som det låter",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=57NxmzLdpGQ"
+          },
+          {
+            "source": "youtube",
+            "id": "ADWW-Hi7Y58",
+            "title": "„Bittere Niederlage“: US-Kongress stellt sich gegen Donald Trump",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=ADWW-Hi7Y58"
+          },
+          {
+            "source": "youtube",
+            "id": "BG_TWTwDfPQ",
+            "title": "ENDTIMES MINISTRY: THE FINAL TEST",
+            "channel": "jamiewalden756",
+            "url": "https://www.youtube.com/watch?v=BG_TWTwDfPQ"
+          },
+          {
+            "source": "youtube",
+            "id": "C-a9-5z7YLQ",
+            "title": "🚨🚨RED ALERT: Reports FLOODING In- Watchmen Updates",
+            "channel": "ThePoplarReport",
+            "url": "https://www.youtube.com/watch?v=C-a9-5z7YLQ"
+          },
+          {
+            "source": "youtube",
+            "id": "aXyQk1po__g",
+            "title": "BITCOIN continues to crash 📉 QUICK ASSESSMENT of the explosive NSA WARNING! 🚨",
+            "channel": "Blocktrainer",
+            "url": "https://www.youtube.com/watch?v=aXyQk1po__g"
+          },
+          {
+            "source": "youtube",
+            "id": "7GmH6zZK9z4",
+            "title": "Isaiah, Part 139 | Shrewd & Gentle",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=7GmH6zZK9z4"
+          },
+          {
+            "source": "youtube",
+            "id": "89m-q8gyauQ",
+            "title": "Vinge (SD): Vi kommer inte att vara ett stödparti åt regeringen",
+            "channel": "sdwebbtv",
+            "url": "https://www.youtube.com/watch?v=89m-q8gyauQ"
+          },
+          {
+            "source": "youtube",
+            "id": "8Q_uL3A8TqA",
+            "title": "CHRISTMAS GIFTS AND SALVATION",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=8Q_uL3A8TqA"
+          },
+          {
+            "source": "youtube",
+            "id": "Bf_-Lv8GlHg",
+            "title": "ILTV News Flash – December 17, 2026",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=Bf_-Lv8GlHg"
+          },
+          {
+            "source": "youtube",
+            "id": "Jt19ddSddoU",
+            "title": "Vladimir Solovyov talks about a purported Burnham-Macron transcript",
+            "channel": "russianmediamonitor",
+            "url": "https://www.youtube.com/watch?v=Jt19ddSddoU"
+          },
+          {
+            "source": "youtube",
+            "id": "JuMbFT4yedQ",
+            "title": "If Your Woman Has To Work",
+            "channel": "3of7Project",
+            "url": "https://www.youtube.com/watch?v=JuMbFT4yedQ"
+          },
+          {
+            "source": "youtube",
+            "id": "-V0KG7qI2fU",
+            "title": "⚡ALERT! 11 SHIPS in 48 Hours!!! Cyberattacks Will START WW3, Russian NUCLEAR Survey...",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=-V0KG7qI2fU"
+          },
+          {
+            "source": "youtube",
+            "id": "_6hqU9K83RY",
+            "title": "Surviving the First 90 Days: The Supplies You'll Need",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=_6hqU9K83RY"
+          },
+          {
+            "source": "youtube",
+            "id": "2V2HCpoFcVE",
+            "title": "\"MOHAMMED, BE SAFE\": Trump Reassures Visibly DISTRAUGHT MBS Amid COUP FEARS",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=2V2HCpoFcVE"
+          },
+          {
+            "source": "youtube",
+            "id": "2k-C0plrCPI",
+            "title": "Emil Eneblad (SD) ställer Gunnar Strömmer (M) mot väggen om mängdrabatten",
+            "channel": "sdwebbtv",
+            "url": "https://www.youtube.com/watch?v=2k-C0plrCPI"
+          },
+          {
+            "source": "youtube",
+            "id": "3FNKboej_xA",
+            "title": "The UFO Phenomenon Doesn't Stay in the Sky, Witnesses Say",
+            "channel": "EndTimesProductions",
+            "url": "https://www.youtube.com/watch?v=3FNKboej_xA"
+          },
+          {
+            "source": "youtube",
+            "id": "4liw-3Sonpo",
+            "title": "CHRISTMAS & HOW TO GIVE JESUS SOMETHING THAT WILL LAST FOREVER",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=4liw-3Sonpo"
+          },
+          {
+            "source": "youtube",
+            "id": "6H46wqGxTd8",
+            "title": "Welche Rolle spielt Deutschland auf der Weltbühne? Annalena Baerbock im Gespräch | maischberger",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=6H46wqGxTd8"
+          },
+          {
+            "source": "youtube",
+            "id": "LyM4u9yfRgc",
+            "title": "2,800-Year-Old Biblical Mystery Uncovered Beneath Jerusalem",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=LyM4u9yfRgc"
+          },
+          {
+            "source": "youtube",
+            "id": "AhmwMlZm9Bk",
+            "title": "Jewish Scientist Finds Jesus",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=AhmwMlZm9Bk"
+          },
+          {
+            "source": "youtube",
+            "id": "GXif_wYMRto",
+            "title": "Alexei Naumov says Russia is winning the war of political attrition",
+            "channel": "russianmediamonitor",
+            "url": "https://www.youtube.com/watch?v=GXif_wYMRto"
+          },
+          {
+            "source": "youtube",
+            "id": "LpJvjbFQiXc",
+            "title": "Palestinaaktivisten attackerade Jessica Stegrud (SD) – nu skjuts rättegången upp",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=LpJvjbFQiXc"
+          },
+          {
+            "source": "youtube",
+            "id": "OWMUu0bHIfs",
+            "title": "ILTV 2PM LIVE – Dec. 16, 2026 | Trump, Erdogan and Eisenkot: A New Middle East Power Game",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=OWMUu0bHIfs"
+          },
+          {
+            "source": "youtube",
+            "id": "XgCny5f2N8w",
+            "title": "Freedom from Disembodied Nephilim Spirits with Daniel Adams",
+            "channel": "BeardedBibleBros",
+            "url": "https://www.youtube.com/watch?v=XgCny5f2N8w"
+          },
+          {
+            "source": "youtube",
+            "id": "YMdqWzT3Qao",
+            "title": "Do Skeptic Scientists' BEST Theories Point to God? with @DrStephenMeyer",
+            "channel": "CrossExamined",
+            "url": "https://www.youtube.com/watch?v=YMdqWzT3Qao"
+          },
+          {
+            "source": "youtube",
+            "id": "y61GfPx5dtk",
+            "title": "Bundesregierung löst Strom-Alarm UND Gas-Alarm aus",
+            "channel": "Vermietertagebuch",
+            "url": "https://www.youtube.com/watch?v=y61GfPx5dtk"
+          },
+          {
+            "source": "youtube",
+            "id": "0TNv7e12Eag",
+            "title": "ORDINARY CHRISTMAS SAINTS GOD USES",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=0TNv7e12Eag"
+          },
+          {
+            "source": "youtube",
+            "id": "2H3thKobtQI",
+            "title": "Bombshell: BSW wants to go to Moscow with Siegmund!💥",
+            "channel": "COMPACTTV",
+            "url": "https://www.youtube.com/watch?v=2H3thKobtQI"
+          },
+          {
+            "source": "youtube",
+            "id": "3JFfoo2cJ2M",
+            "title": "G20 Summit in the US: How Europe Stands Up to Putin and Trump | ZDF-Mittagsmagazin",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=3JFfoo2cJ2M"
+          },
+          {
+            "source": "youtube",
+            "id": "3edVAtBuD1U",
+            "title": "ILTV News Flash – December 15, 2026",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=3edVAtBuD1U"
+          },
+          {
+            "source": "youtube",
+            "id": "DcM4vHqWAyo",
+            "title": "Därför kan man inte jämföra islam med andra religioner",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=DcM4vHqWAyo"
+          },
+          {
+            "source": "youtube",
+            "id": "TN-7fFryJd8",
+            "title": "The Fed Raises Rates: How to Protect Your Money Now",
+            "channel": "MarcFriedrich7",
+            "url": "https://www.youtube.com/watch?v=TN-7fFryJd8"
+          },
+          {
+            "source": "youtube",
+            "id": "dd3dXZcgJ0o",
+            "title": "Substack Founding Members Livestream#:3  My Personal Journey",
+            "channel": "PredictiveHistory",
+            "url": "https://www.youtube.com/watch?v=dd3dXZcgJ0o"
+          },
+          {
+            "source": "youtube",
+            "id": "AgpCtdYplsI",
+            "title": "Choked with emotion, MK Zvika Mor addressed his son Eitan, who returned from Hamas captivity",
+            "channel": "IsraelNationalTV",
+            "url": "https://www.youtube.com/watch?v=AgpCtdYplsI"
+          },
+          {
+            "source": "youtube",
+            "id": "AiBNjvbGmKs",
+            "title": "Is Prophet Samuel’s Tomb Empty?! Israel com Aline",
+            "channel": "IsraelwithAline",
+            "url": "https://www.youtube.com/watch?v=AiBNjvbGmKs"
+          },
+          {
+            "source": "youtube",
+            "id": "AizA1nB4SCA",
+            "title": "Krystal And Ryan: WHO WILL BE Dem 2028 Nominee?",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=AizA1nB4SCA"
+          },
+          {
+            "source": "youtube",
+            "id": "J4yELNxN3N8",
+            "title": "tagesthemen 22:15 Uhr, 15.12.2026",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=J4yELNxN3N8"
+          },
+          {
+            "source": "youtube",
+            "id": "JzfTV3HGWV8",
+            "title": "It's Not Always the Husband's Fault (Christians Won't Like This)",
+            "channel": "THEALPHAPATHYT",
+            "url": "https://www.youtube.com/watch?v=JzfTV3HGWV8"
+          },
+          {
+            "source": "youtube",
+            "id": "O5axf6yPDzY",
+            "title": "🚨🚨Millions BLOCKED From THEIR Accounts- Watchmen Updates",
+            "channel": "ThePoplarReport",
+            "url": "https://www.youtube.com/watch?v=O5axf6yPDzY"
+          },
+          {
+            "source": "youtube",
+            "id": "jBMjl584Qag",
+            "title": "⚡ALERT! \"WE HAVE 60 DAYS\", Canadian Gov Issues ANOTHER WARNING to Prepare for CYBER GRID DOWN EVENT",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=jBMjl584Qag"
+          },
+          {
+            "source": "youtube",
+            "id": "7hNVNxxEeRE",
+            "title": "The Day the World Went Quiet: After the Blackout",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=7hNVNxxEeRE"
+          },
+          {
+            "source": "youtube",
+            "id": "0DKYEZ5pcsg",
+            "title": "Rent prices, personal use, subletting: Recommended changes to tenancy law | ZDFheute live",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=0DKYEZ5pcsg"
+          },
+          {
+            "source": "youtube",
+            "id": "4m35iB36uCM",
+            "title": "'We're in the End Times': Mike Signorelli's Urgent Message Amid Supernatural Events, Chaos",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=4m35iB36uCM"
+          },
+          {
+            "source": "youtube",
+            "id": "63aluUb-9mI",
+            "title": "The Colonizers Were Right (Sometimes)",
+            "channel": "THEALPHAPATHYT",
+            "url": "https://www.youtube.com/watch?v=63aluUb-9mI"
+          },
+          {
+            "source": "youtube",
+            "id": "9zmauq08X1k",
+            "title": "🚨🚨7 States Issue CRITICAL Update- Watchmen Updates",
+            "channel": "ThePoplarReport",
+            "url": "https://www.youtube.com/watch?v=9zmauq08X1k"
+          },
+          {
+            "source": "youtube",
+            "id": "FuxGtXYnqPY",
+            "title": "ANY MAY ENTER--Come to Jesus Today",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=FuxGtXYnqPY"
+          },
+          {
+            "source": "youtube",
+            "id": "M7HEj7ojJcM",
+            "title": "Intelligence Update, Current Events & Faith   Dr  Stephen Inocencio & Jamie Walden",
+            "channel": "jamiewalden756",
+            "url": "https://www.youtube.com/watch?v=M7HEj7ojJcM"
+          },
+          {
+            "source": "youtube",
+            "id": "U1A_-l6WJU8",
+            "title": "Bitcoin Is Crashing, AI Threatens Encryption",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=U1A_-l6WJU8"
+          },
+          {
+            "source": "youtube",
+            "id": "8ii-Xoddw9I",
+            "title": "Folket måste få bestämma – inte politikerna! - Ulf Beijerstrand - Vintertal 2026",
+            "channel": "frihetsnytt2745",
+            "url": "https://www.youtube.com/watch?v=8ii-Xoddw9I"
+          },
+          {
+            "source": "youtube",
+            "id": "8xCC7j7mLEU",
+            "title": "ILTV News Flash – December 14, 2026",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=8xCC7j7mLEU"
+          },
+          {
+            "source": "youtube",
+            "id": "F-uQMG5tqXk",
+            "title": "NSA sounds the alarm: Is AI now cracking every encryption?",
+            "channel": "LIONMediaNews",
+            "url": "https://www.youtube.com/watch?v=F-uQMG5tqXk"
+          },
+          {
+            "source": "youtube",
+            "id": "Kf28iVo6FyA",
+            "title": "The Siegmund Administration: The Müllermilch Secret Plan!💥",
+            "channel": "COMPACTTV",
+            "url": "https://www.youtube.com/watch?v=Kf28iVo6FyA"
+          },
+          {
+            "source": "youtube",
+            "id": "MTjCxOtpVXc",
+            "title": "Henrik Vinge briljerar i riksdagskammaren",
+            "channel": "sdwebbtv",
+            "url": "https://www.youtube.com/watch?v=MTjCxOtpVXc"
+          },
+          {
+            "source": "youtube",
+            "id": "NWwRlAKalsE",
+            "title": "Evolution Myths Part 03: Lizard or the Egg",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=NWwRlAKalsE"
+          },
+          {
+            "source": "youtube",
+            "id": "-Qk3rkBwgtA",
+            "title": "Happy Hanukkah 2026!",
+            "channel": "BeardedBibleBros",
+            "url": "https://www.youtube.com/watch?v=-Qk3rkBwgtA"
+          },
+          {
+            "source": "youtube",
+            "id": "0B0EigMQfBo",
+            "title": "tagesschau 20:00 Uhr, 13.12.2026",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=0B0EigMQfBo"
+          },
+          {
+            "source": "youtube",
+            "id": "317EEk08I8k",
+            "title": "Väljarna sågar Magdalena Andersson: Hon borde avgå",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=317EEk08I8k"
+          },
+          {
+            "source": "youtube",
+            "id": "40qtvKUGEtQ",
+            "title": "Putin’s View on Stalin: What They Aren't Telling You",
+            "channel": "judgingfreedom",
+            "url": "https://www.youtube.com/watch?v=40qtvKUGEtQ"
+          },
+          {
+            "source": "youtube",
+            "id": "7cax-BpHhjo",
+            "title": "ILTV News Flash – December 13, 2026",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=7cax-BpHhjo"
+          },
+          {
+            "source": "youtube",
+            "id": "EMr7f0ns3RA",
+            "title": "Tesla kommt nach Sachsen-Anhalt + Verfassungsschutz-Dokumente offen gelegt + NGO-Geld gestrichen!",
+            "channel": "Vermietertagebuch",
+            "url": "https://www.youtube.com/watch?v=EMr7f0ns3RA"
+          },
+          {
+            "source": "youtube",
+            "id": "uAD41FBMdvw",
+            "title": "Nora AI Glitches After Saying \"Jesus Is Lord\"",
+            "channel": "SlingandStoneVideos",
+            "url": "https://www.youtube.com/watch?v=uAD41FBMdvw"
+          },
+          {
+            "source": "youtube",
+            "id": "4Dm3RRXPG0Y",
+            "title": "The Charlie Kirk Video They DON'T Want You to See",
+            "channel": "CrossExamined",
+            "url": "https://www.youtube.com/watch?v=4Dm3RRXPG0Y"
+          },
+          {
+            "source": "youtube",
+            "id": "4eamJIWzkzU",
+            "title": "Detta har AfD uppnått på bara 2 dagar! Lovar ännu mer inom 100 dagar!",
+            "channel": "frihetsnytt2745",
+            "url": "https://www.youtube.com/watch?v=4eamJIWzkzU"
+          },
+          {
+            "source": "youtube",
+            "id": "4uFpIUD2Dbk",
+            "title": "Vladimir Solovyov threatens Germany and Europe at large",
+            "channel": "russianmediamonitor",
+            "url": "https://www.youtube.com/watch?v=4uFpIUD2Dbk"
+          },
+          {
+            "source": "youtube",
+            "id": "8AEIfM8Mt4E",
+            "title": "Author’s Corner: God’s Irreplaceable People",
+            "channel": "beholdisrael",
+            "url": "https://www.youtube.com/watch?v=8AEIfM8Mt4E"
+          },
+          {
+            "source": "youtube",
+            "id": "FHEN7EvRR5I",
+            "title": "Why Is the U.S. Funding Saudi Attacks That Killed 11 Young Girls?",
+            "channel": "RedactedNews",
+            "url": "https://www.youtube.com/watch?v=FHEN7EvRR5I"
+          },
+          {
+            "source": "youtube",
+            "id": "FQ5TB-1sdo0",
+            "title": "Bitcoin Crash: How I'm Handling It Now",
+            "channel": "MarcFriedrich7",
+            "url": "https://www.youtube.com/watch?v=FQ5TB-1sdo0"
+          },
+          {
+            "source": "youtube",
+            "id": "0vUaXpNaMEw",
+            "title": "WW3 Tech: New Nuclear Radiation Detection Drone for Fallout",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=0vUaXpNaMEw"
+          },
+          {
+            "source": "youtube",
+            "id": "4TCzuiOqbh0",
+            "title": "ILTV Weekly Review - December 11, 2026",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=4TCzuiOqbh0"
+          },
+          {
+            "source": "youtube",
+            "id": "5GTGMcjI3Z4",
+            "title": "Why HARRY POTTER Should Shock Christians",
+            "channel": "DLMChristianPerspective",
+            "url": "https://www.youtube.com/watch?v=5GTGMcjI3Z4"
+          },
+          {
+            "source": "youtube",
+            "id": "7HLCHID3XGM",
+            "title": "The drug war in the Philippines: Why former President Duterte is facing trial | auslandsjournal",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=7HLCHID3XGM"
+          },
+          {
+            "source": "youtube",
+            "id": "CprwMEP3JiE",
+            "title": "The story about Earth and dinosaurs is wrong! #jesus #bible #germany #science",
+            "channel": "endzeit-kanal",
+            "url": "https://www.youtube.com/watch?v=CprwMEP3JiE"
+          },
+          {
+            "source": "youtube",
+            "id": "DUdr0Cw00w8",
+            "title": "Tjejgym fälls för transkvinna: ”Låt företagen bestämma själva”",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=DUdr0Cw00w8"
+          },
+          {
+            "source": "youtube",
+            "id": "X5uXhYsgr_g",
+            "title": "🚨🚨A TRIPLE Crisis Is Unfolding…- Watchmen Updates",
+            "channel": "ThePoplarReport",
+            "url": "https://www.youtube.com/watch?v=X5uXhYsgr_g"
+          },
+          {
+            "source": "youtube",
+            "id": "taIp_e-Pj6I",
+            "title": "Only manual labor will be left for you (Leonard Schmedding)",
+            "channel": "MarcFriedrich7",
+            "url": "https://www.youtube.com/watch?v=taIp_e-Pj6I"
+          },
+          {
+            "source": "youtube",
+            "id": "7zRCm5ft1gM",
+            "title": "How Did Israel Win the War?",
+            "channel": "IsraelwithAline",
+            "url": "https://www.youtube.com/watch?v=7zRCm5ft1gM"
+          },
+          {
+            "source": "youtube",
+            "id": "BVINvZse02g",
+            "title": "HAS GOD ABANDONED US? NO",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=BVINvZse02g"
+          },
+          {
+            "source": "youtube",
+            "id": "E0dqrke3P-k",
+            "title": "New vaccine mandates are BACK on the table and they’re not hiding it",
+            "channel": "RedactedNews",
+            "url": "https://www.youtube.com/watch?v=E0dqrke3P-k"
+          },
+          {
+            "source": "youtube",
+            "id": "ErPOGZcUDlI",
+            "title": "Geo-Strategy Update #12:  Jensen's Back. Now It's War",
+            "channel": "PredictiveHistory",
+            "url": "https://www.youtube.com/watch?v=ErPOGZcUDlI"
+          },
+          {
+            "source": "youtube",
+            "id": "IV-2keUQ1aw",
+            "title": "History's Darkest Rabbit Hole",
+            "channel": "EndTimesProductions",
+            "url": "https://www.youtube.com/watch?v=IV-2keUQ1aw"
+          },
+          {
+            "source": "youtube",
+            "id": "KJR7lBNNwkg",
+            "title": "Isaiah, Part 138 | God of High and Low",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=KJR7lBNNwkg"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "-LDptgMixbE",
+            "title": "What I'm Thankful For This Thanksgiving (And My Challenge to You)",
+            "channel": "DLMChristianLifestyle",
+            "url": "https://www.youtube.com/watch?v=-LDptgMixbE"
+          },
+          {
+            "source": "youtube",
+            "id": "0WeTIsPidPw",
+            "title": "Trump Faces a New Washington as Democrats Prepare to Flex Their Power",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=0WeTIsPidPw"
+          },
+          {
+            "source": "youtube",
+            "id": "57NxmzLdpGQ",
+            "title": "Carl Eos: Samarbete mellan SD och S är inte så konstigt som det låter",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=57NxmzLdpGQ"
+          },
+          {
+            "source": "youtube",
+            "id": "ADWW-Hi7Y58",
+            "title": "„Bittere Niederlage“: US-Kongress stellt sich gegen Donald Trump",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=ADWW-Hi7Y58"
+          },
+          {
+            "source": "youtube",
+            "id": "BG_TWTwDfPQ",
+            "title": "ENDTIMES MINISTRY: THE FINAL TEST",
+            "channel": "jamiewalden756",
+            "url": "https://www.youtube.com/watch?v=BG_TWTwDfPQ"
+          },
+          {
+            "source": "youtube",
+            "id": "C-a9-5z7YLQ",
+            "title": "🚨🚨RED ALERT: Reports FLOODING In- Watchmen Updates",
+            "channel": "ThePoplarReport",
+            "url": "https://www.youtube.com/watch?v=C-a9-5z7YLQ"
+          },
+          {
+            "source": "youtube",
+            "id": "aXyQk1po__g",
+            "title": "BITCOIN continues to crash 📉 QUICK ASSESSMENT of the explosive NSA WARNING! 🚨",
+            "channel": "Blocktrainer",
+            "url": "https://www.youtube.com/watch?v=aXyQk1po__g"
+          },
+          {
+            "source": "youtube",
+            "id": "7GmH6zZK9z4",
+            "title": "Isaiah, Part 139 | Shrewd & Gentle",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=7GmH6zZK9z4"
+          },
+          {
+            "source": "youtube",
+            "id": "89m-q8gyauQ",
+            "title": "Vinge (SD): Vi kommer inte att vara ett stödparti åt regeringen",
+            "channel": "sdwebbtv",
+            "url": "https://www.youtube.com/watch?v=89m-q8gyauQ"
+          },
+          {
+            "source": "youtube",
+            "id": "8Q_uL3A8TqA",
+            "title": "CHRISTMAS GIFTS AND SALVATION",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=8Q_uL3A8TqA"
+          },
+          {
+            "source": "youtube",
+            "id": "-V0KG7qI2fU",
+            "title": "⚡ALERT! 11 SHIPS in 48 Hours!!! Cyberattacks Will START WW3, Russian NUCLEAR Survey...",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=-V0KG7qI2fU"
+          },
+          {
+            "source": "youtube",
+            "id": "_6hqU9K83RY",
+            "title": "Surviving the First 90 Days: The Supplies You'll Need",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=_6hqU9K83RY"
+          },
+          {
+            "source": "youtube",
+            "id": "jBMjl584Qag",
+            "title": "⚡ALERT! \"WE HAVE 60 DAYS\", Canadian Gov Issues ANOTHER WARNING to Prepare for CYBER GRID DOWN EVENT",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=jBMjl584Qag"
+          },
+          {
+            "source": "youtube",
+            "id": "7hNVNxxEeRE",
+            "title": "The Day the World Went Quiet: After the Blackout",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=7hNVNxxEeRE"
+          },
+          {
+            "source": "youtube",
+            "id": "0vUaXpNaMEw",
+            "title": "WW3 Tech: New Nuclear Radiation Detection Drone for Fallout",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=0vUaXpNaMEw"
+          }
+        ],
+        "detail_items": [],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "weekly",
+        "now_utc_iso": "2026-12-18T05:55:05+00:00"
+      },
+      "workflow_run_id": "50235223877",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:weekly:2026-12-11:2026-12-18:production",
+        "subject": "The Cyberlurch Report — Weekly",
+        "subject_hash": "aec11e60bea54202472fa0203770b1dde7bd37f34201458529bbd8444787f038",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "4f602c6fb5bcfd7df1db48cfa9ed9dd8cab85941eab97a553488912ae3011775",
+        "finalization_policy": "markers",
+        "content_version": "70fb199b7942d1277813065fcc712c456dde81c81c3f005a6fc6159c08293e19",
+        "message_id": "<aab39d78ffb14b7972cc915ddda0d74de211bacdc21efce4392134a811be550a@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [],
+        "approved_after_generation_checks": true,
+        "seal": "02ad2a0ce961aa87f9bedc90baac08c3a7db069a466a65c54b1fa828c0945f45"
+      }
     }
   },
   "paper_legacy_unknown": {
