@@ -50297,6 +50297,680 @@
         "approved_after_generation_checks": true,
         "seal": "02ad2a0ce961aa87f9bedc90baac08c3a7db069a466a65c54b1fa828c0945f45"
       }
+    },
+    "cybermed:daily:2026-12-18:2026-12-18:production": {
+      "report_key": "cybermed",
+      "cadence": "daily",
+      "period_start": "2026-12-18",
+      "period_end": "2026-12-18",
+      "edition_id": "cybermed:daily:2026-12-18:2026-12-18:production",
+      "content_version": "d5a75dadeaba6305d87acac83c0a70c7ffc1be27e801f85aab19c21db003b0fc",
+      "message_id": "<2973f70f903ad0cff77ef501a390b774a628ebf6246e0684011d6aebcabe2dcf@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-18T05:58:16+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "pubmed",
+            "id": "43183191",
+            "title": "Metoclopramide-Induced Parkinsonism.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43183191/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43183183",
+            "title": "What Attention Denies.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43183183/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43183173",
+            "title": "MASLD at a Crossroads - Rethinking the Boundaries of Specialty Care.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43183173/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43183159",
+            "title": "Accelerating Early-Phase Clinical Trials - Lessons from Australia for U.S. Regulatory Reform.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43183159/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43183158",
+            "title": "Medicaid Work Requirements - A Catch-22 for Patients with Cancer.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43183158/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43183190",
+            "title": "Ivosidenib and Intensive Chemotherapy in IDH1-Mutant Acute Myeloid Leukemia.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43183190/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43183201",
+            "title": "Long-Term Red-Cell Exchange in High-Risk Adults with Sickle Cell Disease.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43183201/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43183195",
+            "title": "Zanubrutinib and Rituximab for Previously Untreated Mantle-Cell Lymphoma.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43183195/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43183165",
+            "title": "Anitocabtagene Autoleucel in Patients with Relapsed or Refractory Multiple Myeloma.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43183165/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43197412",
+            "title": "Functional dissociation of the rostral vs caudal lateral habenula in the sensory encoding of acute nociception.",
+            "channel": "PubMed: Pain",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43197412/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43126636",
+            "title": "Lumbar epidural abscess complicated by vertebral osteomyelitis following the MILD procedure.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43126636/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43126635",
+            "title": "Bleeding complications associated with indwelling epidural catheters in patients under antithrombotic therapy.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43126635/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43126634",
+            "title": "Long-term neuropathic symptoms after cryoneurolysis for pectus excavatum repair: the freeze, the surgery, or the bar?",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43126634/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43126633",
+            "title": "Ropivacaine-induced local anesthetic systemic toxicity: a 29-year narrative review of published cases.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43126633/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43126632",
+            "title": "Bleeding complications with indwelling epidural catheters in patients under antithrombotic therapy.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43126632/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43166934",
+            "title": "BMA slams \"disturbing\" proposals for physician assistants to assess undiagnosed patients in GP clinics, emergency departments, and mental health units.",
+            "channel": "PubMed: The BMJ (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43166934/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43126165",
+            "title": "Erlotinib plus ramucirumab versus osimertinib in untreated patients with EGFR L858R-mutated advanced non-small-cell lung cancer (REVOL858R): a multicentre, open-label, randomised phase 3 trial.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43126165/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43112904",
+            "title": "An Assessment of Continuous Professional Activities for Anaesthesiologists.",
+            "channel": "PubMed: Acta Anaesthesiologica Scandinavica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43112904/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43076202",
+            "title": "Pulmonary Artery Dissecting Aneurysm with Multiple Mobile Intimal Flaps.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076202/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43119719",
+            "title": "Analgesic benefit of perineural catheters for interscalene brachial plexus block when used in conjunction with multimodal analgesia: a systematic review and meta-analysis with trial sequential analysis.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43119719/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084831",
+            "title": "US Anesthesia Workforce Adequacy Through 2037: National Projections for Anesthesiology Physicians and Nurse Anesthetists.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084831/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084828",
+            "title": "A Tiered Model for Trauma Anesthesiology Capacity Building in Latin America.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084828/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084827",
+            "title": "From Evidence to Action: Overcoming Challenges in Clinical Practice Change-T.H. Seldon Memorial Lecture 2026.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084827/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084826",
+            "title": "Perioperative Troponin Measurement in Patients Undergoing Noncardiac Surgery: What We Know, What Is Debated, and What Should Come Next.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084826/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43084825",
+            "title": "Applying Time-Driven Activity-Based Costing to Quantify the Cost of Rescue Transesophageal Echocardiography: An Emergency Diagnostic Service.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084825/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43070610",
+            "title": "Actuarial Validity and Financial Implications of Maximum Paid Anesthesia Time Based on Tolerance Limits for Log-Normal Distributions.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43070610/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43070604",
+            "title": "Air Entrainment and Subsequent Pneumocephalus Associated with Epidural Blood Patch: Comment.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43070604/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43107187",
+            "title": "Furosemide stress test and de-resuscitation.",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43107187/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064585",
+            "title": "Beyond the binary: vaping and the changing face of perioperative pulmonary risk.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064585/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064586",
+            "title": "Postoperative delirium is associated with accelerated brain ageing: an exploratory cohort study.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064586/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064584",
+            "title": "Association of preoperative vaping-related disorder versus cigarette nicotine dependence with postoperative respiratory complications: a multicentre matched cohort study.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064584/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064583",
+            "title": "Socioeconomic position and health: priorities for equitable research and policy.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064583/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064582",
+            "title": "Hypotension and pulmonary atelectasis during general anaesthesia: microcirculatory failure during the postinduction period. Comment on Br J Anaesth 2026; 137: 601-9.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064582/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064581",
+            "title": "Preoperative roxadustat in major elective noncardiac surgery: a phase 2a randomised clinical trial.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064581/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064580",
+            "title": "Dreaming during anaesthesia and the wakefulness of sleep paralysis: a question anaesthesia can help answer. Comment on Br J Anaesth 2026; 137: 506-24.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064580/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43064579",
+            "title": "Intraoperative peripheral perfusion index and mortality after noncardiac surgery: a retrospective cohort study.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064579/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://litfl.com/coffee-atrial-fibrillation-decaf-trial/",
+            "title": "Coffee and atrial fibrillation",
+            "channel": "LITFL",
+            "url": "https://litfl.com/coffee-atrial-fibrillation-decaf-trial/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.pulmccm.org/p/ecpr-for-cardiac-arrest-hope-stays",
+            "title": "ECPR for cardiac arrest: hope stays alive (and some of the patients, too)",
+            "channel": "PulmCCM",
+            "url": "https://www.pulmccm.org/p/ecpr-for-cardiac-arrest-hope-stays"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/ttl-tip-27-penetrating-eye-trauma/",
+            "title": "TTL Tip 27: Penetrating Eye Trauma",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/ttl-tip-27-penetrating-eye-trauma/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/transjugular-intrahepatic-portosystemic-shunt-anesthetic-management/",
+            "title": "Transjugular Intrahepatic Portosystemic Shunt (TIPS)",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/transjugular-intrahepatic-portosystemic-shunt-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/amniotic-fluid-embolism-anesthetic-management/",
+            "title": "Amniotic Fluid Embolism (AFE)",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/amniotic-fluid-embolism-anesthetic-management/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43119773",
+            "title": "Correction to 'Emergency treatment of peri-operative anaphylaxis: Resuscitation Council UK algorithm for anaesthetists'.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43119773/"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "pubmed",
+            "id": "43126165",
+            "title": "Erlotinib plus ramucirumab versus osimertinib in untreated patients with EGFR L858R-mutated advanced non-small-cell lung cancer (REVOL858R): a multicentre, open-label, randomised phase 3 trial.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43126165/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43126165",
+              "doi": "10.1016/s2213-2600(26)00321-8",
+              "kind": "original",
+              "source_version": "1287c278583578bd46829a7894aea687df1c9ac4cb3063e0c06d0855bdec7c54",
+              "fields": {
+                "title": "4162b3f05b24acbcbff176da48d3659a56bf096e32010f0d2c5de02cb61126fc",
+                "abstract": "c612fb73556f426da760e6c5784fac5aac506ea792defc3336f1a6bbb3d0ac74",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "825b734fbf0ee15cc8dbd1dd8de592d6346d4508fcf3b12e15fcede2de9c473f",
+                "results_known": true,
+                "numbers": "ef15bbca2da48c671a9a750e512cba32b0459be55781d4d2a89339276937a10f",
+                "endpoint": "187c0c22a27f925f2cca6e6e170a88eb9def9f0b1090d3b23620bf3e7549673b",
+                "methods": "9af539e963096de6835a9d0aa345c6ecf1aa36dc2649055c4a2964f64f2d0efe",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43119719",
+            "title": "Analgesic benefit of perineural catheters for interscalene brachial plexus block when used in conjunction with multimodal analgesia: a systematic review and meta-analysis with trial sequential analysis.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43119719/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43119719",
+              "doi": "10.1111/anae.70458",
+              "kind": "original",
+              "source_version": "e45f59f56139b022539b0853f43bf87b35dcb1d4e2ce7f6b6d009bea50d6013d",
+              "fields": {
+                "title": "0d818136ca3eafaedc46a2a72be8098819456ac1e78de80176670a716e89a42c",
+                "abstract": "8263f46e4a4b76fbab530c059cc78183db79026a8ce5fb268af7caf32155712a",
+                "types": "59a0a9d997bedbc69089190fcc3505a78cd0ede8329f80f029c90af0ed6b08dc",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "9ac422f077f2b0442a8271bd60e760a5c86446f69f3dc9413c2a7809d9ba072c",
+                "results_known": true,
+                "numbers": "cdc90e1a35ea18a1531e0481e7e738e4462d4a4a888195bf0c398ca6d08fe352",
+                "endpoint": "edc0c494e8a751e62f8d00139c598080aa0eeb4b472fbc65018965f79a688a48",
+                "methods": "4a4399154c550168a9476c85b1a35ab5f653674d2cd48f518b2f105cbb8b1a59",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43084831",
+            "title": "US Anesthesia Workforce Adequacy Through 2037: National Projections for Anesthesiology Physicians and Nurse Anesthetists.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43084831/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43084831",
+              "doi": "10.1213/ane.0000000000008404",
+              "kind": "original",
+              "source_version": "7ca135b64fa28b85d3253116fd3695e1fc39e1e4f6e5681af996dc2aab132a02",
+              "fields": {
+                "title": "b55b166a8215a0406f54e2125e952624e8449cd29e1496e73abd981716d64a76",
+                "abstract": "5ea6b1477706c2d2ef1842e6773cd471f4e57be07083a7cfbba22c310e416332",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "f659f1a641bd9bc68344f7f34f3ea4c04e5a21181555c7a72495ebe6d46f04b8",
+                "results_known": true,
+                "numbers": "0c7eec0b01717b4fb29322a71b0ee9b34840d7b8047a6ffad7a30dd378e1022c",
+                "endpoint": "b749b51b2b7a432d9797b3f4e0ffe0144f416972d03b774abef429243d2b8350",
+                "methods": "de56dc1a8281e8aa9b81c157e8b80406e00f045d6552145e90d5bd366fba2a9a",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43064579",
+            "title": "Intraoperative peripheral perfusion index and mortality after noncardiac surgery: a retrospective cohort study.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064579/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43064579",
+              "doi": "10.1016/j.bja.2026.10.008",
+              "kind": "original",
+              "source_version": "934b16c64c4f51e294c1c69492a156c5563160192d719e611fce13cb35078f91",
+              "fields": {
+                "title": "4a1fa80dbfe4ba94debf6234e359e866cef142a59c56401a18c55e5b2b315759",
+                "abstract": "8504fb3e458ad7366efac04ba15af3ebe3c6c106416635b73e2445819c041cea",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "3b2c3bbf52ba033b5d95f867696ee63548744a9c522169d8462070d928d9cbea",
+                "results_known": true,
+                "numbers": "7dbe7d19991ce11a9479e8eeff01aab2f295cd7556a97c48d29dcc2511f391dc",
+                "endpoint": "3b1a46019ae7348fb7496511e3cc45a6a7223ab5c5b6355549522ca8781b4be9",
+                "methods": "2f4cc19370361cd9c8c5b3d5c2cb46759deb834be4e5e8c63853dea695121200",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43119773",
+            "title": "Correction to 'Emergency treatment of peri-operative anaphylaxis: Resuscitation Council UK algorithm for anaesthetists'.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43119773/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43119773",
+              "doi": "10.1111/anae.70471",
+              "kind": "correction_notice",
+              "source_version": "634d786ac306981b36924857394d2a69e31e764040060d94bc79e5b11fde9e9f",
+              "fields": {
+                "title": "b20b9995a3a01575110a8c0691de43c849edfb14b0dbc690902bd325d0b9243d",
+                "abstract": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "types": "daec62f417fde342369cc4fe13c37aef781ae637b3d95b320312b89c98b995d9",
+                "relations": "8d0ee57d04c408425ce703dea607215d2f3511cc01c27a0ab537367637ff8bf2"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": [
+                {
+                  "ref_type": "ErratumFor",
+                  "pmid": "38205901"
+                }
+              ]
+            }
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "pubmed",
+            "id": "43064579",
+            "title": "Intraoperative peripheral perfusion index and mortality after noncardiac surgery: a retrospective cohort study.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43064579/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43064579",
+              "doi": "10.1016/j.bja.2026.10.008",
+              "kind": "original",
+              "source_version": "934b16c64c4f51e294c1c69492a156c5563160192d719e611fce13cb35078f91",
+              "fields": {
+                "title": "4a1fa80dbfe4ba94debf6234e359e866cef142a59c56401a18c55e5b2b315759",
+                "abstract": "8504fb3e458ad7366efac04ba15af3ebe3c6c106416635b73e2445819c041cea",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "3b2c3bbf52ba033b5d95f867696ee63548744a9c522169d8462070d928d9cbea",
+                "results_known": true,
+                "numbers": "7dbe7d19991ce11a9479e8eeff01aab2f295cd7556a97c48d29dcc2511f391dc",
+                "endpoint": "3b1a46019ae7348fb7496511e3cc45a6a7223ab5c5b6355549522ca8781b4be9",
+                "methods": "2f4cc19370361cd9c8c5b3d5c2cb46759deb834be4e5e8c63853dea695121200",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43126165",
+            "title": "Erlotinib plus ramucirumab versus osimertinib in untreated patients with EGFR L858R-mutated advanced non-small-cell lung cancer (REVOL858R): a multicentre, open-label, randomised phase 3 trial.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43126165/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43126165",
+              "doi": "10.1016/s2213-2600(26)00321-8",
+              "kind": "original",
+              "source_version": "1287c278583578bd46829a7894aea687df1c9ac4cb3063e0c06d0855bdec7c54",
+              "fields": {
+                "title": "4162b3f05b24acbcbff176da48d3659a56bf096e32010f0d2c5de02cb61126fc",
+                "abstract": "c612fb73556f426da760e6c5784fac5aac506ea792defc3336f1a6bbb3d0ac74",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "825b734fbf0ee15cc8dbd1dd8de592d6346d4508fcf3b12e15fcede2de9c473f",
+                "results_known": true,
+                "numbers": "ef15bbca2da48c671a9a750e512cba32b0459be55781d4d2a89339276937a10f",
+                "endpoint": "187c0c22a27f925f2cca6e6e170a88eb9def9f0b1090d3b23620bf3e7549673b",
+                "methods": "9af539e963096de6835a9d0aa345c6ecf1aa36dc2649055c4a2964f64f2d0efe",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "foamed_overview_items": [
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/transjugular-intrahepatic-portosystemic-shunt-anesthetic-management/",
+            "title": "Transjugular Intrahepatic Portosystemic Shunt (TIPS)",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/transjugular-intrahepatic-portosystemic-shunt-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/amniotic-fluid-embolism-anesthetic-management/",
+            "title": "Amniotic Fluid Embolism (AFE)",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/amniotic-fluid-embolism-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/ttl-tip-27-penetrating-eye-trauma/",
+            "title": "TTL Tip 27: Penetrating Eye Trauma",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/ttl-tip-27-penetrating-eye-trauma/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.pulmccm.org/p/ecpr-for-cardiac-arrest-hope-stays",
+            "title": "ECPR for cardiac arrest: hope stays alive (and some of the patients, too)",
+            "channel": "PulmCCM",
+            "url": "https://www.pulmccm.org/p/ecpr-for-cardiac-arrest-hope-stays"
+          }
+        ],
+        "report_key": "cybermed",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-18T05:58:09+00:00"
+      },
+      "workflow_run_id": "50235226786",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:daily:2026-12-18:2026-12-18:production",
+        "subject": "Cybermed Report",
+        "subject_hash": "e3e70219ffa222660a8b52d73c7e5bb2c9da3f65911b665db752b9cc0216e7b7",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "c1102ffd66e1a005fdb44742773e32adb6c395744b7d11dccc70606adcfe7913",
+        "finalization_policy": "markers",
+        "content_version": "d5a75dadeaba6305d87acac83c0a70c7ffc1be27e801f85aab19c21db003b0fc",
+        "message_id": "<2973f70f903ad0cff77ef501a390b774a628ebf6246e0684011d6aebcabe2dcf@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "8c609abf2f1f57c4_cybermed_daily_cybermed_daily_generated_delta.json",
+            "sha256": "e78f2ed7f152c5da3f39a1475d23cc1b2939b2646b812f74ecc1a36f1be5fbfd"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "ebc5e6ee763e31701174a3f7da4f5311ca9f71489ad401e979ed3fd37cd280c2"
+      }
+    },
+    "cybermed:weekly:2026-12-14:2026-12-18:production": {
+      "report_key": "cybermed",
+      "cadence": "weekly",
+      "period_start": "2026-12-14",
+      "period_end": "2026-12-18",
+      "edition_id": "cybermed:weekly:2026-12-14:2026-12-18:production",
+      "content_version": "f13cf25de4a174cd7496dbd9d5f86f26ff43ec11b8e107bc821297dcf6432a33",
+      "message_id": "<6f71804ae6680f25ba651737eee16d2f4cf2b701a05d44fedbb6d82867448331@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "0a3617c18305b79f481aa4db17cc9d2d52857ad31b5d8941ea0a7f30aecdcfb5",
+        "158b67d915d8f299796465a58e3eef346cae4518f295cdccec7de9fa3e367979",
+        "3b80a52692a2f4750dfe7fa2379271b837170c81f8a48a2e2727ddef36b3949f",
+        "40a9c9be9703f45f4c2f66d15d5937d2148d0dcd61caaf41ceb516ae4c490da4",
+        "4730159ff254044ed36a771821a2595a4190c27311af1fc1f0b83fb18410ac6f",
+        "4b982e4bc932e21e542ead90a71754d8468a91ece324374f97d2190b6bd00b0c",
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0",
+        "57e8c45c90d88728e519cd1864f08ad12c07f47c51d2105530b8bdde4b016b76",
+        "6991b9ca69023b04904c22d421cd44c186aa90d5c8ebbaa588d8ceab14472bf6",
+        "7a201bd9599b7486b546c27e7afb019ed2cdff930650ab5b1e380d6cbadf7d6e",
+        "97e4359c8b22c62acfede26b1a666b817ab4ab31f12bf8e3bc806a44934855ff",
+        "ae054757510d3e3c43adbde5c4862e1129c9df27276422be7011fc8d45adc3eb",
+        "bd8e34f1c0a02c1f95d5ed5425bc43f6d47bcbd168cc2b9f773e92096df16b0e",
+        "c4e86cdab9cd108c64efba651e8e9637f196769c7c176d46eda1816e6d945bf6",
+        "c8b008e1b45fc5b67fe652333af0d7f1a66323b1ddbb27747cb1e18370eb88c8",
+        "d1b337ad4681950ab0a5adf7297c1cf71dafb7a65d8fc7486cd878309e177c37",
+        "ecb8abfb004628f75cf734acecdac9fde12f442e926b7002a6573422895971f0",
+        "f093385f8f5774648d399375a741c713cff47e808c801203e25c5202096abb71",
+        "f1cef6842d1537497c7a80230a73af12133e8cbbdf4bb1eafe07f81eff77b15c",
+        "f2cc85be67701ba9a01750b798550ba89a000cd86df3fd5f54465f840926e04f"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-18T05:58:33+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {},
+      "workflow_run_id": "50235226786",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:weekly:2026-12-14:2026-12-18:production",
+        "subject": "Cybermed Report — Weekly",
+        "subject_hash": "59caac393c86891f5aad81b365380b5ae9cfac256d74c54ddd101b92beb9258e",
+        "audience": [
+          "0a3617c18305b79f481aa4db17cc9d2d52857ad31b5d8941ea0a7f30aecdcfb5",
+          "158b67d915d8f299796465a58e3eef346cae4518f295cdccec7de9fa3e367979",
+          "3b80a52692a2f4750dfe7fa2379271b837170c81f8a48a2e2727ddef36b3949f",
+          "40a9c9be9703f45f4c2f66d15d5937d2148d0dcd61caaf41ceb516ae4c490da4",
+          "4730159ff254044ed36a771821a2595a4190c27311af1fc1f0b83fb18410ac6f",
+          "4b982e4bc932e21e542ead90a71754d8468a91ece324374f97d2190b6bd00b0c",
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0",
+          "57e8c45c90d88728e519cd1864f08ad12c07f47c51d2105530b8bdde4b016b76",
+          "6991b9ca69023b04904c22d421cd44c186aa90d5c8ebbaa588d8ceab14472bf6",
+          "7a201bd9599b7486b546c27e7afb019ed2cdff930650ab5b1e380d6cbadf7d6e",
+          "97e4359c8b22c62acfede26b1a666b817ab4ab31f12bf8e3bc806a44934855ff",
+          "ae054757510d3e3c43adbde5c4862e1129c9df27276422be7011fc8d45adc3eb",
+          "bd8e34f1c0a02c1f95d5ed5425bc43f6d47bcbd168cc2b9f773e92096df16b0e",
+          "c4e86cdab9cd108c64efba651e8e9637f196769c7c176d46eda1816e6d945bf6",
+          "c8b008e1b45fc5b67fe652333af0d7f1a66323b1ddbb27747cb1e18370eb88c8",
+          "d1b337ad4681950ab0a5adf7297c1cf71dafb7a65d8fc7486cd878309e177c37",
+          "ecb8abfb004628f75cf734acecdac9fde12f442e926b7002a6573422895971f0",
+          "f093385f8f5774648d399375a741c713cff47e808c801203e25c5202096abb71",
+          "f1cef6842d1537497c7a80230a73af12133e8cbbdf4bb1eafe07f81eff77b15c",
+          "f2cc85be67701ba9a01750b798550ba89a000cd86df3fd5f54465f840926e04f"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "finalization_policy": "no_markers",
+        "content_version": "f13cf25de4a174cd7496dbd9d5f86f26ff43ec11b8e107bc821297dcf6432a33",
+        "message_id": "<6f71804ae6680f25ba651737eee16d2f4cf2b701a05d44fedbb6d82867448331@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "ef0bf62452e47c13_cybermed_weekly_cybermed_weekly_generated_delta.json",
+            "sha256": "ebe591ee8bac6d63c8abf7b1e5b2756399d62a1eaa17347ad1f9900560b6bed1"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "264d2cf7edfe38e35d12217a885c82d7651d8470a83d950843143731359342f8"
+      }
     }
   },
   "paper_legacy_unknown": {
@@ -51227,6 +51901,7 @@
         "43076208",
         "43076805",
         "43076807",
+        "43078086",
         "43078267",
         "43078575",
         "43079667",
@@ -51235,6 +51910,8 @@
         "43098160",
         "43098161",
         "43098163",
+        "43098349",
+        "43098350",
         "43098503",
         "43098504",
         "43098505",
@@ -51242,18 +51919,22 @@
         "43103575",
         "43103577",
         "43104024",
+        "43107825",
         "43114815",
         "43117132",
         "43118949",
         "43118950",
         "43118951",
+        "43118952",
+        "43118978",
         "43120611",
         "43126568",
         "43127502",
         "43132082",
         "43138617",
         "43138619",
-        "43139155"
+        "43139155",
+        "43161480"
       ]
     }
   }
