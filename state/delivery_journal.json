@@ -51211,6 +51211,655 @@
         "approved_after_generation_checks": true,
         "seal": "48b275aa0a8ca159b049ad9f4c7318844b1f0d7ad0ed4b2b4b986403887a7cba"
       }
+    },
+    "cybermed:daily:2026-12-21:2026-12-21:production": {
+      "report_key": "cybermed",
+      "cadence": "daily",
+      "period_start": "2026-12-21",
+      "period_end": "2026-12-21",
+      "edition_id": "cybermed:daily:2026-12-21:2026-12-21:production",
+      "content_version": "c3982cc66fa8779bf2339f7e83e1862ef6eb443b280d6bf4ec891e2d0f60d2f7",
+      "message_id": "<72eb303e64a0e86dc7d71f77587d9ec6c23c6a591df6d15ba68f8936b9815ac1@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-21T05:59:20+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "pubmed",
+            "id": "43211021",
+            "title": "Digital psychological interventions for pain management in adolescent spinal fusion: a factorial randomized clinical trial.",
+            "channel": "PubMed: Pain",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43211021/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43211016",
+            "title": "Beyond channel block: reframing Nav1.7 targeting for chronic pain therapeutics.",
+            "channel": "PubMed: Pain",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43211016/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43160292",
+            "title": "Reply to: \"Elapsed time alone achieves event-level discrimination similar to a published ROSC prediction model, but not cycle-level discrimination\".",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43160292/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43160291",
+            "title": "Pre-intensive care unit location and survival to hospital discharge among patients admitted to the intensive care unit after in-hospital cardiac arrest: a nationwide registry study in Japan.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43160291/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43160290",
+            "title": "Spatial effects of drone delivery of automated external defibrillators across urban, rural and regional contexts.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43160290/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43139046",
+            "title": "New UK vaping tax comes into force.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139046/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43116475",
+            "title": "Brachial-Plexus-Block Versus Haematoma-Block for Distal Radius Fracture Reduction: Statistical Analysis Plan for the BLOCK Trial.",
+            "channel": "PubMed: Acta Anaesthesiologica Scandinavica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43116475/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43087147",
+            "title": "Reply to Wang and Liu: When more is not necessarily better: Rethinking concurrent tissue and liquid biopsy in NSCLC.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43087147/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43087145",
+            "title": "When more is not necessarily better: Rethinking concurrent tissue and liquid biopsy in NSCLC.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43087145/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43076153",
+            "title": "Incidence, Mortality, and Coding Validity of Malignant Hyperthermia in a Large U.S. Hospital Cohort.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076153/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43067569",
+            "title": "Impact of high versus low fraction of inspired oxygen for anaesthetic washout and extubation on postoperative pulmonary atelectasis formation and oxygenation: fraction of inspired oxygen and postoperative pulmonary atelectasis. Comment on Br J Anaesth 2026; 137: 591-600.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43067569/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43067568",
+            "title": "Delayed residual gastric contents in adolescents receiving glucagon-like peptide-1 receptor agonists. Comment on Br J Anaesth 2026; 137: 1507-13.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43067568/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43067567",
+            "title": "Socioeconomic status and mortality after acute hip fracture surgery in Sweden: educational attainment, frailty, and the causal interpretation of mortality. Comment on Br J Anaesth 2026; 137: 1136-45.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43067567/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43113032",
+            "title": "Management Pathways, Readmission, and Mortality Among Adults Hospitalized With Chylothorax: A Multi-Institutional Cohort Study.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43113032/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43110255",
+            "title": "Development, external validation, and pilot implementation of an admission-based model for predicting in-hospital cardiovascular events during acute exacerbations of COPD (ACRONOS): a multicentre observational study.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43110255/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43079510",
+            "title": "Reconsidering futility after out-of-hospital cardiac arrest due to aneurysmal subarachnoid hemorrhage.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43079510/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43079619",
+            "title": "The MIME framework for non-invasive longitudinal assessment of inspiratory effort during pressure support ventilation: a physiological validation study.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43079619/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43079611",
+            "title": "Effect of positive end-expiratory pressure on intracranial pressure, cerebral perfusion pressure and brain-tissue oxygenation in acute brain injury: a systematic review and dose-response meta-analysis.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43079611/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43117948",
+            "title": "Cardiotoxicity After Chimeric Antigen Receptor T-Cell Therapy: A Potential Contributor to Critical Illness Beyond Cytokine Release Syndrome and Immune Effector Cell-Associated Neurotoxicity Syndrome.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43117948/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43117947",
+            "title": "The authors reply.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43117947/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43117946",
+            "title": "Mechanical Power in Acute Respiratory Distress Syndrome: The Overlooked Impact of Lung Size and Recruitability.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43117946/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43117945",
+            "title": "The authors reply.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43117945/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43117944",
+            "title": "Magnesium Supplementation and Atrial Arrhythmias in Critical Illness: Physiological Plausibility Versus Observational Evidence.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43117944/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/christmas-day-in-the-emergency-department/",
+            "title": "Why today? Christmas Day in the ED",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/christmas-day-in-the-emergency-department/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/epiglottitis-anesthetic-management/",
+            "title": "Epiglottitis",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/epiglottitis-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/duchenne-muscular-dystrophy-anesthetic-management/",
+            "title": "Duchenne Muscular Dystrophy",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/duchenne-muscular-dystrophy-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/down-syndrome-anesthetic-management/",
+            "title": "Down Syndrome",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/down-syndrome-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/digeorge-syndrome-anesthetic-management/",
+            "title": "DiGeorge Syndrome",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/digeorge-syndrome-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/croup-laryngotracheobronchitis-anesthetic-management/",
+            "title": "Croup/Laryngotracheobronchitis",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/croup-laryngotracheobronchitis-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/craniofacial-dysostosis-anesthetic-management/",
+            "title": "Craniofacial Dysostosis",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/craniofacial-dysostosis-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/congenital-diaphragmatic-hernia-anesthetic-management/",
+            "title": "Congenital Diaphragmatic Hernia",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/congenital-diaphragmatic-hernia-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/cleft-lip-and-palate-anesthetic-management/",
+            "title": "Cleft Lip and Palate",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/cleft-lip-and-palate-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/charge-syndrome-anesthetic-management/",
+            "title": "CHARGE Syndrome",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/charge-syndrome-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/cerebral-palsy-anesthetic-management/",
+            "title": "Cerebral Palsy",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/cerebral-palsy-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://journalfeed.org/article-a-day/2026/ecmo-to-go-prehospital-ecpr/",
+            "title": "ECMO to Go? Prehospital ECPR - JournalFeed",
+            "channel": "JournalFeed (Critical Care)",
+            "url": "https://journalfeed.org/article-a-day/2026/ecmo-to-go-prehospital-ecpr/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.emdocs.net/journal-feed-weekly-wrap-up-196/",
+            "title": "Journal Feed Weekly Wrap-Up",
+            "channel": "emDocs",
+            "url": "https://www.emdocs.net/journal-feed-weekly-wrap-up-196/"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "pubmed",
+            "id": "43116475",
+            "title": "Brachial-Plexus-Block Versus Haematoma-Block for Distal Radius Fracture Reduction: Statistical Analysis Plan for the BLOCK Trial.",
+            "channel": "PubMed: Acta Anaesthesiologica Scandinavica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43116475/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43116475",
+              "doi": "10.1111/aas.70401",
+              "kind": "original",
+              "source_version": "ac2adbc6d1397514966a433b5a4d3c97ee7eabbdaadf3f70e6525c6a91a3f933",
+              "fields": {
+                "title": "a9037e8d84de3b1254acf286917e9558a5098f8973f3408ab5a2b1b1128ce1d8",
+                "abstract": "d3c36da40354c2613da62930b9b9dd0cf637723d1d347bb315a47d17f78ed3e4",
+                "types": "bda5ca863eb2e290c6fb6f67f361015c5693858a72218a7e98426542ab80514a",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "75ddcbcfc3fa1070ed09a7d25a7215024cd0c2c04d837eb63154ce74fc3ed51d",
+                "methods": "46342bd02514c1a1bba3912483a274afaaa19296d5f231068788808ac7520a30",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43211021",
+            "title": "Digital psychological interventions for pain management in adolescent spinal fusion: a factorial randomized clinical trial.",
+            "channel": "PubMed: Pain",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43211021/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43211021",
+              "doi": "10.1097/j.pain.0000000000004150",
+              "kind": "original",
+              "source_version": "6aa282426e42fae6a0433536153fa00700b98c5fde572aaac51c37f0d867138c",
+              "fields": {
+                "title": "e52e6f8d1010a1d00c0d50dec4b92525ca288515bfe11b948c2fd16034d3eccb",
+                "abstract": "a3647bdc3129d5462151641cbdedfeb18971b7f80c5670a83f62a5ab3618c51d",
+                "types": "03e6e7dda889c6a4ffe4b30aa87ac4621a739ab724a02732d6f76de964213130",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43160291",
+            "title": "Pre-intensive care unit location and survival to hospital discharge among patients admitted to the intensive care unit after in-hospital cardiac arrest: a nationwide registry study in Japan.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43160291/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43160291",
+              "doi": "10.1016/j.resuscitation.2026.111424",
+              "kind": "original",
+              "source_version": "4a08bcd7cc9b0f90b7eceb0c14e4bcfa2273c461d1fc50fecbe54bdcea8dd402",
+              "fields": {
+                "title": "eff9d39622f86372d39b2329f4f410355d70fd9617fe1c16d4d9cb5fb746a09c",
+                "abstract": "a3552269c59c4bbf34f62a79547773f72928ce7748c533bbdfeff1834c29d225",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "941c1ce000ccb88e772ffc6e664d1a6e5f6309fd64f3d17ea17854cb417d4db5",
+                "results_known": true,
+                "numbers": "ab83060395a0c40da88990d0fd7d28984d73459ff83f94af062e197e90c4aa0a",
+                "endpoint": "7a23997adc38e50f9c1fe586dc85628f5b3c7ecd9436d3053bc625602c582a41",
+                "methods": "87ea76d05a3ca018b2d7161efa57679e0f2db027231e8b8b0f605371aa83a93d",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43110255",
+            "title": "Development, external validation, and pilot implementation of an admission-based model for predicting in-hospital cardiovascular events during acute exacerbations of COPD (ACRONOS): a multicentre observational study.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43110255/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43110255",
+              "doi": "10.1016/j.chest.2026.11.029",
+              "kind": "original",
+              "source_version": "36b8288abdde73a27ae5d786a85912ad9187b2023653997eae8e125f41e45e95",
+              "fields": {
+                "title": "c694bb6a9e28e0b0cd05771f6e5785a22063d539afc7f4d326bb2c32d8bc9ae9",
+                "abstract": "77450118c2cf7089236f6c8f85342e7d16ec5392d6455aa2dc10c8e628fea12f",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "70bb1b4c232a7a69c4fd334e276553f34a0bc4db376ff7546303deb0b2b1ebf4",
+                "results_known": false,
+                "numbers": "57e38a4eecdba94ac018128806047fc1d9f21dc705adccb71ebcf1ef8cdfa778",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "c1adcc6e37ff50b6e78e940031edcffaf380f5478ffbcecccafa948e9b3807d9",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43076153",
+            "title": "Incidence, Mortality, and Coding Validity of Malignant Hyperthermia in a Large U.S. Hospital Cohort.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43076153/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43076153",
+              "doi": "10.1097/aln.0000000000006430",
+              "kind": "original",
+              "source_version": "47e672df776abf2da183694b04178cc0d2888da943a5c294c4514e118ad6a8b0",
+              "fields": {
+                "title": "ff64726e72ec401751e477c1f25ecb0fd9d9a82113fa3fd7e6ed8dd666cda4dd",
+                "abstract": "d38bf0d3b5e08231af03866cc3ecd5c020689a094c692f69d7e1ddb7b164c3bd",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "82f0d7efd3247e31d34a34168c2c6ad671ac44705a433c393be4d27b73356d03",
+                "results_known": false,
+                "numbers": "14b1c7428a64e99bac8db9840f4bf7ee6553ed68dff3b542bb2e358833da9223",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "76e780b2aead2ba0fa20c7b81ef0f319fbec1c40bed61ebaa063de00713a73f3",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43079611",
+            "title": "Effect of positive end-expiratory pressure on intracranial pressure, cerebral perfusion pressure and brain-tissue oxygenation in acute brain injury: a systematic review and dose-response meta-analysis.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43079611/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43079611",
+              "doi": "10.1186/s13054-026-06294-1",
+              "kind": "original",
+              "source_version": "8d7dd240b6dde9ba36d7749afd24bd61b61d7bd4dfd06244cb07f46f20feb18a",
+              "fields": {
+                "title": "84a65f9cd0d47dc1e13a271729e0190cb919ce676023cbcad11cd2cedf2e80fe",
+                "abstract": "37dbcfb58061d026399e20060d435ce8e9c8e985cfebf33f01d3bfe4ea761a58",
+                "types": "c009d3987e728c4454cd1469c57b6795bac8b08f9694e6fb0c8f04a0c2678fd2",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "39d7a378891996a2d1767f4a0b356de92bf4315cac8a7f7ca11bec80b7302838",
+                "results_known": false,
+                "numbers": "63c36783be792ff642202ce053d94e8af9e55b9f4df0c0788f9b50e053ef6a65",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "236e27f01578e8d910a37a1b4f5b7a420115d5e3e9fa6d1f7327f4e641188c8a",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "pubmed",
+            "id": "43116475",
+            "title": "Brachial-Plexus-Block Versus Haematoma-Block for Distal Radius Fracture Reduction: Statistical Analysis Plan for the BLOCK Trial.",
+            "channel": "PubMed: Acta Anaesthesiologica Scandinavica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43116475/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43116475",
+              "doi": "10.1111/aas.70401",
+              "kind": "original",
+              "source_version": "ac2adbc6d1397514966a433b5a4d3c97ee7eabbdaadf3f70e6525c6a91a3f933",
+              "fields": {
+                "title": "a9037e8d84de3b1254acf286917e9558a5098f8973f3408ab5a2b1b1128ce1d8",
+                "abstract": "d3c36da40354c2613da62930b9b9dd0cf637723d1d347bb315a47d17f78ed3e4",
+                "types": "bda5ca863eb2e290c6fb6f67f361015c5693858a72218a7e98426542ab80514a",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "75ddcbcfc3fa1070ed09a7d25a7215024cd0c2c04d837eb63154ce74fc3ed51d",
+                "methods": "46342bd02514c1a1bba3912483a274afaaa19296d5f231068788808ac7520a30",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43211021",
+            "title": "Digital psychological interventions for pain management in adolescent spinal fusion: a factorial randomized clinical trial.",
+            "channel": "PubMed: Pain",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43211021/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43211021",
+              "doi": "10.1097/j.pain.0000000000004150",
+              "kind": "original",
+              "source_version": "6aa282426e42fae6a0433536153fa00700b98c5fde572aaac51c37f0d867138c",
+              "fields": {
+                "title": "e52e6f8d1010a1d00c0d50dec4b92525ca288515bfe11b948c2fd16034d3eccb",
+                "abstract": "a3647bdc3129d5462151641cbdedfeb18971b7f80c5670a83f62a5ab3618c51d",
+                "types": "03e6e7dda889c6a4ffe4b30aa87ac4621a739ab724a02732d6f76de964213130",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43079611",
+            "title": "Effect of positive end-expiratory pressure on intracranial pressure, cerebral perfusion pressure and brain-tissue oxygenation in acute brain injury: a systematic review and dose-response meta-analysis.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43079611/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43079611",
+              "doi": "10.1186/s13054-026-06294-1",
+              "kind": "original",
+              "source_version": "8d7dd240b6dde9ba36d7749afd24bd61b61d7bd4dfd06244cb07f46f20feb18a",
+              "fields": {
+                "title": "84a65f9cd0d47dc1e13a271729e0190cb919ce676023cbcad11cd2cedf2e80fe",
+                "abstract": "37dbcfb58061d026399e20060d435ce8e9c8e985cfebf33f01d3bfe4ea761a58",
+                "types": "c009d3987e728c4454cd1469c57b6795bac8b08f9694e6fb0c8f04a0c2678fd2",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "39d7a378891996a2d1767f4a0b356de92bf4315cac8a7f7ca11bec80b7302838",
+                "results_known": false,
+                "numbers": "63c36783be792ff642202ce053d94e8af9e55b9f4df0c0788f9b50e053ef6a65",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "236e27f01578e8d910a37a1b4f5b7a420115d5e3e9fa6d1f7327f4e641188c8a",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "foamed_overview_items": [
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/down-syndrome-anesthetic-management/",
+            "title": "Down Syndrome",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/down-syndrome-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/charge-syndrome-anesthetic-management/",
+            "title": "CHARGE Syndrome",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/charge-syndrome-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/cleft-lip-and-palate-anesthetic-management/",
+            "title": "Cleft Lip and Palate",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/cleft-lip-and-palate-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/cerebral-palsy-anesthetic-management/",
+            "title": "Cerebral Palsy",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/cerebral-palsy-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/congenital-diaphragmatic-hernia-anesthetic-management/",
+            "title": "Congenital Diaphragmatic Hernia",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/congenital-diaphragmatic-hernia-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/digeorge-syndrome-anesthetic-management/",
+            "title": "DiGeorge Syndrome",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/digeorge-syndrome-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/croup-laryngotracheobronchitis-anesthetic-management/",
+            "title": "Croup/Laryngotracheobronchitis",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/croup-laryngotracheobronchitis-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/craniofacial-dysostosis-anesthetic-management/",
+            "title": "Craniofacial Dysostosis",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/craniofacial-dysostosis-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/duchenne-muscular-dystrophy-anesthetic-management/",
+            "title": "Duchenne Muscular Dystrophy",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/duchenne-muscular-dystrophy-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.emdocs.net/journal-feed-weekly-wrap-up-196/",
+            "title": "Journal Feed Weekly Wrap-Up",
+            "channel": "emDocs",
+            "url": "https://www.emdocs.net/journal-feed-weekly-wrap-up-196/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/christmas-day-in-the-emergency-department/",
+            "title": "Why today? Christmas Day in the ED",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/christmas-day-in-the-emergency-department/"
+          }
+        ],
+        "report_key": "cybermed",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-21T05:59:15+00:00"
+      },
+      "workflow_run_id": "50738226182",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:daily:2026-12-21:2026-12-21:production",
+        "subject": "Cybermed Report",
+        "subject_hash": "e3e70219ffa222660a8b52d73c7e5bb2c9da3f65911b665db752b9cc0216e7b7",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "5835a4b8a2da8d19476322d9d9c0e8759f40a7107b9077e6b0f968dd36b74b79",
+        "finalization_policy": "markers",
+        "content_version": "c3982cc66fa8779bf2339f7e83e1862ef6eb443b280d6bf4ec891e2d0f60d2f7",
+        "message_id": "<72eb303e64a0e86dc7d71f77587d9ec6c23c6a591df6d15ba68f8936b9815ac1@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "548bd67f6827ceba_cybermed_daily_cybermed_daily_generated_delta.json",
+            "sha256": "f62653a98209e368d08c96d7d97908d83c9c3daba91ddd1459b0039442dbb554"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "084821ee2970c999159b682a34fed55cfa38a6d4b37a6a2beac2886ab1b9fbc3"
+      }
     }
   },
   "paper_legacy_unknown": {
@@ -52120,6 +52769,7 @@
         "43063978",
         "43063979",
         "43064524",
+        "43064579",
         "43065085",
         "43065113",
         "43065115",
@@ -52146,6 +52796,7 @@
         "43078575",
         "43079667",
         "43082011",
+        "43084831",
         "43096778",
         "43098160",
         "43098161",
@@ -52167,7 +52818,10 @@
         "43118951",
         "43118952",
         "43118978",
+        "43119719",
+        "43119773",
         "43120611",
+        "43126165",
         "43126568",
         "43127502",
         "43132082",
