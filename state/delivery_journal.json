@@ -51860,6 +51860,246 @@
         "approved_after_generation_checks": true,
         "seal": "084821ee2970c999159b682a34fed55cfa38a6d4b37a6a2beac2886ab1b9fbc3"
       }
+    },
+    "cyberlurch:daily:2026-12-22:2026-12-22:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-12-22",
+      "period_end": "2026-12-22",
+      "edition_id": "cyberlurch:daily:2026-12-22:2026-12-22:production",
+      "content_version": "51415ca4c4f0ad9a876ea7be40e53199b865e9934b7be73926d79ff54265b34b",
+      "message_id": "<b1af2e01ebe560a5ad21d423e7da4e3524e69580f6e24d3a60cb18b9cd5e696f@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-22T05:54:43+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "Fk0EUSaCWM4",
+            "title": "⚡ALERT! CANADA ATMS RUN OUT OF MONEY?! Tech Elites Prepare Off-Grid BUNKERS! Russia WARNS Canada!",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=Fk0EUSaCWM4"
+          },
+          {
+            "source": "youtube",
+            "id": "0NxPdzHD-vs",
+            "title": "Chang Frick: Skandal att Vattenfall tillåts sälja viktig infrastruktur",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=0NxPdzHD-vs"
+          },
+          {
+            "source": "youtube",
+            "id": "1fslOJVM6LQ",
+            "title": "Why Dr. James Tour Names Names in Science Debates",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=1fslOJVM6LQ"
+          },
+          {
+            "source": "youtube",
+            "id": "Atx7pIu_LcQ",
+            "title": "Christians Pray, Bring Joy During Season of Division in the Holy Land",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=Atx7pIu_LcQ"
+          },
+          {
+            "source": "youtube",
+            "id": "BZ2miIrxUqI",
+            "title": "Poor Despite a Lifetime of Work: When Your Pension Isn't Enough | Documentary",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=BZ2miIrxUqI"
+          },
+          {
+            "source": "youtube",
+            "id": "Rar_15R5gf8",
+            "title": "Netanyahu ousted: Is the Iran war ending now?",
+            "channel": "LIONMediaNews",
+            "url": "https://www.youtube.com/watch?v=Rar_15R5gf8"
+          },
+          {
+            "source": "youtube",
+            "id": "X6C-2XE_4DM",
+            "title": "AI Just Attacked Bitcoin",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=X6C-2XE_4DM"
+          },
+          {
+            "source": "youtube",
+            "id": "fb1unBqODis",
+            "title": "They Want You to Believe in Aliens. Here's Why.",
+            "channel": "EndTimesProductions",
+            "url": "https://www.youtube.com/watch?v=fb1unBqODis"
+          },
+          {
+            "source": "youtube",
+            "id": "B4TtlIGJFek",
+            "title": "Dennis Dioukarev (SD) krossar vänsterpartist i riksdagen",
+            "channel": "sdwebbtv",
+            "url": "https://www.youtube.com/watch?v=B4TtlIGJFek"
+          },
+          {
+            "source": "youtube",
+            "id": "C-zEkclr7BI",
+            "title": "Dorf unter Schutt begraben: Neue Seilbahn für Bewohner von Blatten",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=C-zEkclr7BI"
+          },
+          {
+            "source": "youtube",
+            "id": "Dc22aZEBX4k",
+            "title": "They're Telling Citizens to Prepare NOW…",
+            "channel": "BlackScoutSurvival",
+            "url": "https://www.youtube.com/watch?v=Dc22aZEBX4k"
+          },
+          {
+            "source": "youtube",
+            "id": "IoI0Op6svUk",
+            "title": "WHO IS YOUR KING? The Two Kings of Christmas",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=IoI0Op6svUk"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "Fk0EUSaCWM4",
+            "title": "⚡ALERT! CANADA ATMS RUN OUT OF MONEY?! Tech Elites Prepare Off-Grid BUNKERS! Russia WARNS Canada!",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=Fk0EUSaCWM4"
+          },
+          {
+            "source": "youtube",
+            "id": "0NxPdzHD-vs",
+            "title": "Chang Frick: Skandal att Vattenfall tillåts sälja viktig infrastruktur",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=0NxPdzHD-vs"
+          },
+          {
+            "source": "youtube",
+            "id": "1fslOJVM6LQ",
+            "title": "Why Dr. James Tour Names Names in Science Debates",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=1fslOJVM6LQ"
+          },
+          {
+            "source": "youtube",
+            "id": "Atx7pIu_LcQ",
+            "title": "Christians Pray, Bring Joy During Season of Division in the Holy Land",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=Atx7pIu_LcQ"
+          },
+          {
+            "source": "youtube",
+            "id": "BZ2miIrxUqI",
+            "title": "Poor Despite a Lifetime of Work: When Your Pension Isn't Enough | Documentary",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=BZ2miIrxUqI"
+          },
+          {
+            "source": "youtube",
+            "id": "Rar_15R5gf8",
+            "title": "Netanyahu ousted: Is the Iran war ending now?",
+            "channel": "LIONMediaNews",
+            "url": "https://www.youtube.com/watch?v=Rar_15R5gf8"
+          },
+          {
+            "source": "youtube",
+            "id": "X6C-2XE_4DM",
+            "title": "AI Just Attacked Bitcoin",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=X6C-2XE_4DM"
+          },
+          {
+            "source": "youtube",
+            "id": "fb1unBqODis",
+            "title": "They Want You to Believe in Aliens. Here's Why.",
+            "channel": "EndTimesProductions",
+            "url": "https://www.youtube.com/watch?v=fb1unBqODis"
+          },
+          {
+            "source": "youtube",
+            "id": "B4TtlIGJFek",
+            "title": "Dennis Dioukarev (SD) krossar vänsterpartist i riksdagen",
+            "channel": "sdwebbtv",
+            "url": "https://www.youtube.com/watch?v=B4TtlIGJFek"
+          },
+          {
+            "source": "youtube",
+            "id": "C-zEkclr7BI",
+            "title": "Dorf unter Schutt begraben: Neue Seilbahn für Bewohner von Blatten",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=C-zEkclr7BI"
+          },
+          {
+            "source": "youtube",
+            "id": "Dc22aZEBX4k",
+            "title": "They're Telling Citizens to Prepare NOW…",
+            "channel": "BlackScoutSurvival",
+            "url": "https://www.youtube.com/watch?v=Dc22aZEBX4k"
+          },
+          {
+            "source": "youtube",
+            "id": "IoI0Op6svUk",
+            "title": "WHO IS YOUR KING? The Two Kings of Christmas",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=IoI0Op6svUk"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "Fk0EUSaCWM4",
+            "title": "⚡ALERT! CANADA ATMS RUN OUT OF MONEY?! Tech Elites Prepare Off-Grid BUNKERS! Russia WARNS Canada!",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=Fk0EUSaCWM4"
+          },
+          {
+            "source": "youtube",
+            "id": "X6C-2XE_4DM",
+            "title": "AI Just Attacked Bitcoin",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=X6C-2XE_4DM"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-22T05:54:38+00:00"
+      },
+      "workflow_run_id": "50984537516",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-12-22:2026-12-22:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "e01837785ab164ac55a486b92d59c6bd0ceec1d2ade27414b27119be1334926e",
+        "finalization_policy": "markers",
+        "content_version": "51415ca4c4f0ad9a876ea7be40e53199b865e9934b7be73926d79ff54265b34b",
+        "message_id": "<b1af2e01ebe560a5ad21d423e7da4e3524e69580f6e24d3a60cb18b9cd5e696f@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "a4d9122fb265859b_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "8db2f2ed2e1caf98a9bfc1ac04b963182c320d6448f2c0035fe5430c08138b03"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "1784696d746b23bd98de5905e4a7275256c1d9714db6ba5fe79d24eafde59068"
+      }
     }
   },
   "paper_legacy_unknown": {
