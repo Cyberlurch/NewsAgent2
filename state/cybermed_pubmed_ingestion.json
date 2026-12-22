@@ -5,29 +5,17 @@
       "name": "PubMed: Acta Anaesthesiologica Scandinavica",
       "term": "\"Acta Anaesthesiol Scand\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-02",
+      "next_date": "2026-12-03",
       "recent_done": {
-        "2026-11-30": [
-          "43112904"
-        ],
         "2026-12-01": [
           "43116475"
+        ],
+        "2026-12-02": [
+          "43126583"
         ]
       },
       "active": null,
       "processing_receipts": {
-        "2026-11-30": [
-          {
-            "generated": [],
-            "screened_out": [
-              "43112904"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-18:2026-12-18:production",
-            "content_version": "d5a75dadeaba6305d87acac83c0a70c7ffc1be27e801f85aab19c21db003b0fc"
-          }
-        ],
         "2026-12-01": [
           {
             "generated": [
@@ -39,6 +27,18 @@
             "edition_id": "cybermed:daily:2026-12-21:2026-12-21:production",
             "content_version": "c3982cc66fa8779bf2339f7e83e1862ef6eb443b280d6bf4ec891e2d0f60d2f7"
           }
+        ],
+        "2026-12-02": [
+          {
+            "generated": [],
+            "screened_out": [
+              "43126583"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-22:2026-12-22:production",
+            "content_version": "93d294e5b2de5ff2b87fb523872c2a9634b70d1f5037651eaf87ddf54cbbcd38"
+          }
         ]
       }
     },
@@ -46,39 +46,24 @@
       "name": "PubMed: American Journal of Respiratory and Critical Care Medicine",
       "term": "\"Am J Respir Crit Care Med\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-27",
+      "next_date": "2026-11-29",
       "recent_done": {
-        "2026-11-25": [],
-        "2026-11-26": [
-          "43087145",
-          "43087147"
-        ]
+        "2026-11-27": [],
+        "2026-11-28": []
       },
       "active": null,
-      "processing_receipts": {
-        "2026-11-26": [
-          {
-            "generated": [],
-            "screened_out": [
-              "43087145",
-              "43087147"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-21:2026-12-21:production",
-            "content_version": "c3982cc66fa8779bf2339f7e83e1862ef6eb443b280d6bf4ec891e2d0f60d2f7"
-          }
-        ]
-      }
+      "processing_receipts": {}
     },
     "8267d22d6a47aad28e6d3492319f0045588f3eebda437522e7c4825aec483b51": {
       "name": "PubMed: Anaesthesia",
       "term": "\"Anaesthesia\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-04",
+      "next_date": "2026-12-05",
       "recent_done": {
-        "2026-12-02": [],
-        "2026-12-03": []
+        "2026-12-03": [],
+        "2026-12-04": [
+          "43133904"
+        ]
       },
       "active": null,
       "review": {
@@ -210,16 +195,29 @@
           "edition_ids": []
         }
       },
-      "processing_receipts": {}
+      "processing_receipts": {
+        "2026-12-04": [
+          {
+            "generated": [],
+            "screened_out": [
+              "43133904"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-22:2026-12-22:production",
+            "content_version": "93d294e5b2de5ff2b87fb523872c2a9634b70d1f5037651eaf87ddf54cbbcd38"
+          }
+        ]
+      }
     },
     "413f046488dea9bb4b0a5de2f336b64f466abfec5b36dc0550f13a67d7ec3733": {
       "name": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
       "term": "\"Anaesth Crit Care Pain Med\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-27",
+      "next_date": "2026-11-29",
       "recent_done": {
-        "2026-11-25": [],
-        "2026-11-26": []
+        "2026-11-27": [],
+        "2026-11-28": []
       },
       "active": null,
       "processing_receipts": {}
@@ -228,10 +226,10 @@
       "name": "PubMed: Anesthesia & Analgesia",
       "term": "\"Anesth Analg\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-28",
+      "next_date": "2026-11-30",
       "recent_done": {
-        "2026-11-26": [],
-        "2026-11-27": []
+        "2026-11-28": [],
+        "2026-11-29": []
       },
       "active": null,
       "processing_receipts": {}
@@ -240,31 +238,17 @@
       "name": "PubMed: Anesthesiology",
       "term": "\"Anesthesiology\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-25",
+      "next_date": "2026-11-26",
       "recent_done": {
-        "2026-11-23": [
-          "43070604",
-          "43070610"
-        ],
         "2026-11-24": [
           "43076153"
+        ],
+        "2026-11-25": [
+          "43081977"
         ]
       },
       "active": null,
       "processing_receipts": {
-        "2026-11-23": [
-          {
-            "generated": [],
-            "screened_out": [
-              "43070604",
-              "43070610"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-18:2026-12-18:production",
-            "content_version": "d5a75dadeaba6305d87acac83c0a70c7ffc1be27e801f85aab19c21db003b0fc"
-          }
-        ],
         "2026-11-24": [
           {
             "generated": [
@@ -276,6 +260,18 @@
             "edition_id": "cybermed:daily:2026-12-21:2026-12-21:production",
             "content_version": "c3982cc66fa8779bf2339f7e83e1862ef6eb443b280d6bf4ec891e2d0f60d2f7"
           }
+        ],
+        "2026-11-25": [
+          {
+            "generated": [],
+            "screened_out": [
+              "43081977"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-22:2026-12-22:production",
+            "content_version": "93d294e5b2de5ff2b87fb523872c2a9634b70d1f5037651eaf87ddf54cbbcd38"
+          }
         ]
       }
     },
@@ -283,10 +279,10 @@
       "name": "PubMed: Annals of Emergency Medicine",
       "term": "\"Ann Emerg Med\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-09",
+      "next_date": "2026-12-11",
       "recent_done": {
-        "2026-12-07": [],
-        "2026-12-08": []
+        "2026-12-09": [],
+        "2026-12-10": []
       },
       "active": null,
       "processing_receipts": {}
@@ -295,70 +291,58 @@
       "name": "PubMed: Annals of Intensive Care",
       "term": "\"Ann Intensive Care\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-02",
+      "next_date": "2026-12-04",
       "recent_done": {
-        "2026-11-30": [],
-        "2026-12-01": []
+        "2026-12-02": [],
+        "2026-12-03": [
+          "43129642"
+        ]
       },
       "active": null,
-      "processing_receipts": {}
+      "processing_receipts": {
+        "2026-12-03": [
+          {
+            "generated": [
+              "43129642"
+            ],
+            "screened_out": [],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-22:2026-12-22:production",
+            "content_version": "93d294e5b2de5ff2b87fb523872c2a9634b70d1f5037651eaf87ddf54cbbcd38"
+          }
+        ]
+      }
     },
     "579599d54d6132e25df0fee43d1e1acd570548e2a423f1b5b9f809cb87feda69": {
       "name": "PubMed: British Journal of Anaesthesia",
       "term": "\"Br J Anaesth\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-22",
+      "next_date": "2026-11-24",
       "recent_done": {
-        "2026-11-20": [
-          "43064579",
-          "43064580",
-          "43064581",
-          "43064582",
-          "43064583",
-          "43064584",
-          "43064585",
-          "43064586"
-        ],
-        "2026-11-21": [
-          "43067567",
-          "43067568",
-          "43067569"
+        "2026-11-22": [],
+        "2026-11-23": [
+          "43073144",
+          "43073145",
+          "43073146",
+          "43073147"
         ]
       },
       "active": null,
       "processing_receipts": {
-        "2026-11-20": [
-          {
-            "generated": [
-              "43064579"
-            ],
-            "screened_out": [
-              "43064580",
-              "43064581",
-              "43064582",
-              "43064583",
-              "43064584",
-              "43064585",
-              "43064586"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-18:2026-12-18:production",
-            "content_version": "d5a75dadeaba6305d87acac83c0a70c7ffc1be27e801f85aab19c21db003b0fc"
-          }
-        ],
-        "2026-11-21": [
+        "2026-11-23": [
           {
             "generated": [],
             "screened_out": [
-              "43067567",
-              "43067568",
-              "43067569"
+              "43073144",
+              "43073145",
+              "43073146",
+              "43073147"
             ],
             "deduplicated": [],
             "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-21:2026-12-21:production",
-            "content_version": "c3982cc66fa8779bf2339f7e83e1862ef6eb443b280d6bf4ec891e2d0f60d2f7"
+            "edition_id": "cybermed:daily:2026-12-22:2026-12-22:production",
+            "content_version": "93d294e5b2de5ff2b87fb523872c2a9634b70d1f5037651eaf87ddf54cbbcd38"
           }
         ]
       }
@@ -367,63 +351,31 @@
       "name": "PubMed: CHEST",
       "term": "\"Chest\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-01",
+      "next_date": "2026-12-03",
       "recent_done": {
-        "2026-11-29": [],
-        "2026-11-30": [
-          "43110255",
-          "43113032"
-        ]
+        "2026-12-01": [],
+        "2026-12-02": []
       },
       "active": null,
-      "processing_receipts": {
-        "2026-11-30": [
-          {
-            "generated": [
-              "43110255"
-            ],
-            "screened_out": [
-              "43113032"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-21:2026-12-21:production",
-            "content_version": "c3982cc66fa8779bf2339f7e83e1862ef6eb443b280d6bf4ec891e2d0f60d2f7"
-          }
-        ]
-      }
+      "processing_receipts": {}
     },
     "7baaee44d7e78de18d4161348bd60cef5580e311698a76f48c5c9b838aae1086": {
       "name": "PubMed: Critical Care",
       "term": "\"Crit Care\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-26",
+      "next_date": "2026-11-27",
       "recent_done": {
-        "2026-11-24": [
-          "43074031",
-          "43074062"
-        ],
         "2026-11-25": [
           "43079510",
           "43079611",
           "43079619"
+        ],
+        "2026-11-26": [
+          "43087025"
         ]
       },
       "active": null,
       "processing_receipts": {
-        "2026-11-24": [
-          {
-            "generated": [],
-            "screened_out": [
-              "43074031",
-              "43074062"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-17:2026-12-17:production",
-            "content_version": "294b3dae0107111be35560333edbef1dbcff637a6731ee8814a86a1ed35f154e"
-          }
-        ],
         "2026-11-25": [
           {
             "generated": [
@@ -438,6 +390,18 @@
             "edition_id": "cybermed:daily:2026-12-21:2026-12-21:production",
             "content_version": "c3982cc66fa8779bf2339f7e83e1862ef6eb443b280d6bf4ec891e2d0f60d2f7"
           }
+        ],
+        "2026-11-26": [
+          {
+            "generated": [],
+            "screened_out": [
+              "43087025"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-22:2026-12-22:production",
+            "content_version": "93d294e5b2de5ff2b87fb523872c2a9634b70d1f5037651eaf87ddf54cbbcd38"
+          }
         ]
       }
     },
@@ -445,73 +409,27 @@
       "name": "PubMed: Critical Care Medicine",
       "term": "\"Crit Care Med\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-02",
+      "next_date": "2026-12-04",
       "recent_done": {
-        "2026-11-30": [],
-        "2026-12-01": [
-          "43117944",
-          "43117945",
-          "43117946",
-          "43117947",
-          "43117948"
-        ]
+        "2026-12-02": [],
+        "2026-12-03": []
       },
       "active": null,
-      "processing_receipts": {
-        "2026-12-01": [
-          {
-            "generated": [],
-            "screened_out": [
-              "43117944",
-              "43117945",
-              "43117946",
-              "43117947",
-              "43117948"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-21:2026-12-21:production",
-            "content_version": "c3982cc66fa8779bf2339f7e83e1862ef6eb443b280d6bf4ec891e2d0f60d2f7"
-          }
-        ]
-      }
+      "processing_receipts": {}
     },
     "fc07d5a8224a34bd22703741d1adb1ead71929a070188ba88735ae8355ca27ae": {
       "name": "PubMed: European Journal of Anaesthesiology",
       "term": "\"Eur J Anaesthesiol\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-06",
+      "next_date": "2026-12-07",
       "recent_done": {
-        "2026-12-04": [
-          "43138617",
-          "43138618",
-          "43138619",
-          "43138620",
-          "43138621"
-        ],
         "2026-12-05": [
           "43142723"
-        ]
+        ],
+        "2026-12-06": []
       },
       "active": null,
       "processing_receipts": {
-        "2026-12-04": [
-          {
-            "generated": [
-              "43138617",
-              "43138619"
-            ],
-            "screened_out": [
-              "43138618",
-              "43138620",
-              "43138621"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-09:2026-12-09:production",
-            "content_version": "89562080e66d8669698a5e432ffdb171fba23d9417a25aa7e686dc3e78c1d982"
-          }
-        ],
         "2026-12-05": [
           {
             "generated": [],
@@ -749,10 +667,10 @@
       "name": "PubMed: Regional Anesthesia & Pain Medicine",
       "term": "\"Reg Anesth Pain Med\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-05",
+      "next_date": "2026-12-07",
       "recent_done": {
-        "2026-12-03": [],
-        "2026-12-04": []
+        "2026-12-05": [],
+        "2026-12-06": []
       },
       "active": null,
       "processing_receipts": {}
@@ -761,13 +679,16 @@
       "name": "PubMed: Resuscitation",
       "term": "\"Resuscitation\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-10",
+      "next_date": "2026-12-11",
       "recent_done": {
-        "2026-12-08": [],
         "2026-12-09": [
           "43160290",
           "43160291",
           "43160292"
+        ],
+        "2026-12-10": [
+          "43166819",
+          "43166820"
         ]
       },
       "active": null,
@@ -785,6 +706,19 @@
             "delivery_claim": false,
             "edition_id": "cybermed:daily:2026-12-21:2026-12-21:production",
             "content_version": "c3982cc66fa8779bf2339f7e83e1862ef6eb443b280d6bf4ec891e2d0f60d2f7"
+          }
+        ],
+        "2026-12-10": [
+          {
+            "generated": [],
+            "screened_out": [
+              "43166819",
+              "43166820"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-22:2026-12-22:production",
+            "content_version": "93d294e5b2de5ff2b87fb523872c2a9634b70d1f5037651eaf87ddf54cbbcd38"
           }
         ]
       },
@@ -925,34 +859,66 @@
       "name": "PubMed: Science (medizin/biomed breit)",
       "term": "\"Science\"[jour] AND (clinical[tiab] OR trial[tiab] OR cohort[tiab] OR ICU[tiab] OR anesthesia[tiab])",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-17",
+      "next_date": "2026-12-18",
       "recent_done": {
-        "2026-12-15": [],
-        "2026-12-16": []
+        "2026-12-16": [],
+        "2026-12-17": [
+          "43204690",
+          "43204701"
+        ]
       },
       "active": null,
-      "processing_receipts": {}
+      "processing_receipts": {
+        "2026-12-17": [
+          {
+            "generated": [],
+            "screened_out": [
+              "43204690",
+              "43204701"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-22:2026-12-22:production",
+            "content_version": "93d294e5b2de5ff2b87fb523872c2a9634b70d1f5037651eaf87ddf54cbbcd38"
+          }
+        ]
+      }
     },
     "c290705f749456017b791b57d028eef73bc446939504452f651fe52e27a9b1d0": {
       "name": "PubMed: The BMJ (intensiv/akut Filter)",
       "term": "\"BMJ\"[jour] AND (ICU[tiab] OR \"intensive care\"[tiab] OR \"critical care\"[tiab] OR sepsis[tiab] OR shock[tiab] OR ventilat*[tiab] OR perioperat*[tiab] OR anesthe*[tiab] OR anaesthe*[tiab] OR emergency[tiab] OR resuscitat*[tiab] OR \"cardiac arrest\"[tiab])",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-13",
+      "next_date": "2026-12-15",
       "recent_done": {
-        "2026-12-11": [],
-        "2026-12-12": []
+        "2026-12-13": [],
+        "2026-12-14": [
+          "43187193"
+        ]
       },
       "active": null,
-      "processing_receipts": {}
+      "processing_receipts": {
+        "2026-12-14": [
+          {
+            "generated": [
+              "43187193"
+            ],
+            "screened_out": [],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-22:2026-12-22:production",
+            "content_version": "93d294e5b2de5ff2b87fb523872c2a9634b70d1f5037651eaf87ddf54cbbcd38"
+          }
+        ]
+      }
     },
     "99e53fa79e822b1de7672b3c184e5bed8ae01388880ac308a4e5f45be7b65d2a": {
       "name": "PubMed: The Lancet (intensiv/akut Filter)",
       "term": "\"Lancet\"[jour] AND (ICU[tiab] OR \"intensive care\"[tiab] OR \"critical care\"[tiab] OR sepsis[tiab] OR shock[tiab] OR ventilat*[tiab] OR perioperat*[tiab] OR anesthe*[tiab] OR anaesthe*[tiab] OR emergency[tiab] OR resuscitat*[tiab] OR \"cardiac arrest\"[tiab])",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-18",
+      "next_date": "2026-12-20",
       "recent_done": {
-        "2026-12-16": [],
-        "2026-12-17": []
+        "2026-12-18": [],
+        "2026-12-19": []
       },
       "active": null,
       "processing_receipts": {}
@@ -961,31 +927,16 @@
       "name": "PubMed: The Lancet Respiratory Medicine",
       "term": "\"Lancet Respir Med\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-05",
+      "next_date": "2026-12-07",
       "recent_done": {
-        "2026-12-03": [],
-        "2026-12-04": [
-          "43139046"
-        ]
+        "2026-12-05": [],
+        "2026-12-06": []
       },
       "active": null,
-      "processing_receipts": {
-        "2026-12-04": [
-          {
-            "generated": [],
-            "screened_out": [
-              "43139046"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-21:2026-12-21:production",
-            "content_version": "c3982cc66fa8779bf2339f7e83e1862ef6eb443b280d6bf4ec891e2d0f60d2f7"
-          }
-        ]
-      }
+      "processing_receipts": {}
     }
   },
-  "rotation": 46,
+  "rotation": 47,
   "recovered": [
     "6aa1780b814a66715c4cd8c33b08a025a4ddfeda551f5bbf9d79d0b7956bb79e",
     "8473045c7df858ba0b4b1c5cbf124b6f9957d8cd42df24f3d851e0c4a27e2d7d"

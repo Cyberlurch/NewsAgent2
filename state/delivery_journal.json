@@ -52100,6 +52100,295 @@
         "approved_after_generation_checks": true,
         "seal": "1784696d746b23bd98de5905e4a7275256c1d9714db6ba5fe79d24eafde59068"
       }
+    },
+    "cybermed:daily:2026-12-22:2026-12-22:production": {
+      "report_key": "cybermed",
+      "cadence": "daily",
+      "period_start": "2026-12-22",
+      "period_end": "2026-12-22",
+      "edition_id": "cybermed:daily:2026-12-22:2026-12-22:production",
+      "content_version": "93d294e5b2de5ff2b87fb523872c2a9634b70d1f5037651eaf87ddf54cbbcd38",
+      "message_id": "<b1d338cc850419fd139e688e534b9aeadea33b7460374c157f44755b5445378a@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-22T05:56:35+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "pubmed",
+            "id": "43166820",
+            "title": "N70 Suppression with Maintained N20 Detectability During Propofol Anaesthesia in Neurologically Intact Surgical Probands: Implications for SSEP-Based Neuroprognostication.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43166820/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43166819",
+            "title": "Elapsed time alone achieves event-level discrimination similar to a published ROSC prediction model, but not cycle-level discrimination.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43166819/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43204701",
+            "title": "Eating battery noodles for in-body power.",
+            "channel": "PubMed: Science (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43204701/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43204690",
+            "title": "Protecting patient privacy in clinical foundation models.",
+            "channel": "PubMed: Science (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43204690/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43126583",
+            "title": "Discontinuation of Kidney-Protective Medication After Acute Kidney Injury Among Intensive Care Unit Patients in Denmark.",
+            "channel": "PubMed: Acta Anaesthesiologica Scandinavica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43126583/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43133904",
+            "title": "Deep vs. standard neuromuscular blockade and intra-operative safety in complex laparoscopic surgery: a multicentre randomised controlled trial.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43133904/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43081977",
+            "title": "Safer Roads, Safer Surgery: Lessons from a Landmark Pragmatic Trial.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43081977/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43129642",
+            "title": "Early effects of norepinephrine on right ventricle - pulmonary artery coupling in septic shock: An echocardiographic study.",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43129642/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43073147",
+            "title": "Postoperative changes in cardiovascular metrics and adverse clinical outcomes after major noncardiac surgery: a scoping review.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43073147/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43073146",
+            "title": "Bleeding management in cardiac surgery: a simplified, goal-directed algorithm using conventional coagulation assays.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43073146/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43073145",
+            "title": "The environmental footprint and ecotoxicity of sevoflurane and propofol anaesthesia: the fundamental importance of meteorology and rainfall patterns. Response to Br J Anaesth 2026; 137: 89-98.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43073145/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43073144",
+            "title": "Hypothalamic orexin input to the medial amygdala promotes arousal from anaesthesia and modulates exploratory behaviour.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43073144/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43087025",
+            "title": "Thiamine-deficiency in the ICU-patient - When the plug is out.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43087025/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://rebelem.com/rebel-core-cast-when-metformin-turns-toxic-metformin-associated-lactic-acidosis/",
+            "title": "REBEL Core Cast: When Metformin Turns Toxic — Metformin-Associated Lactic Acidosis",
+            "channel": "REBEL EM",
+            "url": "https://rebelem.com/rebel-core-cast-when-metformin-turns-toxic-metformin-associated-lactic-acidosis/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/pierre-robin-sequence-anesthetic-management/",
+            "title": "Pierre-Robin Sequence",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/pierre-robin-sequence-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/oliguria-anesthetic-management/",
+            "title": "Oliguria",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/oliguria-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://journalfeed.org/article-a-day/2026/ilcor-2026-resuscitation-wrap-up/",
+            "title": "ILCOR 2026 Resuscitation Wrap Up - JournalFeed",
+            "channel": "JournalFeed (Critical Care)",
+            "url": "https://journalfeed.org/article-a-day/2026/ilcor-2026-resuscitation-wrap-up/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://first10em.com/tamiflu-even-worse-than-we-thought/",
+            "title": "Tamiflu: Even worse than we thought?",
+            "channel": "First10EM",
+            "url": "https://first10em.com/tamiflu-even-worse-than-we-thought/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://dontforgetthebubbles.com/who-or-what-do-teens-trust-ai-chatbots/",
+            "title": "Who – or what – do teens trust? AI chatbots?",
+            "channel": "Don't Forget the Bubbles",
+            "url": "https://dontforgetthebubbles.com/who-or-what-do-teens-trust-ai-chatbots/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43187193",
+            "title": "Chilling effects of ice lolly consumption after anaesthesia (Icesthesia): cluster randomised, single blind trial.",
+            "channel": "PubMed: The BMJ (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43187193/"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "pubmed",
+            "id": "43129642",
+            "title": "Early effects of norepinephrine on right ventricle - pulmonary artery coupling in septic shock: An echocardiographic study.",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43129642/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43129642",
+              "doi": "10.1016/j.aicoj.2026.100204",
+              "kind": "original",
+              "source_version": "97b692b0b69a515f8e170296ded31f43a9bc0b69c1d913ef0c1739e992d3ad21",
+              "fields": {
+                "title": "85e364f14f9d2cd00a0f73c778505a234aef77a37c3c8e67e3125421f517d030",
+                "abstract": "3ce9eb9bb60f9ba4cc78fc7b16cb3fa452ce518e1890a945b51fe92b07b47ef9",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "3026f2d1bb42370fa4be6a560c914d75599640455d28be08f2caa3d33d62ce98",
+                "results_known": false,
+                "numbers": "6ca102c980d7d348a4fac03e6b14130fd2d4e87a1e6c4c0f8169180ec819b193",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "865b7084f73bf69df32800a6877b48375ccf35b912acfbdf985cebe3ff5b48ae",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43187193",
+            "title": "Chilling effects of ice lolly consumption after anaesthesia (Icesthesia): cluster randomised, single blind trial.",
+            "channel": "PubMed: The BMJ (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43187193/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43187193",
+              "doi": "10.1136/bmj-2026-101491",
+              "kind": "original",
+              "source_version": "fef62f85a5375d27516260bf3abb22cad00731a1f47306a63f6e5b0ecaebe2a6",
+              "fields": {
+                "title": "c7abe47019f0a4ced770cf7f87c6c8fa8ddcabc8ef1df10bc1b7fe55154ae6de",
+                "abstract": "a12c771570a50bdd4995d626fec26cb21295ae036fa09ade59d804a4ed7f92d2",
+                "types": "03e6e7dda889c6a4ffe4b30aa87ac4621a739ab724a02732d6f76de964213130",
+                "relations": "cef7e1d16148b8fcb0393ed8c8b6cebd09a46390f3b782e47f70845fdd6cc876"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": [
+                {
+                  "ref_type": "ErratumIn",
+                  "pmid": "43193160"
+                }
+              ]
+            }
+          }
+        ],
+        "detail_items": [],
+        "foamed_overview_items": [
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/oliguria-anesthetic-management/",
+            "title": "Oliguria",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/oliguria-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/pierre-robin-sequence-anesthetic-management/",
+            "title": "Pierre-Robin Sequence",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/pierre-robin-sequence-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://first10em.com/tamiflu-even-worse-than-we-thought/",
+            "title": "Tamiflu: Even worse than we thought?",
+            "channel": "First10EM",
+            "url": "https://first10em.com/tamiflu-even-worse-than-we-thought/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://dontforgetthebubbles.com/who-or-what-do-teens-trust-ai-chatbots/",
+            "title": "Who – or what – do teens trust? AI chatbots?",
+            "channel": "Don't Forget the Bubbles",
+            "url": "https://dontforgetthebubbles.com/who-or-what-do-teens-trust-ai-chatbots/"
+          }
+        ],
+        "report_key": "cybermed",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-22T05:56:29+00:00"
+      },
+      "workflow_run_id": "50984540716",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:daily:2026-12-22:2026-12-22:production",
+        "subject": "Cybermed Report",
+        "subject_hash": "e3e70219ffa222660a8b52d73c7e5bb2c9da3f65911b665db752b9cc0216e7b7",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "9728fe265b31c744351ae1a8bc4dac80657b0c5571d69794c56e6d0b3fe59abe",
+        "finalization_policy": "markers",
+        "content_version": "93d294e5b2de5ff2b87fb523872c2a9634b70d1f5037651eaf87ddf54cbbcd38",
+        "message_id": "<b1d338cc850419fd139e688e534b9aeadea33b7460374c157f44755b5445378a@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "c8095d4df8c8ea5a_cybermed_daily_cybermed_daily_generated_delta.json",
+            "sha256": "97eb266f5f1ca9806960d5d87044083123c9190f98dc80c74b3279a4346a38ef"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "217db67086a38385c87c8a387dccc4093c7c8c53b8bccbf525844afa6d7b7aa7"
+      }
     }
   },
   "paper_legacy_unknown": {
@@ -53027,6 +53316,7 @@
         "43072799",
         "43074020",
         "43074469",
+        "43076153",
         "43076168",
         "43076208",
         "43076805",
@@ -53034,6 +53324,7 @@
         "43078086",
         "43078267",
         "43078575",
+        "43079611",
         "43079667",
         "43082011",
         "43084831",
@@ -53051,7 +53342,9 @@
         "43103577",
         "43104024",
         "43107825",
+        "43110255",
         "43114815",
+        "43116475",
         "43117132",
         "43118949",
         "43118950",
@@ -53068,7 +53361,9 @@
         "43138617",
         "43138619",
         "43139155",
-        "43161480"
+        "43160291",
+        "43161480",
+        "43211021"
       ]
     }
   }
