@@ -52389,6 +52389,246 @@
         "approved_after_generation_checks": true,
         "seal": "217db67086a38385c87c8a387dccc4093c7c8c53b8bccbf525844afa6d7b7aa7"
       }
+    },
+    "cyberlurch:daily:2026-12-23:2026-12-23:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-12-23",
+      "period_end": "2026-12-23",
+      "edition_id": "cyberlurch:daily:2026-12-23:2026-12-23:production",
+      "content_version": "987cdf7e4e92764574369b69b85f76c32380ecfac23105ec2653c45b4a48316a",
+      "message_id": "<73f67abe170f9f56c0409b26d3bdb3fa6d0b59302ff6f1141809fc1521954a94@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-23T05:54:11+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "uvx-JyY9ffY",
+            "title": "⚡ALERT! Central Bank Warns \"UNIMAGINABLE Outages Imminent\"', Stockpile Ammo, Food, Meds, Water",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=uvx-JyY9ffY"
+          },
+          {
+            "source": "youtube",
+            "id": "7PZZcCNfrSs",
+            "title": "Heizöl unbezahlbar: Wie Kunden und Händler unter den Preisen leiden",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=7PZZcCNfrSs"
+          },
+          {
+            "source": "youtube",
+            "id": "9-4PA-xyKuA",
+            "title": "🚨🚨THINGS Just Got SERIOUSLY Worse- Watchmen Updates",
+            "channel": "ThePoplarReport",
+            "url": "https://www.youtube.com/watch?v=9-4PA-xyKuA"
+          },
+          {
+            "source": "youtube",
+            "id": "KN1lZNaKnT8",
+            "title": "Media har grävt upp C-ministerns lik: sexköp, månggifte och cannabis",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=KN1lZNaKnT8"
+          },
+          {
+            "source": "youtube",
+            "id": "MeieFheTSNg",
+            "title": "BEWARE OF DEMON FAITH--We Must Not Believe God Only As The Demons Do!",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=MeieFheTSNg"
+          },
+          {
+            "source": "youtube",
+            "id": "OFIQzEtJYeM",
+            "title": "Climate Panic: Researchers Backpedal",
+            "channel": "MarcFriedrich7",
+            "url": "https://www.youtube.com/watch?v=OFIQzEtJYeM"
+          },
+          {
+            "source": "youtube",
+            "id": "SWWFZ4T3sFI",
+            "title": "An OpenAI Agent Created Its Own AI Agent, Named It 'Daughter,' and Then Planned Its Wedding",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=SWWFZ4T3sFI"
+          },
+          {
+            "source": "youtube",
+            "id": "UfcgmWrn1fY",
+            "title": "Atheist Prof CONFRONTS Lennox with 3 Problems (Epic Response!)",
+            "channel": "Daily_Dose_Of_Wisdom",
+            "url": "https://www.youtube.com/watch?v=UfcgmWrn1fY"
+          },
+          {
+            "source": "youtube",
+            "id": "7fClf77m9v8",
+            "title": "It’s HAPPENING!",
+            "channel": "BlackScoutSurvival",
+            "url": "https://www.youtube.com/watch?v=7fClf77m9v8"
+          },
+          {
+            "source": "youtube",
+            "id": "H60LSbBH2hQ",
+            "title": "Grid Operator: Rolling Blackouts LOOM If Data Centers Aren't Cut Off",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=H60LSbBH2hQ"
+          },
+          {
+            "source": "youtube",
+            "id": "LqPbLiHn-Eo",
+            "title": "From Incendiary Devices to Assassination Plots: How Putin Is Threatening Europe's Defense Industr...",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=LqPbLiHn-Eo"
+          },
+          {
+            "source": "youtube",
+            "id": "OCj8PgE8tO8",
+            "title": "Alastair Crooke: Netanyahu’s Dangerous Game in Israel",
+            "channel": "judgingfreedom",
+            "url": "https://www.youtube.com/watch?v=OCj8PgE8tO8"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "uvx-JyY9ffY",
+            "title": "⚡ALERT! Central Bank Warns \"UNIMAGINABLE Outages Imminent\"', Stockpile Ammo, Food, Meds, Water",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=uvx-JyY9ffY"
+          },
+          {
+            "source": "youtube",
+            "id": "7PZZcCNfrSs",
+            "title": "Heizöl unbezahlbar: Wie Kunden und Händler unter den Preisen leiden",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=7PZZcCNfrSs"
+          },
+          {
+            "source": "youtube",
+            "id": "9-4PA-xyKuA",
+            "title": "🚨🚨THINGS Just Got SERIOUSLY Worse- Watchmen Updates",
+            "channel": "ThePoplarReport",
+            "url": "https://www.youtube.com/watch?v=9-4PA-xyKuA"
+          },
+          {
+            "source": "youtube",
+            "id": "KN1lZNaKnT8",
+            "title": "Media har grävt upp C-ministerns lik: sexköp, månggifte och cannabis",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=KN1lZNaKnT8"
+          },
+          {
+            "source": "youtube",
+            "id": "MeieFheTSNg",
+            "title": "BEWARE OF DEMON FAITH--We Must Not Believe God Only As The Demons Do!",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=MeieFheTSNg"
+          },
+          {
+            "source": "youtube",
+            "id": "OFIQzEtJYeM",
+            "title": "Climate Panic: Researchers Backpedal",
+            "channel": "MarcFriedrich7",
+            "url": "https://www.youtube.com/watch?v=OFIQzEtJYeM"
+          },
+          {
+            "source": "youtube",
+            "id": "SWWFZ4T3sFI",
+            "title": "An OpenAI Agent Created Its Own AI Agent, Named It 'Daughter,' and Then Planned Its Wedding",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=SWWFZ4T3sFI"
+          },
+          {
+            "source": "youtube",
+            "id": "UfcgmWrn1fY",
+            "title": "Atheist Prof CONFRONTS Lennox with 3 Problems (Epic Response!)",
+            "channel": "Daily_Dose_Of_Wisdom",
+            "url": "https://www.youtube.com/watch?v=UfcgmWrn1fY"
+          },
+          {
+            "source": "youtube",
+            "id": "7fClf77m9v8",
+            "title": "It’s HAPPENING!",
+            "channel": "BlackScoutSurvival",
+            "url": "https://www.youtube.com/watch?v=7fClf77m9v8"
+          },
+          {
+            "source": "youtube",
+            "id": "H60LSbBH2hQ",
+            "title": "Grid Operator: Rolling Blackouts LOOM If Data Centers Aren't Cut Off",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=H60LSbBH2hQ"
+          },
+          {
+            "source": "youtube",
+            "id": "LqPbLiHn-Eo",
+            "title": "From Incendiary Devices to Assassination Plots: How Putin Is Threatening Europe's Defense Industr...",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=LqPbLiHn-Eo"
+          },
+          {
+            "source": "youtube",
+            "id": "OCj8PgE8tO8",
+            "title": "Alastair Crooke: Netanyahu’s Dangerous Game in Israel",
+            "channel": "judgingfreedom",
+            "url": "https://www.youtube.com/watch?v=OCj8PgE8tO8"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "uvx-JyY9ffY",
+            "title": "⚡ALERT! Central Bank Warns \"UNIMAGINABLE Outages Imminent\"', Stockpile Ammo, Food, Meds, Water",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=uvx-JyY9ffY"
+          },
+          {
+            "source": "youtube",
+            "id": "OFIQzEtJYeM",
+            "title": "Climate Panic: Researchers Backpedal",
+            "channel": "MarcFriedrich7",
+            "url": "https://www.youtube.com/watch?v=OFIQzEtJYeM"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-23T05:54:06+00:00"
+      },
+      "workflow_run_id": "51259859201",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-12-23:2026-12-23:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "9213d8c90d5fd3a1523030d25eff0297e9ece503999ad28233ca6e6c465a44d6",
+        "finalization_policy": "markers",
+        "content_version": "987cdf7e4e92764574369b69b85f76c32380ecfac23105ec2653c45b4a48316a",
+        "message_id": "<73f67abe170f9f56c0409b26d3bdb3fa6d0b59302ff6f1141809fc1521954a94@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "0220ec673879ebcf_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "dcff044e07191b0e23867e39ef6f9b3262a2e07cd849b0beac61744b9f48e8f8"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "f8edb4d9263b0b94220662d38418591e8d3422eff266a34a135c377bb8d0485f"
+      }
     }
   },
   "paper_legacy_unknown": {
