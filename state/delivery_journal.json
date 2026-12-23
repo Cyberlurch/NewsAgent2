@@ -52629,6 +52629,902 @@
         "approved_after_generation_checks": true,
         "seal": "f8edb4d9263b0b94220662d38418591e8d3422eff266a34a135c377bb8d0485f"
       }
+    },
+    "cybermed:daily:2026-12-23:2026-12-23:production": {
+      "report_key": "cybermed",
+      "cadence": "daily",
+      "period_start": "2026-12-23",
+      "period_end": "2026-12-23",
+      "edition_id": "cybermed:daily:2026-12-23:2026-12-23:production",
+      "content_version": "9cd4540f63891b3aee88a32c946a2c2a019c16b18b1e59c4e0d4c8d742eb12f0",
+      "message_id": "<69c2054b9c986c1a6c56a96b45a728cd36ab0b3d6cab93d43041195c0c112942@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-23T05:57:24+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "pubmed",
+            "id": "43154164",
+            "title": "Clinical implications and management of chronic obstructive pulmonary disease with mild airflow obstruction: a report from the GOLD Science Committee.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154164/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43108815",
+            "title": "Anatomical Compartmentalization of the Respiratory Microbiome During Mechanical Ventilation.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43108815/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43108813",
+            "title": "IgG4-related sclerosing mediastinitis mimicking an invasive mediastinal malignancy in a young adult.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43108813/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43108807",
+            "title": "Forced Vital Capacity Preservation and Acute Exacerbations with Inhaled Treprostinil.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43108807/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43108802",
+            "title": "Reply to Castro and to Yamakowa.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43108802/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43108801",
+            "title": "Inhaled treprostinil in combined pulmonary fibrosis and emphysema: extrapolating TETON findings.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43108801/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43144841",
+            "title": "Predictive factors for outcomes after trauma: a secondary analysis of the Global Outcomes After Laparotomy (GOAL) Trauma-study.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43144841/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43144702",
+            "title": "Effect of propofol, remimazolam and etomidate on post-induction hypotension in adults aged ≥ 80 y: a randomised clinical trial.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43144702/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43112167",
+            "title": "Intraoperative Remifentanil Use and Postoperative Acute Kidney Injury After Noncardiac Surgery: A Retrospective Observational Study.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43112167/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43112164",
+            "title": "Benzodiazepine Premedication Before General Anesthesia or Deep Sedation: A Systematic Review and Meta-analysis of Randomized Trials.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43112164/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43109942",
+            "title": "Development of a Machine Learning Model to Predict Oxygen Desaturation During One-Lung Ventilation Based on Preoperative Data.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43109942/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43141192",
+            "title": "Age and ARDS: differences in respiratory mechanics, gas exchange, lung recruitability.",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43141192/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43139272",
+            "title": "Changes in blood inflammatory phenotypes were associated with distinct clinical expressions of asthma in adults: the CONSTANCES cohort.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139272/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43139271",
+            "title": "Integrating polygenic risk scores, quantitative CT metrics, and clinical risk factors for machine learning-based detection of chronic obstructive pulmonary disease.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139271/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43139270",
+            "title": "Time-updated Next-day Prediction of Major Bleeding During Early Extracorporeal Membrane Oxygenation: A Multicenter Cohort Study.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139270/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43139269",
+            "title": "Post-Extubation Respiratory Support Strategies in Trauma ICU Patients: A Single-Center Pragmatic Randomized Trial.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139269/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43139268",
+            "title": "Prognostic Significance of Visceral Pleural Invasion Across Tumor Size Strata in Surgically Resected Node-Negative Non-Small Cell Lung Cancer.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139268/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43139267",
+            "title": "Respiratory Outcomes in COPD with FEV1 ≥90% Predicted: Results from a Prospective Cohort Study.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139267/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43099731",
+            "title": "Considerations in the association between red blood cell transfusion and infection after trauma.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43099731/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43099714",
+            "title": "Venoarterial extracorporeal membrane oxygenation provides flow, not afterload: reframing left ventricular afterload during peripheral VA ECMO.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43099714/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43099665",
+            "title": "Cholesterol sulfate as a novel theranostic target for sepsis-induced liver injury through Beclin1-mediated autophagy enhancement and pyroptosis suppression.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43099665/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://emcrit.org/emnerd/a-manufactured-consensus/",
+            "title": "A Manufactured Consensus",
+            "channel": "EMCrit",
+            "url": "https://emcrit.org/emnerd/a-manufactured-consensus/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://litfl.com/stream-trial-stopping-statins-after-70/",
+            "title": "STREAM trial",
+            "channel": "LITFL",
+            "url": "https://litfl.com/stream-trial-stopping-statins-after-70/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://litfl.com/activate-or-wait-003/",
+            "title": "Activate or Wait – 003",
+            "channel": "LITFL",
+            "url": "https://litfl.com/activate-or-wait-003/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.pulmccm.org/p/it-does-not-work-oseltamivir-no-help",
+            "title": "\"It does not work\": Oseltamivir no help in ICU flu (REMAP-CAP)",
+            "channel": "PulmCCM",
+            "url": "https://www.pulmccm.org/p/it-does-not-work-oseltamivir-no-help"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/cannabis-hyperemesis-syndrome-in-ed-time-to-get-spicy/",
+            "title": "Cannabis Hyperemesis Syndrome in ED: time to get spicy?",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/cannabis-hyperemesis-syndrome-in-ed-time-to-get-spicy/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.criticalcarepractitioner.co.uk/insaka-iron-in-cardiac-surgery-ventilation-in-ecmo-airway-in-obesity/",
+            "title": "INSAKA, Iron in Cardiac Surgery, Ventilation in ECMO, Airway in Obesity.",
+            "channel": "Critical Care Practitioner",
+            "url": "https://www.criticalcarepractitioner.co.uk/insaka-iron-in-cardiac-surgery-ventilation-in-ecmo-airway-in-obesity/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/total-intravenous-anesthesia-anesthetic-management/",
+            "title": "Total Intravenous Anesthesia (TIVA)",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/total-intravenous-anesthesia-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/intraoperative-fluid-management-anesthetic-management/",
+            "title": "Intraoperative Fluid Management",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/intraoperative-fluid-management-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/beta-blocker-overdose-anesthetic-management/",
+            "title": "Beta-Blocker Overdose",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/beta-blocker-overdose-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/calcium-channel-blocker-toxicity-anesthetic-management/",
+            "title": "Calcium Channel Blocker Toxicity",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/calcium-channel-blocker-toxicity-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/carbon-monoxide-poisoning-anesthetic-management/",
+            "title": "Carbon Monoxide Poisoning",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/carbon-monoxide-poisoning-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/cocaine-intoxication-anesthetic-management/",
+            "title": "Cocaine Intoxication",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/cocaine-intoxication-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/cyanide-poisoning-anesthetic-management/",
+            "title": "Cyanide Poisoning",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/cyanide-poisoning-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/digoxin-toxicity-anesthetic-management/",
+            "title": "Digoxin Toxicity",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/digoxin-toxicity-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/heroin-or-opioid-toxicity-anesthetic-management/",
+            "title": "Heroin or Opioid Toxicity",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/heroin-or-opioid-toxicity-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/lithium-toxicity-anesthetic-management/",
+            "title": "Lithium Toxicity",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/lithium-toxicity-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://emergencymedicinecases.com/dka-myths-and-misperceptions/",
+            "title": "Ep 226 DKA Update: Myths and Misperceptions",
+            "channel": "EM Cases",
+            "url": "https://emergencymedicinecases.com/dka-myths-and-misperceptions/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.anaesthesiacollective.com/the-abcs-of-critical-appraisal-part-3/",
+            "title": "The ABCs of Critical Appraisal: Part 3",
+            "channel": "The Anaesthesia Collective",
+            "url": "https://www.anaesthesiacollective.com/the-abcs-of-critical-appraisal-part-3/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.anaesthesiacollective.com/the-abcs-of-critical-appraisal-part-2/",
+            "title": "The ABCs of Critical Appraisal: Part 2",
+            "channel": "The Anaesthesia Collective",
+            "url": "https://www.anaesthesiacollective.com/the-abcs-of-critical-appraisal-part-2/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.anaesthesiacollective.com/the-abcs-of-critical-appraisal-part-1/",
+            "title": "The ABCs of Critical Appraisal: Part 1",
+            "channel": "The Anaesthesia Collective",
+            "url": "https://www.anaesthesiacollective.com/the-abcs-of-critical-appraisal-part-1/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43193160",
+            "title": "CORRECTION: Chilling effects of ice lolly consumption after anaesthesia (Icesthesia): cluster randomised, single blind trial.",
+            "channel": "PubMed: The BMJ (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43193160/"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "pubmed",
+            "id": "43154164",
+            "title": "Clinical implications and management of chronic obstructive pulmonary disease with mild airflow obstruction: a report from the GOLD Science Committee.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154164/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43154164",
+              "doi": "10.1016/s2213-2600(26)00319-x",
+              "kind": "original",
+              "source_version": "e2bdd4a08a9434ee03f39d84ebc7a175f01049a09890d5f35e88c0ee03053895",
+              "fields": {
+                "title": "5fb11b83a559fb6c553642ddcee236920e7e9762bbeeb1c2bde11764192870ac",
+                "abstract": "af5731dde7b018671e447c607fc65acbb2cceae8cf8310b72bbfebc76fc02bf1",
+                "types": "59a0a9d997bedbc69089190fcc3505a78cd0ede8329f80f029c90af0ed6b08dc",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43144841",
+            "title": "Predictive factors for outcomes after trauma: a secondary analysis of the Global Outcomes After Laparotomy (GOAL) Trauma-study.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43144841/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43144841",
+              "doi": "10.1111/anae.70467",
+              "kind": "original",
+              "source_version": "e1fd2a9f502bb332d7ea0b09b84bd91442952732075bca9db779437e17785b13",
+              "fields": {
+                "title": "37ce36bbd6f32bbdca745445eb9f4302b9d0f7de8c6ab374f08e492ea9765afa",
+                "abstract": "d28a592aefae001021c92a46aba63896e4adada497849dc947c9e70f0a7dad63",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "efcac7d1f3ed4627b1da2f63d789903988b8d211c0c4d10a093a88c2ad9041bc",
+                "results_known": true,
+                "numbers": "79bdc50dd49e4f7e2550f5e142f176ae21a062e9062759b7e90dfb70c09db146",
+                "endpoint": "e05c68740df32cf5fa3b96e08db913be189c376f5fc45190d4970bc4b356f115",
+                "methods": "b50d278895c47f9592048085756f8d62486e49b2640f15e20aab0bb056deb93a",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43139269",
+            "title": "Post-Extubation Respiratory Support Strategies in Trauma ICU Patients: A Single-Center Pragmatic Randomized Trial.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139269/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43139269",
+              "doi": "10.1016/j.chest.2026.11.036",
+              "kind": "original",
+              "source_version": "5e34fca756aaf28f76740dc0c23d3c893cbe3495761d6ac11df2037ec3a3c418",
+              "fields": {
+                "title": "2c6a7b9bc06afb428dd369026a966d559c46438333f95e7ee1d3ba3006c2ecbd",
+                "abstract": "e337ec9e061a291481749dafbf307a44e9a7307882549bfbcd3a47697e0b9dbe",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "dfd6159368be255aa5774105c07bef1490d1c8c4f7abc7fce8ad7d5530b84746",
+                "results_known": true,
+                "numbers": "5f0d37b3f52f0948569be422d68ba8434201ea08e9b1d180effa6faeda4f3dda",
+                "endpoint": "dd5b948202807c631772d239b3fb505d2871877cfc25ccc5d50ca60f662b87c7",
+                "methods": "e0f83430097575d4ddedd483fc6250175dbbf7d5b8cd83e07c519739a5ea1323",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43139270",
+            "title": "Time-updated Next-day Prediction of Major Bleeding During Early Extracorporeal Membrane Oxygenation: A Multicenter Cohort Study.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139270/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43139270",
+              "doi": "10.1016/j.chest.2026.11.031",
+              "kind": "original",
+              "source_version": "d56a73630da28b5854f9b010e77558d63224d17fb9a88dad59a627eea832b805",
+              "fields": {
+                "title": "8dab59915751afb36718e430b1727a550a4da5e509df00c5a6379d0b9b4af3f4",
+                "abstract": "abbd46d67aac80f2f5fd99393c26e647ecda2ef7fb1438445fdee33d68ad07f8",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "11fe8afc980d5a709ac617ac313a12f81423f52623bb5b1a8185baf7c1a5a958",
+                "results_known": false,
+                "numbers": "b4394d0be1fc2ff4171ae7ffb1dd515061a6dfa909e615882488242f2d3ae5f1",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "2850da01938b8fd150377ed5bd2d22b0bac6154acccf00983f78b749dde35d39",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43139267",
+            "title": "Respiratory Outcomes in COPD with FEV1 ≥90% Predicted: Results from a Prospective Cohort Study.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139267/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43139267",
+              "doi": "10.1016/j.chest.2026.11.035",
+              "kind": "original",
+              "source_version": "c59a5d6077f3117e262836cbd8b166d12f5094a22e934b07ca7ad805e329f786",
+              "fields": {
+                "title": "46f16c87605e7dadd88824c0de8b922655304fe6b72ec3f156011a1ffe085945",
+                "abstract": "66621c47c65768c64dc8d2843ba863c74ca35da44e4c6d8954578e87e67b4b13",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "f98970b5b983b9d188e95332beeba9bbc0f623826d1c8edb95af532e0b085596",
+                "results_known": false,
+                "numbers": "bdd5fbb57c6cfb40b46dd28d9d13a322f20f9976bb9d6b74dc4bb92c0ff5f7c0",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "9d7477bacf4daddb4289cceb908c1df1cfc50732d75558c624bf33535136934a",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43112164",
+            "title": "Benzodiazepine Premedication Before General Anesthesia or Deep Sedation: A Systematic Review and Meta-analysis of Randomized Trials.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43112164/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43112164",
+              "doi": "10.1213/ane.0000000000008425",
+              "kind": "original",
+              "source_version": "b1d3f0810af34ae4c7580255a792a07de289f159e48253c3fe6224560797a0e7",
+              "fields": {
+                "title": "dd3002f5e850f5f273e5dc4ac37a0295d28a58c704d787feccb53dfba04965a4",
+                "abstract": "bb1a8f35653b5c5d37dd3b795fbbbba867fc49c273abaf67762c4de64da88c72",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "eff51922f2e1c91c8ac8ba56f0065642a353b7d76308aa7f89735f939927c362",
+                "results_known": true,
+                "numbers": "6dba90db3e5794fff1717ce26f13dada643902a5b006b1f6a4e7cf01fbb103c9",
+                "endpoint": "dc6075c9ae00770ae46f32d954fd1d12fa471a93b742fdd8367232719f52ca9b",
+                "methods": "c5ef3c46c055cca407b1f96a193151ecef1d1b7fb7b5c80489dcb830bb225c36",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43112167",
+            "title": "Intraoperative Remifentanil Use and Postoperative Acute Kidney Injury After Noncardiac Surgery: A Retrospective Observational Study.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43112167/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43112167",
+              "doi": "10.1213/ane.0000000000008410",
+              "kind": "original",
+              "source_version": "ff991aa372c4f6a88205bdace09b18974e1eb11aae2d0d79fc639daacdeecbfa",
+              "fields": {
+                "title": "e9b952405e4289867066fe50df05d07066baf9c19c4a387af433c03ab9b8fb1e",
+                "abstract": "a1b865b01a89777f51f45eb48bd47791fbe6124e5c28040bad68fd8a6ebd0e89",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "0dc17ca1188eb9828bdc361dc18c7ac36a09c582e696a42438e814185327af4a",
+                "results_known": true,
+                "numbers": "09fd3ec74db4cb09bd02281e08e96e3ed39484a3177f7a4901f711540788b7c0",
+                "endpoint": "20621f09cd96ddca6c148356116f2ee941994177f48515ea561a609378b8b455",
+                "methods": "bcda399b6de775f5a1e5dea6ddc598cd9e5ac48dd7195cb72088405720f59a31",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43141192",
+            "title": "Age and ARDS: differences in respiratory mechanics, gas exchange, lung recruitability.",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43141192/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43141192",
+              "doi": "10.1016/j.aicoj.2026.100211",
+              "kind": "original",
+              "source_version": "b4baee33848986a69f2e9297b9a0629127e9f6f070c430cf99ad23fbfa1f52b7",
+              "fields": {
+                "title": "54925fda504ee6ab350532187468f747e6061d3d3f1781ef88b559e105cd85d6",
+                "abstract": "674087afbc6749e9a66b31373367542c94a083cfedc32340b91da1ca01e4c315",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "6cef4226f5f5e7f4a3229c87f0728b623452d07096e20d98bfc50cfa7767834d",
+                "results_known": false,
+                "numbers": "a223cf983e59c661b815d2535c9b950d28ccc6173927605871f58a7dcb6797a9",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "d9a11bf01ad72d7eeb71632047900b00f9ae28a593fe29234e6dcfaace3baf0c",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43193160",
+            "title": "CORRECTION: Chilling effects of ice lolly consumption after anaesthesia (Icesthesia): cluster randomised, single blind trial.",
+            "channel": "PubMed: The BMJ (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43193160/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43193160",
+              "doi": "10.1136/bmj-2026-101752",
+              "kind": "correction_notice",
+              "source_version": "fc0e8134a7b90e6de760ef342c5d771372ab761e48e1869a80e056995f0b0622",
+              "fields": {
+                "title": "95082a8b23c770184ef3e327c3620125472b7e8ad39a869935b6cfd4c7d13721",
+                "abstract": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "types": "56fcdf016698d4e72a5bd77372e75336578d3b917f9248145b96d5d01a122221",
+                "relations": "9ac51e0e940ba704e0b2041129a222b2348b19bc058bfcf59e0dfdf0453dd80a"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": [
+                {
+                  "ref_type": "ErratumFor",
+                  "pmid": "43187193"
+                }
+              ]
+            }
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "pubmed",
+            "id": "43139267",
+            "title": "Respiratory Outcomes in COPD with FEV1 ≥90% Predicted: Results from a Prospective Cohort Study.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139267/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43139267",
+              "doi": "10.1016/j.chest.2026.11.035",
+              "kind": "original",
+              "source_version": "c59a5d6077f3117e262836cbd8b166d12f5094a22e934b07ca7ad805e329f786",
+              "fields": {
+                "title": "46f16c87605e7dadd88824c0de8b922655304fe6b72ec3f156011a1ffe085945",
+                "abstract": "66621c47c65768c64dc8d2843ba863c74ca35da44e4c6d8954578e87e67b4b13",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "f98970b5b983b9d188e95332beeba9bbc0f623826d1c8edb95af532e0b085596",
+                "results_known": false,
+                "numbers": "bdd5fbb57c6cfb40b46dd28d9d13a322f20f9976bb9d6b74dc4bb92c0ff5f7c0",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "9d7477bacf4daddb4289cceb908c1df1cfc50732d75558c624bf33535136934a",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43139269",
+            "title": "Post-Extubation Respiratory Support Strategies in Trauma ICU Patients: A Single-Center Pragmatic Randomized Trial.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139269/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43139269",
+              "doi": "10.1016/j.chest.2026.11.036",
+              "kind": "original",
+              "source_version": "5e34fca756aaf28f76740dc0c23d3c893cbe3495761d6ac11df2037ec3a3c418",
+              "fields": {
+                "title": "2c6a7b9bc06afb428dd369026a966d559c46438333f95e7ee1d3ba3006c2ecbd",
+                "abstract": "e337ec9e061a291481749dafbf307a44e9a7307882549bfbcd3a47697e0b9dbe",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "dfd6159368be255aa5774105c07bef1490d1c8c4f7abc7fce8ad7d5530b84746",
+                "results_known": true,
+                "numbers": "5f0d37b3f52f0948569be422d68ba8434201ea08e9b1d180effa6faeda4f3dda",
+                "endpoint": "dd5b948202807c631772d239b3fb505d2871877cfc25ccc5d50ca60f662b87c7",
+                "methods": "e0f83430097575d4ddedd483fc6250175dbbf7d5b8cd83e07c519739a5ea1323",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43154164",
+            "title": "Clinical implications and management of chronic obstructive pulmonary disease with mild airflow obstruction: a report from the GOLD Science Committee.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154164/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43154164",
+              "doi": "10.1016/s2213-2600(26)00319-x",
+              "kind": "original",
+              "source_version": "e2bdd4a08a9434ee03f39d84ebc7a175f01049a09890d5f35e88c0ee03053895",
+              "fields": {
+                "title": "5fb11b83a559fb6c553642ddcee236920e7e9762bbeeb1c2bde11764192870ac",
+                "abstract": "af5731dde7b018671e447c607fc65acbb2cceae8cf8310b72bbfebc76fc02bf1",
+                "types": "59a0a9d997bedbc69089190fcc3505a78cd0ede8329f80f029c90af0ed6b08dc",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "foamed_overview_items": [
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/cocaine-intoxication-anesthetic-management/",
+            "title": "Cocaine Intoxication",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/cocaine-intoxication-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/heroin-or-opioid-toxicity-anesthetic-management/",
+            "title": "Heroin or Opioid Toxicity",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/heroin-or-opioid-toxicity-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.criticalcarepractitioner.co.uk/insaka-iron-in-cardiac-surgery-ventilation-in-ecmo-airway-in-obesity/",
+            "title": "INSAKA, Iron in Cardiac Surgery, Ventilation in ECMO, Airway in Obesity.",
+            "channel": "Critical Care Practitioner",
+            "url": "https://www.criticalcarepractitioner.co.uk/insaka-iron-in-cardiac-surgery-ventilation-in-ecmo-airway-in-obesity/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/beta-blocker-overdose-anesthetic-management/",
+            "title": "Beta-Blocker Overdose",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/beta-blocker-overdose-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/calcium-channel-blocker-toxicity-anesthetic-management/",
+            "title": "Calcium Channel Blocker Toxicity",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/calcium-channel-blocker-toxicity-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/lithium-toxicity-anesthetic-management/",
+            "title": "Lithium Toxicity",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/lithium-toxicity-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/total-intravenous-anesthesia-anesthetic-management/",
+            "title": "Total Intravenous Anesthesia (TIVA)",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/total-intravenous-anesthesia-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/carbon-monoxide-poisoning-anesthetic-management/",
+            "title": "Carbon Monoxide Poisoning",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/carbon-monoxide-poisoning-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://nysora.com/anesthesia/cyanide-poisoning-anesthetic-management/",
+            "title": "Cyanide Poisoning",
+            "channel": "NYSORA",
+            "url": "https://nysora.com/anesthesia/cyanide-poisoning-anesthetic-management/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.anaesthesiacollective.com/the-abcs-of-critical-appraisal-part-3/",
+            "title": "The ABCs of Critical Appraisal: Part 3",
+            "channel": "The Anaesthesia Collective",
+            "url": "https://www.anaesthesiacollective.com/the-abcs-of-critical-appraisal-part-3/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://litfl.com/activate-or-wait-003/",
+            "title": "Activate or Wait – 003",
+            "channel": "LITFL",
+            "url": "https://litfl.com/activate-or-wait-003/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.pulmccm.org/p/it-does-not-work-oseltamivir-no-help",
+            "title": "\"It does not work\": Oseltamivir no help in ICU flu (REMAP-CAP)",
+            "channel": "PulmCCM",
+            "url": "https://www.pulmccm.org/p/it-does-not-work-oseltamivir-no-help"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.anaesthesiacollective.com/the-abcs-of-critical-appraisal-part-2/",
+            "title": "The ABCs of Critical Appraisal: Part 2",
+            "channel": "The Anaesthesia Collective",
+            "url": "https://www.anaesthesiacollective.com/the-abcs-of-critical-appraisal-part-2/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.stemlynsblog.org/cannabis-hyperemesis-syndrome-in-ed-time-to-get-spicy/",
+            "title": "Cannabis Hyperemesis Syndrome in ED: time to get spicy?",
+            "channel": "St Emlyn's",
+            "url": "https://www.stemlynsblog.org/cannabis-hyperemesis-syndrome-in-ed-time-to-get-spicy/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://litfl.com/stream-trial-stopping-statins-after-70/",
+            "title": "STREAM trial",
+            "channel": "LITFL",
+            "url": "https://litfl.com/stream-trial-stopping-statins-after-70/"
+          }
+        ],
+        "report_key": "cybermed",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-23T05:57:18+00:00"
+      },
+      "workflow_run_id": "51259863347",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:daily:2026-12-23:2026-12-23:production",
+        "subject": "Cybermed Report",
+        "subject_hash": "e3e70219ffa222660a8b52d73c7e5bb2c9da3f65911b665db752b9cc0216e7b7",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "dd10cdbfc899b41d85f45625c79f44ea0b61eb98b8702a79016b7affcd9fd246",
+        "finalization_policy": "markers",
+        "content_version": "9cd4540f63891b3aee88a32c946a2c2a019c16b18b1e59c4e0d4c8d742eb12f0",
+        "message_id": "<69c2054b9c986c1a6c56a96b45a728cd36ab0b3d6cab93d43041195c0c112942@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "e20c29900fc0e3c9_cybermed_daily_cybermed_daily_generated_delta.json",
+            "sha256": "b69f12e330c590552d6b86750640f34ac558c5427c8faf9c9ebf2c7b31335397"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "1faf185e92ddeda6afeb8e3a8e34612cdd0750cbd3ea18340c0e6329ae48c6c7"
+      }
+    },
+    "cybermed:weekly:2026-12-21:2026-12-25:production": {
+      "report_key": "cybermed",
+      "cadence": "weekly",
+      "period_start": "2026-12-21",
+      "period_end": "2026-12-25",
+      "edition_id": "cybermed:weekly:2026-12-21:2026-12-25:production",
+      "content_version": "e37e0350890d70e104b1c1149580c2a96ac6af60a984bcb3edf1d1f9edcd3c75",
+      "message_id": "<0a37396234ea97da222366467c5908c30fcc10e5d7738bc5a68a8cd4af72a9b8@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "0a3617c18305b79f481aa4db17cc9d2d52857ad31b5d8941ea0a7f30aecdcfb5",
+        "158b67d915d8f299796465a58e3eef346cae4518f295cdccec7de9fa3e367979",
+        "3b80a52692a2f4750dfe7fa2379271b837170c81f8a48a2e2727ddef36b3949f",
+        "40a9c9be9703f45f4c2f66d15d5937d2148d0dcd61caaf41ceb516ae4c490da4",
+        "4730159ff254044ed36a771821a2595a4190c27311af1fc1f0b83fb18410ac6f",
+        "4b982e4bc932e21e542ead90a71754d8468a91ece324374f97d2190b6bd00b0c",
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0",
+        "57e8c45c90d88728e519cd1864f08ad12c07f47c51d2105530b8bdde4b016b76",
+        "6991b9ca69023b04904c22d421cd44c186aa90d5c8ebbaa588d8ceab14472bf6",
+        "7a201bd9599b7486b546c27e7afb019ed2cdff930650ab5b1e380d6cbadf7d6e",
+        "97e4359c8b22c62acfede26b1a666b817ab4ab31f12bf8e3bc806a44934855ff",
+        "ae054757510d3e3c43adbde5c4862e1129c9df27276422be7011fc8d45adc3eb",
+        "bd8e34f1c0a02c1f95d5ed5425bc43f6d47bcbd168cc2b9f773e92096df16b0e",
+        "c4e86cdab9cd108c64efba651e8e9637f196769c7c176d46eda1816e6d945bf6",
+        "c8b008e1b45fc5b67fe652333af0d7f1a66323b1ddbb27747cb1e18370eb88c8",
+        "d1b337ad4681950ab0a5adf7297c1cf71dafb7a65d8fc7486cd878309e177c37",
+        "ecb8abfb004628f75cf734acecdac9fde12f442e926b7002a6573422895971f0",
+        "f093385f8f5774648d399375a741c713cff47e808c801203e25c5202096abb71",
+        "f1cef6842d1537497c7a80230a73af12133e8cbbdf4bb1eafe07f81eff77b15c",
+        "f2cc85be67701ba9a01750b798550ba89a000cd86df3fd5f54465f840926e04f"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-23T05:57:38+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {},
+      "workflow_run_id": "51259863347",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:weekly:2026-12-21:2026-12-25:production",
+        "subject": "Cybermed Report — Weekly",
+        "subject_hash": "59caac393c86891f5aad81b365380b5ae9cfac256d74c54ddd101b92beb9258e",
+        "audience": [
+          "0a3617c18305b79f481aa4db17cc9d2d52857ad31b5d8941ea0a7f30aecdcfb5",
+          "158b67d915d8f299796465a58e3eef346cae4518f295cdccec7de9fa3e367979",
+          "3b80a52692a2f4750dfe7fa2379271b837170c81f8a48a2e2727ddef36b3949f",
+          "40a9c9be9703f45f4c2f66d15d5937d2148d0dcd61caaf41ceb516ae4c490da4",
+          "4730159ff254044ed36a771821a2595a4190c27311af1fc1f0b83fb18410ac6f",
+          "4b982e4bc932e21e542ead90a71754d8468a91ece324374f97d2190b6bd00b0c",
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0",
+          "57e8c45c90d88728e519cd1864f08ad12c07f47c51d2105530b8bdde4b016b76",
+          "6991b9ca69023b04904c22d421cd44c186aa90d5c8ebbaa588d8ceab14472bf6",
+          "7a201bd9599b7486b546c27e7afb019ed2cdff930650ab5b1e380d6cbadf7d6e",
+          "97e4359c8b22c62acfede26b1a666b817ab4ab31f12bf8e3bc806a44934855ff",
+          "ae054757510d3e3c43adbde5c4862e1129c9df27276422be7011fc8d45adc3eb",
+          "bd8e34f1c0a02c1f95d5ed5425bc43f6d47bcbd168cc2b9f773e92096df16b0e",
+          "c4e86cdab9cd108c64efba651e8e9637f196769c7c176d46eda1816e6d945bf6",
+          "c8b008e1b45fc5b67fe652333af0d7f1a66323b1ddbb27747cb1e18370eb88c8",
+          "d1b337ad4681950ab0a5adf7297c1cf71dafb7a65d8fc7486cd878309e177c37",
+          "ecb8abfb004628f75cf734acecdac9fde12f442e926b7002a6573422895971f0",
+          "f093385f8f5774648d399375a741c713cff47e808c801203e25c5202096abb71",
+          "f1cef6842d1537497c7a80230a73af12133e8cbbdf4bb1eafe07f81eff77b15c",
+          "f2cc85be67701ba9a01750b798550ba89a000cd86df3fd5f54465f840926e04f"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "finalization_policy": "no_markers",
+        "content_version": "e37e0350890d70e104b1c1149580c2a96ac6af60a984bcb3edf1d1f9edcd3c75",
+        "message_id": "<0a37396234ea97da222366467c5908c30fcc10e5d7738bc5a68a8cd4af72a9b8@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "e613349e865b8c2f_cybermed_weekly_cybermed_weekly_generated_delta.json",
+            "sha256": "39d3ffc9370bc0997c44701571cf615c298d51a851b1b1c0690fc6d7b985bfd2"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "5fdc021c5ee112b98f845f65853c3e87d702c55a9e9c622fa89b230e0bb79ea0"
+      }
     }
   },
   "paper_legacy_unknown": {
@@ -53597,12 +54493,14 @@
         "43126165",
         "43126568",
         "43127502",
+        "43129642",
         "43132082",
         "43138617",
         "43138619",
         "43139155",
         "43160291",
         "43161480",
+        "43187193",
         "43211021"
       ]
     }
