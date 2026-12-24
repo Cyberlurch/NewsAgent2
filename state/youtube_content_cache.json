@@ -38425,5 +38425,133 @@
     "fetched_at_utc": "2026-12-23T05:51:54.464416+00:00",
     "text_hash": "a6fc10ac155d724ab8913e0ebbd93db8f1d485e36d0de3b709e93402d2c023c6",
     "text": ""
+  },
+  "rDvilZSxPHE::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 15351,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-24T05:51:24.762775+00:00",
+    "text_hash": "a3109c8ed27e586ac1d65ceee014978ee68e93a26ae682529d451488608bcf27",
+    "text": ""
+  },
+  "-eBev6x0vjg::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 5641,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-24T05:51:26.236538+00:00",
+    "text_hash": "37f4e616cb7ecabd1beb2743a27c3f6e72974d7162f78106ed9e5e82264176af",
+    "text": ""
+  },
+  "3D_Gkz8HYrw::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 17119,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-24T05:51:32.067641+00:00",
+    "text_hash": "aeb416126e2b89108f590f5edfcff129637a985642198e6d1f12288b01187a46",
+    "text": ""
+  },
+  "FD_-UB9ml_0::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 11130,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-24T05:52:05.435892+00:00",
+    "text_hash": "0d1a9096d2846525b4156b6535c4d7625bf057da4f7782f3bb5ad615f68b480c",
+    "text": ""
+  },
+  "si4EYawkU1U::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 37783,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-24T05:52:06.603858+00:00",
+    "text_hash": "938eab977aca2519bfe8fdfaf6b27b282c767ab84ad670129251867b8db40fe2",
+    "text": ""
+  },
+  "P9bxAaD30XA::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 37209,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-24T05:52:30.140366+00:00",
+    "text_hash": "e63e04ca3a181503896621119b53f708a193f6842b530edcf8db4712e80d7988",
+    "text": ""
+  },
+  "QOuYAH0P0Rs::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 28688,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-24T05:52:34.003653+00:00",
+    "text_hash": "9b0dfac37bb23e641c84d74e633fa3ecde7b41908118b585a13aa836c751755c",
+    "text": ""
+  },
+  "RJyjJRVJUlI::managed_transcript": {
+    "source_basis": {
+      "version": 1,
+      "kind": "transcript",
+      "provider": "managed_transcript",
+      "available_chars": 23251,
+      "processed_unique_chars": 0,
+      "coverage": "none",
+      "video_completeness": "unknown"
+    },
+    "status": "success",
+    "source": "managed_transcript",
+    "fetched_at_utc": "2026-12-24T05:52:35.182191+00:00",
+    "text_hash": "bb1b663b4436e56c65ede7e08699d64a719c7b2183e6f7948581fde40b6a570a",
+    "text": ""
   }
 }

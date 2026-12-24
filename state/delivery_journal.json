@@ -53525,6 +53525,246 @@
         "approved_after_generation_checks": true,
         "seal": "5fdc021c5ee112b98f845f65853c3e87d702c55a9e9c622fa89b230e0bb79ea0"
       }
+    },
+    "cyberlurch:daily:2026-12-24:2026-12-24:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-12-24",
+      "period_end": "2026-12-24",
+      "edition_id": "cyberlurch:daily:2026-12-24:2026-12-24:production",
+      "content_version": "cfda8b9405731b70f713b6db7ca539c0d9f1b51d4cb7245df5bf6cdd7646c643",
+      "message_id": "<ddc7db7c228d59efb619cf795810ed1aa82a0047bd2899b7e9e2517f1cae0980@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-24T05:53:34+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "rDvilZSxPHE",
+            "title": "Will 90% of People Die in a 1 Year Blackout?",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=rDvilZSxPHE"
+          },
+          {
+            "source": "youtube",
+            "id": "-eBev6x0vjg",
+            "title": "Time of Jesus' Birth Comes Alive for Bethlehem Kids",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=-eBev6x0vjg"
+          },
+          {
+            "source": "youtube",
+            "id": "3D_Gkz8HYrw",
+            "title": "Numbers PROVE Blue Wave BIGGEST IN HISTORY",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=3D_Gkz8HYrw"
+          },
+          {
+            "source": "youtube",
+            "id": "4YPPqWGE-qw",
+            "title": "Migrationsministerns hyllning till V: enda partiet som är oskyldigt",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=4YPPqWGE-qw"
+          },
+          {
+            "source": "youtube",
+            "id": "56ZwavJfL2I",
+            "title": "AfD in Sachsen-Anhalt: Verurteilter Gewalttäter soll Büroleiter werden",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=56ZwavJfL2I"
+          },
+          {
+            "source": "youtube",
+            "id": "63P4hM6UobA",
+            "title": "The World Is Falling Apart… But YOU Can Have PEACE",
+            "channel": "DLMChristianLifestyle",
+            "url": "https://www.youtube.com/watch?v=63P4hM6UobA"
+          },
+          {
+            "source": "youtube",
+            "id": "FD_-UB9ml_0",
+            "title": "HARD FORK BY BLACKROCK? 🚨 NEW US LAW TO PROTECT BITCOIN!",
+            "channel": "Blocktrainer",
+            "url": "https://www.youtube.com/watch?v=FD_-UB9ml_0"
+          },
+          {
+            "source": "youtube",
+            "id": "si4EYawkU1U",
+            "title": "Kabbalah #4:  Enter the Rebbe",
+            "channel": "PredictiveHistory",
+            "url": "https://www.youtube.com/watch?v=si4EYawkU1U"
+          },
+          {
+            "source": "youtube",
+            "id": "5XYQ63WmCRA",
+            "title": "Life on the High Seas: When You Can't Be Home for Christmas",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=5XYQ63WmCRA"
+          },
+          {
+            "source": "youtube",
+            "id": "IMVA9oZglCI",
+            "title": "Unheimlich: Epsteins tote Zeugen II",
+            "channel": "COMPACTTV",
+            "url": "https://www.youtube.com/watch?v=IMVA9oZglCI"
+          },
+          {
+            "source": "youtube",
+            "id": "MoSbAOAqYNE",
+            "title": "My Wife Almost Kicked Me Out (Here's Why)",
+            "channel": "THEALPHAPATHYT",
+            "url": "https://www.youtube.com/watch?v=MoSbAOAqYNE"
+          },
+          {
+            "source": "youtube",
+            "id": "P9bxAaD30XA",
+            "title": "How Artza Box Unites Christians & Jews with Itai Schimmel",
+            "channel": "BeardedBibleBros",
+            "url": "https://www.youtube.com/watch?v=P9bxAaD30XA"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "rDvilZSxPHE",
+            "title": "Will 90% of People Die in a 1 Year Blackout?",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=rDvilZSxPHE"
+          },
+          {
+            "source": "youtube",
+            "id": "-eBev6x0vjg",
+            "title": "Time of Jesus' Birth Comes Alive for Bethlehem Kids",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=-eBev6x0vjg"
+          },
+          {
+            "source": "youtube",
+            "id": "3D_Gkz8HYrw",
+            "title": "Numbers PROVE Blue Wave BIGGEST IN HISTORY",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=3D_Gkz8HYrw"
+          },
+          {
+            "source": "youtube",
+            "id": "4YPPqWGE-qw",
+            "title": "Migrationsministerns hyllning till V: enda partiet som är oskyldigt",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=4YPPqWGE-qw"
+          },
+          {
+            "source": "youtube",
+            "id": "56ZwavJfL2I",
+            "title": "AfD in Sachsen-Anhalt: Verurteilter Gewalttäter soll Büroleiter werden",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=56ZwavJfL2I"
+          },
+          {
+            "source": "youtube",
+            "id": "63P4hM6UobA",
+            "title": "The World Is Falling Apart… But YOU Can Have PEACE",
+            "channel": "DLMChristianLifestyle",
+            "url": "https://www.youtube.com/watch?v=63P4hM6UobA"
+          },
+          {
+            "source": "youtube",
+            "id": "FD_-UB9ml_0",
+            "title": "HARD FORK BY BLACKROCK? 🚨 NEW US LAW TO PROTECT BITCOIN!",
+            "channel": "Blocktrainer",
+            "url": "https://www.youtube.com/watch?v=FD_-UB9ml_0"
+          },
+          {
+            "source": "youtube",
+            "id": "si4EYawkU1U",
+            "title": "Kabbalah #4:  Enter the Rebbe",
+            "channel": "PredictiveHistory",
+            "url": "https://www.youtube.com/watch?v=si4EYawkU1U"
+          },
+          {
+            "source": "youtube",
+            "id": "5XYQ63WmCRA",
+            "title": "Life on the High Seas: When You Can't Be Home for Christmas",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=5XYQ63WmCRA"
+          },
+          {
+            "source": "youtube",
+            "id": "IMVA9oZglCI",
+            "title": "Unheimlich: Epsteins tote Zeugen II",
+            "channel": "COMPACTTV",
+            "url": "https://www.youtube.com/watch?v=IMVA9oZglCI"
+          },
+          {
+            "source": "youtube",
+            "id": "MoSbAOAqYNE",
+            "title": "My Wife Almost Kicked Me Out (Here's Why)",
+            "channel": "THEALPHAPATHYT",
+            "url": "https://www.youtube.com/watch?v=MoSbAOAqYNE"
+          },
+          {
+            "source": "youtube",
+            "id": "P9bxAaD30XA",
+            "title": "How Artza Box Unites Christians & Jews with Itai Schimmel",
+            "channel": "BeardedBibleBros",
+            "url": "https://www.youtube.com/watch?v=P9bxAaD30XA"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "rDvilZSxPHE",
+            "title": "Will 90% of People Die in a 1 Year Blackout?",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=rDvilZSxPHE"
+          },
+          {
+            "source": "youtube",
+            "id": "3D_Gkz8HYrw",
+            "title": "Numbers PROVE Blue Wave BIGGEST IN HISTORY",
+            "channel": "breakingpoints",
+            "url": "https://www.youtube.com/watch?v=3D_Gkz8HYrw"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-24T05:53:29+00:00"
+      },
+      "workflow_run_id": "51521100074",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-12-24:2026-12-24:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "f2a43d95a0a2e7de4e80c6e8590a9715c74d9d597c5088ca039f84a9a919de7b",
+        "finalization_policy": "markers",
+        "content_version": "cfda8b9405731b70f713b6db7ca539c0d9f1b51d4cb7245df5bf6cdd7646c643",
+        "message_id": "<ddc7db7c228d59efb619cf795810ed1aa82a0047bd2899b7e9e2517f1cae0980@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "ade1b611cd11d62a_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "02bac137662781709a4347664461263569fbb59f174a62d317c24dfa881fb627"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "0a7ada564124d7afbf8569a26f90fc2ff01b2db449b21422336ae0397c00d3ee"
+      }
     }
   },
   "paper_legacy_unknown": {
