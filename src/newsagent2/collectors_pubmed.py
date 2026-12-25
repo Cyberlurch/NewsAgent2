@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
 import os
+import re
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -422,6 +423,29 @@ def _parse_pub_date(article: ET.Element) -> Optional[datetime]:
     return None
 
 
+def _article_ids(art: ET.Element, pmid: str) -> Dict[str, str]:
+    # Never use ReferenceList identifiers. All direct PubMed identifiers
+    # must agree. Ambiguous ancillary IDs cannot support enrichment, but
+    # the PMID and the article's own abstract remain usable.
+    values = {"doi": {}, "pmc": {}, "pii": {}}
+    for path, attr in (("PubmedData/ArticleIdList/ArticleId", "IdType"),
+                       ("MedlineCitation/Article/ELocationID", "EIdType")):
+        for node in art.findall(path):
+            kind = (node.get(attr) or "").lower().strip()
+            value = _extract_text(node)
+            if not value:
+                continue
+            if attr == "EIdType" and (kind not in {"doi", "pii"} or node.get("ValidYN", "Y") != "Y"):
+                continue
+            if kind == "pubmed" and value != pmid:
+                raise PubMedError("conflicting_article_ids")
+            if kind == "pmcid":
+                kind = "pmc"
+            if kind in values:
+                values[kind].setdefault(value.casefold() if kind == "doi" else value, value)
+    return {kind: next(iter(candidates.values())) for kind, candidates in values.items() if len(candidates) == 1}
+
+
 def _parse_pubmed_xml(xml_text: str, max_items: int, *, preserve_unknown_dates: bool = False) -> List[Dict[str, Any]]:
     try:
         root = ET.fromstring(xml_text)
@@ -432,9 +456,13 @@ def _parse_pubmed_xml(xml_text: str, max_items: int, *, preserve_unknown_dates: 
 
     articles: List[Dict[str, Any]] = []
     for art in root.findall(".//PubmedArticle"):
-        pmid = _extract_text(art.find(".//PMID"))
-        if not pmid:
+        # A CommentsCorrections/PMID is another article's identifier.
+        pmids = {_extract_text(node) for node in art.findall("MedlineCitation/PMID")} - {""}
+        if not pmids:
             continue
+        if len(pmids) > 1:
+            raise PubMedError("conflicting_article_ids")
+        pmid = pmids.pop()
 
         title = _extract_title(art)
         if not title:
@@ -449,14 +477,9 @@ def _parse_pubmed_xml(xml_text: str, max_items: int, *, preserve_unknown_dates: 
         if pub_dt is None and not preserve_unknown_dates:
             pub_dt = _utc_now()  # Compatibility for the legacy publication-date collector.
 
-        article_ids: Dict[str, str] = {}
-        for aid in art.findall(".//ArticleIdList/ArticleId"):
-            id_type = (aid.attrib.get("IdType") or "").lower().strip()
-            value = (aid.text or "").strip()
-            if id_type and value and id_type not in article_ids:
-                article_ids[id_type] = value
+        article_ids = _article_ids(art, pmid)
         doi = article_ids.get("doi", "")
-        pmcid = article_ids.get("pmc", "") or article_ids.get("pmcid", "")
+        pmcid = article_ids.get("pmc", "")
         pii = article_ids.get("pii", "")
         publication_types = _extract_unique_values(
             [_extract_text(pt) for pt in art.findall(".//PublicationTypeList/PublicationType")]
@@ -519,7 +542,7 @@ def _parse_pubmed_xml(xml_text: str, max_items: int, *, preserve_unknown_dates: 
         if len(articles) >= max_items:
             break
 
-    articles.sort(key=lambda x: x.get("published_at") or _utc_now(), reverse=True)
+    articles.sort(key=lambda x: x.get("published_at") or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
     return articles
 
 
@@ -590,8 +613,6 @@ def fetch_pubmed_abstracts(pmids: List[str], timeout_s: int = 25) -> Dict[str, s
         return {}
 
     unique_pmids = list(dict.fromkeys(pmids_clean))
-    params = {"db": "pubmed", "id": ",".join(unique_pmids), "retmode": "xml"}
-
     records = fetch_pubmed_records(unique_pmids, timeout_s=timeout_s)
     return {row["id"]: row["abstract"] for row in records if row.get("abstract")}
 
@@ -602,10 +623,10 @@ def validate_esearch(data):
         raise PubMedError("invalid_esearch")
     count = result.get("count")
     ids = result.get("idlist")
-    if not isinstance(count, (str, int)) or isinstance(count, bool) or not str(count).isdigit():
+    if not isinstance(count, (str, int)) or not re.fullmatch(r"[0-9]{1,12}", str(count)):
         raise PubMedError("invalid_esearch_count")
     count = int(count)
-    if (not isinstance(ids, list) or any(not isinstance(i, str) or not i.isdigit() for i in ids)
+    if (not isinstance(ids, list) or any(not isinstance(i, str) or not re.fullmatch(r"[1-9][0-9]*", i) for i in ids)
             or len(set(ids)) != len(ids) or len(ids) > count or (count == 0 and ids)):
         raise PubMedError("invalid_esearch_ids")
     if count and not ids:

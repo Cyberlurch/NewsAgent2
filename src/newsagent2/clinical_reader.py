@@ -11,7 +11,7 @@ import re
 from dataclasses import fields
 
 from .cybermed_quality import contains_generation_error_text, safe_generated_text
-from .pubmed_facts import PubMedFacts, result_direction, sentences
+from .pubmed_facts import PubMedFacts, endpoint_evidence, result_direction, sentences
 
 
 _COMMON = set("a an the and or of to in on for with from by as at is was were are this these those study trial clinical primary secondary outcome outcomes results result reported reports finding findings implication implications remains remain uncertain uncertainty patients patient participants adults adult children treatment treatments group groups compared comparison versus control intervention interventions randomized randomised abstract source evidence authors evaluated evaluate effect effects benefit benefits demonstrated significant statistically available examined investigate investigated including routine usual care synthetic illustrative".split())
@@ -78,6 +78,23 @@ def _winner(text: str, aliases: set[str]) -> set[str]:
     return found
 
 
+# Require the reported value and unit to occur together in the supplied text.
+# Dates, reference IDs and links outside that text are not measurement evidence.
+_QUANTITY = re.compile(
+    r"(?<![\w.,])([+−-]?(?:\d+(?:[.,]\d+)?|[.,]\d+))"
+    r"(?:[ \t]*(%|(?:mmHg|cmH2O|mmol|mol|mcg|[μµu]g|mg|g|kg|mL|ml|L|IU|mEq|bpm)"
+    r"(?:/(?:kg|mL|ml|L|min|h|hr|day))*(?![a-zA-Z])))?"
+)
+
+
+def supported_quantities(text: str, evidence: str) -> bool:
+    def values(value):
+        value = re.sub(r"https?://\S+", "", value)
+        return {(number.replace("−", "-"), (unit or "").replace("μ", "µ"))
+                for number, unit in _QUANTITY.findall(value)}
+    return values(text) <= values(evidence)
+
+
 def reader_summary_issues(item: dict, facts: PubMedFacts, text: str, quote: str, *, finish_reason=None) -> list[str]:
     issues = []
     parts = sentences(text)
@@ -98,8 +115,7 @@ def reader_summary_issues(item: dict, facts: PubMedFacts, text: str, quote: str,
     endpoints = _terms(facts.primary_endpoint)
     if endpoints and not endpoints & words:
         issues.append("missing_reported_outcome")
-    source_numbers = set(re.findall(r"\d+(?:\.\d+)?", facts.evidence))
-    if set(re.findall(r"\d+(?:\.\d+)?", text)) - source_numbers:
+    if not supported_quantities(text, facts.evidence):
         issues.append("unsupported_reader_numbers")
     population = str((item.get("clinical_context") or {}).get("population") or facts.population).lower()
     population = re.sub(r"\b(?:excluded|excluding|without|no)\s+(?:children|pediatric patients|neonates)\b", "", population)
@@ -119,6 +135,11 @@ def reader_summary_issues(item: dict, facts: PubMedFacts, text: str, quote: str,
     if source:
         if not quote.strip() or len(quote) > 600 or _normal(quote) not in _normal(source):
             issues.append("unbound_result_quote")
+        elif facts.primary_results and facts.primary_endpoint:
+            # Even a verbatim quotation can describe an unrelated outcome.
+            relevant = endpoint_evidence(facts.primary_endpoint, source)
+            if _normal(quote) not in _normal(relevant):
+                issues.append("quote_outside_primary_endpoint")
     elif not _unstructured_result(facts, quote) and (quote.strip() or re.search(r"\b(?:reduced|improved|beneficial|effective|superior|noninferior)\b", " ".join(parts[1:]), re.I)):
         issues.append("results_unavailable")
     finding = " ".join(parts[1:])

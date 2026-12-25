@@ -16,6 +16,8 @@ from .store_io import StoreError, atomic_store, read_store
 KIND = "cybermed_pubmed_ingestion"
 EMPTY = {"schema_version": 1, "queries": {}, "rotation": 0}
 RECOVERY = "cybermed_pubmed_ingestion.json"
+# One overlap day and up to three outstanding closed days in one ESearch.
+MAX_WINDOW_DAYS = 4
 
 
 def fingerprint(term):
@@ -63,7 +65,11 @@ def valid(value):
                 observed = datetime.fromisoformat(active["snapshot_reference"])
                 if observed.tzinfo is None or observed.astimezone(timezone.utc).date() < date.fromisoformat(active["day"]):
                     return False
-                if active["closed_day_snapshot"] and observed.astimezone(timezone.utc).date() <= date.fromisoformat(active["day"]):
+                last = active.get("window_end", active["day"])
+                if (not _day(last) or not 0 <= (date.fromisoformat(last) - date.fromisoformat(active["day"])).days < MAX_WINDOW_DAYS
+                        or (last != active["day"] and not active["closed_day_snapshot"])):
+                    return False
+                if active["closed_day_snapshot"] and observed.astimezone(timezone.utc).date() <= date.fromisoformat(last):
                     return False
                 for pmid, record in active["records"].items():
                     if (not isinstance(record, dict) or record.get("id") != pmid
@@ -94,7 +100,7 @@ def valid(value):
                 if not _day(day) or not isinstance(receipts, list):
                     return False
                 handled = set(row["recent_done"].get(day, []))
-                if active and active["day"] == day:
+                if active and active.get("window_end", active["day"]) == day:
                     handled.update(active["done"])
                 for receipt in receipts:
                     if (not isinstance(receipt, dict) or not _ids(receipt["generated"])
@@ -230,8 +236,8 @@ class IngestionSession:
                 "idlist_count": 0, "fetched_xml_count": 0, "parsed_article_count": 0,
                 "pages": 0, "possibly_truncated": True, "requests": 0, "fetched_this_run": 0}
         requests_before = self.budget.requests
-        # Oldest unresolved day first. At most three empty/previously processed
-        # days per run. One-day overlap does not move the frontier backwards.
+        # The overlap used to consume an entire ESearch before any new work.
+        # Batch it with closed days, retaining a single atomic ID snapshot.
         day = max(date.fromisoformat(row["initial_start"]), date.fromisoformat(row["next_date"]) - timedelta(days=1))
         records = []
         try:
@@ -244,22 +250,42 @@ class IngestionSession:
                         break
                     if active is None or (not active["closed_day_snapshot"] and
                             (day < self.today or active["snapshot_reference"] != self.reference.isoformat())):
-                        ids, search_meta = collector.discover_pubmed_ids(term, day, day, page_size=self.page_size)
+                        last = day
+                        if active is None and day < self.today and row["next_date"] > row["initial_start"]:
+                            last = min(self.today - timedelta(days=1), day + timedelta(days=MAX_WINDOW_DAYS - 1))
+                        try:
+                            ids, search_meta = collector.discover_pubmed_ids(term, day, last, page_size=self.page_size)
+                        except collector.PubMedError as exc:
+                            if exc.category != "api_result_limit" or last == day:
+                                raise
+                            # Fall back to the original single-day snapshot, never a partial ID list.
+                            last = day
+                            ids, search_meta = collector.discover_pubmed_ids(term, day, last, page_size=self.page_size)
                         meta.update(search_meta)
                         done = set(row["recent_done"].get(day.isoformat(), []))
+                        if last != day:
+                            # Previous grouped receipts may cover several days. Only
+                            # carry forward IDs actually returned in this overlap.
+                            done.intersection_update(ids)
                         if active:
                             done.update(active["done"])
                         saved = active["records"] if active else {}
                         parked = set(active.get("parked", [])) if active else set()
-                        parked.update(review["record"]["id"] for review in row.get("review", {}).values() if review["day"] == day.isoformat())
-                        # Result disappearance is not safe evidence to discard an
-                        # already fetched candidate; retain its identity too.
-                        ids = list(dict.fromkeys(ids + list(saved) + list(done) + sorted(parked)))
+                        parked.update(review["record"]["id"] for review in row.get("review", {}).values()
+                                      if review["record"]["id"] in ids)
+                        # A refresh cannot silently drop even an unfetched ID.
+                        prior_ids = active["ids"] if active else []
+                        ids = list(dict.fromkeys(ids + prior_ids + sorted(done) + sorted(parked)))
+                        if len(ids) > 10000:
+                            raise collector.PubMedError("api_result_limit")
                         active = row["active"] = {"day": day.isoformat(), "ids": ids,
                             "done": sorted(done), "parked": sorted(parked), "records": saved,
                             "closed_day_snapshot": day < self.today,
                             "snapshot_reference": self.reference.isoformat(), "search_count": search_meta["esearch_count_total"]}
+                        if last != day:
+                            active["window_end"] = last.isoformat()
                         self.save()
+                    end = active.get("window_end", active["day"])
                     records = [copy.deepcopy(active["records"][i]) for i in active["ids"]
                                if i in active["records"]][:limit]
                     missing = [i for i in active["ids"] if i not in active["done"] and i not in active.get("parked", []) and i not in active["records"]]
@@ -274,7 +300,7 @@ class IngestionSession:
                             if isinstance(encoded.get("published_at"), datetime):
                                 encoded["published_at"] = encoded["published_at"].isoformat()
                             encoded["query_provenance"] = [key]
-                            encoded["ingestion_window"] = day.isoformat()
+                            encoded["ingestion_window"] = (f"{day.isoformat()}/{end}" if end != active["day"] else end)
                             encoded["newly_ingested"] = True
                             encoded["older_publication"] = bool(encoded.get("published_at") and
                                 datetime.fromisoformat(encoded["published_at"]).date() < start)
@@ -282,7 +308,7 @@ class IngestionSession:
                         self.save()
                     records = [copy.deepcopy(active["records"][i]) for i in active["ids"]
                                if i in active["records"]][:limit]
-                    meta.update(window_start=day.isoformat(), window_end=day.isoformat(),
+                    meta.update(window_start=day.isoformat(), window_end=end,
                         esearch_count_total=active["search_count"], idlist_count=len(active["ids"]),
                         fetched_xml_count=len(active["records"]) + len(active["done"]),
                         parsed_article_count=len(active["records"]) + len(active["done"]))
@@ -295,7 +321,7 @@ class IngestionSession:
                         meta["category"] = "provisional_current_day"
                         break
                     self._close(row)
-                    day += timedelta(days=1)
+                    day = date.fromisoformat(end) + timedelta(days=1)
                 else:
                     meta["category"] = "day_budget"
         except collector.PubMedError as exc:
@@ -365,7 +391,7 @@ class IngestionSession:
                     continue
                 pmid, day = review["record"]["id"], review["day"]
                 active = row["active"]
-                if active and active["day"] == day:
+                if active and pmid in active.get("parked", []):
                     active["parked"] = [i for i in active.get("parked", []) if i != pmid]
                     active["done"] = sorted(set(active["done"]) | {pmid})
                 else:
@@ -375,8 +401,9 @@ class IngestionSession:
 
     def _close(self, row):
         active = row["active"]
-        day = date.fromisoformat(active["day"])
-        row["recent_done"][active["day"]] = active["done"]
+        end = active.get("window_end", active["day"])
+        day = date.fromisoformat(end)
+        row["recent_done"][end] = active["done"]
         frontier = max(date.fromisoformat(row["next_date"]), day + timedelta(days=1))
         row["next_date"] = frontier.isoformat()
         row["recent_done"] = {k: v for k, v in row["recent_done"].items()
@@ -412,7 +439,10 @@ class IngestionSession:
                            "deduplicated": sorted(selected & self.deduplicated), "delivery_claim": False,
                            "edition_id": coordinator.edition_id if coordinator else None,
                            "content_version": result.content_version if result else None}
-                row.setdefault("processing_receipts", {}).setdefault(active["day"], []).append(receipt)
+                end = active.get("window_end", active["day"])
+                if end != active["day"]:
+                    receipt["window_start"] = active["day"]
+                row.setdefault("processing_receipts", {}).setdefault(end, []).append(receipt)
             for pmid in selected:
                 del active["records"][pmid]
             if set(active["ids"]) == set(active["done"]) | set(active.get("parked", [])) and active["closed_day_snapshot"]:

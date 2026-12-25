@@ -7,8 +7,11 @@ do not alter Cyberlurch sources or introduce model calls.
 
 ## Endpoints and supported roles
 
-The endpoint evidence below is from the supplied **13 October 2026 audit**.
-No live feed probe was performed for this change; current availability is unknown.
+The 25 December 2026 review fetched all 25 previously active endpoints with
+read-only HTTP, replayed the responses through the collector and repeated the
+changed-source checks with the bounded operator probe. These observations apply
+to the review environment only. A GitHub runner can receive different responses.
+Unchanged reference and audit profiles retain their October assessment.
 
 | Source | Configuration | Basis / limits |
 | --- | --- | --- |
@@ -16,13 +19,44 @@ No live feed probe was performed for this change; current availability is unknow
 | The Resus Room | `https://theresusroom.libsyn.com/rss` | Audit found the redirecting podcast feed; old website feed was stale. |
 | OpenAnesthesia | `reference` | Empty feed despite active website; no verified dated extraction fixture available. |
 | Anesthesiology News | `reference` | HTTP 200 with no entries; requires a reviewed dated adapter before automatic collection. |
-| Critical Care Reviews | `ccr_dated_articles_v1` | Conservative per-article extraction described below. |
+| Critical Care Reviews | `ccr_dated_articles_v1` | The observed page lists citations in calendar tables without per-entry commentary. The collector deliberately withholds these. |
+| [The Praxis Project](https://praxis-project.com/feed/) | RSS | [Thinking Critical Care announced the move](https://thinkingcriticalcare.com/2026/11/07/thinking-critical-care-has-a-new-home-the-praxis-project/). The former feed is archived as a reference. Ten dated issues cover acute physiology, anaesthesia and POCUS. |
+| [ESICM](https://www.esicm.org/feed/) | Filtered RSS | Five of ten entries matched the reviewed ICM Online First, ESICM Talks or position paper paths. Society announcements and promotions are excluded. |
+| [The Skeptics Guide to Emergency Medicine](https://thesgem.com/feed/) | Filtered RSS | 72 of 300 entries matched numbered episode paths. Polls, memes and other extras are excluded. |
+| [WFSA ATOTW](https://resources.wfsahq.org/atotw/feed/) | RSS | A blank prefix before the XML declaration caused the previous parser to reject all ten entries. Dated title and link discovery now works. Image-only entries and sign-in pages do not establish clinical findings. |
+| [JournalFeed Critical Care](https://journalfeed.org/article-a-day/category/critical-care/) | Dated HTML cards | One observed response had ten separate cards. Another displayed a subscription page, which produced no articles. |
+| NYSORA / Deranged Physiology | Direct RSS URLs | Both redirects led to dated RSS. Deranged Physiology also returned 502 in repeat attempts and had no recent entries. |
 | ALiEM | `audit_only` | No automatic collection or new failure count. Explicit operator probe available. |
 | LITFL / CanadiEM | Existing configured strategies and stored bans | No reset or blanket reactivation. |
 
 Source count is not an operational guarantee. Configuration tests validate unique
 names, domains, priorities, strategies, and important profiles, rather than an
-exact count of thirty. No new guideline or journal sources are enabled.
+exact count. Feed counts include archived entries before the publication window
+and clinical selection. The new feeds supply commentary only. They do not
+register original studies or add publication receipts.
+
+## Article attribution and access
+
+The collector accepts article links on the configured homepage and feed domains,
+their subdomains and explicitly reviewed additional hosts. Core EM publishes its
+feed links through `api.follow.it`. For mixed feeds the configured URL filters
+also apply to RSS items. Duplicate URLs are collapsed before article enrichment.
+The HTML fallback reuses the homepage fetched during feed discovery. A revision
+timestamp alone cannot refresh an older article.
+
+No additional full-text requests are enabled for RSS-only profiles. An optional
+article fetch that fails, encounters a sign-in screen or challenge, or yields a
+shorter text retains the original source label, extraction method and text
+length used by the selector. The final article URL is checked before accepting
+the text. These checks do not control redirects made by the HTTP client.
+
+The JournalFeed adapter accepts up to forty dated lead and archive cards, each
+with one direct article URL, one excerpt and one linked PMID. If a printed PMID
+is present it must agree with the link. Dates refer to the commentary, not the
+original study. The linked paper is a separate primary reference. The adapter
+does not follow login links, combine cards or fall back to a page-wide summary.
+The normal processed guard still checks the former landing page URL until that
+entry expires. Unsupported layouts and access restrictions are diagnostic only.
 
 ## Dated CCR commentary, not a landingpage study
 
@@ -115,8 +149,8 @@ After PR review, the operator may explicitly request HTTP diagnostics:
 PYTHONPATH=src python -m newsagent2.foamed_probe --source LITFL --probe --seconds 30 --requests 8 --redirects 3
 ```
 
-This command was **not executed against a live source** in development. It needs
-no SMTP/model secrets, never runs the newsletter, sends nothing, and never writes
+The probe needs no SMTP/model secrets, never runs the newsletter, sends
+nothing, and never writes
 state or commits. Source headers are removed. It probes selected audit-only or
 disabled strategies without lifting their stored bans. Reference-role sources
 remain reference-only; no fabricated adapter is attempted.

@@ -116,7 +116,7 @@ def test_main_rss_fallback_retains_metadata_only_and_count_only_diagnostics(tmp_
     assert "https://www.youtube.com/watch?v=fallback123" not in captured.out
     md = next(report_dir.glob("cyberlurch_daily_summary_*.md")).read_text(encoding="utf-8")
     assert "Metadata Only Title" in md
-    assert "- Metadata only." in md
+    assert "## Watch directly" in md and "Metadata only." not in md
     assert "## Deep Dives" not in md and "Key takeaways:" not in md
     diag = json.loads((report_dir / "cyberlurch_youtube_diagnostics.json").read_text(encoding="utf-8"))
     assert diag["metadata_only_total"] == 1
@@ -239,7 +239,7 @@ def test_metadata_only_skips_deep_dives(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["main", "--channels", str(channels_path), "--hours", "36"])
     main_mod.main()
     md = next(report_dir.glob("cyberlurch_daily_summary_*.md")).read_text(encoding="utf-8")
-    assert "Meta" in md and "- Metadata only." in md
+    assert "Meta" in md and "## Watch directly" in md and "Metadata only." not in md
     assert "## Deep Dives" not in md
     assert "Details & reasoning" not in md
     assert calls["n"] == 0
@@ -406,4 +406,4 @@ def test_direct_digest_exception_keeps_full_text_and_excerpt_fallback(tmp_path, 
     assert txt not in json.dumps(diag)
     md = next(report_dir.glob("cyberlurch_daily_summary_*.md")).read_text(encoding="utf-8")
     assert "FailDirect" in md and "empty_output" not in md
-    assert "## Selected items" in md and "- Metadata only." not in md
+    assert "## Watch directly" in md and "- Metadata only." not in md

@@ -54,7 +54,7 @@ def test_snapshot_brief_but_body_preserves_actual_effects_beyond_three_headline_
     item=row(cyberlurch_daily_deep_dive=deep)
     before=copy.deepcopy(item)
     md=reporter.render_cyberlurch_daily_report([item],title="Cyberlurch",generated_at="now")
-    snapshot,body=md.split("## Selected items",1)
+    snapshot,body=md.split("## Deep Dives" if deep else "## Selected items",1)
     assert "The outer harbor could close for six weeks, not six months." in snapshot
     assert "40 kilometres" not in snapshot and "40 kilometres" in body and "higher delivery costs" in body
     assert "has not approved" in body and "could" in body

@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 import json
-from .clinical_editorial import favorite_eligible, finalize_favorite
+from .paper_delivery import apply_publication_status, is_source_notice
+from .clinical_editorial import is_study_plan, favorite_eligible, finalize_favorite
 from .foamed_sources import commentary_identity
 from .store_io import read_store, atomic_store, generated_store, digest_store, StoreError
 import copy
@@ -442,15 +443,15 @@ def dedupe_weekly_digest_items(items: List[Dict[str, Any]]) -> tuple[List[Dict[s
     winners: Dict[Tuple[str, str], Dict[str, Any]] = {}
     suppressed = 0
     reasons: Dict[str, int] = {}
-    for it in items:
+    for it in apply_publication_status(items):
         key = dedupe_key(it)
         prev = winners.get(key)
         if prev is None:
-            winners[key] = it
+            winners[key] = dict(it)
             continue
         provenance = sorted({str(v) for row in (prev, it) for v in (row.get("source_daily_run_dates") or []) if _valid_date(str(v))})
         if _winner_score(it) > _winner_score(prev):
-            winners[key] = it
+            winners[key] = dict(it)
             reasons["replaced_with_stronger_item"] = reasons.get("replaced_with_stronger_item", 0) + 1
         else:
             reasons["kept_existing_stronger_item"] = reasons.get("kept_existing_stronger_item", 0) + 1
@@ -493,8 +494,10 @@ def aggregate_cybermed_digest_inputs(
         deep_dives.extend(row for row in (digest.get("deep_dives") or []) if isinstance(row, dict))
 
     deduped, suppressed, reasons = dedupe_weekly_digest_items(pubmed + foamed)
+    notices = [row for row in deduped if is_source_notice(row)]
     ranked_pubmed = sorted(
-        [row for row in deduped if _source_type(row) == "pubmed"],
+        [row for row in deduped if _source_type(row) == "pubmed"
+         and not is_source_notice(row) and not is_study_plan(row)],
         key=lambda row: (_score_pubmed(row), dedupe_key(row)),
         reverse=True,
     )[: max(0, int(pubmed_cap))]
@@ -503,6 +506,7 @@ def aggregate_cybermed_digest_inputs(
         key=lambda row: (_score_foamed(row), dedupe_key(row)),
         reverse=True,
     )[: max(0, int(foamed_cap))]
+    ranked_pubmed.extend(notices)
     selected = ranked_pubmed + ranked_foamed
     selected_keys = {key for row in selected for key in _match_keys(row)}
 
@@ -514,7 +518,7 @@ def aggregate_cybermed_digest_inputs(
         [
             (index, row)
             for index, row in enumerate(deduped)
-            if _source_type(row) == "pubmed"
+            if _source_type(row) == "pubmed" and row in ranked_pubmed and not is_source_notice(row)
             if bool(row.get("deep_dive_candidate"))
             or any(key in deep_lookup for key in _match_keys(row))
         ],
@@ -542,7 +546,7 @@ def aggregate_cybermed_digest_inputs(
     top_picks = [
         row
         for row in ranked_pubmed
-        if (favorite_eligible(row)[0] or "clinical_context" not in row) and (any(key in selected_deep_keys for key in _match_keys(row))
+        if not is_source_notice(row) and (favorite_eligible(row)[0] or "clinical_context" not in row) and (any(key in selected_deep_keys for key in _match_keys(row))
         or not any(key in deep_lookup for key in _match_keys(row)))
     ][: max(0, int(top_pick_cap))]
     top_pick_keys = {key for row in top_picks for key in _match_keys(row)}

@@ -7,6 +7,7 @@ from __future__ import annotations
 import math
 import re
 
+from .paper_delivery import is_source_notice
 from .pubmed_facts import build_pubmed_facts, evidence_input
 
 CONTEXT_FIELDS = ("clinical_context", "top_pick_decision", "stored_top_pick",
@@ -47,7 +48,7 @@ def context_for(item: dict) -> dict:
     sub = "Other Critical Care" if track == "Critical Care" else "Other Anaesthesiology"
     groups = (
         [("Circulation", r"shock|vasopressor|norepinephrine|hemodynamic|haemodynamic|cardiac arrest"),
-         ("Respiration", r"ventilat|ards|oxygen|respir|intubat|airway|ecmo"),
+         ("Respiration", r"ventilat|\bards\b|oxygen|respir|intubat|airway|ecmo"),
          ("Infection/Sepsis", r"sepsis|septic|infection|antibiotic"),
          ("Renal/CRRT", r"renal|kidney|crrt|dialysis"),
          ("Neuro", r"neuro|brain|delirium|seizure|cerebr")]
@@ -102,6 +103,13 @@ def _score(item: dict, field: str) -> float:
         return 0
 
 
+def is_study_plan(item: dict) -> bool:
+    """A trial of a care protocol can report results. A trial protocol cannot."""
+    return ("clinical trial protocol" in {str(t).strip().lower() for t in item.get("publication_types") or []}
+            or bool(re.search(r"\b(?:statistical analysis plan|(?:study|trial) protocol)\b|"
+                              r"(?:^|[:–—]\s*)(?:a\s+)?protocol for\b", str(item.get("title") or ""), re.I)))
+
+
 def favorite_eligible(item: dict) -> tuple[bool, str]:
     context = item.get("clinical_context")
     if not isinstance(context, dict) or context.get("version") != 1:
@@ -144,6 +152,10 @@ def finalize_favorite(item: dict, *, cadence: str, candidate: bool | None = None
     # historical ranking policy, never a newly validated clinical endorsement.
     if legacy_period and not isinstance(item.get("clinical_context"), dict):
         allowed, reason = True, "legacy_period_ranking_not_revalidated"
+    if is_study_plan(item):
+        allowed, reason = False, "study_plan_without_results"
+    if is_source_notice(item):
+        allowed, reason = False, "publication_status_notice"
     item["top_pick"] = bool(requested and allowed)
     item["top_pick_decision"] = {"version": 1, "cadence": cadence, "selected": item["top_pick"],
                                  "reason": reason if requested else "not_selected_by_cadence_policy"}

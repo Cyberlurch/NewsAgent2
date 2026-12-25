@@ -10,7 +10,7 @@ def _inc(diagnostics: dict[str, Any], key: str, amount: int = 1) -> None:
 
 
 def fetch_video_snippets(video_ids: list[str], api_key: str, diagnostics: dict[str, Any]) -> dict[str, dict[str, Any]]:
-    cleaned_ids = [str(v).strip() for v in video_ids if str(v).strip()]
+    cleaned_ids = list(dict.fromkeys(str(v).strip() for v in video_ids if v and str(v).strip()))[:50]
     _inc(diagnostics, "youtube_api_metadata_attempted_total", len(cleaned_ids))
     if not cleaned_ids:
         return {}
@@ -19,8 +19,8 @@ def fetch_video_snippets(video_ids: list[str], api_key: str, diagnostics: dict[s
         resp = requests.get(
             "https://www.googleapis.com/youtube/v3/videos",
             params={
-                "part": "snippet,contentDetails,status",
-                "id": ",".join(cleaned_ids[:50]),
+                "part": "snippet,contentDetails",
+                "id": ",".join(cleaned_ids),
                 "key": api_key,
             },
             timeout=20,
@@ -31,18 +31,20 @@ def fetch_video_snippets(video_ids: list[str], api_key: str, diagnostics: dict[s
         _inc(diagnostics, "youtube_api_metadata_error_total", len(cleaned_ids))
         return {}
 
-    items = payload.get("items") or []
+    items = payload.get("items", []) if isinstance(payload, dict) else None
+    if not isinstance(items, list):
+        _inc(diagnostics, "youtube_api_metadata_error_total", len(cleaned_ids))
+        return {}
     _inc(diagnostics, "youtube_api_metadata_items_returned_total", len(items))
     out: dict[str, dict[str, Any]] = {}
     for item in items:
         if not isinstance(item, dict):
             continue
         vid = str(item.get("id") or "").strip()
-        if not vid:
+        if vid not in cleaned_ids or vid in out:
             continue
         snippet = item.get("snippet") if isinstance(item.get("snippet"), dict) else {}
         content_details = item.get("contentDetails") if isinstance(item.get("contentDetails"), dict) else {}
-        status = item.get("status") if isinstance(item.get("status"), dict) else {}
         out[vid] = {
             "id": vid,
             "title": str(snippet.get("title") or "").strip(),
@@ -50,7 +52,7 @@ def fetch_video_snippets(video_ids: list[str], api_key: str, diagnostics: dict[s
             "channel": str(snippet.get("channelTitle") or "").strip(),
             "channel_id": str(snippet.get("channelId") or "").strip(),
             "published_at": str(snippet.get("publishedAt") or "").strip(),
-            "caption": status.get("madeForKids") if "caption" not in content_details else content_details.get("caption"),
+            "caption": content_details.get("caption"),
             "duration": str(content_details.get("duration") or "").strip(),
         }
 

@@ -198,9 +198,9 @@ def test_monthly_fixture_intro_and_diagnostics_top_pick_counts(monkeypatch, tmp_
     assert diag["cybermed_monthly_deep_dives_selected_total"] <= 2
     assert "This period: 8 papers, 6 FOAMed articles and 5 top picks (⭐)." in md
     assert "Cybermed Monthly Report – 2026-05" in md
-    assert "## Executive editorial summary" in md
+    assert "stored digest metadata" not in md and "## Papers" in md
     assert "## This month’s clinical themes" in md
-    assert "## Practice-impact section" in md
+    assert "## Practice-impact section" not in md and md.count("**BOTTOM LINE:**") == 14
     assert md.count("⭐ Top pick") == 5
     assert "Stored ranking (not revalidated)" not in md
     assert isinstance(md, str)

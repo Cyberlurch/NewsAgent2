@@ -70,7 +70,7 @@ def build_ytdlp_common_opts(*, ignoreerrors: bool = True, diagnostics: dict[str,
         "quiet": True,
         "skip_download": True,
         "ignoreerrors": ignoreerrors,
-        "nocheckcertificate": True,
+        "socket_timeout": 15,
     }
     if runtime != "none":
         selected = runtime if runtime in {"deno", "node", "quickjs", "bun"} else "deno"
@@ -138,8 +138,8 @@ def _is_plausibly_recent(
     if published is None:
         return True
     if date_granular:
-        return published.date() >= cutoff.date()
-    return cutoff <= published <= now_utc + dt.timedelta(hours=1)
+        return cutoff.date() <= published.date() <= now_utc.date()
+    return cutoff <= published <= now_utc
 
 
 def _needs_metadata_enrichment(
@@ -167,7 +167,7 @@ def _fetch_full_video_metadata(
         _diag_inc(diagnostics, "metadata_enrichment_error_total")
         return None
 
-    if not isinstance(info, dict):
+    if not isinstance(info, dict) or (info.get("id") and info["id"] != video_url.rsplit("=", 1)[-1]):
         _diag_inc(diagnostics, "metadata_enrichment_error_total")
         return None
 
@@ -208,7 +208,7 @@ def list_recent_videos(
         "id": str,
         "title": str,
         "channel": str,
-        "published_at": datetime (tz-aware, UTC),
+        "published_at": datetime (tz-aware, UTC) or None pending enrichment,
         "url": str,
         "description": str,
       }
@@ -247,74 +247,54 @@ def list_recent_videos(
         if not isinstance(info, dict) or "entries" not in info:
             return Listing(status="listing_invalid")
         entries = list(info.get("entries") or [])
+        channel_id = str(info.get("channel_id") or "")
+        seen = set()
 
         for e in entries:
             if not isinstance(e, dict):
                 continue
             _diag_inc(diagnostics, "videos_listed_total")
-            vid = e.get("id")
-            if not vid:
+            vid = str(e.get("id") or "").strip()
+            if not re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", vid) or vid in seen:
                 continue
+            seen.add(vid)
 
             published, date_granular = _published_at_from_entry(e)
             video_url = f"https://www.youtube.com/watch?v={vid}"
-            enriched = False
-            metadata_attempted = False
-
-            if not _is_plausibly_recent(published, date_granular=date_granular, cutoff=cutoff, now_utc=now_utc):
-                # A precise timestamp just outside the cutoff may be stale flat metadata; try
-                # one full metadata fetch before deciding. Date-only entries from before
-                # cutoff.date() are not plausible and can be skipped without enrichment.
-                if full_metadata_enabled and (not date_granular) and _needs_metadata_enrichment(published, date_granular=date_granular, cutoff=cutoff):
-                    metadata_attempted = True
-                    full = _fetch_full_video_metadata(video_url, diagnostics)
-                    if full:
-                        full_published, full_date_granular = _published_at_from_entry(full)
-                        if full_published is not None:
-                            published, date_granular = full_published, full_date_granular
-                        e = {**e, **full}
-                        enriched = True
-                if not _is_plausibly_recent(published, date_granular=date_granular, cutoff=cutoff, now_utc=now_utc):
-                    _diag_inc(diagnostics, "videos_skipped_by_date_total")
-                    continue
-            if force_full_metadata or (full_metadata_enabled and _needs_metadata_enrichment(published, date_granular=date_granular, cutoff=cutoff)):
-                metadata_attempted = True
+            plausible = _is_plausibly_recent(
+                published, date_granular=date_granular, cutoff=cutoff, now_utc=now_utc
+            )
+            uncertain_date = _needs_metadata_enrichment(
+                published, date_granular=date_granular, cutoff=cutoff
+            )
+            # One request at most, including a timestamp just before the
+            # cutoff that full metadata could correct. Never scan old days.
+            if not plausible and not (full_metadata_enabled and not date_granular and uncertain_date):
+                _diag_inc(diagnostics, "videos_skipped_by_date_total")
+                continue
+            short_description = len(str(e.get("description") or "").strip()) < DESCRIPTION_MIN_CHARS
+            if force_full_metadata or (full_metadata_enabled and (uncertain_date or short_description)):
                 full = _fetch_full_video_metadata(video_url, diagnostics)
                 if full:
                     full_published, full_date_granular = _published_at_from_entry(full)
                     if full_published is not None:
                         published, date_granular = full_published, full_date_granular
                     e = {**e, **full}
-                    enriched = True
 
             if not _is_plausibly_recent(published, date_granular=date_granular, cutoff=cutoff, now_utc=now_utc):
                 _diag_inc(diagnostics, "videos_skipped_by_date_total")
                 continue
 
-            if published is None:
-                published = now_utc
-
-            description = (e.get("description") or "").strip()
-            if (force_full_metadata or full_metadata_enabled) and len(description) < DESCRIPTION_MIN_CHARS and not enriched and not metadata_attempted:
-                full = _fetch_full_video_metadata(video_url, diagnostics)
-                if full:
-                    full_published, full_date_granular = _published_at_from_entry(full)
-                    if full_published is not None:
-                        published, date_granular = full_published, full_date_granular
-                    if _is_plausibly_recent(published, date_granular=date_granular, cutoff=cutoff, now_utc=now_utc):
-                        e = {**e, **full}
-                        description = (e.get("description") or "").strip()
-                    else:
-                        _diag_inc(diagnostics, "videos_skipped_by_date_total")
-                        continue
-
+            # Keep undated entries for bounded API enrichment. The edition
+            # clock is never evidence of upload time.
+            description = str(e.get("description") or "").strip()
             _diag_inc(diagnostics, "videos_kept_after_date_total")
             out.append(
                 {
                     "id": vid,
                     "title": e.get("title") or "",
                     "channel": e.get("uploader") or e.get("channel") or handle,
-                    "uploader_channel_id": str(e.get("channel_id") or ""),
+                    "uploader_channel_id": str(e.get("channel_id") or channel_id),
                     "published_at": published,
                     "url": video_url,
                     "description": description,
@@ -323,6 +303,8 @@ def list_recent_videos(
             if len(out) >= max_items:
                 break
 
+    if entries and not seen:
+        return Listing(status="listing_invalid", raw_count=len(entries))
     return Listing(out, status="items" if out else ("outside_window" if entries else "empty_valid"), raw_count=len(entries))
 
 TRANSCRIPT_ERROR_KINDS = {
@@ -463,11 +445,11 @@ def fetch_captions_text(
                 "subtitleslangs": list(preferred_lang_patterns),
                 "subtitlesformat": "vtt/best",
                 "outtmpl": out_tmpl,
-                "socket_timeout": timeout_s,
                 "extractor_args": {
                     "youtube": {"player_client": ["android", "web_safari", "web"]}
                 },
                 **build_ytdlp_common_opts(ignoreerrors=True),
+                "socket_timeout": timeout_s,
             }
             ydl_opts["logger"] = SafeYtDlpLogger(None)
 

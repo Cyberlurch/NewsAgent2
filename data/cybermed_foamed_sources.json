@@ -71,12 +71,12 @@
     "article_fetch_required": true,
     "ignore_auto_disable_if_strategy_viable": false,
     "notes_diagnostic": "Pulmonary and critical care commentary",
-    "endpoint_basis": "Audit 2026-10-13; not re-probed in PR05c"
+    "endpoint_basis": "25 December 2026. Twenty dated RSS entries."
   },
   {
     "name": "Deranged Physiology",
     "homepage": "https://derangedphysiology.com/",
-    "feed_url": "https://derangedphysiology.com/rss.xml",
+    "feed_url": "https://derangedphysiology.com/main/rss.xml",
     "type": "rss",
     "domain_group": "critical_care",
     "priority_tier": "2 important",
@@ -85,7 +85,9 @@
     "allow_feed_failure_if_html_ok": false,
     "article_fetch_required": true,
     "ignore_auto_disable_if_strategy_viable": false,
-    "notes_diagnostic": "Exam-focused critical care physiology"
+    "notes_diagnostic": "Exam-focused critical care physiology",
+    "endpoint_basis": "Verified final RSS URL 25 December 2026. Older entries only.",
+    "expected_interval_days": 90
   },
   {
     "name": "OpenAnesthesia",
@@ -192,12 +194,28 @@
     "type": "rss",
     "domain_group": "critical_care",
     "priority_tier": "2 important",
-    "extraction_strategy": "rss_then_article",
+    "extraction_strategy": "reference",
     "force_html_fallback": false,
     "allow_feed_failure_if_html_ok": false,
-    "article_fetch_required": true,
+    "article_fetch_required": false,
     "ignore_auto_disable_if_strategy_viable": false,
-    "notes_diagnostic": "Critical care reflections and cases"
+    "notes_diagnostic": "Archive. The publisher moved to The Praxis Project on 7 November 2026."
+  },
+  {
+    "name": "The Praxis Project",
+    "homepage": "https://praxis-project.com/",
+    "feed_url": "https://praxis-project.com/feed/",
+    "type": "rss",
+    "domain_group": "critical_care",
+    "priority_tier": "2 important",
+    "extraction_strategy": "rss_only",
+    "force_html_fallback": false,
+    "allow_feed_failure_if_html_ok": false,
+    "article_fetch_required": false,
+    "ignore_auto_disable_if_strategy_viable": false,
+    "notes_diagnostic": "Dated critical care physiology, anaesthesia and POCUS commentary. Successor announced by Thinking Critical Care on 7 November 2026.",
+    "endpoint_basis": "Verified 25 December 2026. Ten dated issues with text and direct links.",
+    "expected_interval_days": 21
   },
   {
     "name": "Critical Care Practitioner",
@@ -254,12 +272,12 @@
     "article_fetch_required": true,
     "ignore_auto_disable_if_strategy_viable": false,
     "notes_diagnostic": "Resuscitation and critical care podcast",
-    "endpoint_basis": "Audit 2026-10-13; not re-probed in PR05c"
+    "endpoint_basis": "25 December 2026. Podcast feed redirects to the Libsyn RSS endpoint."
   },
   {
     "name": "NYSORA",
-    "homepage": "https://www.nysora.com/",
-    "feed_url": "https://www.nysora.com/feed/",
+    "homepage": "https://nysora.com/",
+    "feed_url": "https://nysora.com/feed/",
     "type": "rss",
     "domain_group": "anesthesiology",
     "priority_tier": "2 important",
@@ -268,7 +286,8 @@
     "allow_feed_failure_if_html_ok": false,
     "article_fetch_required": true,
     "ignore_auto_disable_if_strategy_viable": false,
-    "notes_diagnostic": "Regional anesthesia and perioperative care"
+    "notes_diagnostic": "Regional anesthesia and perioperative care",
+    "endpoint_basis": "Verified final RSS URL 25 December 2026."
   },
   {
     "name": "JournalFeed (Critical Care)",
@@ -279,12 +298,13 @@
     "priority_tier": "1 core",
     "extraction_strategy": "html_only",
     "listing_page_as_item": true,
-    "health_epoch": "2026-08-article-a-day-v1",
+    "health_epoch": "2026-12-dated-cards-v1",
+    "listing_adapter": "journalfeed_dated_cards_v1",
     "force_html_fallback": true,
     "allow_feed_failure_if_html_ok": true,
     "article_fetch_required": true,
     "ignore_auto_disable_if_strategy_viable": true,
-    "notes_diagnostic": "Current official Critical Care category; dated HTML listing is primary because RSS and article pages may be access-controlled.",
+    "notes_diagnostic": "Individual dated Critical Care cards with one commentary link, one excerpt and one PMID. Access walls and unsupported layouts yield no articles.",
     "wp_rest_url": "https://journalfeed.org/wp-json/wp/v2/posts?per_page=20",
     "sitemap_url": "https://journalfeed.org/sitemap_index.xml"
   },
@@ -328,7 +348,10 @@
     "allow_feed_failure_if_html_ok": false,
     "article_fetch_required": true,
     "ignore_auto_disable_if_strategy_viable": false,
-    "notes_diagnostic": "Core emergency medicine education"
+    "notes_diagnostic": "Core emergency medicine education",
+    "article_hosts": [
+      "api.follow.it"
+    ]
   },
   {
     "name": "First10EM",
@@ -370,7 +393,8 @@
     "allow_feed_failure_if_html_ok": false,
     "article_fetch_required": true,
     "ignore_auto_disable_if_strategy_viable": false,
-    "notes_diagnostic": "Canadian emergency medicine FOAMed"
+    "notes_diagnostic": "Canadian emergency medicine FOAMed",
+    "expected_interval_days": 90
   },
   {
     "name": "Don't Forget the Bubbles",
@@ -413,7 +437,7 @@
     "allow_feed_failure_if_html_ok": false,
     "article_fetch_required": true,
     "ignore_auto_disable_if_strategy_viable": false,
-    "notes_diagnostic": "WFSA anesthesia tutorial content"
+    "notes_diagnostic": "Dated tutorials. RSS can be image-only and access to full tutorials may require sign-in."
   },
   {
     "name": "The Anaesthesia Collective",
@@ -428,5 +452,39 @@
     "article_fetch_required": true,
     "ignore_auto_disable_if_strategy_viable": false,
     "notes_diagnostic": "Anaesthesia education and commentary"
+  },
+  {
+    "name": "ESICM",
+    "homepage": "https://www.esicm.org/",
+    "feed_url": "https://www.esicm.org/feed/",
+    "type": "rss",
+    "domain_group": "critical_care",
+    "priority_tier": "2 important",
+    "extraction_strategy": "rss_only",
+    "force_html_fallback": false,
+    "allow_feed_failure_if_html_ok": false,
+    "article_fetch_required": false,
+    "ignore_auto_disable_if_strategy_viable": false,
+    "notes_diagnostic": "European Society of Intensive Care Medicine. Commentary on ICM articles, position papers and ESICM Talks only.",
+    "endpoint_basis": "Verified 25 December 2026. Ten dated entries, including five in scope.",
+    "expected_interval_days": 30,
+    "candidate_url_allow_regex": "^https://www\\.esicm\\.org/(?:icm-online-first-|esicm-position-paper-|esicm-talk-)[a-z0-9-]+/?$"
+  },
+  {
+    "name": "The Skeptics Guide to Emergency Medicine",
+    "homepage": "https://thesgem.com/",
+    "feed_url": "https://thesgem.com/feed/",
+    "type": "rss",
+    "domain_group": "emergency_medicine",
+    "priority_tier": "2 important",
+    "extraction_strategy": "rss_only",
+    "force_html_fallback": false,
+    "allow_feed_failure_if_html_ok": false,
+    "article_fetch_required": false,
+    "ignore_auto_disable_if_strategy_viable": false,
+    "notes_diagnostic": "Numbered SGEM evidence appraisals only. Excludes polls, memes and extra episodes.",
+    "endpoint_basis": "Verified 25 December 2026. Dated RSS with direct episode links and summaries.",
+    "expected_interval_days": 45,
+    "candidate_url_allow_regex": "^https://thesgem\\.com/20[0-9]{2}/[0-9]{2}/sgem[0-9]+-[a-z0-9-]+/?$"
   }
 ]

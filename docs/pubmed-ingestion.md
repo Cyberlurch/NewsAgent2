@@ -26,7 +26,7 @@ later on the same date. We do not invent individual indexing timestamps or
 claim a point-in-time medical database snapshot at 05:40. Today's snapshot is
 provisional and is searched again after the day closes, or when the reference
 changes within that day. Existing publication metadata remains separate; absent publication dates stay unknown in the new ingestion path.
-Captured older publications are marked in the Daily paper view and digest.
+The digest preserves the older-publication flag for audit.
 
 Query metadata has these statuses:
 
@@ -51,7 +51,7 @@ counts describe the cumulative active window, including already handled IDs;
 
 The dedicated `CYBERMED_PUBMED_INGESTION_PATH`, normally
 `state/cybermed_pubmed_ingestion.json`, contains versioned query rows, an active
-day's ID snapshot, bounded fetched candidates, recent handled IDs and generation
+window's ID snapshot, bounded fetched candidates, recent handled IDs and generation
 receipts. No delivery history is derived from it. A SHA-256 fingerprint of the
 trimmed query plus `crdt-v1` separates changed search policies. Old versions and
 unknown additive fields survive; they are not silently assigned the new
@@ -63,11 +63,27 @@ null until a closed day has actually been handled. A corrupt/invalid existing
 store fails without repair, rename, deletion or byte changes. Reads do not
 create files; writes validate the preimage and candidate and replace atomically.
 
-Work starts at the oldest unresolved day on every actual Daily run. At most
-three empty/already handled days per query are traversed in one run; a day with
-new candidates is retained until it is handled. A one-day overlap rechecks
-recent closed coverage; recent handled IDs are retained for two frontier days.
-This is ingestion overlap memory, **not** a durable paper delivery index.
+The 23 December 2026 checkpoint showed the next unprocessed date between
+26 November and 22 December for the 26 queries. Searching the overlap and
+each new date separately consumed much of the request budget before any
+records could be fetched.
+
+Work starts with the oldest unresolved date. Established queries group up to
+four closed UTC dates in a single ESearch, normally one overlap day plus three
+new days. The initial search, an existing single-day snapshot and the current
+provisional day retain their single-day behavior. At most three windows are
+examined per query per run. A pending candidate stops forward progress for
+that query. Repeated searches keep previously listed pending IDs even when
+the current result drops them.
+
+A grouped snapshot records the first date in `day` and the last in
+`window_end`. Candidate provenance uses a start/end range. A grouped receipt
+is keyed by its last date and carries `window_start`. These boundaries describe
+the search, never an individual paper's creation or publication date. After
+all IDs have dispositions, the next boundary is the day after the last date.
+A subsequent overlap only reuses previously handled IDs in the matching result.
+Review holds continue to limit the reported processed boundary. Recent IDs
+are retained for two frontier dates and serve only to handle overlap.
 The separate [paper-delivery projection](paper-delivery.md) now handles durable
 Daily receipt-based deduplication and evidenced source notices/updates; ingestion
 checkpoints do not establish delivery.
@@ -80,12 +96,14 @@ candidates remain protected. EFetch validates the returned unique IDs against
 the requested batch, including a syntactically valid but empty response.
 
 [ESearch documentation](https://www.ncbi.nlm.nih.gov/books/NBK25499/#chapter4.ESearch)
-limits PubMed retrieval to the first 10,000 IDs. Day windows bound that problem:
-more than 10,000 results in one day stops that query with `api_result_limit`, keeps
-the unresolved day, and requires an operator-reviewed narrower query policy.
-There is no silent prefix success or automatic query expansion. This environment
-could read PubMed Help; the Books documentation endpoint returned an access
-denial. No live ESearch/EFetch was used for development or verification.
+limits PubMed retrieval to the first 10,000 IDs. An oversized range falls back
+to its earliest single day within the existing request budget. A single day
+above 10,000 results stops that query with `api_result_limit` and keeps it
+open for a narrower query policy. No truncated ID prefix can close a window.
+The same cap protects saved snapshots. If a single-date overlap would combine
+new IDs and prior grouped receipts into more than 10,000 IDs, that query
+stays open with all receipts intact. A later grouped search can resume by
+matching only the IDs present in its result.
 
 | Setting | Default | Permitted range |
 | --- | ---: | ---: |
@@ -110,8 +128,8 @@ When few requests remain, the ID page grows to the bounded 10,000 maximum so
 a small budget does not repeatedly retrieve the same incomplete prefix.
 Fetch batches stay within the existing per-channel limit (default 25) and the
 global record cap. PubMed query order rotates between runs; other channel
-slots retain their order. A successful run with a backlog clearly labels its
-limited coverage. Actual source failures warn and preserve unresolved windows; they do not block the other sources or sending.
+slots retain their order. Backlog details stay in diagnostics. An actual source
+failure retains the unresolved window and produces a brief availability notice.
 
 Model/output budgets are unchanged. Candidate selection sees no more than the
 existing per-channel cap. Capacity omissions remain open across restarts;
@@ -120,6 +138,38 @@ generation. Candidates are consumed only after final generation approval and
 generated-store persistence. Processing receipts retain generated/rejected IDs,
 edition ID and content version and explicitly set `delivery_claim=false`.
 Neither receipt type is an inbox-delivery claim.
+
+## Article identity and evidence
+
+The [NLM article identifiers](https://dtd.nlm.nih.gov/ncbi/pubmed/doc/out/250101/el-PubmedData.html)
+belong to the direct article ID list under PubmedData. The collector ignores
+bibliography IDs and considers valid article-level ELocationID values for
+DOI and PII. A conflicting PMID fails the batch, including conflicts in
+repeated direct identifiers. Ambiguous DOI, PII or PMC identifiers are
+omitted individually while the original abstract remains available.
+Title-only metadata cannot
+serve as evidence. Study plans stay out of completed research summaries.
+Broad respiratory journals need a clinical domain signal. These local screens
+preserve the existing queries and checkpoints. Independent source corrections
+and retraction notices retain their own route before selection.
+
+NLM [retired the legacy PMC OA service](https://pmc.ncbi.nlm.nih.gov/about/new-in-pmc/)
+in 2026. The [ID converter](https://pmc.ncbi.nlm.nih.gov/tools/id-converter-api/)
+provides the current version. The [PMC Cloud dataset](https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/)
+provides the version's metadata and JATS XML. Only open-access records marked
+as unretracted qualify. The requested PMID and version must agree across the
+converter, metadata and article front matter. Missing identifiers, conflicts
+or oversized downloads leave this enrichment unavailable. The body supplies
+the excerpt, excluding the bibliography. For Unpaywall, check the returned DOI
+and open-access flag, then require a matching DOI in PDF front matter or HTML
+citation metadata. HTML also needs an identifiable article body. This may skip
+genuine papers with incomplete metadata.
+
+A public read-only check on 25 December returned nine IDs for the Br J Anaesth
+25–28 November create-date range. All six requested records matched their IDs.
+The independent PMC checks resolved PMIDs 11250747 and 20130781 to PMC13901.1
+and PMC2808187.3 and retrieved matching XML. These samples cover the endpoints
+and identity checks. They do not measure future availability or catch-up speed.
 
 ## Persistence and recovery
 
@@ -172,10 +222,7 @@ five have explicit dispositions. A Wednesday/holiday interruption follows the
 same rule, rather than relying on Monday's date. Today's records are checked
 again after closure to catch additions after its provisional snapshot.
 
-Revert this code/workflow commit to restore the prior collector behavior.
-Keep the additive ingestion store and recovery artifacts for review; do not
-delete, reset or rewrite digest/delivery history. The earlier collector will
-ignore the new store. Re-enabling this implementation reuses its saved query
-versions. Reverting removes the retrieval safeguards, so review before the next
-productive run. No source migration, historical regeneration or real send is
-part of this PR.
+Before reverting the grouped collector, drain active grouped windows and
+review recovery artifacts. The older collector only understands single-day
+snapshots. Preserve the ingestion store and all digest and delivery history.
+The update performs no state migration or historical regeneration.

@@ -35,7 +35,7 @@ def test_mixed_monthly_schema_scores_bottom_lines_themes_and_sanitation():
         rollups=entries, diagnostics=diagnostics,
     )
     assert "Legacy 1" in md and "Rich 2" in md and "Legacy 7" in md
-    assert "## Legacy / not scored" in md
+    assert "## Further reading" in md and "Legacy / not scored" not in md
     assert "Legacy 1 — impact" not in md
     assert md.count("**BOTTOM LINE:** Example result.") == 6
     assert "RateLimit" not in md and "quota exceeded" not in md and "provider error" not in md
@@ -88,7 +88,7 @@ def test_manual_partial_audit_is_immutable(monkeypatch, tmp_path, email_mode):
     assert path.read_bytes() == before
     assert bool(sent) is (email_mode == "test")
     report = tmp_path / "reports" / "cybermed_yearly_review_2026.md"
-    assert "Coverage incomplete: YES" in report.read_text()
+    assert "Months included: January" in report.read_text() and "Monthly rollups" not in report.read_text()
 
 
 def test_workflow_first_friday_orders_monthly_before_yearly():
@@ -120,7 +120,7 @@ def test_closed_partial_year_uses_available_months_without_mutation(monkeypatch,
     )
     assert len(sent) == 1 and path.read_bytes() == before
     report = (tmp_path / "reports/cybermed_yearly_review_2026.md").read_text()
-    assert "Partial review:" in report and "Coverage incomplete: YES" in report
+    assert "Partial review:" in report and "Months included: January" in report
 
 
 

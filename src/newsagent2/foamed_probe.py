@@ -115,9 +115,9 @@ def inspect_sources(names: list[str], *, config: Path, state_path: Path,
         with redirect_stdout(io.StringIO()):
             _, stats = collector.collect_foamed_items(configs, datetime.now(timezone.utc), session=session, probe=True)
         allowed = ("attempted", "probe_only", "skipped_reason", "health", "feed_status_code", "homepage_status_code",
-                   "feed_content_type", "homepage_content_type", "feed_redirects", "homepage_redirects",
+                   "configured_feed_status_code", "feed_content_type", "homepage_content_type", "feed_redirects", "homepage_redirects",
                    "feed_parse_result", "entries_total", "entries_with_date", "newest_entry_datetime",
-                   "freshness", "adapter_result", "rejected_entries", "entries_truncated", "collection_incomplete_due_to_budget")
+                   "freshness", "access_reason", "adapter_result", "rejected_entries", "entries_truncated", "collection_incomplete_due_to_budget")
         result["diagnostics"] = {name: {k: row.get(k) for k in allowed}
                                  for name, row in stats["per_source"].items()}
         result["incomplete"] = bool(stats["collection_budget_exhausted"])

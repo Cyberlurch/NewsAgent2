@@ -44,7 +44,8 @@ def test_daily_renderer_caps_and_deduplicates():
 
 def test_metadata_only_render_is_compact():
     md=reporter.render_cyberlurch_daily_report([item(1,metadata=True)],title="Cyberlurch",generated_at="now")
-    assert md.count("Metadata only.") == 1
+    assert md.count("## Watch directly") == 1 and md.count("Title 1") == 1
+    assert "Metadata only" not in md and "## Executive Snapshot" not in md
 
 
 def response(content='{"transcript_full_summary":"Alice approved 25 sites.","transcript_key_points":["Alice approved 25 sites on August 5"],"editorial_relevance":""}'):

@@ -5,6 +5,42 @@ buckets describe a **channel's configured role**, not a verified video's subject
 Existing bucket names/weights, personal sources, EN/DE/SV and medical editorial
 policy are retained. No model classifies candidates for this step.
 
+## Source review on 25 December 2026
+
+The two YouTube lists now carry stable channel IDs. The main list has 53
+active channels across the existing eight topics. All eight channels in
+the manual subset use the same IDs as their main-list counterparts.
+
+- [End Time Headlines](https://www.youtube.com/@end_time_headlines) moved
+  from the unavailable `@EndtimeheadlinesOrg` handle. Its internal name is
+  unchanged.
+- [Blakwoodz](https://www.youtube.com/channel/UCCBw4Zr7ASXnGqAZohUl0Kg)
+  had a failing handle redirect. A [previously covered video](https://www.youtube.com/watch?v=luqd9Z129vE)
+  identified the same channel as the canonical owner page and feed.
+- `@profjiangclips` returned HTTP 404 on repeat checks. Its three previously
+  covered uploads were also unavailable. The row stays in the source list
+  with `"enabled": false` for review. The separate
+  [Predictive History](https://www.youtube.com/@PredictiveHistory) source
+  remains active. Before reactivation, verify the original owner and supply
+  a matching channel ID.
+
+The public owner pages, their canonical links and the corresponding Atom
+feeds agreed for all 53 active IDs. The feeds contained 795 entries in
+total at review time. This count includes older entries outside a single
+edition. Only available public metadata was checked. The feed typically
+exposes the latest 15 entries, so a busy channel can publish more than
+the feed retains between editions.
+
+The collector checks the exact full ID or its 22-character suffix in the
+two feed-level fields. YouTube supplies the suffix there, as in the
+[tagesschau feed](https://www.youtube.com/feeds/videos.xml?channel_id=UC5NOEUbkLheQcaaRldYW5GA).
+Individual entry uploader IDs must still match in full when supplied.
+Conflicting video IDs and external video links are excluded. Watch, live
+and Shorts links use one canonical watch URL per video. The fallback uses
+the pinned channel URL. Neither an edit time nor discovery time establishes
+publication. Undated flat entries can acquire a date within the existing
+metadata budget and are excluded if still undated.
+
 ## Selection and cost boundaries
 
 The deterministic selector first covers unseen configured topics, then balances

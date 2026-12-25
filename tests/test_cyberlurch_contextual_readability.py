@@ -25,7 +25,7 @@ def test_daily_keeps_subject_action_and_uncertainty_before_isolated_facts(deep):
     item = row(cyberlurch_daily_deep_dive=deep)
     before = copy.deepcopy(item)
     md = reporter.render_cyberlurch_daily_report([item], title="Cyberlurch Daily", generated_at="now")
-    snapshot, body = md.split("## Selected items", 1)
+    snapshot, body = md.split("## Deep Dives" if deep else "## Selected items", 1)
     assert SUMMARY.split(". ", 1)[0] in snapshot
     assert SUMMARY in body and "*Local Briefing ·" in body
     assert "**In brief:**" not in body

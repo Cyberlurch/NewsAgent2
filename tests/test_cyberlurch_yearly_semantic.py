@@ -148,7 +148,7 @@ def test_human_coverage_note_and_notable_rendering():
     }
     rendered = render_yearly(2026, synthesis, registry, diagnostics, partial_audit=True)
     coverage_note = rendered.split("## Coverage Note", 1)[1].split("---", 1)[0]
-    assert "26–29 May" in coverage_note and "archive-level records" in coverage_note
+    assert "26–29 May" in coverage_note and "lack enough detail for analysis" in coverage_note
     assert "Semantic-v2" not in coverage_note and "enriched legacy" not in coverage_note
     assert "## Notable Developments" in rendered
     assert "Source-specific reporting: Alpha" in rendered
