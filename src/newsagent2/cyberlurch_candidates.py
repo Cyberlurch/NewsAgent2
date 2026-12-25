@@ -15,6 +15,9 @@ import re
 from pathlib import Path
 
 from .cyberlurch_editorial import normalize_channel_name
+from .edition_plan import STO, planned_modes
+from .managed_transcripts import due_transcript_retries, transient_failure
+from .youtube_source import TRANSCRIPTS, configured_identity
 from .state_manager import is_processed, save_state, load_state
 from .store_io import StoreError, atomic_store, read_store
 from .run_context import current, path_for
@@ -22,6 +25,7 @@ from .run_context import current, path_for
 FIELD = "cyberlurch_candidates"
 LIMIT = 500
 MAX_ATTEMPTS = 3
+MAX_RECOVERY = 2
 CHECKPOINT_LIMIT = 4096
 EMPTY = {"version": 1, "records": {}}
 
@@ -90,6 +94,7 @@ def preselect(candidates, *, priority_channels, selected_max, deep_dive_max):
     """Cover configured topics first, then balance channels; relax only to fill.
 
     Topic tags describe channel configuration, not verified video subject matter.
+    Within topic coverage, prefer sourced content and up to two recoveries.
     Within a balance tier: priority, newest publication, stable ID.
     """
     cap = min(14, max(1, min(12, selected_max)) + max(0, min(2, deep_dive_max)))
@@ -108,12 +113,26 @@ def preselect(candidates, *, priority_channels, selected_max, deep_dive_max):
     pool = list(unique.values())
     selected, counts, covered = [], Counter(), set()
     channel_cap = max(1, math.ceil(cap / 3))
+    promoted = 0
+
+    def promote(row):
+        return (promoted < MAX_RECOVERY and row.get("_transcript_retry", False)
+                and row.get("content_status") != "metadata_only")
+
+    def rank(row):
+        return (not bool(topics(row) - covered), row.get("content_status") == "metadata_only",
+                not promote(row), counts[channel(row)], *stable(row))
+
     while pool and len(selected) < cap:
         bounded = [r for r in pool if counts[channel(r)] < channel_cap]
         relaxed = not bounded
         choices = bounded or pool
-        row = min(choices, key=lambda r: (not bool(topics(r) - covered), counts[channel(r)], *stable(r)))
+        row = min(choices, key=rank)
         reason = "channel_cap_relaxed" if relaxed else ("topic_coverage" if topics(row) - covered else "channel_balance")
+        if promote(row):
+            promoted += 1
+            if not relaxed:
+                reason = "transcript_recovery"
         selected.append({**row, "selection_reason": reason})
         covered.update(topics(row)); counts[channel(row)] += 1
         pool.remove(row)
@@ -147,8 +166,13 @@ class Candidates:
             raise StoreError(FIELD, "invalid_existing_store")
         self.held = held_ids(journal)
         self.counts = Counter()
+        self.retry_ids = set()
 
-    def collect(self, discovered):
+    def collect(self, discovered, *, channels=None):
+        active = None if channels is None else {
+            ch["name"]: configured_identity(ch) for ch in channels
+            if ch.get("enabled", True) and (ch.get("source") or "youtube").strip().lower() == "youtube"
+        }
         records = self.value["records"]
         for item in sorted(discovered, key=lambda r: str(r.get("id", ""))):
             iid = str(item.get("id") or "")
@@ -182,14 +206,28 @@ class Candidates:
             elif row["attempts"] >= MAX_ATTEMPTS or row["last_attempt_day"] == self.now.date().isoformat():
                 self.counts["attempt_limit_or_same_day"] += 1
             else:
+                if active is not None:
+                    identity = active.get(row["channel"])
+                    stored = row.get("channel_identity", {})
+                    if (identity is None or identity.status == "conflict" or stored.get("status") == "conflict"
+                            or (identity.channel_id and stored.get("channel_id") and identity.channel_id != stored["channel_id"])
+                            or (stored.get("source_url") and stored["source_url"] != identity.source_url)):
+                        self.counts["inactive_or_changed_source"] += 1
+                        continue
                 eligible.append(row)
         # Cap total storage including exhausted candidates, newest first; TTL is
         # publication-bound even when an evicted candidate is later rediscovered.
         keep = sorted(records, key=lambda iid: (-instant(records[iid]["published_at"]).timestamp(), iid))[:LIMIT]
         self.counts["capacity_dropped"] += len(records) - len(keep)
         self.value["records"] = {iid: records[iid] for iid in keep}
-        self.counts["eligible"] = sum(r["id"] in self.value["records"] for r in eligible)
-        return [dict(r) for r in eligible if r["id"] in self.value["records"]]
+        rows = [dict(r) for r in eligible if r["id"] in self.value["records"]]
+        self.counts["eligible"] = len(rows)
+        self.retry_ids = due_transcript_retries({r["id"] for r in rows if r["stage"] == "selected"})
+        self.counts["transcript_retries_due"] = len(self.retry_ids)
+        for row in rows:
+            if row["id"] in self.retry_ids:
+                row["_transcript_retry"] = True  # Never stored in the candidate checkpoint.
+        return rows
 
     def attempted(self, iid):
         row = self.value["records"][iid]
@@ -202,6 +240,30 @@ class Candidates:
         if available:
             self.value["records"][iid]["stage"] = "content_processed"
         self.checkpoint()
+
+    def defer_or_finish(self, iid, result, *, pool_size):
+        """Withhold only the first transient miss when another Daily fits the TTL."""
+        available = bool((result.text or "").strip())
+        self.content_processed(iid, available)
+        if iid in self.retry_ids:
+            self.counts["transcript_retries_attempted"] += 1
+            if available and result.source in TRANSCRIPTS:
+                self.counts["transcripts_recovered"] += 1
+        if available:
+            return False
+        self.counts["metadata_only_after_fallbacks"] += 1
+        row = self.value["records"][iid]
+        if (row["attempts"] != 1 or not transient_failure(getattr(result, "error_kind", ""))
+                or self.counts["transcripts_deferred"] >= min(MAX_RECOVERY, pool_size - 1)):
+            return False
+        due = instant(getattr(result, "retry_after_utc", ""))
+        next_daily = self.now.astimezone(STO) + timedelta(days=1)
+        while "daily" not in planned_modes("cyberlurch", next_daily.date()):
+            next_daily += timedelta(days=1)
+        if due is None or not due <= next_daily < instant(row["expires_at"]):
+            return False
+        self.counts["transcripts_deferred"] += 1
+        return True
 
     def checkpoint(self):
         # A published checkpoint is already known even if the workflow failed

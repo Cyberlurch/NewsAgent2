@@ -14,7 +14,7 @@ from typing import Any
 from .collectors_youtube import fetch_captions_text, fetch_transcript
 from .collectors_youtube_timedtext import fetch_captions_via_timedtext
 from .utils.text_quality import classify_low_signal_youtube_text
-from .managed_transcripts import fetch_managed_transcript
+from .managed_transcripts import fetch_managed_transcript, transient_failure
 
 CACHE_PATH = Path("state/youtube_content_cache.json")
 DEFAULT_PROVIDER_ORDER = ["youtube_transcript_api", "description", "timedtext", "yt_dlp_captions", "metadata_only"]
@@ -28,6 +28,7 @@ class ProviderResult:
     error_kind: str = ""
     duration_s: float = 0.0
     source_basis: dict = field(default_factory=dict)
+    retry_after_utc: str = ""
 
 
 class BaseProvider:
@@ -91,6 +92,7 @@ class ManagedTranscriptProvider(BaseProvider):
             str(result.get("text") or ""),
             self.name,
             error_kind=str(result.get("error_kind") or ""),
+            retry_after_utc=str(result.get("retry_after_utc") or ""),
         )
 
 
@@ -162,7 +164,8 @@ def fetch_video_content(*, video_id: str, video_url: str, description: str, diag
         "metadata_only": MetadataOnlyProvider(),
     }
     order = [x.strip() for x in providers_override.split(",") if x.strip()] if providers_override else _provider_order()
-    for name in order:
+    fallback = ProviderResult("empty", "", "metadata_only")
+    for name in dict.fromkeys(order):
         provider = providers.get(name)
         if provider is None:
             continue
@@ -183,5 +186,11 @@ def fetch_video_content(*, video_id: str, video_url: str, description: str, diag
             diagnostics["provider_empty_by_name"][name] = diagnostics["provider_empty_by_name"].get(name, 0) + 1
         else:
             diagnostics["provider_error_by_name"][name] = diagnostics["provider_error_by_name"].get(name, 0) + 1
+            if name == "managed_transcript" and result.status == "error" and result.error_kind:
+                errors = diagnostics["provider_error_kind_by_name"].setdefault(name, {})
+                errors[result.error_kind] = errors.get(result.error_kind, 0) + 1
+                if transient_failure(result.error_kind):
+                    fallback.error_kind = result.error_kind
+                    fallback.retry_after_utc = result.retry_after_utc
 
-    return ProviderResult("empty", "", "metadata_only")
+    return fallback

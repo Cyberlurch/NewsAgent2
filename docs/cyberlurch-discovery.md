@@ -43,12 +43,15 @@ metadata budget and are excluded if still undated.
 
 ## Selection and cost boundaries
 
-The deterministic selector first covers unseen configured topics, then balances
-channel counts. Within a balance tier it uses configured priority, newest known
-publication and stable ID. Missing topics are `unknown`. The initial channel cap
+The deterministic selector first covers unseen configured topics. Within a
+coverage tier it prefers sourced items over bare links, gives up to two
+eligible transcript retries priority and then balances channel counts. Within a
+balance tier it uses configured priority, newest known publication and stable ID.
+Missing topics are `unknown`. The initial channel cap
 is `ceil(pool_limit / 3)`; it relaxes only if no remaining channel is below that
 cap, so sparse sources do not leave slots needlessly empty. Reasons are
-`topic_coverage`, `channel_balance`, `channel_cap_relaxed`. The same rule selects
+`topic_coverage`, `channel_balance`, `transcript_recovery` and
+`channel_cap_relaxed`. The same rule selects
 the final Daily items, preventing a later priority sort from undoing coverage.
 
 Limits remain at most **14 content acquisitions, 12 report items, 2 Deep Dives**;
@@ -81,6 +84,38 @@ requests, budget skips, eligibility reasons, topic count, largest selected
 channel count and cap relaxations. They do not expose candidate text or
 unbounded channel/ID lists. A short discovery counter record is also logged on
 scheduled runs; existing manual diagnostic artifacts remain available.
+
+## Transcript recovery
+
+Daily tries the configured providers in order, once per provider. A usable
+description or caption ends acquisition with its own source attribution.
+An explicit video ID mismatch in a managed response disqualifies that text.
+HTTP 401, 403 or 429 pauses further managed requests for this run. Other
+configured sources remain available. A provider's longer `Retry-After` delay
+is respected for that video.
+
+After a managed timeout, request failure or HTTP 5xx, the video can be tried
+again after six hours. If every fallback also fails, Daily can hold up to two
+first attempts for the next weekday edition. It keeps at least one candidate
+in the current pool and only defers when the next scheduled Daily falls after
+the cooldown and before expiry. A Friday news item expiring by Monday stays
+eligible as a direct link. HTTP 404, missing credentials, exhausted budgets,
+empty results and a second failure do not trigger this deferral.
+
+The next Daily checks the existing attempt records, candidate timestamps,
+source configuration and delivery holds. Eligible retries share the usual
+selection and provider limits. A retry can still lose its slot to topic
+coverage, the channel cap or expiry. Previously sent videos are never
+reopened for recovery. A newly recovered transcript can enter the normal
+editorial pipeline. An unavailable transcript still allows a direct link
+without a generated summary.
+
+The existing `daily_candidate_counts` diagnostics include
+`metadata_only_after_fallbacks`, `transcripts_deferred`,
+`transcript_retries_due`, `transcript_retries_attempted` and
+`transcripts_recovered`. Recovery counts actual transcript text returned
+by any configured transcript provider. Descriptions do not count. Zero counts
+may be omitted. No notifications, raw transcripts or extra jobs are added.
 
 ## Candidate state is not delivery state
 

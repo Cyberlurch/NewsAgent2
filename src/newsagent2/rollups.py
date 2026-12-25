@@ -845,7 +845,8 @@ def render_yearly_markdown(
                 md.append(f"- {theme} ({count})")
         if foamed:
             md.extend(["", "## FOAMed & commentary", ""])
-            for it in foamed[:5]:
+            from .foamed_sources import balanced_foamed
+            for it in balanced_foamed(foamed, 5):
                 md.extend([f"**{article_link(it)}**", ""])
                 if it.get("bottom_line"):
                     md.extend([commentary_brief(it["bottom_line"]), ""])

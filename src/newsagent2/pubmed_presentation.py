@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 from .pubmed_facts import build_pubmed_facts, endpoint_evidence, result_direction, sentences
 from .cybermed_quality import safe_generated_text
-from .clinical_reader import verified_reader_summary, source_comparison
+from .clinical_reader import verified_reader_summary, source_comparison, same_publication
 
 
 _STATISTICS = re.compile(r"\b(?:IQR|CI|SD|HR|RR|(?-i:OR))\b|\bp\s*[=<>≤≥]|\d\s*%|\d\s*/\s*\d", re.I)
@@ -221,6 +221,10 @@ def _study_context(item: dict, facts, language: str) -> str:
 
 
 def reader_bottom_line(item: dict, *, language: str = "en") -> str:
+    stored = item.get("pubmed_facts")
+    if isinstance(stored, dict) and not same_publication(item, stored.get("pmid", "")):
+        return ("The clinical result could not be confirmed for this publication." if language.startswith("en")
+                else "Das klinische Ergebnis dieser Publikation ließ sich nicht bestätigen.")
     if text := verified_reader_summary(item, language=language):
         return text
     finding = _source_finding(item, language=language)
@@ -355,6 +359,9 @@ def format_reader_detail(detail: str) -> str:
 
 def reader_deep_dive(item: dict, detail: str, *, language: str = "en") -> str:
     """Keep detailed primary results and limitations, with one short core."""
+    stored = item.get("pubmed_facts")
+    if isinstance(stored, dict) and not same_publication(item, stored.get("pmid", "")):
+        return f"**BOTTOM LINE:** {reader_bottom_line(item, language=language)}"
     rows, old_core = [], str(item.get("_reader_original_bottom_line") or item.get("bottom_line") or "")
     # A legacy multiline audit core may repeat the very same interpretation
     # inside several fields. Preserve unique qualifiers and all references.

@@ -125,17 +125,25 @@ def result_direction(text: str) -> str:
             return "unclear"
         return "noninferiority"
     if re.search(r"no (?:statistically )?significant|not (?:statistically )?significant|did not|"
-                 r"no (?:difference|benefit)|not significantly|nicht signifikant", low):
+                 r"no (?:clear |convincing )?evidence (?:of |for |that )|no (?:difference|benefit)|"
+                 r"not (?:associated with|significantly)|nicht signifikant", low):
         return "negative_or_null"
     p = re.search(r"\bp\s*(=|>|<|≥|≤)\s*(0?\.\d+|\d+\.\d+)", low)
     if p and ((p[1] in {"=", ">", "≥"} and float(p[2]) >= .05)):
         return "negative_or_null"
     if re.search(r"mixed|inconclusive|uncertain|borderline|individual components", low):
         return "mixed_or_unclear"
+    harm = re.search(
+        r"\b(?:increased harm|worse|higher adverse|more adverse|"
+        r"(?:lower|reduced|decreased) (?:overall )?survival|"
+        r"(?:higher|increased) (?:risk of )?(?:death|mortality)|"
+        r"(?:death|mortality) (?:was |rates? (?:was |were )?)?(?:higher|increased)|"
+        r"survival (?:was )?(?:lower|reduced|decreased))\b", low)
+    if harm:
+        other = low[:harm.start()] + low[harm.end():]
+        return "mixed_or_unclear" if re.search(r"reduced|improved|beneficial|benefit|lower", other) else "harm"
     if re.search(r"reduced|improved|beneficial|benefit|lower|significant improvement", low):
         return "positive"
-    if re.search(r"increased harm|worse|higher adverse|more adverse", low):
-        return "harm"
     return "unclear"
 
 
@@ -210,7 +218,7 @@ _OUTCOME = re.compile(
 )
 
 
-def _outcomes(text: str) -> set[str]:
+def mentioned_outcomes(text: str) -> set[str]:
     return {match.casefold().replace("acute kidney injury", "aki").replace("-", "")
             for match in _OUTCOME.findall(text)}
 
@@ -221,7 +229,7 @@ def endpoint_evidence(endpoint: str, results: str) -> str:
     A mixed sentence about AKI and mortality cannot establish which one
     a P-value refers to. Keep the complete sentence in the detailed view.
     """
-    target = _outcomes(endpoint)
+    target = mentioned_outcomes(endpoint)
     if len(target) != 1 or "composite" in target:
         return results
     # Keep qualifications and estimates with their preceding comparison.
@@ -229,7 +237,7 @@ def endpoint_evidence(endpoint: str, results: str) -> str:
     overall, subgroup = [], []
     current = None
     for sentence in sentences(results):
-        named = _outcomes(sentence)
+        named = mentioned_outcomes(sentence)
         exploratory = re.search(
             r"\b(?:exploratory|subgroup|post[- ]hoc|interaction|sensitivity analysis)\b", sentence, re.I)
         if named:
@@ -244,7 +252,7 @@ def endpoint_evidence(endpoint: str, results: str) -> str:
         if current is not None:
             current.append(sentence)
     if not overall and not subgroup:
-        return "" if _outcomes(results) - target else results
+        return "" if mentioned_outcomes(results) - target else results
     return " ".join(overall or subgroup)
 
 

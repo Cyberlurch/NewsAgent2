@@ -159,7 +159,7 @@ def _validate_saved(row: dict, directory: Path, *, marker_repair: bool = False):
         raise RuntimeError("recovery_audience_changed")
     if proof["recipient_key_id"] != hmac.new(_key(), b"newsagent2-key-id", hashlib.sha256).hexdigest():
         raise RuntimeError("recovery_recipient_key_changed")
-    if marker_repair and set(row["accepted"]) != set(proof["audience"]):
+    if marker_repair and set(row["accepted"] + row.get("suppressed", [])) != set(proof["audience"]):
         raise RuntimeError("recovery_incomplete_acceptance_receipt")
     if not marker_repair and (not proof["history_clear"] or any(a.get("smtp_phase") != "not_handed_off" or a.get("status") != "failed" for a in row["prior_attempts"])):
         raise RuntimeError("recovery_prior_attempt_uncertain")

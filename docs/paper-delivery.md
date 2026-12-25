@@ -46,7 +46,9 @@ the original receipt is reconciled. Weekly/Monthly/Yearly receipts do not lock
 a Daily; aggregates may reuse saved papers. Newsletter namespaces remain separate.
 
 For a productive enabled send, matching accepted versions must also have the
-same existing HMAC audience and recipient key ID. A changed audience/key is a
+same configured HMAC audience and recipient key ID. This includes explicitly
+held recipients alongside accepted ones. Expiring holds apply to future editions
+only and do not trigger redelivery of an older paper. A changed audience/key is a
 review case; this mechanism does not automatically send to a changed subset or
 new audience. No raw addresses are added to paper metadata or diagnostics.
 

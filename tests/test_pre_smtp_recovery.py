@@ -284,6 +284,12 @@ def test_real_generation_pipeline_is_fully_approved_before_replay_checkpoint(sav
         def collect(*a,**k):
             return ([item],{}) if k.get('return_metadata') else [item]
         monkeypatch.setattr(main,'search_recent_pubmed',collect)
+        from newsagent2 import collectors_pubmed
+        def recheck(ids):
+            provider_calls.append("publication refresh")
+            assert ids == [item["id"]]
+            return [dict(item)]
+        monkeypatch.setattr(collectors_pubmed, 'fetch_pubmed_records', recheck)
         monkeypatch.setattr(main,'collect_foamed_items',lambda *a,**k: ([],{}))
         monkeypatch.setattr(main,'get_pmcids_for_pmids',lambda *a,**k:{})
         monkeypatch.setattr(main,'_select_pubmed_deep_dives_with_content',lambda rows,**k: rows[:1])

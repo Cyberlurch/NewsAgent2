@@ -358,28 +358,91 @@ def _safe_markdown_to_html(md_body: str, *, preserve_line_breaks: bool = False) 
     return f"<pre>{escaped}</pre>"
 
 
+def _masthead(soup: BeautifulSoup, *, medical: bool) -> None:
+    """Style the existing title with an image-free mark and edition line."""
+    heading = soup.find("h1")
+    if not heading:
+        return
+    background, ink, accent = (
+        ("#e6f4f2", "#073e46", "#00776f") if medical else ("#18273c", "#fffaf0", "#f4be5e")
+    )
+    font = "Arial,Helvetica,sans-serif" if medical else "Georgia,Times,serif"
+    heading["style"] = f"font:700 29px/1.16 {font};letter-spacing:-0.7px;margin:0;color:{ink};"
+    if heading.string:
+        title = str(heading.string)
+        prefix = "Cybermed" if medical else "The Cyberlurch Report"
+        if title.startswith(prefix) and title[len(prefix):].strip():
+            heading.clear()
+            heading.append(prefix + " ")
+            edition = soup.new_tag("span", style=(
+                f"display:block;font:700 13px/1.4 Arial,sans-serif;letter-spacing:1.2px;color:{accent};"
+                "text-transform:uppercase;margin-top:5px;"))
+            edition.string = title[len(prefix):].strip()
+            heading.append(edition)
+    notice = heading.find_previous_sibling()
+    date = heading.find_next_sibling("p")
+    if date and re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", date.get_text(strip=True)):
+        date["style"] = "margin:8px 0 16px;font:13px/1.4 Arial,sans-serif;color:#506077;letter-spacing:0.6px;"
+        if date.em:
+            date.em["style"] = "font-style:normal;"
+    else:
+        date = None
+    if (notice and notice.name == "blockquote"
+            and notice.get_text(strip=True).startswith(("Partial review:", "Teilrückblick ", "Partiell översikt "))):
+        (date or heading).insert_after(notice.extract())
+        notice["style"] = "margin:0 0 14px;padding:0;"
+        if notice.p:
+            notice.p["style"] = "font-size:14px;line-height:1.45;color:#506077;margin:0;"
+    # Decorative 3x3 mosaic. The logo remains invisible to text-only clients.
+    attrs = {"role": "presentation", "border": "0", "cellpadding": "0", "cellspacing": "0"}
+    banner = soup.new_tag("table", attrs={**attrs, "width": "100%", "bgcolor": background, "style":
+        f"width:100%;border-collapse:collapse;background:{background};border-top:4px solid {accent};"})
+    row = soup.new_tag("tr")
+    symbol = soup.new_tag("td", width="32", style="width:32px;padding:18px 0 18px 16px;vertical-align:middle;")
+    logo = soup.new_tag("table", attrs={**attrs, "aria-hidden": "true", "style": "border-collapse:collapse;"})
+    for mask in (("010", "111", "010") if medical else ("001", "011", "111")):
+        line = soup.new_tag("tr")
+        for bit in mask:
+            color = accent if bit == "1" else background
+            gap = "" if medical else f"border-right:3px solid {background};"
+            line.append(soup.new_tag("td", width="10", height="10", bgcolor=color, style=(
+                f"background:{color};width:10px;height:10px;font-size:0;line-height:0;{gap}")))
+        logo.append(line)
+    symbol.append(logo)
+    row.append(symbol)
+    cell = soup.new_tag("td", style="padding:18px 12px 18px 14px;vertical-align:middle;")
+    heading.replace_with(banner)
+    cell.append(heading)
+    row.append(cell)
+    banner.append(row)
+
+
 def _style_cyberlurch_longform_html(html: str) -> str:
-    """Apply the shared, restrained Cyberlurch long-form email presentation."""
-    styled = html
-    replacements = {
-        "<h1>": '<h1 style="font-size:30px;line-height:1.2;margin:0 0 18px;">',
-        "<h2>": '<h2 style="font-size:22px;line-height:1.3;margin:32px 0 14px;padding-top:16px;border-top:1px solid #d9dde3;">',
-        "<h3>": '<h3 style="font-size:18px;line-height:1.35;margin:24px 0 10px;">',
-        "<p>": '<p style="margin:0 0 16px;">',
-        "<hr/>": '<hr style="border:0;border-top:1px solid #d9dde3;margin:28px 0;">',
-        "<a ": '<a style="color:#1558a6;text-decoration:underline;overflow-wrap:anywhere;" ',
-        "<ul>": '<ul style="padding-left:22px;margin:0 0 20px;">',
-        "<li>": '<li style="margin:0 0 8px;">',
-        "<blockquote>": '<blockquote style="margin:12px 0;padding-left:12px;border-left:3px solid #d9dde3;">',
-        "<br/>": "<br>",
+    """Ink and amber, with serif story headings and compact source lines."""
+    soup = BeautifulSoup(html, "html.parser")
+    styles = {
+        "h2": "font:700 24px/1.3 Georgia,Times,serif;color:#18273c;margin:28px 0 14px;padding-top:14px;border-top:1px solid #d9dde3;",
+        "h3": "font-size:16px;line-height:1.35;color:#684716;margin:28px 0 12px;border-left:4px solid #dfa43d;padding-left:10px;",
+        "p": "margin:0 0 16px;",
+        "hr": "border:0;border-top:1px solid #d9dde3;margin:28px 0;",
+        "a": "color:#194879;text-decoration:underline;overflow-wrap:anywhere;",
+        "ul": "padding-left:22px;margin:0 0 20px;",
+        "li": "margin:0 0 8px;",
+        "blockquote": "margin:12px 0;padding-left:12px;border-left:3px solid #dfa43d;",
     }
-    for original, replacement in replacements.items():
-        styled = styled.replace(original, replacement)
+    for tag in soup.find_all(list(styles)):
+        tag["style"] = styles[tag.name]
+        if tag.name == "p" and tag.strong and tag.strong.a:
+            tag["style"] = "margin:18px 0 8px;line-height:1.35;"
+            tag.strong["style"] = "font:700 20px/1.3 Georgia,Times,serif;"
+            if tag.em:
+                tag.em["style"] = "font:14px/1.5 Arial,sans-serif;color:#536075;"
+    _masthead(soup, medical=False)
     return (
-        '<div style="background:#ffffff;color:#202124;font-family:-apple-system,BlinkMacSystemFont,'
+        '<div style="background:#ffffff;color:#202936;font-family:-apple-system,BlinkMacSystemFont,'
         "&quot;Segoe UI&quot;,Arial,sans-serif;font-size:16px;line-height:1.55;"
         'max-width:700px;margin:0 auto;padding:20px 18px;overflow-wrap:anywhere;word-wrap:break-word;">'
-        + styled + "</div>"
+        + str(soup) + "</div>"
     )
 
 
@@ -397,7 +460,7 @@ def _style_cybermed_html(html: str) -> str:
     soup = BeautifulSoup(html, "html.parser")
     styles = {
         "h1": "font-size:28px;line-height:1.25;margin:0 0 12px;font-weight:700;",
-        "h2": "font-size:23px;line-height:1.3;margin:32px 0 16px;padding-bottom:10px;border-bottom:1px solid #d9e2ec;",
+        "h2": "font-size:22px;line-height:1.3;color:#075b5a;margin:26px 0 14px;padding-bottom:8px;border-bottom:2px solid #a6d9d3;",
         "h3": "font-size:20px;line-height:1.4;margin:26px 0 12px;",
         "h4": "font-size:17px;line-height:1.4;margin:22px 0 12px;",
         "h5": "font-size:16px;line-height:1.4;margin:20px 0 10px;",
@@ -406,7 +469,7 @@ def _style_cybermed_html(html: str) -> str:
         "ul": "margin:0 0 18px;padding-left:24px;",
         "ol": "margin:0 0 18px;padding-left:24px;",
         "li": "font-size:16px;line-height:1.6;margin:0 0 8px;",
-        "a": "color:#145c91;text-decoration:underline;overflow-wrap:break-word;word-wrap:break-word;",
+        "a": "color:#134e6d;text-decoration:underline;overflow-wrap:break-word;word-wrap:break-word;",
         "hr": "border:0;border-top:1px solid #d9e2ec;height:0;margin:28px 0;",
         "blockquote": "border-left:3px solid #d9e2ec;margin:0 0 18px;padding:0 0 0 16px;",
         "table": "border-collapse:collapse;width:100%;margin:0 0 18px;",
@@ -424,8 +487,9 @@ def _style_cybermed_html(html: str) -> str:
             elif tag.find("strong", recursive=False) and tag.find("a"):
                 tag["style"] = "font-size:17px;line-height:1.45;margin:20px 0 6px;"
             elif text.startswith("BOTTOM LINE:"):
-                tag["style"] = "font-size:16px;line-height:1.55;margin:0 0 20px;padding:0 0 0 12px;border-left:3px solid #287475;"
+                tag["style"] = "font-size:16px;line-height:1.55;margin:0 0 20px;padding:12px 14px;background:#eff8f6;border-left:3px solid #00776f;"
 
+    _masthead(soup, medical=True)
     # A presentation table works without flex/grid or a retained <head> block.
     wrapper = soup.new_tag("table", attrs={
         "role": "presentation", "width": "100%", "align": "center",
@@ -546,6 +610,8 @@ def send_markdown(subject: str, md_body: str, *, coordinator: Coordinator | None
 
     def transport(message_id, recipients, inflight, outcome):
         msg["Message-ID"] = message_id
+        if disclose_recipients:
+            msg.replace_header("To", ", ".join(recipients))
         smtp = None
         data_started = False
         try:
@@ -561,12 +627,12 @@ def send_markdown(subject: str, md_body: str, *, coordinator: Coordinator | None
                 rejected = [r for r in recipients if r in refused]
                 accepted = [r for r in recipients if r not in refused]
                 status = "accepted_by_smtp" if not rejected else ("partially_accepted" if accepted else "failed")
-                outcome(status, accepted, rejected, "recipient_rejection" if rejected else "")
+                outcome(status, accepted, rejected, "recipient_rejection" if rejected else "", refused)
         except (StoreError, DeliveryError):
             raise
         except smtplib.SMTPRecipientsRefused as exc:
             if set(exc.recipients) == set(recipients):
-                outcome("failed", [], recipients, "all_recipients_rejected")
+                outcome("failed", [], recipients, "all_recipients_rejected", exc.recipients)
             else:
                 outcome("outcome_unknown", [], [], "ambiguous_recipient_rejection")
         except smtplib.SMTPResponseException:
