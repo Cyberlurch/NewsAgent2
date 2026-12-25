@@ -11,7 +11,7 @@ import re
 from dataclasses import fields
 
 from .cybermed_quality import contains_generation_error_text, safe_generated_text
-from .pubmed_facts import PubMedFacts, endpoint_evidence, result_direction, sentences
+from .pubmed_facts import PubMedFacts, endpoint_evidence, mentioned_outcomes, result_direction, sentences
 
 
 _COMMON = set("a an the and or of to in on for with from by as at is was were are this these those study trial clinical primary secondary outcome outcomes results result reported reports finding findings implication implications remains remain uncertain uncertainty patients patient participants adults adult children treatment treatments group groups compared comparison versus control intervention interventions randomized randomised abstract source evidence authors evaluated evaluate effect effects benefit benefits demonstrated significant statistically available examined investigate investigated including routine usual care synthetic illustrative".split())
@@ -82,7 +82,7 @@ def _winner(text: str, aliases: set[str]) -> set[str]:
 # Dates, reference IDs and links outside that text are not measurement evidence.
 _QUANTITY = re.compile(
     r"(?<![\w.,])([+−-]?(?:\d+(?:[.,]\d+)?|[.,]\d+))"
-    r"(?:[ \t]*(%|(?:mmHg|cmH2O|mmol|mol|mcg|[μµu]g|mg|g|kg|mL|ml|L|IU|mEq|bpm)"
+    r"(?:[ \t-]*(%|(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?|hrs?|mmHg|cmH2O|mmol|mol|mcg|[μµu]g|mg|g|kg|mL|ml|L|IU|mEq|bpm)"
     r"(?:/(?:kg|mL|ml|L|min|h|hr|day))*(?![a-zA-Z])))?"
 )
 
@@ -146,12 +146,21 @@ def reader_summary_issues(item: dict, facts: PubMedFacts, text: str, quote: str,
     if not source and not _unstructured_result(facts, quote) and not re.search(
             r"(?:results?|findings?|outcomes?) (?:are |were |was |is )?(?:not (?:reported|available|provided)|unavailable)|no (?:reported )?results", finding, re.I):
         issues.append("missing_reported_finding")
+    # A number in Methods, a secondary endpoint or a different result sentence
+    # cannot validate a numerical claim about this finding.
+    if quote and not supported_quantities(finding, quote):
+        issues.append("unbound_finding_quantity")
+    outcomes = mentioned_outcomes(facts.primary_endpoint) or mentioned_outcomes(quote)
+    if outcomes and (mentioned_outcomes(finding) - outcomes):
+        issues.append("reader_outcome_mismatch")
+    if quote and outcomes and mentioned_outcomes(quote) and not outcomes & mentioned_outcomes(quote):
+        issues.append("reader_quote_outcome_mismatch")
     direction, quoted_direction = _direction(finding), _direction(quote)
     known = facts.direction if facts.direction not in {"unclear", "mixed_or_unclear"} else quoted_direction
     first = parts[0] if parts else ""
     question = re.search(r"\b(?:examined|assessed|investigated|evaluated|tested|compared|comparison|whether)\b", first, re.I)
     context_claim = not question or re.search(r"\b(?:showed|demonstrated|found|reported|led to|resulted in)\b", first, re.I)
-    if known == "negative_or_null" and context_claim and _direction(first) == "positive":
+    if known == "negative_or_null" and context_claim and _direction(first) in {"positive", "harm"}:
         issues.append("unsupported_context_benefit")
     if known == "positive" and context_claim and _direction(first) in {"negative_or_null", "harm"}:
         issues.append("reader_result_reversal")
@@ -163,14 +172,25 @@ def reader_summary_issues(item: dict, facts: PubMedFacts, text: str, quote: str,
         issues.append("missing_reported_finding")
     if known == "positive" and direction in {"negative_or_null", "harm"}:
         issues.append("reader_result_reversal")
-    if known == "harm" and direction in {"positive", "negative_or_null"}:
+    if known == "harm" and (direction in {"positive", "negative_or_null"} or
+                            context_claim and _direction(first) in {"positive", "negative_or_null"}):
         issues.append("reader_result_reversal")
     unqualified = re.sub(r"(?:does not|do not|cannot|not)\s+(?:establish|demonstrate|prove|imply)\s+(?:superiority|equivalence|causality)|"
                          r"(?:superiority|equivalence|causality)\s+(?:was|is)\s+not\s+(?:established|demonstrated|proven)", "", text, flags=re.I)
+    if known == "negative_or_null" and re.search(
+            r"\b(?:equivalent|equivalence|equally effective|equally safe|as effective as|no effect|"
+            r"no risk|no (?:clinical |meaningful )?benefit|no difference|no harm)\b", unqualified, re.I):
+        issues.append("reader_null_overclaim")
+    if not recommendation and re.search(
+            r"\b(?:should|must) (?:now |routinely |always )?(?:replace|use|adopt|prescribe|give|start|"
+            r"implement|be (?:adopted|used|given|prescribed|implemented))\b|\b(?:is|are) "
+            r"(?:completely |proven |entirely )?(?:safe|risk[- ]free)\b|\bstandard of care should change\b",
+            text, re.I):
+        issues.append("reader_unsupported_advice")
     if facts.direction == "noninferiority" and re.search(r"superior|equivalen|as effective", unqualified, re.I):
         issues.append("reader_noninferiority_overclaim")
-    if re.search(r"noninferior", quote, re.I) and re.search(r"not (?:shown|demonstrated|established)|failed|did not", quote, re.I):
-        if re.search(r"noninferior", finding, re.I) and not re.search(r"not (?:shown|demonstrated|established)|failed|did not", finding, re.I):
+    if re.search(r"non[- ]?inferior", quote, re.I) and re.search(r"not (?:shown|demonstrated|established)|failed|did not", quote, re.I):
+        if re.search(r"non[- ]?inferior", finding, re.I) and not re.search(r"not (?:shown|demonstrated|established)|failed|did not", finding, re.I):
             issues.append("reader_failed_noninferiority_upgraded")
     if facts.observational and re.search(r"\bcaused?\b|\bprevent(?:s|ed)\b|\bproves?\b|will reduce|led to", unqualified, re.I):
         issues.append("reader_causal_overclaim")
@@ -220,6 +240,22 @@ def capture_reader_summary(item: dict, facts: PubMedFacts, content: str, *, lang
                                     "facts_version": facts.version, "language": language}
 
 
+def same_publication(item: dict, pmid: str) -> bool:
+    """Reject conflicting PubMed identifiers, including stored digest copies."""
+    # Older digests can use opaque local keys alongside the publication ID.
+    primary = item.get("pmid") or item.get("id") or item.get("item_id")
+    ids = {str(value).strip().removeprefix("pubmed:") for value in (
+        primary, (item.get("paper_delivery") or {}).get("pmid"), pmid) if value}
+    for key in ("id", "item_id"):
+        alias = str(item.get(key) or "").strip().removeprefix("pubmed:")
+        if alias.isdigit():
+            ids.add(alias)
+    link = re.match(r"https?://pubmed\.ncbi\.nlm\.nih\.gov/(\d+)(?:[/?#]|$)", str(item.get("url") or ""), re.I)
+    if link:
+        ids.add(link[1])
+    return len(ids) <= 1
+
+
 def verified_reader_summary(item: dict, *, facts: PubMedFacts | None = None, language: str = "en", rebind: bool = False) -> str:
     value = item.get("clinical_summary")
     if not isinstance(value, dict) or set(value) != {"version", "text", "result_quote", "facts_version", "language"} or value.get("version") != 1 or value.get("language") != language:
@@ -233,8 +269,7 @@ def verified_reader_summary(item: dict, *, facts: PubMedFacts | None = None, lan
         if not all(isinstance(v, bool) if k in {"observational", "input_omitted"} else isinstance(v, str) for k, v in stored.items()):
             return ""
         facts = PubMedFacts(**stored)
-    identity = str(item.get("pmid") or item.get("id") or item.get("item_id") or "").removeprefix("pubmed:")
-    if identity and facts.pmid and identity != facts.pmid:
+    if not same_publication(item, facts.pmid):
         return ""
     if (value["facts_version"] != facts.version and not rebind) or reader_summary_issues(item, facts, value["text"], value["result_quote"]):
         return ""

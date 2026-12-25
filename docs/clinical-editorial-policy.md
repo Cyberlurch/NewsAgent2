@@ -220,3 +220,36 @@ not understand the legacy-ranking label and may present historical flags as
 fresh favorites again; older main may force stars for deep dives. Do not treat
 that downgrade as equivalent behavior, and do not regenerate/resend history.
 README updates remain the final step 08.
+
+## Daily cross-check of selected publications
+
+In production, Cybermed Daily reserves one PubMed request, up to three
+records and ten seconds **within** the ingestion limits. When those limits
+are too small to reserve a batch, ingestion takes priority. The sample
+includes a Deep Dive and a top pick when available, filling remaining slots
+by a reproducible daily rotation of unique PMIDs. Replays, backfills, test
+delivery and saved editions incur no additional retrieval.
+
+A second EFetch checks the PMID, DOI, title, abstract, publication types and
+correction links against the source snapshot. A changed record leaves the
+current edition before generation. The pending queue receives the fresh
+snapshot for normal deduplication, notice handling and selection on the
+next run. Delivery holds and earlier receipts are untouched. Conflicting
+response identifiers hold the batch for that edition. A temporary outage
+allows only the original source-based fallback for sampled items.
+
+After enrichment, the sample uses the freshly retrieved abstract and any
+available PMC article excerpt already matched by PMID and versioned PMCID.
+A generated finding must have a literal supporting quote in one of these
+sources and pass the clinical reader checks again. An unsupported summary
+falls back to the same source-derived interpretation in the overview and
+Deep Dive. If evidence conflicts or is missing, the result stays uncertain.
+The check uses no additional model call. Counts stay in the internal
+Daily diagnostics under `clinical_evidence_audit`. It sends no alerts.
+
+Across editions, reader checks also reject conflicting publication identifiers,
+numbers drawn from an unrelated section, changed time units, substitutions of
+known endpoints, unsupported treatment advice and claims of equivalence based
+on a nonsignificant difference. These rules cover recognizable language
+patterns. PubMed abstracts and bounded PMC excerpts can omit relevant details,
+and the checks cannot establish clinical validity or guarantee full-text review.

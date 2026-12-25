@@ -164,3 +164,19 @@ def test_actual_mime_has_styled_html_plaintext_and_unchanged_receipt_identity(mo
     assert "Population: Adults" in parts["text/plain"] and "**" not in parts["text/plain"]
     assert "https://example.test/paper" in parts["text/plain"]
     assert not any("private diagnostic" in body or "Run Metadata" in body for body in parts.values())
+
+
+@pytest.mark.parametrize("key,title,accent", [
+    ("cybermed", "Cybermed Weekly Report", "#00776f"),
+    ("cyberlurch", "The Cyberlurch Report — Weekly", "#f4be5e"),
+])
+def test_wordmark_is_self_contained_and_keeps_source_and_coverage(key, title, accent):
+    md = f"> Partial review: based on the available editions.\n\n# {title}\n\n*2026-12-25 06:00*\n\n[Source](https://example.org/a)"
+    html = emailer._render_email_html(md, report_key=key, cadence="weekly")
+    soup = dom(html)
+    assert accent in html and soup.find("table", attrs={"aria-hidden": "true"})
+    assert not soup.find_all(["img", "style", "script", "link", "svg"])
+    plain = emailer._plain_email(html)
+    assert plain.count(title) == 1 and plain.count("Partial review") == 1
+    assert plain.index(title) < plain.index("Partial review") < plain.index("Source")
+    assert plain.count("https://example.org/a") == 1

@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from .paper_delivery import apply_publication_status, is_source_notice
 from .clinical_editorial import is_study_plan, favorite_eligible, finalize_favorite
-from .foamed_sources import commentary_identity
+from .foamed_sources import balanced_foamed, commentary_identity
 from .store_io import read_store, atomic_store, generated_store, digest_store, StoreError
 import copy
 import os
@@ -505,7 +505,8 @@ def aggregate_cybermed_digest_inputs(
         [row for row in deduped if _source_type(row) == "foamed"],
         key=lambda row: (_score_foamed(row), dedupe_key(row)),
         reverse=True,
-    )[: max(0, int(foamed_cap))]
+    )
+    ranked_foamed = balanced_foamed(ranked_foamed, int(foamed_cap))
     ranked_pubmed.extend(notices)
     selected = ranked_pubmed + ranked_foamed
     selected_keys = {key for row in selected for key in _match_keys(row)}

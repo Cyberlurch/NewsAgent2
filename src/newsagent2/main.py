@@ -1606,11 +1606,11 @@ def _foamed_candidate_cap(report_mode: str) -> int:
 
 
 def _trim_foamed_overview(items: List[Dict[str, Any]], report_mode: str) -> List[Dict[str, Any]]:
-    if report_mode == "weekly":
-        return _curate_top_items(items, CYBERMED_WEEKLY_MAX_FOAMED, score_key="foamed_score")
-    if report_mode == "monthly":
-        return _curate_top_items(items, CYBERMED_MONTHLY_MAX_FOAMED, score_key="foamed_score")
-    return items
+    from .foamed_sources import balanced_foamed
+    cap = {"weekly": CYBERMED_WEEKLY_MAX_FOAMED, "monthly": CYBERMED_MONTHLY_MAX_FOAMED}.get(report_mode)
+    if cap is None:
+        return items
+    return balanced_foamed(_curate_top_items(items, len(items), score_key="foamed_score"), cap)
 
 
 def _weekly_video_selection(rows: list[dict], cap: int) -> list[dict]:
@@ -3009,7 +3009,9 @@ def _main() -> None:
             int(x.get("practice_relevance_1_5") or 0),
             {"high": 3, "moderate": 2, "low": 1}.get(str(x.get("text_confidence_label") or "").strip().lower(), 0),
             str(x.get("published_at") or ""),
-            ), reverse=True)[:aggregate_foamed_cap]
+            ), reverse=True)
+            from .foamed_sources import balanced_foamed
+            foamed_sorted = balanced_foamed(foamed_sorted, aggregate_foamed_cap)
         weekly_top_picks_cap = 5
         loaded_top_picks_total = int(summary["top_picks_loaded_total"] or 0)
         selected_top_picks = (
@@ -3311,6 +3313,8 @@ def _main() -> None:
         from .pubmed_ingestion import IngestionSession
         ingestion = IngestionSession(now_utc)
         current().pubmed_ingestion = ingestion
+        if current().production:
+            ingestion.reserve_audit()
         channels = ingestion.order(channels)
         from .paper_delivery import PaperLedger
         def audience_binding():
@@ -3688,14 +3692,14 @@ def _main() -> None:
     if ingestion and ingestion.failed:
         _write_cybermed_diagnostics(report_dir, report_mode, {
             "pubmed_ingestion": ingestion.metadata, "pubmed_ingestion_status": "degraded"})
-        print("::warning title=Cybermed source coverage::PubMed retrieval incomplete; continuing with validated available content")
+        print("[pubmed] Recovery pending. Continuing with validated content.")
 
     if is_cyberlurch_daily:
         # Discovery is deliberately complete before any potentially billable content
         # acquisition.  Stable identity is the final tie-breaker.
         daily_screened_metadata = _dedupe_items(daily_screened_metadata)
         candidate_session = Candidates(state, now_utc, current().coordinator.journal)
-        eligible_metadata = candidate_session.collect(daily_screened_metadata)
+        eligible_metadata = candidate_session.collect(daily_screened_metadata, channels=channels)
         for row in eligible_metadata:
             row["published_at"] = _parse_iso_utc(row["published_at"])
         candidate_session.checkpoint()
@@ -3735,7 +3739,9 @@ def _main() -> None:
                 diagnostics=youtube_diag.__dict__, providers_override=providers_override,
             )
             text = (result.text or "").strip()
-            candidate_session.content_processed(candidate["id"], bool(text))
+            if candidate_session.defer_or_finish(candidate["id"], result, pool_size=len(preselected_metadata)):
+                youtube_diag.metadata_only_total += 1
+                continue
             source = result.source
             status = ("description" if source == "description" else "full_text") if text else "metadata_only"
             candidate["source_basis"] = getattr(result, "source_basis", None) or basis(source, text)
@@ -3750,6 +3756,7 @@ def _main() -> None:
             candidate["text_source"] = source
             candidate["content_status"] = status
             items.append(candidate)
+        youtube_diag.daily_candidate_counts = dict(candidate_session.counts)
         youtube_diag.daily_managed_transcript_attempts_for_preselected_total = youtube_diag.managed_transcript_attempted_total - managed_before
         print("[cyberlurch-discovery] " + json.dumps({key: value for key, value in youtube_diag.to_count_only_dict().items()
             if key.startswith(("youtube_api_budget_", "daily_"))}, sort_keys=True))
@@ -4602,6 +4609,8 @@ def _main() -> None:
         if isinstance(foamed_selection_stats, dict):
             for key in [
                 "foamed_final_selected_overview_total",
+                "foamed_distinct_publishers",
+                "foamed_publisher_limit_excluded",
                 "foamed_final_selected_top_pick_total",
                 "foamed_final_selected_source_quality_counts",
                 "foamed_final_selected_text_confidence_counts",
@@ -4909,6 +4918,12 @@ def _main() -> None:
             )[: max(0, max(1, overview_items_max) - len(source_updates))]
 
         detail_items = list(pubmed_deep_dive_items)[: max(0, deep_dive_limit)]
+        if ingestion is not None and current().production:
+            from .clinical_audit import refresh_sample
+            audit = refresh_sample(overview_items, detail_items, ingestion)
+            cybermed_diagnostics_payload["clinical_evidence_audit"] = audit.counts
+            items_all_new = [r for r in items_all_new
+                             if r.get("source") != "pubmed" or str(r.get("id")) not in audit.withheld]
         report_items = _dedupe_items(overview_items + detail_items + foamed_overview_items)
         deep_dive_ids = {
             str(it.get("id") or "").strip()
@@ -5693,6 +5708,9 @@ def _main() -> None:
             })
 
     if is_cybermed_run and not cybermed_digest_only_mode:
+        if ingestion is not None and current().production:
+            audit.validate(overview_items + detail_items + report_items, language=report_language,
+                           details=(details_for_report, details_by_id))
         # Final reader-facing boundary, also covers mocked/degraded generation
         # and evidence enrichment performed after overview generation.
         pubmed_rows = [row for row in overview_items if (row.get("source") or "").lower() == "pubmed"]
@@ -6905,7 +6923,7 @@ def _execute_main() -> None:
             previous = ctx.coordinator.journal["editions"].get(ctx.coordinator.edition_id)
             if ctx.mode == "real" and send_enabled() and previous:
                 if previous["status"] == "accepted_by_smtp":
-                    if current_audience_refs(report_key, cadence) != set(previous["accepted"]):
+                    if current_audience_refs(report_key, cadence) != set(previous["accepted"] + previous.get("suppressed", [])):
                         raise RuntimeError("recipient_set_changed_requires_operator_review")
                     # Restore delivery markers from the ORIGINAL receipt, with
                     # no collection/model calls and no second SMTP submission.

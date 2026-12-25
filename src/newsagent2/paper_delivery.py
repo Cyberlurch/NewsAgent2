@@ -245,7 +245,7 @@ class PaperLedger:
             references = tuple(sorted({r["edition_id"] for r, _ in accepted}))
             if callable(self.audience):
                 self.audience, self.key_id = self.audience()
-            if self.audience is not None and any(set(r["accepted"]) != self.audience or r["recipient_key_id"] != self.key_id for r, _ in accepted):
+            if self.audience is not None and any(set(r["accepted"] + r.get("suppressed", [])) != self.audience or r["recipient_key_id"] != self.key_id for r, _ in accepted):
                 return Decision("review", "paper_audience_changed", references)
             if any(p and p["source_version"] == paper["source_version"] for _, p in accepted):
                 return Decision("duplicate", "paper_already_accepted", references)

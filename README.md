@@ -36,6 +36,7 @@ The application uses **Python 3.12** and GitHub Actions. Newsletter configuratio
 The following guides cover operations and editorial policy.
 
 - [Source and editorial review, 25 December 2026](docs/editorial-review-2026-12-25.md)
+- [Automatic recovery and temporary address holds](docs/automatic-recovery.md)
 - [Development and tests](docs/development.md)
 - [Schedule and edition dates](docs/calendar-and-timing.md)
 - [Delivery, failures and recovery](docs/delivery-recovery.md)

@@ -18,6 +18,7 @@ EMPTY = {"schema_version": 1, "queries": {}, "rotation": 0}
 RECOVERY = "cybermed_pubmed_ingestion.json"
 # One overlap day and up to three outstanding closed days in one ESearch.
 MAX_WINDOW_DAYS = 4
+FETCH_DATA_ERRORS = {"invalid_xml", "invalid_xml_structure", "conflicting_article_ids", "missing_fetch_ids"}
 
 
 def fingerprint(term):
@@ -47,6 +48,13 @@ def valid(value):
             for day, ids in row["recent_done"].items():
                 if not _day(day) or not _ids(ids):
                     return False
+            if "recovery" in row:
+                recovery = row["recovery"]
+                if (not isinstance(recovery, dict) or not _day(recovery["observed_on"])
+                        or type(recovery["stalled_runs"]) is not int or not 0 <= recovery["stalled_runs"] <= 31
+                        or type(recovery["lag_days"]) is not int
+                        or recovery["lag_days"] != _lag(row, date.fromisoformat(recovery["observed_on"]))):
+                    return False
             active = row["active"]
             if active is not None:
                 if (not isinstance(active, dict) or not _day(active["day"])
@@ -57,6 +65,8 @@ def valid(value):
                         or set(active.get("parked", [])) & set(active["done"])
                         or not set(active["done"]) <= set(active["ids"])
                         or type(active["search_count"]) is not int or not 0 <= active["search_count"] <= 10000
+                        or type(active.get("retry_start", 0)) is not int or not 0 <= active.get("retry_start", 0) < 10000
+                        or type(active.get("retry_size", 1)) is not int or not 1 <= active.get("retry_size", 1) <= 10000
                         or type(active["closed_day_snapshot"]) is not bool
                         or not isinstance(active["snapshot_reference"], str)
                         or not isinstance(active["records"], dict)
@@ -123,6 +133,11 @@ def valid(value):
 def _ids(ids):
     return (isinstance(ids, list) and len(ids) <= 10000 and len(ids) == len(set(ids))
             and all(isinstance(i, str) and i.isdigit() for i in ids))
+
+
+def _lag(row, today):
+    """Unclosed UTC dates. Review holds are tracked separately."""
+    return max(0, (today - date.fromisoformat(row["next_date"])).days)
 
 
 def load():
@@ -194,20 +209,64 @@ class IngestionSession:
         self.paper_ledger = None
         self.offered = set()
         self.used_queries = set()
+        self._remaining_queries = set()
+        self._baseline = {}
+        self._audit_reserved = False
+        self._audit_used = False
+
+    def reserve_audit(self):
+        """Split the configured active retrieval time and counters before collection."""
+        budget = self.budget
+        if (self._audit_reserved or self.used_queries or budget.seconds <= 10
+                or budget.max_requests < 3 or budget.max_records < 4):
+            return
+        budget.seconds -= 10
+        budget.deadline -= 10
+        budget.max_requests -= 1
+        budget.max_records -= 3
+        self._audit_reserved = True
+
+    def release_audit(self):
+        """Start the one-shot audit clock after unrelated source collection."""
+        if self._audit_reserved and not self._audit_used:
+            self._audit_used = True
+            return collector.RetrievalBudget(seconds=10, max_requests=1, max_records=3)
+        return None
 
     def order(self, channels):
-        """Rotate only PubMed slots so a busy first query cannot starve others."""
+        """Guarantee one rotating first slot, then prioritize lag and repeated stalls."""
         slots = [i for i, ch in enumerate(channels) if ch.get("source") == "pubmed"]
         if not slots:
             return channels
         ordered = list(channels)
         queries = [channels[i] for i in slots]
         shift = self.data["rotation"] % len(queries)
-        for i, ch in zip(slots, queries[shift:] + queries[:shift]):
+        rotated = queries[shift:] + queries[:shift]
+        self._remaining_queries = {fingerprint(ch["query"]) for ch in queries if ch.get("query")}
+
+        def priority(ch):
+            row = self.data["queries"].get(fingerprint(ch.get("query") or ""))
+            if not row:
+                return self.initial_days
+            return _lag(row, self.today) + min(7, row.get("recovery", {}).get("stalled_runs", 0))
+
+        for i, ch in zip(slots, rotated[:1] + sorted(rotated[1:], key=priority, reverse=True)):
             ordered[i] = ch
         self.data["rotation"] += 1
         self.save()
         return ordered
+
+    def _observe(self, key, row):
+        # Compare successive edition days. Repeat runs and intermediate saves
+        # must not inflate a stall or credit a provisional ESearch as progress.
+        prior, starting_lag = self._baseline[key]
+        lag = _lag(row, self.today)
+        stalls = prior.get("stalled_runs", 0)
+        if not lag or lag < prior.get("lag_days", starting_lag):
+            stalls = 0
+        elif prior.get("observed_on") != self.today.isoformat():
+            stalls = min(31, stalls + 1)
+        row["recovery"] = {"observed_on": self.today.isoformat(), "lag_days": lag, "stalled_runs": stalls}
 
     def save(self):
         if not valid(self.data):
@@ -227,10 +286,13 @@ class IngestionSession:
     def collect(self, name, term, limit):
         key = fingerprint(term)
         self.used_queries.add(key)
+        self._remaining_queries.discard(key)
         start = self.today - timedelta(days=self.initial_days)
         row = self.data["queries"].setdefault(key, {
             "name": name, "term": term.strip(), "initial_start": start.isoformat(),
             "next_date": start.isoformat(), "recent_done": {}, "active": None})
+        baseline = self._baseline.setdefault(key, (row.get("recovery", {}), _lag(row, self.today)))
+        catch_up = baseline[1] >= 7 or baseline[0].get("stalled_runs", 0) >= 2
         meta = {"query_version": key, "date_basis": "crdt", "status": "incomplete",
                 "category": "open_window", "retmax": limit, "esearch_count_total": 0,
                 "idlist_count": 0, "fetched_xml_count": 0, "parsed_article_count": 0,
@@ -242,11 +304,17 @@ class IngestionSession:
         records = []
         try:
             with collector.retrieval_budget(self.budget):
-                for _ in range(3):
+                for step in range(5 if catch_up else 3):
                     active = row["active"]
                     if active:
                         day = date.fromisoformat(active["day"])
                     if day > self.today:
+                        break
+                    # Keep room for another search and fetch per remaining query
+                    # before spending spare requests on consecutive empty windows.
+                    if (step and self._remaining_queries and self.budget.max_requests - self.budget.requests
+                            < 2 * (1 + len(self._remaining_queries))):
+                        meta["category"] = "fair_share"
                         break
                     if active is None or (not active["closed_day_snapshot"] and
                             (day < self.today or active["snapshot_reference"] != self.reference.isoformat())):
@@ -278,7 +346,8 @@ class IngestionSession:
                         ids = list(dict.fromkeys(ids + prior_ids + sorted(done) + sorted(parked)))
                         if len(ids) > 10000:
                             raise collector.PubMedError("api_result_limit")
-                        active = row["active"] = {"day": day.isoformat(), "ids": ids,
+                        retry = {k: active[k] for k in ("retry_start", "retry_size") if active and k in active}
+                        active = row["active"] = {"day": day.isoformat(), "ids": ids, **retry,
                             "done": sorted(done), "parked": sorted(parked), "records": saved,
                             "closed_day_snapshot": day < self.today,
                             "snapshot_reference": self.reference.isoformat(), "search_count": search_meta["esearch_count_total"]}
@@ -291,8 +360,20 @@ class IngestionSession:
                     missing = [i for i in active["ids"] if i not in active["done"] and i not in active.get("parked", []) and i not in active["records"]]
                     capacity = min(max(0, limit - len(active["records"])), self.budget.max_records - self.budget.records)
                     if missing and capacity > 0:
-                        batch = missing[:capacity]
-                        fetched = collector.fetch_pubmed_records(batch)
+                        offset = active.get("retry_start", 0) % len(missing)
+                        size = min(capacity, active.get("retry_size", capacity))
+                        batch = (missing[offset:] + missing[:offset])[:size]
+                        try:
+                            fetched = collector.fetch_pubmed_records(batch)
+                        except collector.PubMedError as exc:
+                            if exc.category in FETCH_DATA_ERRORS:
+                                # Rotate and halve only the next fetch. The durable
+                                # snapshot, its order and every pending ID survive.
+                                active["retry_size"] = max(1, len(batch) // 2)
+                                active["retry_start"] = (offset + active["retry_size"]) % len(missing)
+                            raise
+                        active.pop("retry_start", None)
+                        active.pop("retry_size", None)
                         self.budget.records += len(fetched)
                         meta["fetched_this_run"] += len(fetched)
                         for record in fetched:
@@ -329,7 +410,9 @@ class IngestionSession:
             if exc.category not in {"time_budget", "request_budget"}:
                 meta["status"] = "failed"
                 self.failed = True
+        self._observe(key, row)
         self.save()
+        meta.update(catch_up=catch_up, starting_lag_days=baseline[1], **row["recovery"])
         meta["requests"] = self.budget.requests - requests_before
         meta["open_candidates"] = len(row["active"]["ids"]) - len(row["active"]["done"]) if row["active"] else 0
         meta["retrieved_through"] = ((date.fromisoformat(row["next_date"]) - timedelta(days=1)).isoformat()
@@ -355,6 +438,29 @@ class IngestionSession:
         if row.get("review"):
             boundary = min(boundary, min(date.fromisoformat(r["day"]) for r in row["review"].values()))
         return (boundary - timedelta(days=1)).isoformat() if boundary > date.fromisoformat(row["initial_start"]) else None
+
+    def refresh_pending(self, pmid, record):
+        """Requeue a changed original in every active query without consuming it."""
+        if record.get("id") != pmid or not isinstance(record.get("text"), str) or not isinstance(record.get("title"), str):
+            raise StoreError(KIND, "invalid_refreshed_record")
+        changed = 0
+        for key in self.used_queries:
+            active = self.data["queries"][key]["active"]
+            if not active or pmid not in active["records"]:
+                continue
+            original = active["records"][pmid]
+            updated = copy.deepcopy(record)
+            if isinstance(updated.get("published_at"), datetime):
+                updated["published_at"] = updated["published_at"].isoformat()
+            for field in ("query_provenance", "ingestion_window", "newly_ingested", "older_publication"):
+                if field in original:
+                    updated[field] = original[field]
+            active["records"][pmid] = updated
+            changed += 1
+        if changed:
+            self.offered.discard(pmid)
+            self.save()
+        return changed
 
     def quarantine(self, pmid, record, decision):
         from .paper_delivery import paper_metadata
@@ -411,6 +517,7 @@ class IngestionSession:
         row["processing_receipts"] = {k: v for k, v in row.get("processing_receipts", {}).items()
                                       if k in row["recent_done"]}
         row["active"] = None
+        self._observe(fingerprint(row["term"]), row)
         self.save()
 
     def acknowledge_generation(self):
@@ -454,7 +561,10 @@ class IngestionSession:
             active = row["active"]
             diagnostics[name] = dict(metadata,
                 open_candidates=len(active["ids"]) - len(active["done"]) if active else 0,
-                processed_through=self.processed_through(row), review_required=len(row.get("review", {})))
+                processed_through=self.processed_through(row), review_required=len(row.get("review", {})),
+                retrieved_through=((date.fromisoformat(row["next_date"]) - timedelta(days=1)).isoformat()
+                                   if row["next_date"] > row["initial_start"] else None),
+                **row["recovery"])
         atomic_store(Path(os.getenv("REPORT_DIR") or "reports") / "cybermed_daily_ingestion_diagnostics.json",
                      {"queries": diagnostics, "requests": self.budget.requests, "records_fetched": self.budget.records,
                       "progress_is_delivery": False, "paper_decisions": self.paper_decisions}, kind=KIND)

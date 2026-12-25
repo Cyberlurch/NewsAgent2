@@ -239,3 +239,34 @@ def ccr_items(content: bytes, page_url: str, name: str, now: datetime, cutoff: d
             "content_source": "html_excerpt", "extraction_method": "ccr_dated_articles_v1",
             "primary_references": refs})
     return items, diagnostics
+
+
+def publisher(row: dict) -> str:
+    """One budget per publisher, including www variants and translated NYSORA."""
+    try:
+        host = (urlsplit(str(row.get("url") or "")).hostname or "").lower().rstrip(".").removeprefix("www.")
+    except ValueError:
+        host = ""
+    if host.endswith(".nysora.com"):
+        return "nysora.com"
+    return host or str(row.get("source_name") or row.get("foamed_source") or row.get("channel") or "unknown").strip().casefold()
+
+
+def balanced_foamed(ranked: list[dict], limit: int) -> list[dict]:
+    """Choose from already eligible articles. Preserve rank within and across outlets."""
+    from collections import Counter
+    if limit <= 0:
+        return []
+    # Each source gets a first pass before a second article can take a slot.
+    # A quiet week may stay shorter than the target. Avoid suppressing a lone
+    # publisher's first two useful articles on a quiet day.
+    ceiling = min(5, max(2, math.ceil(limit / 3)))
+    counts = Counter()
+    candidates = []
+    for index, row in enumerate(ranked):
+        key = publisher(row)
+        counts[key] += 1
+        if counts[key] <= ceiling:
+            candidates.append((counts[key], index))
+    chosen = sorted(index for _, index in sorted(candidates)[:limit])
+    return [ranked[index] for index in chosen]

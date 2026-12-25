@@ -71,10 +71,32 @@ records could be fetched.
 Work starts with the oldest unresolved date. Established queries group up to
 four closed UTC dates in a single ESearch, normally one overlap day plus three
 new days. The initial search, an existing single-day snapshot and the current
-provisional day retain their single-day behavior. At most three windows are
-examined per query per run. A pending candidate stops forward progress for
-that query. Repeated searches keep previously listed pending IDs even when
-the current result drops them.
+provisional day retain their single-day behavior. A pending candidate stops
+forward progress for that query. Repeated searches keep previously listed
+pending IDs even when the current result drops them.
+
+### Automatic catch-up
+
+The internal ingestion diagnostics and optional per-query `recovery` state
+record the UTC observation day, the number of unclosed dates (`lag_days`)
+and consecutive edition days without a reduction in lag (`stalled_runs`,
+capped at 31). A rerun on the same UTC day cannot double-count a stall.
+Generation approval updates the figures after dispositions. A review hold
+can still constrain `processed_through` even when retrieval has caught up.
+
+The first PubMed slot rotates across all queries. Remaining PubMed slots
+favor older frontiers, adding up to seven points for consecutive stalls to
+the number of lag days. Other sources keep their positions. A query seven
+days behind or stalled for two editions can examine up to five consecutive
+windows instead of three. Before opening an additional window, the collector
+checks that enough requests remain for a search and fetch for that window
+and for each later query. Retries and pagination still share the hard cap.
+No catch-up path bypasses pending work or sends a backlog notification.
+
+Malformed XML, conflicting IDs or missing records cause the next EFetch to
+use a smaller, rotated slice of the same snapshot. A successful fetch clears
+that adjustment. Validated records can proceed while damaged records remain
+open for retry. A rate limit or outage triggers no extra split requests.
 
 A grouped snapshot records the first date in `day` and the last in
 `window_end`. Candidate provenance uses a start/end range. A grouped receipt
@@ -112,6 +134,13 @@ matching only the IDs present in its result.
 | `CYBERMED_PUBMED_RECORDS_MAX` | 650 | 1–650 |
 | `CYBERMED_PUBMED_PAGE_SIZE` | 500 | 1–10,000 |
 | `CYBERMED_PUBMED_INITIAL_DAYS` | 3 | 1–7 |
+
+Production Daily reserves a single EFetch, up to three records and ten seconds
+of the configured active retrieval time for a later evidence sample. The
+reservation requires at least three requests, four records and more than ten
+seconds. The sample clock starts when the evidence check begins. A changed
+source replaces the pending record in each active query, retaining its query
+and window provenance. It cannot be acknowledged by the stale edition.
 
 Retries count as requests. Rate-limit waits, bounded backoff/Retry-After and
 request timeouts consume the shared monotonic retrieval budget. No new request

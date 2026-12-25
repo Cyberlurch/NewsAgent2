@@ -1628,7 +1628,8 @@ def select_cybermed_foamed_items(
         overview_candidates.append(it)
 
     overview_candidates.sort(key=lambda x: (-float(x.get("foamed_score",0.0)), -int(x.get("clinical_usefulness_1_5") or 1), -int(x.get("practice_relevance_1_5") or 1)))
-    overview_items = overview_candidates[:max_overview]
+    from .foamed_sources import balanced_foamed, publisher
+    overview_items = balanced_foamed(overview_candidates, max_overview)
     top_picks=[]
     for it in overview_items:
         it["top_pick"]=False
@@ -1652,6 +1653,8 @@ def select_cybermed_foamed_items(
         "included_overview": len(overview_items),
         "top_picks": len(top_picks),
         "foamed_final_selected_overview_total": len(overview_items),
+        "foamed_distinct_publishers": len({publisher(row) for row in overview_items}),
+        "foamed_publisher_limit_excluded": min(len(overview_candidates), max_overview) - len(overview_items),
         "foamed_final_selected_top_pick_total": len(top_picks),
         "foamed_final_selected_source_quality_counts": dict(Counter(str(i.get("source_quality_label") or "optional") for i in overview_items)),
         "foamed_final_selected_text_confidence_counts": dict(Counter(str(i.get("text_confidence_label") or "low") for i in overview_items)),

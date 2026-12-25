@@ -88,9 +88,16 @@ class DeliveryResult:
     prior_attempts: list[dict] = field(default_factory=list)
     smtp_phase: str = "legacy_unknown"
     recovery: dict = field(default_factory=dict)
+    suppressed: list[str] = field(default_factory=list)
+    hard_bounces: list[str] = field(default_factory=list)
+    hard_bounce_at_utc: str = ""
 
     def public(self) -> dict:
-        return asdict(self)
+        row = asdict(self)
+        for key in ("suppressed", "hard_bounces", "hard_bounce_at_utc"):
+            if not row[key]:
+                del row[key]
+        return row
 
 
 class DeliveryError(RuntimeError):
@@ -129,9 +136,16 @@ def journal_valid(value) -> bool:
                 return False
             if len(result.content_version) != 64 or any(c not in "0123456789abcdef" for c in result.content_version):
                 return False
-            for ids in (result.accepted, result.rejected, result.unknown):
+            for ids in (result.accepted, result.rejected, result.unknown, result.suppressed, result.hard_bounces):
                 if not isinstance(ids, list) or any(not isinstance(v, str) or len(v) != 64 or any(c not in "0123456789abcdef" for c in v) for v in ids):
                     return False
+            if (not isinstance(result.hard_bounce_at_utc, str)
+                    or bool(result.hard_bounces) != bool(result.hard_bounce_at_utc)
+                    or (result.hard_bounces and not datetime.fromisoformat(result.hard_bounce_at_utc).tzinfo)
+                    or not set(result.hard_bounces).issubset(result.rejected)
+                    or set(result.suppressed).intersection(result.accepted + result.rejected + result.unknown)
+                    or ((result.suppressed or result.hard_bounces) and identity[4] != "production")):
+                return False
             if set(result.accepted) & (set(result.rejected) | set(result.unknown)):
                 return False
             if not isinstance(result.finalization, dict) or not isinstance(result.state_persisted, bool) or not isinstance(result.generation_validated, bool):
@@ -298,6 +312,19 @@ class Coordinator:
                 retry_rejected: bool = False) -> DeliveryResult:
         from .legacy_transition import guard_submission
         guard_submission(self)
+        previous = self.journal["editions"].get(self.edition_id, {})
+        replay = previous.get("status") == "failed" and previous.get("generation_validated")
+        if replay:
+            # Check before generated() stages a replacement for a failed receipt.
+            key = os.getenv("DELIVERY_RECIPIENT_HMAC_KEY", "").encode()
+            key_id = hmac.new(key, b"newsagent2-key-id", hashlib.sha256).hexdigest()
+            proof = previous.get("recovery", {})
+            bound = set(proof.get("audience", [])) or {
+                ref for name in ("accepted", "rejected", "unknown", "suppressed") for ref in previous.get(name, [])
+            }
+            actual = {hmac.new(key, r.strip().casefold().encode(), hashlib.sha256).hexdigest() for r in recipients}
+            if bound and (bound != actual or key_id != (proof.get("recipient_key_id") or previous.get("recipient_key_id"))):
+                raise DeliveryError(DeliveryResult(**{**previous, "category": "recipient_set_changed_requires_review"}))
         result = self.generated(body, finalization)
         if result.status == "outcome_unknown" or (result.status == "partially_accepted" and not retry_rejected):
             raise DeliveryError(result)  # Operator reconciliation, never blind retry.
@@ -308,31 +335,46 @@ class Coordinator:
         prior_accepted = set(result.accepted)
         if result.status == "partially_accepted":
             expected_key = hmac.new(key.encode(), b"newsagent2-key-id", hashlib.sha256).hexdigest()
-            if expected_key != result.recipient_key_id or set(refs.values()) != set(result.accepted + result.rejected):
+            if expected_key != result.recipient_key_id or set(refs.values()) != set(result.accepted + result.rejected + result.suppressed):
                 raise DeliveryError(DeliveryResult(**{**result.public(), "status": "failed", "category": "recipient_set_changed_requires_review"}))
             recipients = [r for r in recipients if refs[r] in result.rejected]
             result.prior_attempts.append({"status": result.status, "category": result.category, "content_version": result.content_version})
             refs = {r: refs[r] for r in recipients}
         if result.status == "accepted_by_smtp":
-            if set(refs.values()) != set(result.accepted):
+            if set(refs.values()) != set(result.accepted + result.suppressed):
                 raise DeliveryError(DeliveryResult(**{**result.public(), "status": "failed",
                                                      "category": "recipient_set_changed_requires_review"}))
             return result  # No duplicate SMTP; persistence may need repair.
         result.recipient_key_id = hmac.new(key.encode(), b"newsagent2-key-id", hashlib.sha256).hexdigest()
+
+        if result.status != "partially_accepted" and self.mode == "real":
+            from .recipient_health import held_ids
+            result.suppressed = (list(previous.get("suppressed", [])) if replay
+                                 else sorted(held_ids(self, refs, result.recipient_key_id)))
+            recipients = [r for r in recipients if refs[r] not in result.suppressed]
+            refs = {r: refs[r] for r in recipients}
+            if not recipients:
+                raise DeliveryError(self.failure("no_deliverable_recipients", generated=True))
 
         def inflight():
             result.status, result.category = "outcome_unknown", "smtp_in_flight"
             result.smtp_phase = "handoff_started"
             result.unknown = sorted(set(refs.values()))
             result.rejected = []
+            result.hard_bounces = []
+            result.hard_bounce_at_utc = ""
             self._persist(result)  # Must succeed BEFORE DATA/sendmail.
 
-        def outcome(status: str, accepted: list[str], rejected: list[str], category: str):
+        def outcome(status: str, accepted: list[str], rejected: list[str], category: str, refusals=None):
             result.status, result.category = status, category
             if status != "outcome_unknown" and result.smtp_phase == "handoff_started":
                 result.smtp_phase = "completed"
             result.accepted = sorted(prior_accepted | {refs[r] for r in accepted})
             result.rejected = sorted({refs[r] for r in rejected})
+            from .recipient_health import bad_address
+            result.hard_bounces = sorted({refs[r] for r in rejected
+                                          if self.mode == "real" and refusals and bad_address(refusals.get(r))})
+            result.hard_bounce_at_utc = now_iso() if result.hard_bounces else ""
             result.unknown = sorted(set(refs.values()) - set(result.accepted) - set(result.rejected))
             if result.accepted and result.rejected and not result.unknown:
                 result.status = "partially_accepted"
