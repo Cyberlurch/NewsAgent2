@@ -78,13 +78,13 @@ def test_partial_production_uses_available_evidence_and_is_readonly(tmp_path, mo
 def test_manual_partial_audit_visible_and_readonly(tmp_path, monkeypatch, mode, emails):
     path, original, sent, md = _run(tmp_path, monkeypatch, _months(count=11), mode=mode)
     assert path.read_bytes() == original
-    assert len(sent) == emails and "This is a partial-year audit." in md
+    assert len(sent) == emails and "Partial review:" in md and "Missing reports: December" in md
 
 
 def test_complete_year_uses_semantic_renderer_and_one_provider_call(tmp_path, monkeypatch):
     path, original, sent, md = _run(tmp_path, monkeypatch, _months(), mode="real")
     assert path.read_bytes() == original and len(sent) == 1
-    assert "Historical edition coverage is not verified as complete" in md
+    assert "Partial review:" in md and "calendar slots" not in md
     assert "Calendar coverage is complete." not in md
     assert "## Major Trends" in md and "## Source Index" in md
     diag = json.loads((tmp_path / "reports" / "cyberlurch_yearly_diagnostics.json").read_text())

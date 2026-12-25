@@ -1,6 +1,7 @@
 from __future__ import annotations
 from .youtube_source import (Identity, cached_identity, cache_identity, cache_valid, listing_valid, note_listing, basis, stored_basis, basis_label, TRANSCRIPTS, digest_valid, apply_basis)
-from .clinical_editorial import CONTEXT_FIELDS, attach_context, finalize_favorite, limitation_value
+from .paper_delivery import apply_publication_status, is_source_notice
+from .clinical_editorial import is_study_plan, CONTEXT_FIELDS, attach_context, finalize_favorite, limitation_value
 
 import argparse
 import json
@@ -40,7 +41,7 @@ from .rollups import (
     upsert_monthly_rollup,
     sanitize_cyberlurch_generated_fields,
 )
-from .reporter import build_cyberlurch_monthly_semantics, to_markdown
+from .reporter import build_cyberlurch_monthly_semantics, to_markdown, saved_detail_available, _topic_from_item
 from .cyberlurch_monthly import MonthlySynthesisError, build_source_registry, synthesize_monthly
 from .cyberlurch_yearly import (
     YearlySynthesisError,
@@ -84,7 +85,7 @@ from .state_manager import (
     should_skip_pubmed_item,
 )
 from .cyberlurch_editorial import (
-    PRIORITY_DAILY_CHANNELS,
+    PRIORITY_DAILY_CHANNELS, MAINSTREAM_NEWS_CHANNELS,
     build_trend_clusters,
     is_deep_dive_eligible,
     normalize_channel_name,
@@ -438,7 +439,22 @@ def sanitize_cyberlurch_digest_state(state: Dict[str, Any], known_channels: Opti
 
 
 def _item_from_digest_record(d: Dict[str, Any]) -> Dict[str, Any]:
-    return {"source_basis": stored_basis(d), "channel_identity": d.get("channel_identity", Identity("legacy_unverified").public()), "source":"youtube","id":d.get("video_id"),"title":d.get("title"),"url":d.get("url"),"channel":d.get("channel"),"published_at":_parse_iso_utc(str(d.get("published_at") or "")),"text_source":d.get("text_source"),"content_status":d.get("content_status"),"transcript_processing":d.get("transcript_processing"),"transcript_full_summary":d.get("transcript_full_summary"),"transcript_key_points":d.get("transcript_key_points"),"transcript_notable_claims":d.get("transcript_notable_claims"),"transcript_uncertainties":d.get("transcript_uncertainties"),"important_details":d.get("important_details"),"editorial_relevance":d.get("editorial_relevance"),"bottom_line":d.get("bottom_line"),"topic_primary":d.get("topic_primary"),"topics":d.get("topics") or [],"temporality":str(d.get("temporality") or "").strip(),"cyberlurch_deep_dive_score":d.get("cyberlurch_deep_dive_score") or 0,"cyberlurch_deep_dive_reasons":d.get("cyberlurch_deep_dive_reasons") or [],"top_pick":bool(d.get("top_pick")),"text":str(d.get("transcript_full_summary") or d.get("bottom_line") or "")}
+    fields = ("title", "url", "channel", "text_source", "content_status", "summary",
+              "transcript_processing", "transcript_full_summary", "transcript_key_points",
+              "transcript_notable_claims", "transcript_uncertainties", "important_details",
+              "editorial_relevance", "bottom_line", "topic_primary")
+    return {
+        **{key: d.get(key) for key in fields},
+        "_from_daily_digest": True, "source_basis": stored_basis(d),
+        "channel_identity": d.get("channel_identity", Identity("legacy_unverified").public()),
+        "source": "youtube", "id": d.get("video_id"),
+        "published_at": _parse_iso_utc(str(d.get("published_at") or "")),
+        "topics": d.get("topics") or [], "temporality": str(d.get("temporality") or "").strip(),
+        "cyberlurch_deep_dive_score": d.get("cyberlurch_deep_dive_score") or 0,
+        "cyberlurch_deep_dive_reasons": d.get("cyberlurch_deep_dive_reasons") or [],
+        "top_pick": bool(d.get("top_pick")),
+        "text": str(d.get("transcript_full_summary") or d.get("bottom_line") or ""),
+    }
 
 
 def _load_cyberlurch_digest_state(path: str) -> Dict[str, Any]:
@@ -571,7 +587,7 @@ def _sanitize_cybermed_foamed_item(item: Dict[str, Any]) -> Dict[str, Any]:
         "item_id": str(item.get("id") or item.get("item_id") or "").strip(),
         "source_type": "foamed",
         **{k: item[k] for k in ("source_role", "primary_references", "published_precision", "legacy_listing_id", "legacy_listing_ids") if k in item},
-        "source_name": str(item.get("source_name") or item.get("source") or "").strip(),
+        "source_name": str(item.get("foamed_source") or item.get("source_name") or item.get("channel") or "").strip(),
         "title": str(item.get("title") or "").strip(),
         "url": str(item.get("url") or "").strip(),
         "published_at": str(item.get("published_at") or "").strip(),
@@ -596,6 +612,9 @@ def _sanitize_cybermed_monthly_rollup_item(item: Dict[str, Any]) -> Dict[str, An
         "population_setting": str(item.get("population_setting") or ""),
         **{key: item[key] for key in CONTEXT_FIELDS if key in item},
         **{k: item[k] for k in ("source_role", "primary_references", "published_precision", "legacy_listing_id", "legacy_listing_ids") if k in item},
+        **{k: item[k] for k in ("paper_delivery", "paper_update", "comments_corrections", "text_confidence_label",
+                                 "domain", "domain_group") if k in item},
+        "source_name": str(item.get("foamed_source") or item.get("source_name") or item.get("channel") or "").strip(),
         "item_id": str(item.get("item_id") or item.get("id") or item.get("pmid") or item.get("url") or "").strip(),
         "source_type": source_type,
         "source": source_type,
@@ -652,7 +671,7 @@ def _normalize_cybermed_weekly_digest_item(item: Dict[str, Any], *, deep_dive_id
     elif source_type == "foamed":
         row["source"] = "foamed"
         row["source_type"] = "foamed"
-        row["source_name"] = str(row.get("source_name") or row.get("source") or "").strip()
+        row["source_name"] = str(row.get("source_name") or row.get("foamed_source") or row.get("channel") or "").strip()
         row["source_quality_label"] = str(row.get("source_quality_label") or "").strip()
         row["clinical_usefulness_1_5"] = row.get("clinical_usefulness_1_5")
         row["practice_relevance_1_5"] = row.get("practice_relevance_1_5")
@@ -1049,7 +1068,8 @@ def _apply_pmc_fulltext(
     max_bytes: int,
     max_chars: int,
 ) -> Tuple[bool, bool, bool]:
-    links = get_oa_links(pmcid, timeout=timeout_s) if pmcid else []
+    links = get_oa_links(pmcid, timeout=timeout_s,
+                         expected_pmid=str(item.get("pmid") or item.get("id") or "")) if pmcid else []
     if not links:
         return False, False, False
 
@@ -1493,7 +1513,7 @@ def load_channels_config(path: str) -> Tuple[List[Dict[str, Any]], Dict[str, Lis
                     source = "youtube"
 
             if source == "youtube":
-                if not curl:
+                if not curl or c.get("enabled", True) is False:
                     continue
                 channels.append({"name": cname, "source": "youtube", "url": curl, "channel_id": (c.get("channel_id") or "").strip(),
                                  "candidate_policy": "evergreen" if c.get("candidate_policy") == "evergreen" else "news"})
@@ -1593,6 +1613,35 @@ def _trim_foamed_overview(items: List[Dict[str, Any]], report_mode: str) -> List
     return items
 
 
+def _weekly_video_selection(rows: list[dict], cap: int) -> list[dict]:
+    """Spread a bounded selection across topics, sources and Stockholm dates."""
+    topics, sources, dates = set(), Counter(), Counter()
+    priority = {normalize_channel_name(name) for name in os.getenv(
+        "CYBERLURCH_PRIORITY_DAILY_CHANNELS", "CanadianPrepper,preppernewsflash").split(",") if name.strip()}
+    candidates = []
+    for row in rows:
+        date = _parse_iso_utc(str(row.get("published_at") or ""))
+        channel = normalize_channel_name(row.get("channel") or "")
+        candidates.append((_topic_from_item(row), channel, date.astimezone(STO).date() if date else None,
+                           date.timestamp() if date else float("-inf"), row))
+
+    def rank(candidate):
+        topic, channel, day, published, row = candidate
+        return (bool(row.get("top_pick")), topic not in topics, -sources[channel], -dates[day],
+                float(row.get("score") or 0), channel in priority, published, str(row.get("id") or ""))
+
+    selected = []
+    while candidates and len(selected) < cap:
+        choice = max(candidates, key=rank)
+        candidates.remove(choice)
+        topic, channel, day, _, row = choice
+        topics.add(topic)
+        sources[channel] += 1
+        dates[day] += 1
+        selected.append(row)
+    return selected
+
+
 def _curate_cyberlurch_overview(
     items_sorted: List[Dict[str, Any]],
     report_mode: str,
@@ -1607,6 +1656,8 @@ def _curate_cyberlurch_overview(
     if report_mode not in {"weekly", "monthly"}:
         return items_sorted[: max(1, cap)]
 
+    if report_mode == "weekly":
+        return _weekly_video_selection(items_sorted, max(1, cap))
     return _curate_top_items(items_sorted, max(1, cap), score_key="score")
 
 
@@ -1775,7 +1826,7 @@ def _apply_prune_state_compat(state: Dict[str, Any], retention_days: int) -> Dic
         return state
 
     except Exception as e:
-        print(f"[state] WARN: prune_state failed (continuing): {e!r}")
+        print(f"[state] WARN: prune_state failed (continuing): {type(e).__name__}")
         return state
 
 
@@ -2020,7 +2071,7 @@ def _run_yearly_report(
                                  "single_source_items_attributed": 0, "partial_coverage_guard_applied": True})
             annual_synthesis = {"executive_summary": [], "annual_trends": [], "turning_points": [],
                                 "notable_developments": [],
-                                "timeline": [], "year_in_brief": "No substantive persisted Monthly evidence was available for annual synthesis.",
+                                "timeline": [], "year_in_brief": "There was too little source material to summarize this year.",
                                 "source_refs_used": []}
         else:
             try:
@@ -2525,7 +2576,7 @@ def _main() -> None:
             overview_items_max = int(sel_section.get("overview_max_per_run", overview_items_max) or overview_items_max)
             detail_items_per_day = int(sel_section.get("deep_dive_max_per_run", detail_items_per_day) or detail_items_per_day)
         except Exception as e:
-            print(f"[config] WARN: failed to load Cybermed selection config for run-time tuning: {e!r}")
+            print(f"[config] WARN: failed to load Cybermed selection config for run-time tuning: {type(e).__name__}")
 
     if report_mode == "weekly":
         overview_items_max = min(overview_items_max, 14)
@@ -2940,7 +2991,8 @@ def _main() -> None:
             pubmed_sorted = shared_weekly_aggregate["pubmed"]
             foamed_sorted = shared_weekly_aggregate["foamed"]
         else:
-            pubmed_sorted = sorted([it for it in deduped if str(it.get("source_type") or it.get("source") or "").strip().lower() == "pubmed"], key=lambda x: (
+            pubmed_sorted = sorted([it for it in deduped if str(it.get("source_type") or it.get("source") or "").strip().lower() == "pubmed"
+                                    and not is_source_notice(it) and not is_study_plan(it)], key=lambda x: (
             1 if bool(x.get("top_pick")) else 0,
             1 if bool(x.get("deep_dive_candidate")) else 0,
             {"a": 5, "b": 4, "c": 3, "d": 2, "e": 1}.get(str(x.get("evidence_strength_label") or "").strip().lower(), 0),
@@ -2949,6 +3001,7 @@ def _main() -> None:
             {"high": 3, "moderate": 2, "low": 1}.get(str(x.get("text_confidence_label") or "").strip().lower(), 0),
             str(x.get("published_at") or ""),
             ), reverse=True)[:aggregate_pubmed_cap]
+            pubmed_sorted.extend(it for it in deduped if is_source_notice(it))
             foamed_sorted = sorted([it for it in deduped if str(it.get("source_type") or it.get("source") or "").strip().lower() == "foamed"], key=lambda x: (
             1 if bool(x.get("top_pick")) else 0,
             {"core": 3, "important": 2, "optional": 1}.get(str(x.get("source_quality_label") or "").strip().lower(), 0),
@@ -2963,14 +3016,15 @@ def _main() -> None:
             [row for row in pubmed_sorted if row.get("top_pick") is True]
             if shared_weekly_aggregate is not None
             else sorted(
-                [it for it in deduped if it.get("top_pick") is True],
+                [it for it in pubmed_sorted + foamed_sorted if it.get("top_pick") is True and not is_source_notice(it)],
                 key=lambda x: str(x.get("published_at") or ""),
                 reverse=True,
             )[:weekly_top_picks_cap]
         )
         deep_dive_lookup, deep_dive_lookup_key_counts = _cybermed_build_deep_dive_lookup(week_deep)
         selected_deep_dives = (shared_weekly_aggregate["deep_dive_items"] if shared_weekly_aggregate is not None else sorted(
-            [it for it in deduped if it.get("deep_dive_candidate") is True or _cybermed_lookup_stored_deep_dive(it, deep_dive_lookup)[0] is not None],
+            [it for it in pubmed_sorted if not is_source_notice(it)
+             and (it.get("deep_dive_candidate") is True or _cybermed_lookup_stored_deep_dive(it, deep_dive_lookup)[0] is not None)],
             key=lambda x: str(x.get("published_at") or ""),
             reverse=True,
         )[:aggregate_deep_dive_cap])
@@ -3209,7 +3263,7 @@ def _main() -> None:
                 pub = _parse_iso_utc(str(d.get("published_at") or ""))
                 if not pub:
                     continue
-                if report_mode == "weekly" and now - timedelta(days=7) <= pub <= now:
+                if report_mode == "weekly" and now - timedelta(days=7) < pub <= now:
                     selected.append(d)
                 elif report_mode == "monthly":
                     if pub.astimezone(STO).strftime("%Y-%m") == cyberlurch_monthly_target_month:
@@ -3271,6 +3325,8 @@ def _main() -> None:
             unknown = current().coordinator.journal.setdefault("paper_legacy_unknown", {"version": 1, "reports": {}})
             unknown["reports"][report_key] = sorted(set(unknown["reports"].get(report_key, [])) | {i for i in paper_ledger.legacy if i.isdigit()})
         ingestion.refresh_reviews(paper_ledger)
+    weekly_saved_only = (report_key == "cyberlurch" and report_mode == "weekly"
+                         and use_digest_store_primary and not collect_with_digest_supplement)
     if (not use_digest_store_primary) or collect_with_digest_supplement:
         for ch in channels:
             cname = ch["name"]
@@ -3316,7 +3372,8 @@ def _main() -> None:
                         youtube_diag.rss_primary_error_total += 1
                 if not used_rss_primary:
                     try:
-                        vids = list_recent_videos(curl, hours=args.hours, max_items=max_items_per_channel,
+                        listing_url = f"https://www.youtube.com/channel/{identity.channel_id}" if identity.channel_id else curl
+                        vids = list_recent_videos(listing_url, hours=args.hours, max_items=max_items_per_channel,
                             diagnostics=youtube_diag.__dict__, now_utc=now_utc,
                             force_full_metadata=_env_bool("YTDLP_FULL_METADATA_ENRICHMENT", False))
                         note_listing(youtube_diag.__dict__, vids)
@@ -3379,10 +3436,12 @@ def _main() -> None:
                 for v in vids:
                     if v.get("_skip_after_enrichment"):
                         continue
-                    if os.getenv("NEWSAGENT_LOGICAL_DATE"):
-                        publication = v.get("published_at")
-                        if isinstance(publication, datetime) and publication.replace(tzinfo=publication.tzinfo or timezone.utc) > now_utc:
-                            continue  # Keep later material out of this frozen edition.
+                    # Allow API enrichment to recover missing dates first. A discovery
+                    # timestamp does not prove publication in this edition.
+                    publication = _parse_iso_utc(str(v.get("published_at") or ""))
+                    if publication is None or publication.replace(microsecond=0) > now_utc:
+                        continue
+                    v["published_at"] = publication
                     vid = str(v.get("id") or "").strip()
                     if not vid:
                         continue
@@ -3616,9 +3675,7 @@ def _main() -> None:
                         }
                     )
 
-                    if paper_decision and paper_decision.category in {
-                            "retraction_notice", "correction_notice", "expression_of_concern_notice",
-                            "corrected_republication", "retracted_original", "source_status_update"}:
+                    if paper_decision and is_source_notice(items[-1]):
                         update = items.pop()
                         from .paper_delivery import describe_update
                         update["bottom_line"] = describe_update(update, paper_decision.category)
@@ -3890,6 +3947,16 @@ def _main() -> None:
                 }
 
     items = _dedupe_items(items)
+    if source_updates:
+        # A fresh notice can arrive alongside the older, unannotated original.
+        # Withhold that original before selection, even if the notice is queued.
+        eligible = apply_publication_status(items + source_updates)
+        if ingestion:
+            from .paper_delivery import Decision
+            for row in items:
+                if row not in eligible:
+                    ingestion.quarantine(row["id"], row, Decision("review", "original_with_linked_notice"))
+        items = [row for row in items if row in eligible]
     items_all_new = list(items)
     if use_digest_store_primary and report_mode in {"weekly", "monthly"} and not collect_with_digest_supplement:
         print(f"[digest-store] {report_mode} loaded {len(items_all_new)} digest item(s) for report.")
@@ -3941,7 +4008,7 @@ def _main() -> None:
             if ingestion:
                 ingestion.terminal.update(selection_stats.get("ingestion_terminal_ids", []))
         except Exception as e:
-            print(f"[select] WARN: Cybermed selector unavailable/failed; using pass-through selection. err={e!r}")
+            print(f"[select] WARN: Cybermed selector unavailable/failed; using pass-through selection. err={type(e).__name__}")
             selection_stats = {"enabled": False, "error": "selector_failed"}
 
         if pubmed_state_skip_reasons:
@@ -3961,7 +4028,7 @@ def _main() -> None:
             else:
                 foamed_selection_stats = {"screened_candidates": 0, "included_overview": 0, "top_picks": 0}
         except Exception as e:
-            print(f"[select] WARN: FOAMed selector failed; using pass-through selection. err={e!r}")
+            print(f"[select] WARN: FOAMed selector failed; using pass-through selection. err={type(e).__name__}")
             foamed_overview_items = list(foamed_new_items)
             foamed_selection_stats = {"enabled": False, "error": "foamed_selector_failed", "screened_candidates": len(foamed_new_items), "included_overview": len(foamed_new_items), "top_picks": len([it for it in foamed_new_items if it.get("top_pick")])}
 
@@ -4831,7 +4898,6 @@ def _main() -> None:
 
     detail_items: List[Dict[str, Any]] = []
     deep_dive_ids: Set[str] = set()
-    deep_dive_skip_note = ""
     if is_cybermed_run:
         if report_mode in {"weekly", "monthly"}:
             overview_items = list(pubmed_overview_items)
@@ -4856,6 +4922,12 @@ def _main() -> None:
             reverse=True,
         )
         annotate_cyberlurch_temporality(items_sorted)
+        if weekly_saved_only:
+            from .reporter import has_saved_reporting
+            # A screened title or unprocessed transcript is not source material.
+            # Only present a link list if the entire period has no usable prose.
+            supported = [row for row in items_sorted if has_saved_reporting(row)]
+            items_sorted = supported or items_sorted
         if report_key.strip().lower() == "cyberlurch" and report_mode == "monthly":
             # Preserve the complete valid persisted month before legacy overview,
             # deep-dive, and Daily-priority curation narrows report_items.
@@ -4877,6 +4949,14 @@ def _main() -> None:
         trend_diag = build_trend_clusters(full_text_items)
         eligible=[]
         for it in full_text_items:
+            if weekly_saved_only:
+                # A saved summary is shorter than a transcript. Require actual
+                # additional points, keep the Daily score and stay within the cap.
+                if (it in curated_overview and saved_detail_available(it)
+                        and (normalize_channel_name(it.get("channel") or "") not in MAINSTREAM_NEWS_CHANNELS
+                             or it.get("allow_mainstream_deep_dive"))):
+                    eligible.append(it)
+                continue
             if is_deep_dive_eligible(it, channel_topics):
                 score_cyberlurch_deep_dive_candidate(it, full_text_items, channel_topics, state)
                 temporality = str(it.get("temporality") or "current_affairs")
@@ -4887,13 +4967,15 @@ def _main() -> None:
                 eligible.append(it)
         eligible_sorted = sorted(eligible, key=lambda it:(float(it.get("cyberlurch_deep_dive_score") or 0.0), it.get("published_at") or datetime.min.replace(tzinfo=timezone.utc)), reverse=True)
         detail_items=[]; used_ch=set(); dup_suppressed=0
+        detail_cap = min(2, deep_dive_limit) if weekly_saved_only else deep_dive_limit
         for it in eligible_sorted:
+            if len(detail_items) >= max(0, detail_cap):
+                break
             chn=normalize_channel_name(it.get("channel") or "")
             if chn in used_ch:
                 dup_suppressed += 1
                 continue
             detail_items.append(it); used_ch.add(chn)
-            if len(detail_items)>=max(0, deep_dive_limit): break
         if is_cyberlurch_daily:
             selected_max = max(1, min(12, _safe_int("CYBERLURCH_DAILY_SELECTED_ITEMS_MAX", 12)))
             daily_deep_max = max(0, min(2, _safe_int("CYBERLURCH_DAILY_DEEP_DIVES_MAX", 2)))
@@ -4908,7 +4990,7 @@ def _main() -> None:
             detail_items = [x for x in reserved if str(x.get("id") or x.get("url") or x.get("title") or "") in report_keys]
             for x in detail_items: x["cyberlurch_daily_deep_dive"] = True
             overview_items = list(report_items)
-        if not is_cyberlurch_daily:
+        if not is_cyberlurch_daily and report_mode != "weekly":
             for it in items_sorted:
                 if normalize_channel_name(it.get("channel") or "") in priority_norm and it not in overview_items:
                     overview_items.append(it)
@@ -4918,8 +5000,9 @@ def _main() -> None:
             report_items = _dedupe_items(overview_items + detail_items)
         elif not is_cyberlurch_daily:
             report_items = items_sorted
-        if not detail_items:
-            deep_dive_skip_note = "Deep dives skipped because no transcript, caption, or description content was available."
+        if weekly_saved_only:
+            for row in detail_items:
+                row["_weekly_detail"] = True
 
     if not overview_items and detail_items:
         overview_items = list(detail_items)
@@ -5004,7 +5087,7 @@ def _main() -> None:
                         f"stage=pubmed_bottom_line category={failure_key.split(':', 1)[-1]}"
                     )
                 else:
-                    print(f"[summarize] WARN: summarize_pubmed_bottom_line failed for pubmed:{iid!r}: {e!r}")
+                    print(f"[summarize] WARN: summarize_pubmed_bottom_line failed for pubmed:{iid!r}: {type(e).__name__}")
         synopsis = _build_pubmed_shared_synopsis(it)
         pubmed_shared_synopsis[iid] = synopsis
         it["pubmed_shared_synopsis"] = synopsis
@@ -5037,7 +5120,7 @@ def _main() -> None:
                         f"stage=foamed_bottom_line category={failure_key.split(':', 1)[-1]}"
                     )
                 else:
-                    print(f"[summarize] WARN: summarize_foamed_bottom_line failed for foamed item {url_lbl!r}: {e!r}")
+                    print(f"[summarize] WARN: summarize_foamed_bottom_line failed for foamed item {url_lbl!r}: {type(e).__name__}")
     for it in detail_items:
         if (it.get("source") or "").strip().lower() != "pubmed":
             continue
@@ -5101,19 +5184,16 @@ def _main() -> None:
         elif report_key.strip().lower() == "cyberlurch" and report_mode == "monthly":
             # Monthly renders directly from persisted lower-cadence summaries.
             overview_body = ""
+        elif weekly_saved_only:
+            # The Daily evidence is already extracted. Do not send a summary
+            # back through the transcript model or overwrite its provenance.
+            overview_body = ""
         elif (not is_cybermed_run) and all_overview_metadata_only:
-            if report_language.lower().startswith("en"):
-                overview_body = (
-                    "## Executive Summary\n\n"
-                    "Content extraction was unavailable for the selected Cyberlurch videos in this run. "
-                    "This summary is metadata-only (title/channel/date) and does not infer themes beyond listed titles.\n"
-                )
-            else:
-                overview_body = (
-                    "## Kurzüberblick\n\n"
-                    "Die Inhalts-Extraktion war für die ausgewählten Cyberlurch-Videos in diesem Lauf nicht verfügbar. "
-                    "Diese Zusammenfassung basiert nur auf Metadaten (Titel/Kanal/Datum) und leitet keine weitergehenden Themen ab.\n"
-                )
+            overview_body = ""
+        elif is_cybermed_run and not cybermed_digest_only_mode:
+            # The renderer uses the final, evidence-bound paper summaries.
+            # The old generated overview was discarded before rendering.
+            overview_body = ""
         else:
             if is_cybermed_run and cybermed_digest_only_mode:
                 cybermed_weekly_diag["cybermed_digest_only_overview_summarization_skipped"] = True
@@ -5128,6 +5208,8 @@ def _main() -> None:
                         chunked = 0
                         chunks_left = max(0, min(20, _safe_int("CYBERLURCH_TRANSCRIPT_MAX_CHUNKS_PER_RUN", 20)))
                         for it in sorted(overview_items, key=lambda x: x.get("published_at") or datetime.min.replace(tzinfo=timezone.utc), reverse=True):
+                            if it.get("_from_daily_digest"):
+                                continue
                             full_text = str(it.get("_full_text_for_processing") or it.get("text") or "")
                             it["transcript_full_chars_available"] = len(full_text)
                             it["transcript_chars_used_for_summary"] = len(str(it.get("text") or ""))
@@ -5252,17 +5334,12 @@ def _main() -> None:
                             f"stage=overview category={failure_key.split(':', 1)[-1]}"
                         )
                         overview_body = degraded_overview(language=report_language)
-                    elif report_language.lower().startswith("en"):
-                        print(f"[summarize] ERROR: summarize() failed: {e!r}")
-                        overview_body = "## Executive Summary\n\n**Error:** Failed to generate overview.\n"
                     else:
-                        print(f"[summarize] ERROR: summarize() failed: {e!r}")
-                        overview_body = "## Kurzüberblick\n\n**Fehler:** Konnte Kurzüberblick nicht erzeugen.\n"
+                        print(f"[summarize] overview unavailable category={classify_generation_error(e)}")
+                        overview_body = ""
 
     if cybermed_meta_block:
         overview_body = cybermed_meta_block + overview_body
-    if deep_dive_skip_note and deep_dive_skip_note not in overview_body:
-        overview_body = overview_body.rstrip() + "\n\n" + deep_dive_skip_note + "\n"
 
     if is_cybermed_run and not cybermed_digest_only_mode and (pubmed_use_pmc_oa_fulltext or unpaywall_enabled):
         pubmed_detail_items = [
@@ -5321,7 +5398,7 @@ def _main() -> None:
                         if size_exceeded:
                             skipped_size += 1
             except Exception as e:
-                print(f"[pmc] WARN: deepdive_fulltext enrichment failed: {e!r}")
+                print(f"[pmc] WARN: deepdive_fulltext enrichment failed: {type(e).__name__}")
         print(
             f"[pmc] deepdive_fulltext: attempted={attempted} enriched={enriched} "
             f"(oa_found={oa_found}, downloaded={downloaded}, unpaywall_oa_found={unpaywall_found}, "
@@ -5351,7 +5428,7 @@ def _main() -> None:
             try:
                 fetched = fetch_pubmed_abstracts(missing_pmids)
             except Exception as e:
-                print(f"[deepdive] WARN: fetch_pubmed_abstracts failed: {e!r}")
+                print(f"[deepdive] WARN: fetch_pubmed_abstracts failed: {type(e).__name__}")
 
         refetched = 0
         for it in pubmed_detail_items:
@@ -5435,7 +5512,7 @@ def _main() -> None:
         try:
             fetched_pubmed_abstracts = fetch_pubmed_abstracts(pubmed_missing_abs_pmids)
         except Exception as e:
-            print(f"[deepdive] WARN: fetch_pubmed_abstracts (pre-deepdive) failed: {e!r}")
+            print(f"[deepdive] WARN: fetch_pubmed_abstracts (pre-deepdive) failed: {type(e).__name__}")
 
     refetched_abstracts = 0
     evidence_lengths: List[int] = []
@@ -5490,7 +5567,7 @@ def _main() -> None:
     details_by_id: Dict[str, str] = {}
     details_for_report: Dict[str, str] = {}
     for it in detail_items:
-        if is_cyberlurch_daily:
+        if is_cyberlurch_daily or it.get("_from_daily_digest"):
             continue
         if report_key.strip().lower() == "cyberlurch" and report_mode == "monthly":
             continue
@@ -5531,11 +5608,8 @@ def _main() -> None:
                     f"stage=deep_dive category={failure_key.split(':', 1)[-1]}"
                 )
                 continue
-            print(f"[summarize] WARN: summarize_item_detail failed for {key!r}: {e!r}")
-            if report_language.lower().startswith("en"):
-                detail_block = "Key takeaways:\n- (Failed to generate deep dive.)\n"
-            else:
-                detail_block = "Kernaussagen:\n- (Fehler beim Erzeugen der Detail-Zusammenfassung)\n"
+            print(f"[summarize] detail unavailable category={classify_generation_error(e)}")
+            continue
 
         if key:
             details_by_id[key] = detail_block
@@ -5699,7 +5773,7 @@ def _main() -> None:
                     seen_keys.add(key)
 
         for it in overview_items + detail_items:
-            if not isinstance(it, dict):
+            if not isinstance(it, dict) or it.get("_from_daily_digest"):
                 continue
             keys = [
                 str(it.get("id") or "").strip(),
@@ -5745,7 +5819,7 @@ def _main() -> None:
 
     out_path = _report_output_path(report_dir, report_key, report_mode)
 
-    if not is_cybermed_run and not is_cyberlurch_daily:
+    if not is_cybermed_run and not is_cyberlurch_daily and not weekly_saved_only:
         for it in overview_items:
             iid = str(it.get("id") or it.get("url") or it.get("title") or "").strip()
             if not iid or iid in details_for_report:
@@ -5922,6 +5996,7 @@ def _main() -> None:
         cybermed_stats=cybermed_run_stats if is_cybermed_run else None,
         report_mode=report_mode,
         run_metadata=run_metadata,
+        weekly_saved_only=weekly_saved_only,
         monthly_synthesis=monthly_synthesis,
         monthly_source_registry=monthly_source_registry,
         monthly_target_month=cyberlurch_monthly_target_month if report_key == "cyberlurch" and report_mode == "monthly" else None,
@@ -5953,7 +6028,8 @@ def _main() -> None:
         else:
             rendered_coverage = coverage_result([('unknown', 'edition_history_unknown')])
         from .aggregate_policy import review_note
-        md = review_note(rendered_coverage, cadence=report_mode, language=report_language) + md
+        if is_cybermed_run or report_mode == "monthly":
+            md = review_note(rendered_coverage, cadence=report_mode, language=report_language) + md
 
     if ingestion:
         rendered_ids = set(cybermed_run_stats.get("pubmed_rendered_ids", []))
@@ -6266,7 +6342,7 @@ def _main() -> None:
         except Exception as e:
             if is_cybermed_run or report_key.strip().lower() == "cyberlurch":
                 raise RuntimeError(f"{report_key} Monthly delivery blocked: rollup persistence failed") from e
-            print(f"[rollups] WARN: failed to persist monthly rollup: {e!r}")
+            print(f"[rollups] WARN: failed to persist monthly rollup: {type(e).__name__}")
     elif report_mode == "monthly":
         print("[rollups] aggregate audit/test mode: production rollup state write skipped")
 
@@ -6348,7 +6424,7 @@ def _main() -> None:
             pubmed_items = [_sanitize_cybermed_pubmed_item(it) for it in _dedupe_items(overview_items + detail_items + source_updates)]
             foamed_items = [_sanitize_cybermed_foamed_item(it) for it in foamed_overview_items]
             deep_dives = []
-            for it in pubmed_deep_dive_items:
+            for it in detail_items:
                 item_id = str(it.get("id") or it.get("item_id") or it.get("pmid") or "").strip()
                 detail_block = ""
                 for detail_key in (
@@ -6390,7 +6466,7 @@ def _main() -> None:
                 safe_record, removed_count = sanitize_cybermed_payload(record)
                 cybermed_generation_outputs_sanitized_total += removed_count
                 deep_dives.append(safe_record)
-            top_picks = [str((it or {}).get("id") or "").strip() for it in (pubmed_overview_items + foamed_overview_items) if (it or {}).get("top_pick")]
+            top_picks = [it["item_id"] for it in pubmed_items + foamed_items if it.get("top_pick") and it["item_id"]]
             current_pubmed_total = len(pubmed_items)
             current_foamed_total = len(foamed_items)
             current_deep_dives_total = len(deep_dives)

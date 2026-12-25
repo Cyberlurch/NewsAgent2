@@ -13,8 +13,7 @@ from email.utils import parsedate_to_datetime
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
-import feedparser
-from .foamed_sources import parse_feed, freshness, ccr_items
+from .foamed_sources import parse_feed, freshness, ccr_items, journalfeed_items
 import requests
 from bs4 import BeautifulSoup
 from dateutil import parser as dateparser
@@ -77,10 +76,34 @@ def _median(vals: List[int]) -> int:
     return xs[mid] if len(xs) % 2 else (xs[mid - 1] + xs[mid]) // 2
 
 
-def _detect_possible_bot_challenge(text: str) -> bool:
-    t = (text or "").lower()
-    markers = ["cloudflare", "attention required", "captcha", "verify you are human", "challenge"]
-    return any(m in t for m in markers)
+def _access_page_reason(content: bytes) -> str:
+    """Block known interstitials, not ordinary clinical text about a challenge."""
+    head = content[:16384].lower()
+    if (b"cf-chl-" in head or b"verify you are human" in head
+            or re.search(rb"<title[^>]*>\s*(?:just a moment|attention required|access denied|robot check)", head)):
+        return "possible_bot_challenge"
+    if (b'class="jf-paywall"' in head or b"sign in to view the full tutorial" in content.lower()
+            or re.search(rb"<title[^>]*>\s*(?:subscribe to keep reading|sign in to continue)", head)):
+        return "restricted_content"
+    return ""
+
+
+def _source_url(link: str, base: str, allowed_hosts: set[str]) -> str:
+    """Resolve article links against the source, excluding unrelated hosts and opaque GUIDs."""
+    try:
+        if not link or "\\" in link or any(c.isspace() for c in link):
+            return ""
+        url = urljoin(base, link)
+        parts = urlsplit(url)
+        if (parts.scheme not in {"https", "http"} or parts.username is not None
+                or not parts.hostname or parts.port not in (None, 80, 443)):
+            return ""
+        host = parts.hostname.removeprefix("www.")
+        if not any(host == h or host.endswith("." + h) for h in allowed_hosts if h):
+            return ""
+        return _clean_url(url)
+    except ValueError:
+        return ""
 
 
 def _extract_article_text(html_text: str) -> Tuple[str, str]:
@@ -103,7 +126,10 @@ def _extract_article_text(html_text: str) -> Tuple[str, str]:
     if len(cleaned) >= 300:
         return cleaned, "readability_lxml"
     soup = BeautifulSoup(html_text, "html.parser")
-    paras = [_strip_html(p.get_text(" ")) for p in soup.find_all("p")]
+    for tag in soup.select("header, footer, nav, aside, form, script, style, noscript"):
+        tag.decompose()
+    body = soup.find("article") or soup.find("main") or soup
+    paras = [_strip_html(p.get_text(" ")) for p in body.find_all("p")]
     paras = [p for p in paras if p]
     if paras:
         return "\n".join(paras[:30]).strip(), "beautifulsoup_fallback"
@@ -124,17 +150,22 @@ def _clean_url(url: str) -> str:
 
 
 def _strip_html(text: str) -> str:
-    cleaned = re.sub(r"<[^>]+>", " ", text or "")
-    cleaned = re.sub(r"\s+", " ", cleaned)
-    return html.unescape(cleaned).strip()
+    # A generic <...> regex silently drops clinical comparisons (e.g. p < 0.05,
+    # age > 65). Strip actual tags, including script/style bodies, instead.
+    if re.search(r"<(?:[a-zA-Z/!])", text or ""):
+        cleaned = BeautifulSoup(text, "html.parser").get_text(" ")
+    else:
+        cleaned = html.unescape(text or "")
+    return re.sub(r"\s+", " ", cleaned).strip()
 
 
 def _safe_parse_date(value: str) -> datetime | None:
     if not value:
         return None
     try:
-        dt = dateparser.parse(value)
-        if not dt:
+        # A time, year or partial date alone must not inherit today's date.
+        dt = dateparser.parse(value, default=datetime(2000, 1, 1))
+        if dt != dateparser.parse(value, default=datetime(2004, 2, 2)):
             return None
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
@@ -188,7 +219,7 @@ def _find_json_ld_dates(soup: BeautifulSoup) -> Iterable[str]:
         for obj in data:
             if not isinstance(obj, dict):
                 continue
-            for key in ("datePublished", "dateModified", "uploadDate"):
+            for key in ("datePublished", "uploadDate"):
                 val = obj.get(key)
                 if isinstance(val, str) and val.strip():
                     yield val.strip()
@@ -204,7 +235,6 @@ def _extract_published_datetime(soup: BeautifulSoup) -> datetime | None:
     # OpenGraph / article meta tags
     meta_props = [
         ("property", "article:published_time"),
-        ("property", "article:modified_time"),
         ("name", "pubdate"),
         ("name", "publishdate"),
         ("name", "timestamp"),
@@ -219,7 +249,9 @@ def _extract_published_datetime(soup: BeautifulSoup) -> datetime | None:
                 return dt
 
     # <time datetime="...">
-    for t in soup.find_all("time"):
+    for t in soup.select("time:not(.updated):not([itemprop='dateModified'])"):
+        if t.find_parent(["aside", "nav", "footer"]):
+            continue
         dt = _safe_parse_date(t.get("datetime") or t.get_text(" "))
         if dt:
             return dt
@@ -453,16 +485,17 @@ def _is_likely_post_url(url: str) -> bool:
 
 
 def _extract_canonical_url(soup: BeautifulSoup, fallback_url: str) -> str:
+    hosts = {(urlsplit(fallback_url).hostname or "").removeprefix("www.")}
     link = soup.find("link", attrs={"rel": "canonical"})
     href = link.get("href") if link else ""
     href = str(href or "").strip()
     if href:
-        return _clean_url(urljoin(fallback_url, href))
+        return _source_url(href, fallback_url, hosts) or _clean_url(fallback_url)
     og = soup.find("meta", attrs={"property": "og:url"})
     href = (og.get("content") if og else "") or ""
     href = str(href).strip()
     if href:
-        return _clean_url(urljoin(fallback_url, href))
+        return _source_url(href, fallback_url, hosts) or _clean_url(fallback_url)
     return _clean_url(fallback_url)
 
 
@@ -528,11 +561,16 @@ def _apply_article_fetch(
     article_fetch_max: int,
     per_source: Dict[str, Any],
     stats: Dict[str, Any],
+    allowed_hosts: set[str],
+    base_source: str = "",
+    base_method: str = "rss",
 ) -> Tuple[str, str, str, str, int, Optional[int], str, int]:
     text = base_text or ""
     article_text = ""
+    article_method = ""
     content_source = "rss_full_content" if len(text) >= 600 else ("rss_excerpt" if len(text) >= 80 else "rss_title_only")
-    extraction_method = "rss"
+    content_source = base_source or content_source
+    extraction_method = base_method
     article_fetch_status_code = None
     article_fetch_error_class = ""
 
@@ -562,10 +600,15 @@ def _apply_article_fetch(
         per_source["article_fetch_timeout"] += 1
         stats["foamed_article_fetch_timeout_total"] += 1
     if fr_item.ok and fr_item.content:
-        html_blob = fr_item.content.decode("utf-8", errors="ignore")
-        if _detect_possible_bot_challenge(html_blob):
-            article_fetch_error_class = "possible_bot_challenge"
-        article_text, extraction_method = _extract_article_text(html_blob)
+        article_fetch_error_class = _access_page_reason(fr_item.content)
+        if not _source_url(fr_item.final_url or item_url, item_url, allowed_hosts):
+            article_fetch_error_class = "unrelated_destination"
+        if article_fetch_error_class:
+            per_source["article_fetch_blocked"] += 1
+            stats["foamed_article_fetch_blocked_total"] += 1
+        else:
+            article_text, article_method = _extract_article_text(fr_item.content.decode("utf-8", errors="ignore"))
+    if article_text:
         per_source["article_fetch_success"] += 1
         stats["foamed_article_fetch_success_total"] += 1
     else:
@@ -573,11 +616,10 @@ def _apply_article_fetch(
         stats["foamed_article_fetch_failed_total"] += 1
     if len(article_text) > max(len(text) + 120, int(len(text) * 1.5)):
         text = article_text
+        extraction_method = article_method
         content_source = "article_full_text" if len(article_text) >= 600 else "article_excerpt"
         per_source["article_fetch_improved_text"] += 1
         stats["foamed_article_fetch_improved_text_total"] += 1
-    elif content_source.startswith("rss"):
-        content_source = "article_excerpt" if len(text) < 600 else "article_full_text"
 
     return text, article_text, content_source, extraction_method, len(article_text), article_fetch_status_code, article_fetch_error_class, article_fetch_done
 
@@ -598,10 +640,13 @@ def _run_html_pass(
     feed_type: str,
     listing_page_as_item: bool = False,
     listing_adapter: str = "",
+    homepage_result: _FetchResult | None = None,
 ) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     # Old source configurations must not revive page-wide CCR extraction.
     if name == "Critical Care Reviews":
         listing_adapter = "ccr_dated_articles_v1"
+    if homepage.rstrip("/") == "https://journalfeed.org/article-a-day/category/critical-care":
+        listing_adapter = "journalfeed_dated_cards_v1"
     stats = {
         "candidates_seen": 0,
         "pages_fetched": 0,
@@ -618,7 +663,7 @@ def _run_html_pass(
     if not isinstance(seed_urls, list) or not seed_urls:
         seed_urls = [homepage]
 
-    home_host = urlsplit(homepage).netloc
+    home_hosts = {(urlsplit(homepage).hostname or "").removeprefix("www.")}
 
     items: List[Dict[str, Any]] = []
 
@@ -634,7 +679,8 @@ def _run_html_pass(
         seed = str(seed or "").strip()
         if not seed:
             continue
-        sr = _fetch_url(session, seed, timeout_s=timeout_s, headers=headers)
+        sr = homepage_result if seed == homepage and homepage_result else _fetch_url(
+            session, seed, timeout_s=timeout_s, headers=headers)
         if sr.status_code == 403:
             stats["blocked"] = True
         if seed == homepage:
@@ -642,12 +688,21 @@ def _run_html_pass(
         if not sr.ok or not sr.content:
             continue
 
-        soup = BeautifulSoup(sr.content, "html.parser")
         stats["homepage_content_type"] = sr.content_type
         stats["homepage_final_url"] = sr.final_url
         stats["homepage_redirects"] = sr.redirects
-        if listing_adapter == "ccr_dated_articles_v1":
-            rows, diag = ccr_items(sr.content, str(sr.final_url or seed), name, now_utc, cutoff)
+        access_reason = _access_page_reason(sr.content)
+        if not _source_url(sr.final_url or seed, seed, home_hosts):
+            access_reason = "unrelated_destination"
+        if access_reason:
+            stats["access_reason"] = access_reason
+            continue
+        soup = BeautifulSoup(sr.content, "html.parser")
+        if listing_adapter in {"ccr_dated_articles_v1", "journalfeed_dated_cards_v1"}:
+            if listing_adapter == "journalfeed_dated_cards_v1":
+                rows, diag = journalfeed_items(soup, str(sr.final_url or seed), name, now_utc, cutoff)
+            else:
+                rows, diag = ccr_items(sr.content, str(sr.final_url or seed), name, now_utc, cutoff)
             stats.update(diag)
             stats["last_published"] = datetime.fromisoformat(diag["newest_entry_datetime"]) if diag["newest_entry_datetime"] else None
             for row in rows:
@@ -683,17 +738,11 @@ def _run_html_pass(
             href = a.get("href")
             if not href:
                 continue
-            abs_url = urljoin(seed, href)
-            parsed_url = urlsplit(abs_url)
-            if parsed_url.scheme not in {"http", "https"}:
+            cleaned = _source_url(href.strip(), sr.final_url or seed, home_hosts)
+            if not cleaned or cleaned in {seed, homepage, sr.final_url}:
                 continue
-            # Keep to same host (or subdomain) to limit noise.
-            if home_host and parsed_url.netloc and not parsed_url.netloc.endswith(home_host):
+            if cleaned.lower().endswith((".jpg", ".jpeg", ".png", ".gif", ".webp", ".pdf")):
                 continue
-            if any(abs_url.lower().endswith(ext) for ext in (".jpg", ".jpeg", ".png", ".gif", ".webp", ".pdf")):
-                continue
-
-            cleaned = _clean_url(abs_url)
             if deny_rx and _matches_any(deny_rx, cleaned):
                 continue
             if allow_rx and not _matches_any(allow_rx, cleaned):
@@ -717,7 +766,8 @@ def _run_html_pass(
         if pr.status_code == 403:
             stats["blocked"] = True
             continue
-        if not pr.ok or not pr.content:
+        if (not pr.ok or not pr.content or _access_page_reason(pr.content)
+                or not _source_url(pr.final_url or cand, cand, home_hosts)):
             continue
 
         page_soup = BeautifulSoup(pr.content, "html.parser")
@@ -736,8 +786,6 @@ def _run_html_pass(
         canonical = _extract_canonical_url(page_soup, cand)
         title = _extract_title(page_soup, default_title=name)
         snippet = _extract_excerpt(page_soup)[:600]
-        if not snippet:
-            snippet = "(No excerpt provided)"
 
         items.append(
             {
@@ -862,6 +910,8 @@ def _classify_content_mode(
 
 
 def _source_status_from(per_source: Dict[str, Any], *, has_recent_items: bool, strategy: str, audit_only: bool) -> str:
+    if per_source.get("access_reason") and not has_recent_items and not per_source.get("feed_ok"):
+        return "blocked"
     err = str(per_source.get("error") or "").lower()
     if "timeout" in err or "ssl" in err:
         return "tls_or_timeout_problem"
@@ -1056,6 +1106,8 @@ def collect_foamed_items(
 
         if not name or (not feed_url and not homepage):
             continue
+        source_hosts = {(urlsplit(url).hostname or "").removeprefix("www.") for url in (homepage, feed_url)}
+        source_hosts.update(src.get("article_hosts", []))
 
         stats["sources_total"] += 1
         allow_rx = _compile_regex_list(
@@ -1218,21 +1270,23 @@ def collect_foamed_items(
                     per_source["error"] = "feed_unavailable"
 
         # --- Feed autodiscovery (homepage) ---------------------------------
+        hr = None
         if (not entries or not per_source["feed_ok"]) and homepage and not forced_fallback and run_rss_stage:
             hr = _fetch_url(session, homepage, timeout_s=timeout_html_s, headers=headers or None)
             per_source.update(homepage_status_code=hr.status_code, homepage_content_type=hr.content_type,
                               homepage_final_url=hr.final_url, homepage_redirects=hr.redirects)
             if hr.status_code == 403:
                 per_source["blocked"] = True
-            if hr.ok and hr.content:
+            if hr.ok and hr.content and not _access_page_reason(hr.content):
                 soup = BeautifulSoup(hr.content, "html.parser")
                 discovered = None
                 for link in soup.find_all("link", attrs={"rel": "alternate"}):
                     ltype = str(link.get("type") or "").lower()
                     href = link.get("href")
                     if ltype in {"application/rss+xml", "application/atom+xml"} and href:
-                        discovered = urljoin(homepage, href)
-                        break
+                        discovered = _source_url(str(href).strip(), hr.final_url or homepage, source_hosts)
+                        if discovered:
+                            break
 
                 if discovered and discovered != feed_url:
                     per_source["discovered_feed_used"] = True
@@ -1248,29 +1302,31 @@ def collect_foamed_items(
                             per_source["feed_failed"] = False
                             per_source["method"] = "discovered_feed"
                             per_source["why"] = "autodiscovered_feed_ok"
-                            per_source.update(feed_parse_result=result2, feed_content_type=fr2.content_type,
+                            per_source.update(configured_feed_status_code=per_source["feed_status_code"],
+                                feed_status_code=fr2.status_code, blocked=False, error=None,
+                                feed_parse_result=result2, feed_content_type=fr2.content_type,
                                 feed_final_url=fr2.final_url, feed_redirects=fr2.redirects)
                             parse_failed = False
                         else:
                             parse_failed = True
-                            be = None
-                            per_source["error"] = f"feed_parse_failed:{type(be).__name__}" if be else "feed_parse_failed"
+                            per_source["error"] = "feed_parse_failed"
 
         # --- Parse RSS entries --------------------------------------------
         newest_entry_dt = None
         entries_with_date = 0
         per_source["entries_total"] = len(entries)
+        seen_urls = set()
 
         for entry in entries:
             stats["items_raw"] += 1
             per_source["items_raw"] += 1
 
-            link = str(entry.get("link") or entry.get("id") or "").strip()
+            link = str(entry.get("link") or "").strip()
             if not link and isinstance(entry.get("links"), list) and entry.get("links"):
-                try:
-                    link = str(entry.get("links")[0].get("href") or "").strip()
-                except Exception:
-                    link = ""
+                link = next((str(l["href"]).strip() for l in entry["links"]
+                             if l.get("rel", "alternate") == "alternate" and l.get("href")), "")
+            if not link and str(entry.get("id") or "").startswith(("https://", "http://")):
+                link = str(entry["id"]).strip()
 
             title = str(entry.get("title") or "").strip()
             if not link or not title:
@@ -1293,18 +1349,19 @@ def collect_foamed_items(
             if published_at < cutoff or published_at > now_utc + timedelta(minutes=5):
                 continue
 
-            url = _clean_url(link)
+            url = _source_url(link, per_source.get("feed_final_url") or feed_url, source_hosts)
+            if (not url or url in seen_urls or (allow_rx and not _matches_any(allow_rx, url))
+                    or (deny_rx and _matches_any(deny_rx, url))):
+                continue
+            seen_urls.add(url)
 
             content_val = ""
             contents = entry.get("content")
             if isinstance(contents, list) and contents:
                 content_val = str(contents[0].get("value") or "")
-            if not content_val:
-                content_val = str(entry.get("summary") or entry.get("description") or "")
-
             text = _strip_html(content_val)
             if not text:
-                text = "(No excerpt provided)"
+                text = _strip_html(str(entry.get("summary") or entry.get("description") or ""))
             rss_text = text
             article_text = ""
             content_source = "rss_full_content" if len(rss_text) >= 600 else ("rss_excerpt" if len(rss_text) >= 80 else "rss_title_only")
@@ -1316,11 +1373,12 @@ def collect_foamed_items(
                 base_text=text,
                 timeout_s=timeout_html_s,
                 headers=headers or None,
-                article_fetch_enabled=article_fetch_enabled,
+                article_fetch_enabled=article_fetch_enabled and strategy != "rss_only",
                 article_fetch_done=article_fetch_done,
                 article_fetch_max=article_fetch_max,
                 per_source=per_source,
                 stats=stats,
+                allowed_hosts=source_hosts,
             )
 
             candidate_item = {
@@ -1342,7 +1400,7 @@ def collect_foamed_items(
                     "extraction_method": extraction_method,
                     "text_length": len(text),
                     "rss_text_length": len(rss_text),
-                    "article_text_length": len(article_text),
+                    "article_text_length": len(article_text) if content_source.startswith("article_") else 0,
                     "article_fetch_status_code": article_fetch_status_code,
                     "article_fetch_error_class": article_fetch_error_class,
                     "source_name": name,
@@ -1416,8 +1474,9 @@ def collect_foamed_items(
                     feed_type=feed_type,
                     listing_page_as_item=bool(src.get("listing_page_as_item")),
                     listing_adapter=str(src.get("listing_adapter") or ""),
+                    homepage_result=hr,
                 )
-                for field in ("homepage_content_type", "homepage_final_url", "homepage_redirects",
+                for field in ("homepage_content_type", "homepage_final_url", "homepage_redirects", "access_reason",
                               "adapter", "adapter_result", "rejected_entries", "dated_entries", "entries_truncated"):
                     if field in html_stats:
                         per_source[field] = html_stats[field]
@@ -1465,6 +1524,9 @@ def collect_foamed_items(
                             article_fetch_max=article_fetch_max,
                             per_source=per_source,
                             stats=stats,
+                            allowed_hosts=source_hosts,
+                            base_source=content_source,
+                            base_method=extraction_method,
                         )
                     item.update(
                         {
@@ -1475,7 +1537,7 @@ def collect_foamed_items(
                             "extraction_method": extraction_method,
                             "text_length": len(text),
                             "rss_text_length": 0,
-                            "article_text_length": len(article_text),
+                            "article_text_length": len(article_text) if content_source.startswith("article_") else 0,
                             "article_fetch_status_code": article_fetch_status_code,
                             "article_fetch_error_class": article_fetch_error_class,
                             "source_name": name,

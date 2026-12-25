@@ -6,15 +6,18 @@
       "channels": [
         {
           "name": "tagesschau",
-          "url": "https://www.youtube.com/@tagesschau"
+          "url": "https://www.youtube.com/@tagesschau",
+          "channel_id": "UC5NOEUbkLheQcaaRldYW5GA"
         },
         {
           "name": "ZDFheute",
-          "url": "https://www.youtube.com/@ZDFheute"
+          "url": "https://www.youtube.com/@ZDFheute",
+          "channel_id": "UCeqKIgPQfNInOswGRWt48kQ"
         },
         {
           "name": "VanessaWingardh",
-          "url": "https://www.youtube.com/@VanessaWing%C3%A5rdh"
+          "url": "https://www.youtube.com/@VanessaWing%C3%A5rdh",
+          "channel_id": "UC2Bm4qXVUx9Md-hmHz3WuXw"
         }
       ]
     },
@@ -24,35 +27,43 @@
       "channels": [
         {
           "name": "klartextwinkler",
-          "url": "https://www.youtube.com/@klartextwinkler"
+          "url": "https://www.youtube.com/@klartextwinkler",
+          "channel_id": "UCO54vlI90U-ke5uRyYB2b4g"
         },
         {
           "name": "ThePoplarReport",
-          "url": "https://www.youtube.com/@ThePoplarReport"
+          "url": "https://www.youtube.com/@ThePoplarReport",
+          "channel_id": "UCZdQpi66gvQfgOEPi9hvzHg"
         },
         {
           "name": "russianmediamonitor",
-          "url": "https://www.youtube.com/@russianmediamonitor"
+          "url": "https://www.youtube.com/@russianmediamonitor",
+          "channel_id": "UCoAw0n5OyITkmejSCMfmnWg"
         },
         {
           "name": "LIONMediaNews",
-          "url": "https://www.youtube.com/@LIONMediaNews"
+          "url": "https://www.youtube.com/@LIONMediaNews",
+          "channel_id": "UCXXoX3D69mN75vF89jvW9bg"
         },
         {
           "name": "COMPACTTV",
-          "url": "https://www.youtube.com/@COMPACTTV"
+          "url": "https://www.youtube.com/@COMPACTTV",
+          "channel_id": "UCgvFsn6bRKqND1cW3HpzDrA"
         },
         {
           "name": "profjiangclips",
-          "url": "https://www.youtube.com/@profjiangclips"
+          "url": "https://www.youtube.com/@profjiangclips",
+          "enabled": false
         },
         {
           "name": "breakingpoints",
-          "url": "https://www.youtube.com/@breakingpoints"
+          "url": "https://www.youtube.com/@breakingpoints",
+          "channel_id": "UCDRIjKy6eZOvKtOELtTdeUA"
         },
         {
           "name": "judgingfreedom",
-          "url": "https://www.youtube.com/@judgingfreedom"
+          "url": "https://www.youtube.com/@judgingfreedom",
+          "channel_id": "UCDkEYb-TXJVWLvOokshtlsw"
         }
       ]
     },
@@ -62,23 +73,28 @@
       "channels": [
         {
           "name": "IsraelEnglishNews",
-          "url": "https://www.youtube.com/@IsraelEnglishNews"
+          "url": "https://www.youtube.com/@IsraelEnglishNews",
+          "channel_id": "UCuxgEyMeaks7HS5gAw6Tt7w"
         },
         {
           "name": "IsraelNationalTV",
-          "url": "https://www.youtube.com/@IsraelNationalTV"
+          "url": "https://www.youtube.com/@IsraelNationalTV",
+          "channel_id": "UC7DjcEEX7zUSvS3IWWX_nmw"
         },
         {
           "name": "IsraelwithAline",
-          "url": "https://www.youtube.com/@IsraelwithAline"
+          "url": "https://www.youtube.com/@IsraelwithAline",
+          "channel_id": "UClLwRqY9R-HGnZQk4YP_ChQ"
         },
         {
           "name": "CBNnewsonline",
-          "url": "https://www.youtube.com/@CBNnewsonline"
+          "url": "https://www.youtube.com/@CBNnewsonline",
+          "channel_id": "UCYI_ychRnL7sJrG6PUSBpQA"
         },
         {
           "name": "beholdisrael",
-          "url": "https://www.youtube.com/@beholdisrael"
+          "url": "https://www.youtube.com/@beholdisrael",
+          "channel_id": "UCa3C7WpFobavsDJdkKUtodw"
         }
       ]
     },
@@ -88,51 +104,63 @@
       "channels": [
         {
           "name": "AusGlaubenLeben",
-          "url": "https://www.youtube.com/@AusGlaubenLeben"
+          "url": "https://www.youtube.com/@AusGlaubenLeben",
+          "channel_id": "UCm_217GXTPdeiDL6dv86Wzw"
         },
         {
           "name": "CrossExamined",
-          "url": "https://www.youtube.com/@CrossExamined"
+          "url": "https://www.youtube.com/@CrossExamined",
+          "channel_id": "UCedYGs_lqq1uNet0u7qlSyQ"
         },
         {
           "name": "DLMChristianLifestyle",
-          "url": "https://www.youtube.com/@DLMChristianLifestyle"
+          "url": "https://www.youtube.com/@DLMChristianLifestyle",
+          "channel_id": "UCNxMqTW2y6uZm3lbFsT_cwA"
         },
         {
           "name": "DLMChristianPerspective",
-          "url": "https://www.youtube.com/@DLMChristianPerspective"
+          "url": "https://www.youtube.com/@DLMChristianPerspective",
+          "channel_id": "UC07qAfGd_Tqu8xRG6yPtw3A"
         },
         {
           "name": "DrJamesTour",
-          "url": "https://www.youtube.com/@DrJamesTour"
+          "url": "https://www.youtube.com/@DrJamesTour",
+          "channel_id": "UColdwL6T062LNo65OHngXAQ"
         },
         {
           "name": "DTBM",
-          "url": "https://www.youtube.com/@DTBM"
+          "url": "https://www.youtube.com/@DTBM",
+          "channel_id": "UCVK6dN-9kLDnQhYBFuES09A"
         },
         {
           "name": "KapChatfield",
-          "url": "https://www.youtube.com/@KapChatfield"
+          "url": "https://www.youtube.com/@KapChatfield",
+          "channel_id": "UC-OeniT-zinZ3Ci1E_fSnqg"
         },
         {
           "name": "offthekirb",
-          "url": "https://www.youtube.com/@offthekirb"
+          "url": "https://www.youtube.com/@offthekirb",
+          "channel_id": "UC8p6aqja2so3hfQCwaiutow"
         },
         {
           "name": "RogerLiebiLIVE",
-          "url": "https://www.youtube.com/@RogerLiebiLIVE"
+          "url": "https://www.youtube.com/@RogerLiebiLIVE",
+          "channel_id": "UCLYllfXf1xqDBnoKPxTfXkw"
         },
         {
           "name": "WesHuff",
-          "url": "https://www.youtube.com/@WesHuff"
+          "url": "https://www.youtube.com/@WesHuff",
+          "channel_id": "UCJX2EazMKUqBQV048px2aoA"
         },
         {
           "name": "WretchedNetwork",
-          "url": "https://www.youtube.com/@WretchedNetwork"
+          "url": "https://www.youtube.com/@WretchedNetwork",
+          "channel_id": "UCdlxWNzGGPKzQLMXkkyZkUQ"
         },
         {
           "name": "BeardedBibleBros",
-          "url": "https://www.youtube.com/@BeardedBibleBros"
+          "url": "https://www.youtube.com/@BeardedBibleBros",
+          "channel_id": "UCzYeIGJe3t288BLRL-KlQQQ"
         }
       ]
     },
@@ -142,31 +170,38 @@
       "channels": [
         {
           "name": "EndtimeheadlinesOrg",
-          "url": "https://www.youtube.com/@EndtimeheadlinesOrg"
+          "url": "https://www.youtube.com/@end_time_headlines",
+          "channel_id": "UCOKsAZ0DrWEZRxzLeHEcMFQ"
         },
         {
           "name": "EndTimesProductions",
-          "url": "https://www.youtube.com/@EndTimesProductions"
+          "url": "https://www.youtube.com/@EndTimesProductions",
+          "channel_id": "UCBlXSyoT2PCHp-oMvPIEN6w"
         },
         {
           "name": "jamiewalden756",
-          "url": "https://www.youtube.com/@jamiewalden756"
+          "url": "https://www.youtube.com/@jamiewalden756",
+          "channel_id": "UCpvcCH5mNbA-rlZxXTP6GRA"
         },
         {
           "name": "endzeit-kanal",
-          "url": "https://www.youtube.com/@endzeit-kanal"
+          "url": "https://www.youtube.com/@endzeit-kanal",
+          "channel_id": "UCyJIplxoOlrOrVKjADOXGrg"
         },
         {
           "name": "SlingandStoneVideos",
-          "url": "https://www.youtube.com/@SlingandStoneVideos"
+          "url": "https://www.youtube.com/@SlingandStoneVideos",
+          "channel_id": "UC5MqIXHH2qUG_HVJjCp2esg"
         },
         {
           "name": "PredictiveHistory",
-          "url": "https://www.youtube.com/@PredictiveHistory"
+          "url": "https://www.youtube.com/@PredictiveHistory",
+          "channel_id": "UC11aHtNnc5bEPLI4jf6mnYg"
         },
         {
           "name": "Daily_Dose_Of_Wisdom",
-          "url": "https://www.youtube.com/@Daily_Dose_Of_Wisdom"
+          "url": "https://www.youtube.com/@Daily_Dose_Of_Wisdom",
+          "channel_id": "UC0A9YrHgD5hZ2JXQrxRPHsw"
         }
       ]
     },
@@ -176,39 +211,48 @@
       "channels": [
         {
           "name": "Riks",
-          "url": "https://www.youtube.com/@Riks"
+          "url": "https://www.youtube.com/@Riks",
+          "channel_id": "UC92Oxzg1gRXf7awoRX3GG8g"
         },
         {
           "name": "frihetsnytt2745",
-          "url": "https://www.youtube.com/@frihetsnytt2745"
+          "url": "https://www.youtube.com/@frihetsnytt2745",
+          "channel_id": "UCpvUBpx1ZeFYipmAuz-2PVg"
         },
         {
           "name": "krissyrieger",
-          "url": "https://www.youtube.com/@krissyrieger"
+          "url": "https://www.youtube.com/@krissyrieger",
+          "channel_id": "UCM5gP5bRLmc7ysiLbXA2R3A"
         },
         {
           "name": "DoomDebates",
-          "url": "https://www.youtube.com/@DoomDebates"
+          "url": "https://www.youtube.com/@DoomDebates",
+          "channel_id": "UCote8RH_wwSLza2Qb0GAQJw"
         },
         {
           "name": "Blakwoodz",
-          "url": "https://www.youtube.com/@Blakwoodz"
+          "url": "https://www.youtube.com/@Blakwoodz",
+          "channel_id": "UCCBw4Zr7ASXnGqAZohUl0Kg"
         },
         {
           "name": "Darius_official",
-          "url": "https://www.youtube.com/@Darius_official"
+          "url": "https://www.youtube.com/@Darius_official",
+          "channel_id": "UCVSMxiK-0TSIOv1c3uRlZiQ"
         },
         {
           "name": "THEALPHAPATHYT",
-          "url": "https://www.youtube.com/@THEALPHAPATHYT"
+          "url": "https://www.youtube.com/@THEALPHAPATHYT",
+          "channel_id": "UCfdEq_CptKBVb8AwAw-tgzA"
         },
         {
           "name": "sdwebbtv",
-          "url": "https://www.youtube.com/@sdwebbtv"
+          "url": "https://www.youtube.com/@sdwebbtv",
+          "channel_id": "UCq41VZObmC59nLaI8IrO8OA"
         },
         {
           "name": "SwebbTV2",
-          "url": "https://www.youtube.com/@SwebbTV2"
+          "url": "https://www.youtube.com/@SwebbTV2",
+          "channel_id": "UC5frlpaGffnstYde6ZrTHJA"
         }
       ]
     },
@@ -218,23 +262,28 @@
       "channels": [
         {
           "name": "BlackScoutSurvival",
-          "url": "https://www.youtube.com/@BlackScoutSurvival"
+          "url": "https://www.youtube.com/@BlackScoutSurvival",
+          "channel_id": "UC4YOBmzRey4X3lLCjhw3UaQ"
         },
         {
           "name": "RedactedNews",
-          "url": "https://www.youtube.com/@RedactedNews"
+          "url": "https://www.youtube.com/@RedactedNews",
+          "channel_id": "UCoJhK5kMc4LjBKdiYrDtzlA"
         },
         {
           "name": "3of7Project",
-          "url": "https://www.youtube.com/@3of7Project"
+          "url": "https://www.youtube.com/@3of7Project",
+          "channel_id": "UCcesfcLDnvSTapfGjEMw7lw"
         },
         {
           "name": "CanadianPrepper",
-          "url": "https://www.youtube.com/@CanadianPrepper"
+          "url": "https://www.youtube.com/@CanadianPrepper",
+          "channel_id": "UCfgtuaUadGgOA-91geQ8Qog"
         },
         {
           "name": "preppernewsflash",
-          "url": "https://www.youtube.com/@preppernewsflash"
+          "url": "https://www.youtube.com/@preppernewsflash",
+          "channel_id": "UCOJSWmN_GEez96BakAV7QGA"
         }
       ]
     },
@@ -244,23 +293,28 @@
       "channels": [
         {
           "name": "Vermietertagebuch",
-          "url": "https://www.youtube.com/@Vermietertagebuch"
+          "url": "https://www.youtube.com/@Vermietertagebuch",
+          "channel_id": "UCiTJladOHCMkKndVBsn23VQ"
         },
         {
           "name": "Blocktrainer",
-          "url": "https://www.youtube.com/@Blocktrainer"
+          "url": "https://www.youtube.com/@Blocktrainer",
+          "channel_id": "UCG6KtMc5WYB-ppxwpaX5CFw"
         },
         {
           "name": "AndreiJikh",
-          "url": "https://www.youtube.com/@AndreiJikh"
+          "url": "https://www.youtube.com/@AndreiJikh",
+          "channel_id": "UCGy7SkBjcIAgTiwkXEtPnYg"
         },
         {
           "name": "MarcFriedrich7",
-          "url": "https://www.youtube.com/@MarcFriedrich7"
+          "url": "https://www.youtube.com/@MarcFriedrich7",
+          "channel_id": "UCSiFC1DCXr3p1YDzyu9rogA"
         },
         {
           "name": "ErnstWolffOffiziell",
-          "url": "https://www.youtube.com/@ErnstWolffOffiziell"
+          "url": "https://www.youtube.com/@ErnstWolffOffiziell",
+          "channel_id": "UCaICID7P7gdRoVeeXbj-s7w"
         }
       ]
     }

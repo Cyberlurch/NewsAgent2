@@ -35,12 +35,33 @@ def load_sources(path) -> list[dict]:
             or any(key in s and not isinstance(s[key], str) for key in ("feed_url", "homepage")) for s in sources)
             or len({s["name"] for s in sources}) != len(sources)):
         raise StoreError("foamed_configuration", "invalid_existing_store")
+    for source in sources:
+        hosts = source.get("article_hosts", [])
+        if not isinstance(hosts, list) or any(
+            not isinstance(host, str) or not re.fullmatch(r"[a-z0-9.-]+", host) for host in hosts
+        ):
+            raise StoreError("foamed_configuration", "invalid_existing_store")
+        if "candidate_url_allow_regex" in source:
+            patterns = source["candidate_url_allow_regex"]
+            if isinstance(patterns, str):
+                patterns = [patterns]
+            if not isinstance(patterns, list) or not patterns:
+                raise StoreError("foamed_configuration", "invalid_existing_store")
+            for pattern in patterns:
+                if not isinstance(pattern, str) or not pattern.strip():
+                    raise StoreError("foamed_configuration", "invalid_existing_store")
+                try:
+                    re.compile(pattern, re.IGNORECASE)
+                except re.error:
+                    raise StoreError("foamed_configuration", "invalid_existing_store") from None
     return sources
 
 
 def parse_feed(content: bytes):
     """Accept RSS/Atom structure, including empty feeds and wrong MIME types."""
-    parsed = feedparser.parse(content)
+    # WFSA's RSS begins with blank lines before the XML declaration. Normalize
+    # the prefix for both parsers, without attempting to repair invalid entries.
+    content = content.removeprefix(b"\xef\xbb\xbf").lstrip(b" \t\r\n")
     try:
         root = ET.fromstring(content)
         tag = root.tag.rsplit("}", 1)[-1].lower()
@@ -48,12 +69,16 @@ def parse_feed(content: bytes):
             root.tag == "{http://www.w3.org/2005/Atom}feed"
         ) or (root.tag == "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}RDF"
               and root.find("{http://purl.org/rss/1.0/}channel") is not None)
-    except ET.ParseError:
+    except (ET.ParseError, LookupError, ValueError):
         valid = False
-    entries = list(getattr(parsed, "entries", []) or [])
     if valid:
+        try:
+            parsed = feedparser.parse(content)
+        except (ValueError, LookupError):
+            return [], "parse_failed"
+        entries = list(getattr(parsed, "entries", []) or [])
         return entries, "entries" if entries else "empty_feed"
-    if BeautifulSoup(content, "html.parser").find("html"):
+    if re.search(rb"<html(?:\s|>)", content[:2048], re.I):
         return [], "html_instead_of_feed"
     return [], "parse_failed"
 
@@ -98,6 +123,56 @@ def primary_references(block, page_url: str) -> list[dict]:
             refs[("doi", value)] = {"kind": "doi", "value": value,
                 "url": "https://doi.org/" + value, "role": "primary_reference"}
     return [refs[key] for key in sorted(refs)]
+
+
+def journalfeed_items(soup: BeautifulSoup, page_url: str, name: str, now: datetime, cutoff: datetime):
+    """Keep distinct dated archive cards separate from each other and their cited papers."""
+    cards = soup.select("article.jfj-lead, li.jfj-item")
+    diagnostics = {"adapter": "journalfeed_dated_cards_v1", "rejected_entries": 0,
+                   "dated_entries": 0, "newest_entry_datetime": None, "entries_truncated": len(cards) > 40,
+                   "adapter_result": "recognized_structure" if cards else "unsupported_structure"}
+    rows = []
+    for card in cards[:40]:
+        dates = card.select(".top span:last-child, .jfj-date")
+        titles = card.select("h2 a[href]")
+        excerpts = card.select("blockquote.jfj-spoon p")
+        citations = card.select(".jfj-cite a[href]")
+        if any(len(elements) != 1 for elements in (dates, titles, excerpts, citations)):
+            diagnostics["rejected_entries"] += 1
+            continue
+        raw = dates[0].get_text(" ", strip=True)
+        if not re.fullmatch(r"(?:[A-Za-z]+, [A-Za-z]+ \d{1,2}, \d{4}|\d{1,2} [A-Za-z]+ \d{4})", raw):
+            diagnostics["rejected_entries"] += 1
+            continue
+        try:
+            dt = dateparser.parse(raw).replace(tzinfo=timezone.utc)
+        except ValueError:
+            diagnostics["rejected_entries"] += 1
+            continue
+        link = titles[0]["href"]
+        title = titles[0].get_text(" ", strip=True)
+        excerpt = excerpts[0].get_text(" ", strip=True)
+        pmid = re.fullmatch(r"https://(?:pubmed\.gov|pubmed\.ncbi\.nlm\.nih\.gov)/([1-9][0-9]{0,8})/?",
+                            citations[0]["href"])
+        printed = set(re.findall(r"\bPMID:\s*(\d+)", card.get_text(" ", strip=True), re.I))
+        if (not title or not excerpt or not pmid or (printed and printed != {pmid[1]})
+                or dt.date() > now.date()
+                or not re.fullmatch(rf"https://journalfeed\.org/article-a-day/{dt.year}/[a-z0-9-]+/?", link)):
+            diagnostics["rejected_entries"] += 1
+            continue
+        diagnostics["dated_entries"] += 1
+        diagnostics["newest_entry_datetime"] = max(diagnostics["newest_entry_datetime"] or "", dt.isoformat())
+        if dt.date() < cutoff.date():
+            continue
+        rows.append({"source": "foamed", "foamed_source": name, "source_name": name, "channel": name,
+                     "source_role": "commentary", "id": link, "url": link, "title": title,
+                     "homepage": page_url, "legacy_listing_id": page_url, "published_at": dt,
+                     "published_field": "html_listing_entry_date", "published_precision": "date",
+                     "date_unknown": False, "text": excerpt[:2000], "content_source": "html_excerpt",
+                     "extraction_method": "journalfeed_dated_cards_v1",
+                     "primary_references": [{"kind": "pmid", "value": pmid[1],
+                         "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid[1]}/", "role": "primary_reference"}]})
+    return rows, diagnostics
 
 
 def ccr_items(content: bytes, page_url: str, name: str, now: datetime, cutoff: datetime):

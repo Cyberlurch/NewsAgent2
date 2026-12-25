@@ -78,6 +78,23 @@ def _winner(text: str, aliases: set[str]) -> set[str]:
     return found
 
 
+# Require the reported value and unit to occur together in the supplied text.
+# Dates, reference IDs and links outside that text are not measurement evidence.
+_QUANTITY = re.compile(
+    r"(?<![\w.,])([+−-]?(?:\d+(?:[.,]\d+)?|[.,]\d+))"
+    r"(?:[ \t]*(%|(?:mmHg|cmH2O|mmol|mol|mcg|[μµu]g|mg|g|kg|mL|ml|L|IU|mEq|bpm)"
+    r"(?:/(?:kg|mL|ml|L|min|h|hr|day))*(?![a-zA-Z])))?"
+)
+
+
+def supported_quantities(text: str, evidence: str) -> bool:
+    def values(value):
+        value = re.sub(r"https?://\S+", "", value)
+        return {(number.replace("−", "-"), (unit or "").replace("μ", "µ"))
+                for number, unit in _QUANTITY.findall(value)}
+    return values(text) <= values(evidence)
+
+
 def reader_summary_issues(item: dict, facts: PubMedFacts, text: str, quote: str, *, finish_reason=None) -> list[str]:
     issues = []
     parts = sentences(text)
@@ -98,8 +115,7 @@ def reader_summary_issues(item: dict, facts: PubMedFacts, text: str, quote: str,
     endpoints = _terms(facts.primary_endpoint)
     if endpoints and not endpoints & words:
         issues.append("missing_reported_outcome")
-    source_numbers = set(re.findall(r"\d+(?:\.\d+)?", facts.evidence))
-    if set(re.findall(r"\d+(?:\.\d+)?", text)) - source_numbers:
+    if not supported_quantities(text, facts.evidence):
         issues.append("unsupported_reader_numbers")
     population = str((item.get("clinical_context") or {}).get("population") or facts.population).lower()
     population = re.sub(r"\b(?:excluded|excluding|without|no)\s+(?:children|pediatric patients|neonates)\b", "", population)

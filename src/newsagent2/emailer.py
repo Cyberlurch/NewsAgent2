@@ -12,6 +12,9 @@ import hmac
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
+from urllib.parse import urlsplit
+
+from bs4 import BeautifulSoup, Comment
 from typing import Dict, List, Tuple, Union
 
 from markdown import markdown
@@ -223,37 +226,54 @@ def _get_recipients_union(report_key: str) -> Tuple[List[str], str]:
 
     return _dedupe_preserve(recipients), "union:" + ",".join(sources) if sources else "union"
 
-def _strip_details_tags(md_text: str) -> str:
-    """Remove HTML <details>/<summary> tags while keeping readable text."""
-    if not md_text:
-        return ""
+def _plain_email(html: str) -> str:
+    """Preserve source links, lists and clinical comparisons in the text part."""
+    soup = BeautifulSoup(html, "html.parser")
+    for link in soup.find_all("a", href=True):
+        if link.get_text(strip=True) != link["href"]:
+            link.append(" (" + link["href"] + ")")
+    for node in soup.find_all(["hr", "br"]):
+        node.replace_with("\n")
+    for node in soup.find_all("li"):
+        node.insert(0, "• ")
+        node.append("\n")
+    for node in soup.find_all(["p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "ul", "ol", "tr"]):
+        node.insert(0, "\n")
+        node.append("\n")
+    for node in soup.find_all(["th", "td"]):
+        node.append(" ")
+    text = re.sub(r"[ \t]+\n", "\n", soup.get_text())
+    return re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
 
-    def _strip_html_tags(text: str) -> str:
-        return re.sub(r"<[^>]+>", "", text or "")
 
-    def _details_repl(match: re.Match[str]) -> str:
-        inner = match.group(1) or ""
-        summary_match = re.search(r"<summary[^>]*>(.*?)</summary>", inner, flags=re.IGNORECASE | re.DOTALL)
-        summary_text = _strip_html_tags(summary_match.group(1) if summary_match else "").strip() or "Run Metadata"
-        heading = f"{summary_text} (collapsed in HTML email):"
-
-        body = re.sub(r"<summary[^>]*>.*?</summary>", "", inner, flags=re.IGNORECASE | re.DOTALL)
-        body = re.sub(r"</?pre[^>]*>", "", body, flags=re.IGNORECASE)
-        body = _strip_html_tags(body).strip()
-
-        return f"{heading}\n{body}\n" if body else f"{heading}\n"
-
-    text = re.sub(r"<details[^>]*>(.*?)</details>", _details_repl, md_text, flags=re.IGNORECASE | re.DOTALL)
-    text = re.sub(
-        r"<summary[^>]*>(.*?)</summary>",
-        lambda m: f"{_strip_html_tags(m.group(1)).strip() or 'Run Metadata'}:\n",
-        text,
-        flags=re.IGNORECASE | re.DOTALL,
-    )
-    text = re.sub(r"</?details[^>]*>", "", text, flags=re.IGNORECASE)
-    text = re.sub(r"</?pre[^>]*>", "", text, flags=re.IGNORECASE)
-    text = _strip_html_tags(text)
-    return text
+def _reader_html(html: str) -> str:
+    """Keep content and HTTP(S) references. Apply trusted mail styling later."""
+    soup = BeautifulSoup(html, "html.parser")
+    allowed = {"h1", "h2", "h3", "h4", "h5", "h6", "p", "strong", "em", "b", "i", "s",
+               "blockquote", "br", "hr", "sub", "sup", "a", "ul", "ol", "li", "pre", "code",
+               "table", "thead", "tbody", "tr", "th", "td", "tfoot"}
+    for comment in soup.find_all(string=lambda value: isinstance(value, Comment)):
+        comment.extract()
+    for node in soup.find_all(["script", "iframe", "style", "svg", "object", "form", "template", "head"]):
+        node.decompose()
+    for node in soup.find_all(True):
+        if node.name not in allowed:
+            node.unwrap()
+            continue
+        href = str(node.get("href") or "").strip()
+        node.attrs.clear()
+        if node.name == "a":
+            try:
+                url = urlsplit(href)
+                valid = (url.scheme in {"http", "https"} and url.hostname and url.username is None
+                         and url.port != 0 and not re.search(r"[\x00-\x20\x7f\\]", href))
+            except ValueError:
+                valid = False
+            if valid:
+                node["href"] = href
+            else:
+                node.unwrap()
+    return str(soup)
 
 
 def _extract_metadata_text(block: str) -> str:
@@ -278,101 +298,32 @@ def _extract_run_metadata_for_email(md_body: str) -> Tuple[str, str, bool]:
     if not md_body:
         return md_body, "", False
 
-    original_trailing_newline = md_body.endswith("\n")
-    working_body = md_body
-    metadata_text = ""
-    metadata_removed = False
+    captured = []
+    def remove(match):
+        value = match.groupdict().get("body")
+        value = _extract_metadata_text(match.group(0)) if value is None else value.strip()
+        if value:
+            captured.append(value)
+        return "\n"
 
-    def _splice_out_block(match: re.Match[str], captured: str) -> None:
-        nonlocal working_body, metadata_text, metadata_removed
-        before = working_body[: match.start()] or ""
-        after = working_body[match.end() :] or ""
-
-        prefix = before
-        if prefix and not prefix.endswith("\n"):
-            prefix += "\n"
-        suffix = after.lstrip(" \n")
-        working_body = prefix
-        if suffix:
-            working_body += suffix
-
-        if captured and not metadata_text:
-            cleaned = re.sub(r"^\\s*-->\\s*", "", captured)
-            cleaned = re.sub(r"\\s*<!--\\s*$", "", cleaned)
-            metadata_text = cleaned.strip()
-        metadata_removed = True
-
-    comment_block_pattern = re.compile(
-        r"<!--\s*RUN_METADATA_ATTACHMENT_START\b(.*?)RUN_METADATA_ATTACHMENT_END\s*-->",
-        flags=re.IGNORECASE | re.DOTALL,
-    )
-
-    marker_pattern = re.compile(
-        r"<!--\s*RUN_METADATA_ATTACHMENT_START\s*-->(.*?)<!--\s*RUN_METADATA_ATTACHMENT_END\s*-->",
-        flags=re.IGNORECASE | re.DOTALL,
-    )
-
-    comment_match = comment_block_pattern.search(working_body)
-    marker_match = marker_pattern.search(working_body)
-    if marker_match:
-        _splice_out_block(marker_match, (marker_match.group(1) or "").strip())
-    elif comment_match:
-        _splice_out_block(comment_match, (comment_match.group(1) or "").strip())
-    else:
-        lines = working_body.splitlines()
-        start_idx = None
-        for idx, line in enumerate(lines):
-            if re.match(r"^##\s*Run Metadata\s*$", line.strip(), flags=re.IGNORECASE):
-                start_idx = idx
-                break
-
-        if start_idx is not None:
-            end_idx = len(lines)
-            for j in range(start_idx + 1, len(lines)):
-                if re.match(r"^##\s+", lines[j]):
-                    end_idx = j
-                    break
-
-            metadata_block = "\n".join(lines[start_idx:end_idx])
-            if re.search(r"run metadata", metadata_block, flags=re.IGNORECASE):
-                new_lines = lines[:start_idx] + lines[end_idx:]
-                working_body = "\n".join(new_lines)
-                if not metadata_text:
-                    metadata_text = _extract_metadata_text(metadata_block)
-                metadata_removed = True
-
-    if not metadata_removed:
-        details_match = re.search(
-            r"<details[^>]*>.*?Run Metadata.*?</details>", working_body, flags=re.IGNORECASE | re.DOTALL
-        )
-        if not details_match:
-            return working_body, metadata_text, False
-
-        metadata_block = details_match.group(0)
-
-        before = working_body[: details_match.start()]
-        after = working_body[details_match.end() :]
-
-        if before and not before.endswith("\n"):
-            before += "\n"
-
-        working_body = f"{before}{after.lstrip(' \n')}"
-        if not metadata_text:
-            metadata_text = _extract_metadata_text(metadata_block)
-        metadata_removed = True
-
-    if metadata_removed:
-        working_body = re.sub(
-            r"(?im)^[ \t]*##[ \t]*Run Metadata[ \t]*$\n?",
-            "",
-            working_body,
-        )
-        working_body = re.sub(r"\n{3,}", "\n\n", working_body)
-
-    if metadata_removed and original_trailing_newline and not working_body.endswith("\n"):
-        working_body += "\n"
-
-    return working_body, metadata_text.strip(), metadata_removed
+    # Some older reports combine several metadata formats. Remove all of
+    # them while preserving later reader sections and unrelated disclosures.
+    # Consume a heading along with a delimited block. Otherwise the generic
+    # heading rule below would swallow ordinary prose after the closing tag.
+    heading = r"(?:^#{1,6}[ \t]+Run Metadata[ \t]*\r?\n\s*)?"
+    body = re.sub(heading + r"<!--\s*RUN_METADATA_ATTACHMENT_START\b(?:\s*-->)?"
+                  r"(?P<body>.*?)(?:<!--\s*)?RUN_METADATA_ATTACHMENT_END\s*-->",
+                  remove, md_body, flags=re.I | re.S | re.M)
+    body = re.sub(heading + r"<details\b[^>]*>\s*<summary\b[^>]*>(?:(?!</summary>).)*?Run Metadata"
+                  r"(?:(?!</summary>).)*?</summary>.*?</details>", remove, body, flags=re.I | re.S | re.M)
+    body = re.sub(r"^#{1,6}[ \t]+Run Metadata[ \t]*\r?$.*?(?=^#{1,2}[ \t]+|\Z)",
+                  remove, body, flags=re.I | re.S | re.M)
+    if body == md_body:
+        return md_body, "", False
+    body = re.sub(r"\n{3,}", "\n\n", body).strip("\n")
+    if md_body.endswith("\n"):
+        body += "\n"
+    return body, next((value for value in captured if value), ""), True
 
 
 def _safe_markdown_to_html(md_body: str, *, preserve_line_breaks: bool = False) -> str:
@@ -415,15 +366,19 @@ def _style_cyberlurch_longform_html(html: str) -> str:
         "<h2>": '<h2 style="font-size:22px;line-height:1.3;margin:32px 0 14px;padding-top:16px;border-top:1px solid #d9dde3;">',
         "<h3>": '<h3 style="font-size:18px;line-height:1.35;margin:24px 0 10px;">',
         "<p>": '<p style="margin:0 0 16px;">',
-        "<hr>": '<hr style="border:0;border-top:1px solid #d9dde3;margin:28px 0;">',
-        "<a ": '<a style="color:#1558a6;text-decoration:underline;" ',
+        "<hr/>": '<hr style="border:0;border-top:1px solid #d9dde3;margin:28px 0;">',
+        "<a ": '<a style="color:#1558a6;text-decoration:underline;overflow-wrap:anywhere;" ',
+        "<ul>": '<ul style="padding-left:22px;margin:0 0 20px;">',
+        "<li>": '<li style="margin:0 0 8px;">',
+        "<blockquote>": '<blockquote style="margin:12px 0;padding-left:12px;border-left:3px solid #d9dde3;">',
+        "<br/>": "<br>",
     }
     for original, replacement in replacements.items():
         styled = styled.replace(original, replacement)
     return (
         '<div style="background:#ffffff;color:#202124;font-family:-apple-system,BlinkMacSystemFont,'
         "&quot;Segoe UI&quot;,Arial,sans-serif;font-size:16px;line-height:1.55;"
-        'max-width:700px;margin:0 auto;padding:20px 18px;">'
+        'max-width:700px;margin:0 auto;padding:20px 18px;overflow-wrap:anywhere;word-wrap:break-word;">'
         + styled + "</div>"
     )
 
@@ -439,8 +394,6 @@ def _style_cybermed_html(html: str) -> str:
     This only changes presentation; source text, links and list structure stay
     intact. No external fonts, images or stylesheets are requested.
     """
-    from bs4 import BeautifulSoup
-
     soup = BeautifulSoup(html, "html.parser")
     styles = {
         "h1": "font-size:28px;line-height:1.25;margin:0 0 12px;font-weight:700;",
@@ -463,8 +416,15 @@ def _style_cybermed_html(html: str) -> str:
         "code": "font-family:Consolas,monospace;font-size:14px;",
     }
     for tag in soup.find_all(list(styles)):
-        previous = str(tag.get("style") or "").rstrip("; ")
-        tag["style"] = (previous + ";" if previous else "") + styles[tag.name]
+        tag["style"] = styles[tag.name]
+        if tag.name == "p":
+            text = tag.get_text(strip=True)
+            if re.match(r"^(?:⭐ Top pick · |Evidence [A-E] · |Source quality )", text):
+                tag["style"] = "font-size:14px;line-height:1.5;color:#465b71;margin:0 0 8px;"
+            elif tag.find("strong", recursive=False) and tag.find("a"):
+                tag["style"] = "font-size:17px;line-height:1.45;margin:20px 0 6px;"
+            elif text.startswith("BOTTOM LINE:"):
+                tag["style"] = "font-size:16px;line-height:1.55;margin:0 0 20px;padding:0 0 0 12px;border-left:3px solid #287475;"
 
     # A presentation table works without flex/grid or a retained <head> block.
     wrapper = soup.new_tag("table", attrs={
@@ -487,10 +447,11 @@ def _style_cybermed_html(html: str) -> str:
 def _render_email_html(md_body: str, *, report_key: str, cadence: str) -> str:
     """Use the same deterministic presentation for sending and offline previews."""
     report_key, cadence = report_key.lower(), cadence.lower()
-    html = _safe_markdown_to_html(md_body, preserve_line_breaks=report_key == "cybermed")
+    clean, _, _ = _extract_run_metadata_for_email(md_body)
+    html = _reader_html(_safe_markdown_to_html(clean, preserve_line_breaks=report_key == "cybermed"))
     if report_key == "cybermed":
         return _style_cybermed_html(html)
-    if report_key == "cyberlurch" and cadence in {"monthly", "yearly"}:
+    if report_key == "cyberlurch":
         return _style_cyberlurch_longform_html(html)
     return html
 
@@ -551,20 +512,14 @@ def send_markdown(subject: str, md_body: str, *, coordinator: Coordinator | None
     if not (host and user and pw and from_addr and to_list and 0 < port <= 65535):
         coordinator.generated(md_without_metadata, finalization)
         raise DeliveryError(coordinator.failure("smtp_configuration_missing", generated=True))
-    # Keep recipient-facing email bodies clean by removing run metadata from outgoing markdown.
-    md_without_metadata, _, metadata_removed = _extract_run_metadata_for_email(md_body)
-
     try:
-        html_source = md_without_metadata if metadata_removed else md_body
-        html = _render_email_html(html_source, report_key=report_key, cadence=report_mode)
-    except Exception as exc:  # pragma: no cover - ultra-safety guard
-        print("[email] WARN: markdown rendering failure; using escaped text")
-        html = f"<pre>{html_module.escape((html_source or ''))}</pre>"
-
-    if "<details" in (md_body or "") and "<details" not in (html or ""):
-        print("[email] WARN: '<details>' did not survive markdown->HTML conversion; metadata may not be collapsible.")
-
-    plain = _strip_details_tags(md_without_metadata)
+        html = _render_email_html(md_without_metadata, report_key=report_key, cadence=report_mode)
+        plain = _plain_email(html)
+    except Exception as exc:
+        # Never pass unchecked raw markup to the HTML part on renderer errors.
+        print(f"[email] WARN: rendering failure category={type(exc).__name__}")
+        plain = md_without_metadata
+        html = f"<pre>{html_module.escape(plain)}</pre>"
 
     disclose_recipients = (os.getenv("EMAIL_DISCLOSE_RECIPIENTS") or "").strip() == "1"
     if len(to_list) <= 1:

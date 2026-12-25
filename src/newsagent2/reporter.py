@@ -1,10 +1,12 @@
 from __future__ import annotations
 from .youtube_source import basis_label
+from .paper_delivery import apply_publication_status, is_source_notice, notice_markdown
+from .cybermed_quality import safe_generated_text
 from .clinical_editorial import context_for, finalize_favorite, favorite_label, reference_line
-from .pubmed_presentation import reader_bottom_line, reader_deep_dive, reader_rating_line, format_reader_detail
+from .pubmed_presentation import commentary_brief, reader_bottom_line, reader_deep_dive, reader_rating_line, format_reader_detail
 
 import ast
-import os, re
+import re
 import html as html_module
 import os
 from collections import Counter
@@ -87,6 +89,22 @@ def _norm_language(lang: str) -> str:
 
 def _md_escape_label(text: str) -> str:
     return (text or "").replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
+
+def _source_name(item: dict) -> str:
+    return str(item.get("foamed_source") or item.get("source_name") or item.get("channel") or "FOAMed").strip()
+
+
+def _published_order(item: dict) -> float:
+    value = item.get("published_at")
+    if isinstance(value, str):
+        try:
+            value = datetime.fromisoformat(value)
+        except ValueError:
+            return float("-inf")
+    if not isinstance(value, datetime):
+        return float("-inf")
+    return value.replace(tzinfo=value.tzinfo or STO).timestamp()
+
 
 def _prefix_star(text: str) -> str:
     stripped = (text or "").lstrip()
@@ -439,22 +457,16 @@ def _cyberlurch_topic_bullet(item: Dict[str, Any], detail_block: str) -> str:
         or _to_clean_text(item.get("title"))
         or "No summary available"
     )
-    relevance = (
-        _to_clean_text(item.get("editorial_relevance"))
-        or _to_clean_text(item.get("important_details"))
-        or _to_clean_text(item.get("bottom_line"))
-        or "high relevance for current channel discourse"
-    )
     speakers, channel = block_speakers(item), str(item.get('channel') or '')
     content = reader_prose(_rewrite_report_prose_openers(_strip_generic_summary_openers(content)),channel=channel,speakers=speakers).strip("-• ")
-    relevance = reader_prose(_rewrite_report_prose_openers(_strip_generic_summary_openers(relevance)),channel=channel,speakers=speakers).strip("-• ")
     content = _trim_sentence_aware(content, 280)
-    relevance = _trim_sentence_aware(relevance, 160)
     content = _ensure_sentence_end(content)
-    relevance = _ensure_sentence_end(relevance)
     channel_text = _md_escape_label(str(item.get("channel") or "").strip() or "Unknown channel")
     channel_text += ''.join(' · '+_md_escape_label(speaker) for speaker in speakers if speaker.casefold()!=channel.casefold())
-    return f"- **{channel_text}:** {content} _Why it matters:_ {relevance}"
+    url = str(item.get("url") or "").strip()
+    if url:
+        channel_text = f"[{channel_text}]({url})"
+    return f"- **{channel_text}:** {content}"
 
 
 def _strip_cyberlurch_detail_metadata_block(detail_block: str, item_title: str) -> str:
@@ -802,32 +814,6 @@ def _format_cybermed_metadata(
 
     return "\n".join(lines).strip()
 
-def _study_strength_from_text(text: str) -> str:
-    t = (text or "").lower()
-    if any(k in t for k in ("meta-analysis", "systematic review", "network meta", "umbrella review")):
-        return "Higher (review/meta-analysis)"
-    if any(k in t for k in ("randomized", "randomised", "randomized controlled", "rct", "trial")):
-        return "Moderate–higher (trial)"
-    if any(k in t for k in ("cohort", "case-control", "observational", "registry", "retrospective", "prospective")):
-        return "Moderate (observational)"
-    if any(k in t for k in ("case series", "case report")):
-        return "Low (case-based)"
-    if any(k in t for k in ("commentary", "editorial", "letter", "reply", "correspondence")):
-        return "Very low (commentary/correspondence)"
-    return "Unclear (methods not classified)"
-
-def _fallback_bottom_line(item: Dict[str, Any]) -> str:
-    title = (item.get("title") or "").strip()
-    strength = _study_strength_from_text((item.get("text") or "").strip())
-    anchor = "This paper" if not title else f"This paper ({title[:90].rstrip()}...)"
-    hint_label = ('Design hint (article heuristic, not GRADE)' if str(item.get('source') or item.get('source_type') or '').lower() == 'pubmed'
-                  else 'Evidence strength (best-effort from abstract keywords)')
-    return (
-        f"{anchor} was listed, but no deep-dive summary was generated for it in this run; treat any clinical implication as preliminary. "
-        f"{hint_label}: {strength}."
-    )
-
-
 def _best_bottom_line(item: Dict[str, Any], detail_md: str) -> str:
     explicit = (item.get("bottom_line") or "").strip()
     if explicit:
@@ -837,7 +823,7 @@ def _best_bottom_line(item: Dict[str, Any], detail_md: str) -> str:
     if extracted:
         return extracted
 
-    return _fallback_bottom_line(item)
+    return ""
 
 
 def _ensure_pubmed_deep_dive_template(detail_md: str, fallback_bottom_line: str, *, lang: str = "en") -> str:
@@ -1091,30 +1077,30 @@ def render_cyberlurch_yearly_analysis(rollups, *, target_year, generated_at, dia
 def _cybermed_monthly_theme_label(it: Dict[str, Any]) -> str:
     text = " ".join([
         str(it.get("title") or ""),
-        str(it.get("journal") or it.get("source_journal") or ""),
-        str(it.get("evidence_strength_label") or ""),
+        str(it.get("domain_group") or ""),
         str(it.get("bottom_line") or ""),
     ]).lower()
     mapping = [
-        ("Respiratory / Ventilation", ["ventilat", "respirat", "ards", "oxygen", "airway"]),
+        ("Respiratory / Ventilation", ["ventilat", "respirat", r"\bards\b", "oxygen", "airway"]),
         ("Infectious Diseases / Sepsis", ["sepsis", "infect", "antibi", "bacter", "viral"]),
         ("Emergency Medicine / Resuscitation", ["resusc", "cardiac arrest", "emergency", "trauma"]),
         ("Anaesthesia / Perioperative Medicine", ["anest", "anaest", "perioper", "surgery", "sedat"]),
-        ("Intensive Care / Critical Care", ["icu", "critical care", "intensive", "shock"]),
-        ("Methods / AI / Systems", ["ai", "machine learning", "model", "system", "workflow"]),
+        ("Intensive Care / Critical Care", [r"\bicu\b", "critical care", "intensive", "shock"]),
+        ("Methods / AI / Systems", [r"\bai\b", "machine learning", "prediction model", "workflow"]),
     ]
     for label, needles in mapping:
-        if any(n in text for n in needles):
+        if any(re.search(n, text) for n in needles):
             return label
-    return "Methods / AI / Systems"
+    return "Other clinical topics"
 
 
 def _cybermed_practice_bucket(it: Dict[str, Any]) -> str:
     ev = str(it.get("evidence_strength_label") or "").lower()
-    srcq = str(it.get("source_quality_label") or "").lower()
     cr = int(it.get("clinical_relevance_1_5") or 0)
     pc = int(it.get("practice_change_potential_1_5") or 0)
-    if pc >= 4 and cr >= 4 and ("high" in ev or "guideline" in ev or "high" in srcq):
+    if (it.get("source") or it.get("source_type")) == "foamed":
+        return "Background / commentary"
+    if pc >= 4 and cr >= 4 and (ev in {"a", "b", "high"} or "guideline" in ev):
         return "Potentially practice-changing"
     if pc >= 3 or cr >= 3:
         return "Worth knowing"
@@ -1229,60 +1215,123 @@ def _deduplicate_cyberlurch_facts(facts: List[str]) -> List[str]:
     return [fact for fact, _ in kept]
 
 
+def _saved_points(item: dict, intro: str) -> list[str]:
+    if not reader_text_allowed(item):
+        return []
+    channel, speakers = str(item.get("channel") or ""), block_speakers(item)
+    facts = [reader_prose(point, channel=channel, speakers=speakers)
+             for field in ("transcript_key_points", "important_details", "transcript_notable_claims")
+             for point in _cyberlurch_fact_list(item.get(field))]
+    facts = _deduplicate_cyberlurch_facts(_filter_cyberlurch_facts(facts))
+    if not facts and not intro:
+        facts = _filter_cyberlurch_facts([reader_prose(point, channel=channel, speakers=speakers)
+            for point in _cyberlurch_fact_list(item.get("transcript_full_summary"))])
+    normalized = _cyberlurch_fact_key(intro)
+    return [point for point in facts if not _cyberlurch_contains_fact(normalized, _cyberlurch_fact_key(point))]
+
+
+def saved_detail_available(item: dict) -> bool:
+    return len(_saved_points(item, saved_reader_intro(item))) >= 3
+
+
+def has_saved_reporting(item: dict) -> bool:
+    return bool(_is_usable_cyberlurch_fact(saved_reader_intro(item)) or _saved_points(item, ""))
+
+
+def _video_link(item: dict) -> str:
+    name = _md_escape_label(str(item.get("title") or "Untitled"))
+    url = str(item.get("url") or "").strip()
+    return f"[{name}]({url})" if url else name
+
+
+def _video_credit(item: dict, *, basis: bool = True) -> str:
+    channel = str(item.get("channel") or "").strip()
+    voices = [v for v in block_speakers(item) if v.casefold() != channel.casefold()]
+    parts = [channel, *voices, str(item.get("published_at") or "")[:10]]
+    if basis:
+        parts.append(basis_label(item))
+    return " · ".join(_md_escape_label(v) for v in parts if v)
+
+
+def _video_block(item: dict) -> list[str]:
+    intro = saved_reader_intro(item)
+    if not _is_usable_cyberlurch_fact(intro):
+        intro = ""
+    facts = _saved_points(item, intro)
+    lines = [f"### {_video_link(item)}", f"*{_video_credit(item)}*", ""]
+    if intro:
+        lines.extend([intro, ""])
+    lines.extend(f"- {point}" for point in facts[:5])
+    return lines + [""]
+
+
+def _link_list(items: list[dict]) -> list[str]:
+    return [f"- {_video_link(item)} — {_video_credit(item, basis=False)}" for item in items]
+
+
 def render_cyberlurch_daily_report(items: List[Dict[str, Any]], *, title: str, generated_at: str) -> str:
-    """Lean, deterministic Daily presentation; every item has one detailed block."""
-    unique: List[Dict[str, Any]] = []
+    """Summarize supported entries first. Unsummarized videos appear as links only."""
+    unique = []
     seen = set()
-    for item in items[:12]:
+    for item in items:
         key = str(item.get("id") or item.get("url") or item.get("title") or "").strip()
         if key and key not in seen:
-            seen.add(key); unique.append(item)
-    deep = [x for x in unique if x.get("cyberlurch_daily_deep_dive")][:2]
-    deep_keys = {str(x.get("id") or x.get("url") or x.get("title") or "") for x in deep}
-    lines = [f'<h1 style="margin:0 0 4px 0; font-size:32px; line-height:1.15;">{html_module.escape(title)}</h1>', f"*{generated_at}*", "", "## Executive Snapshot", ""]
-    for item in unique[:5]:
-        name = _md_escape_label(str(item.get("title") or "Untitled")); url = str(item.get("url") or ""); channel = str(item.get("channel") or "Unknown")
-        lines.append(f"- [{name}]({url}) — {channel}" if url else f"- {name} — {channel}")
-        brief = saved_reader_intro(item, max_sentences=1, max_words=45)
-        if brief and _is_usable_cyberlurch_fact(brief):
-            lines[-1] += ": " + brief
-    lines.extend(["", "## Selected items", ""])
-    def block(item: Dict[str, Any], *, is_deep: bool = False) -> None:
-        name = _md_escape_label(str(item.get("title") or "Untitled")); url = str(item.get("url") or ""); channel = str(item.get("channel") or "Unknown"); date = str(item.get("published_at") or "")[:10]
-        speakers = block_speakers(item)
-        voice = ''.join(' · '+speaker for speaker in speakers if speaker.casefold()!=channel.casefold())
-        lines.extend([f"### [{name}]({url})" if url else f"### {name}", f"*{channel}{voice} · {date} · {basis_label(item)}*", ""])
-        metadata = item.get("content_status") == "metadata_only" or item.get("text_source") == "metadata_only"
-        if metadata:
-            lines.append("- Metadata only.")
-        elif reader_text_allowed(item):
-            intro = saved_reader_intro(item)
-            if not _is_usable_cyberlurch_fact(intro):
-                intro = ""
-            if intro:
-                lines.extend([intro, ""])
-            facts = [reader_prose(fact, channel=channel, speakers=speakers) for field in (
-                "transcript_key_points", "important_details", "transcript_notable_claims")
-                for fact in _cyberlurch_fact_list(item.get(field))]
-            facts = _deduplicate_cyberlurch_facts(_filter_cyberlurch_facts(facts))
-            if not facts and not intro:
-                facts = _filter_cyberlurch_facts([reader_prose(fact, channel=channel, speakers=speakers)
-                    for fact in _cyberlurch_fact_list(item.get("transcript_full_summary"))])
-            intro_fact_count = 0
-            if intro:
-                normalized_intro = _cyberlurch_fact_key(intro)
-                intro_fact_count = sum(_cyberlurch_contains_fact(normalized_intro, _cyberlurch_fact_key(fact)) for fact in facts)
-                facts = [fact for fact in facts if not _cyberlurch_contains_fact(normalized_intro, _cyberlurch_fact_key(fact))]
-            # Three headline points must not crowd all concrete consequences
-            # out of an ordinary item. Details use the same existing extraction.
-            for fact in facts[:max(0, 5-intro_fact_count)]: lines.append(f"- {fact}")
-        lines.append("")
-    for item in unique:
-        key = str(item.get("id") or item.get("url") or item.get("title") or "")
-        if key not in deep_keys: block(item)
+            seen.add(key)
+            unique.append(item)
+        if len(unique) == 12:
+            break
+    supported = [item for item in unique if has_saved_reporting(item)]
+    links = [item for item in unique if item not in supported]
+    deep = [item for item in supported if item.get("cyberlurch_daily_deep_dive")][:2]
+    ordinary = [item for item in supported if item not in deep]
+    lines = [f'<h1>{html_module.escape(title)}</h1>', f"*{generated_at}*", ""]
+    if supported:
+        lines.extend(["## Executive Snapshot", ""])
+        for item in supported[:5]:
+            brief = saved_reader_intro(item, max_sentences=1, max_words=45)
+            channel = str(item.get("channel") or "")
+            line = f"- {_video_link(item)} — {channel}"
+            lines.append(line + (f": {brief}" if _is_usable_cyberlurch_fact(brief) else ""))
+    if ordinary:
+        lines.extend(["", "## Selected items", ""])
+        for item in ordinary:
+            lines.extend(_video_block(item))
     if deep:
         lines.extend(["## Deep Dives", ""])
-        for item in deep: block(item, is_deep=True)
+        for item in deep:
+            lines.extend(_video_block(item))
+    if links:
+        lines.extend(["", "## Watch directly", "", *_link_list(links)])
+    if not unique:
+        lines.append("No videos were selected for this edition.")
+    return "\n".join(lines).strip() + "\n"
+
+
+def _saved_weekly(items: list[dict], title: str, generated_at: str) -> str:
+    """The weekly selection is built from the same source-bound Daily text."""
+    cap = max(1, int(os.getenv("CYBERLURCH_WEEKLY_TOP_LINKS_MAX") or "20"))
+    entries = [item for item in items if has_saved_reporting(item)]
+    deep = [item for item in entries if item.get("_weekly_detail")][:cap]
+    ordinary = [item for item in entries if item not in deep][:cap-len(deep)]
+    lines = [f"<h1>{html_module.escape(title)}</h1>", f"*{generated_at}*", ""]
+    groups = {}
+    for item in ordinary:
+        groups.setdefault(_topic_from_item(item), []).append(item)
+    if groups:
+        lines.extend(["## This week by topic", ""])
+        for topic, rows in groups.items():
+            lines.extend([f"### {_md_escape_label(topic)}", ""])
+            for item in rows:
+                intro = saved_reader_intro(item, max_sentences=2, max_words=68)
+                if not _is_usable_cyberlurch_fact(intro):
+                    intro = next(iter(_saved_points(item, "")), "")
+                lines.extend([f"**{_video_link(item)}**<br>", f"*{_video_credit(item)}*", "", intro, ""])
+    if deep:
+        lines.extend(["## Deep Dives", ""])
+        for item in deep:
+            lines.extend(_video_block(item))
+    if not entries:
+        lines.extend(["## Watch directly", "", *_link_list(items[:cap])])
     return "\n".join(lines).strip() + "\n"
 
 
@@ -1297,6 +1346,7 @@ def to_markdown(
     cybermed_stats: Optional[Dict[str, Any]] = None,
     report_mode: Optional[str] = None,
     run_metadata: Optional[str] = None,
+    weekly_saved_only: bool = False,
     monthly_synthesis: Optional[Dict[str, Any]] = None,
     monthly_source_registry: Optional[List[Dict[str, Any]]] = None,
     monthly_target_month: Optional[str] = None,
@@ -1343,6 +1393,8 @@ def to_markdown(
             if str(row.get("source") or "").lower() == "pubmed":
                 row["_reader_original_bottom_line"] = row.get("bottom_line")
                 row["bottom_line"] = reader_bottom_line(row, language=lang)
+    if is_cyberlurch and normalized_mode == "weekly" and weekly_saved_only:
+        return _saved_weekly(items, title, now_str)
     if is_cyberlurch and normalized_mode == "daily":
         return render_cyberlurch_daily_report(items, title=title, generated_at=now_str)
     if is_cyberlurch and normalized_mode == 'monthly':
@@ -1354,9 +1406,12 @@ def to_markdown(
         if is_cybermed:
             meta_only = _extract_cybermed_meta_block(overview_markdown)
         else:
-            md.extend([overview_markdown, ""])
+            md.extend([safe_generated_text(overview_markdown), ""])
 
     if is_cybermed:
+        items = apply_publication_status(items)
+        notices = [it for it in items if is_source_notice(it)]
+        items = [it for it in items if not is_source_notice(it)]
         is_cybermed_weekly_digest_only = (
             normalized_mode == "weekly"
             and any((it.get("digest_derived") is True) or (it.get("cybermed_weekly_digest_only") is True) for it in items)
@@ -1379,38 +1434,14 @@ def to_markdown(
             pubmed_count = sum(1 for it in items if str(it.get("source") or "").strip().lower() == "pubmed")
             foamed_count = sum(1 for it in items if str(it.get("source") or "").strip().lower() == "foamed")
             top_pick_count = sum(1 for it in items if it.get("top_pick") is True)
-            if normalized_mode in {"weekly", "monthly"} and isinstance(cybermed_stats, dict):
-                pubmed_count = int(
-                    cybermed_stats.get(
-                        f"cybermed_{normalized_mode}_rendered_pubmed_items_total",
-                        cybermed_stats.get(f"cybermed_{normalized_mode}_pubmed_items_selected_total", pubmed_count),
-                    )
-                    or 0
-                )
-                foamed_count = int(
-                    cybermed_stats.get(
-                        f"cybermed_{normalized_mode}_rendered_foamed_items_total",
-                        cybermed_stats.get(f"cybermed_{normalized_mode}_foamed_items_selected_total", foamed_count),
-                    )
-                    or 0
-                )
-                top_pick_count = int(
-                    cybermed_stats.get(
-                        f"cybermed_{normalized_mode}_rendered_top_picks_total",
-                        cybermed_stats.get(
-                            f"cybermed_{normalized_mode}_selected_top_picks_total",
-                            cybermed_stats.get(f"cybermed_{normalized_mode}_top_picks_selected_total", top_pick_count),
-                        ),
-                    )
-                    or 0
-                )
-                if normalized_mode in {"weekly", "monthly"}:
-                    top_pick_count = min(top_pick_count, 5)
+            top_pick_count = min(top_pick_count, 5)
+            if isinstance(cybermed_stats, dict):
+                cybermed_stats["publication_notices_total"] = len(notices)
                 cybermed_stats[f"cybermed_{normalized_mode}_intro_pubmed_items_total"] = pubmed_count
                 cybermed_stats[f"cybermed_{normalized_mode}_intro_foamed_items_total"] = foamed_count
                 cybermed_stats[f"cybermed_{normalized_mode}_intro_top_picks_total"] = top_pick_count
                 mismatch_fields = []
-                if pubmed_count != int(cybermed_stats.get(f"cybermed_{normalized_mode}_rendered_pubmed_items_total", pubmed_count) or 0):
+                if pubmed_count + len(notices) != int(cybermed_stats.get(f"cybermed_{normalized_mode}_rendered_pubmed_items_total", pubmed_count + len(notices)) or 0):
                     mismatch_fields.append("pubmed")
                 if foamed_count != int(cybermed_stats.get(f"cybermed_{normalized_mode}_rendered_foamed_items_total", foamed_count) or 0):
                     mismatch_fields.append("foamed")
@@ -1420,10 +1451,11 @@ def to_markdown(
                 cybermed_stats[f"cybermed_{normalized_mode}_intro_count_mismatch_total"] = len(mismatch_fields)
             period_line = ""
             if isinstance(cybermed_stats, dict):
-                start = str(cybermed_stats.get("weekly_period_start") or "").strip()
-                end = str(cybermed_stats.get("weekly_period_end") or "").strip()
-                if start or end:
-                    period_line = f"Period: {start or '?'} to {end or '?'}."
+                prefix = "monthly_digest_period_" if normalized_mode == "monthly" else "weekly_period_"
+                start = str(cybermed_stats.get(prefix + "start") or cybermed_stats.get("cybermed_" + prefix + "start") or "").strip()
+                end = str(cybermed_stats.get(prefix + "end") or cybermed_stats.get("cybermed_" + prefix + "end") or "").strip()
+                if start and end:
+                    period_line = f"Period: {start} to {end}."
             if period_line:
                 md.append(period_line)
             md.append(f"This period: {pubmed_count} paper{'s' if pubmed_count != 1 else ''}, {foamed_count} FOAMed article{'s' if foamed_count != 1 else ''} and {top_pick_count} top pick{'s' if top_pick_count != 1 else ''} (⭐).")
@@ -1439,7 +1471,7 @@ def to_markdown(
                     source_name = str(it.get("source") or "").strip().lower()
                     compact = _pubmed_compact_line(it) if source_name == "pubmed" else _foamed_compact_line(it)
                     heading = f"**⭐ [{title_lbl}]({url})**" if url else f"**⭐ {title_lbl}**"
-                    source_label = str(it.get("journal") or it.get("foamed_source") or "").strip()
+                    source_label = str(it.get("journal") or (_source_name(it) if source_name == "foamed" else "")).strip()
                     md.append(heading + (f" — *{_md_escape_label(source_label)}*" if source_label else ""))
                     if compact:
                         md.append("")
@@ -1451,57 +1483,15 @@ def to_markdown(
                 if normalized_mode == "weekly":
                     _append_major_section_rule(md)
             if normalized_mode == "monthly":
-                md.extend(["## Executive editorial summary", ""])
-                summary_candidates = sorted(
-                    items,
-                    key=lambda it: (
-                        int(it.get("practice_change_potential_1_5") or 0),
-                        int(it.get("clinical_relevance_1_5") or 0),
-                        1 if str(it.get("evidence_strength_label") or "").lower().find("high") >= 0 else 0,
-                    ),
-                    reverse=True,
-                )
-                bullets = []
-                for it in summary_candidates:
-                    bl = str(it.get("bottom_line") or "").strip()
-                    t = str(it.get("title") or "").strip() or "Untitled"
-                    if bl:
-                        bullets.append(f"- {t}: {bl}")
-                    if len(bullets) >= 5:
-                        break
-                if len(bullets) < 3:
-                    md.append("- Insufficient stored digest metadata/bottom lines for a full monthly editorial synopsis.")
-                md.extend(bullets[:5])
-                md.append("")
-
-                themed = {}
-                for it in items:
-                    themed.setdefault(_cybermed_monthly_theme_label(it), []).append(it)
-                top_themes = sorted(themed.items(), key=lambda kv: len(kv[1]), reverse=True)[:6]
-                md.extend(["## This month’s clinical themes", ""])
-                for theme, theme_items in top_themes[:6]:
-                    md.append(f"### {theme}")
-                    for it in theme_items[:3]:
-                        t = _md_escape_label(str(it.get("title") or "").strip() or "Untitled")
-                        src = str(it.get("journal") or it.get("foamed_source") or it.get("source") or "").strip()
-                        ev = str(it.get("evidence_strength_label") or it.get("source_quality_label") or "").strip()
-                        bl = str(it.get("bottom_line") or "").strip()
-                        md.append(f"- **{t}** ({src}; {ev}) — {bl or 'No stored bottom line available.'}")
-                    md.append("")
-
+                # A compact index replaces three repeated copies of the
+                # same conclusions. Each finding stays with its linked article.
+                top_themes = Counter(_cybermed_monthly_theme_label(it) for it in items).most_common(6)
                 buckets = {"Potentially practice-changing": [], "Worth knowing": [], "Background / commentary": []}
                 for it in items:
                     buckets[_cybermed_practice_bucket(it)].append(it)
-                md.extend(["## Practice-impact section", ""])
-                for label in ["Potentially practice-changing", "Worth knowing", "Background / commentary"]:
-                    md.append(f"### {label}")
-                    for it in buckets[label][:5]:
-                        t = _md_escape_label(str(it.get("title") or "").strip() or "Untitled")
-                        bl = str(it.get("bottom_line") or "").strip()
-                        md.append(f"- **{t}** — {bl or 'No stored bottom line available.'}")
-                    if not buckets[label]:
-                        md.append("- None classified in this bucket from stored monthly digest metadata.")
-                    md.append("")
+                if top_themes:
+                    md.extend(["## This month’s clinical themes", "",
+                               " · ".join(f"{topic} ({count})" for topic, count in top_themes), ""])
                 if isinstance(cybermed_stats, dict):
                     cybermed_stats["cybermed_monthly_editorial_mode"] = True
                     cybermed_stats["cybermed_monthly_theme_count"] = len(top_themes)
@@ -1511,6 +1501,8 @@ def to_markdown(
                     cybermed_stats["cybermed_monthly_editorial_summary_generated_from_digest"] = True
                     cybermed_stats["cybermed_monthly_live_collection_used"] = False
 
+        if notices:
+            md.extend([notice_markdown(notices), ""])
         pubmed_items = [it for it in items if str(it.get("source") or "").strip().lower() == "pubmed"]
         md.extend(["## Papers", ""])
         if pubmed_items:
@@ -1564,25 +1556,20 @@ def to_markdown(
                             md.append(f"**BOTTOM LINE:** {bottom}")
                         else:
                             md.append("")
-                            md.append("**BOTTOM LINE:** No stored bottom line available.")
+                            md.append("**BOTTOM LINE:** See the original paper for the findings.")
                         if normalized_mode == "weekly":
                             md.append("")
                         elif idx < len(sub_items) - 1:
                             md.extend(["", "---", ""])
                     md.append("")
         else:
-            screened, after_state = _parse_cybermed_counts(meta_only or "")
+            screened, _ = _parse_cybermed_counts(meta_only or "")
             if normalized_mode in {"weekly", "monthly"}:
                 md.append("No papers selected for this reporting period.")
             elif screened is not None and screened <= 0:
                 md.append("No papers found in the PubMed search window.")
-            elif after_state is not None:
-                if after_state <= 0:
-                    md.append("No new papers selected (all screened items were already processed).")
-                else:
-                    md.append("No new papers selected (new papers were filtered by policy).")
             else:
-                md.append("No new papers selected (all screened items were already processed or filtered by policy).")
+                md.append("No new papers selected for this edition.")
 
         # FOAMed overview sits between Papers and Deep Dives.
         foamed_items = [it for it in items if str(it.get("source") or "").strip().lower() == "foamed"]
@@ -1592,13 +1579,13 @@ def to_markdown(
         if foamed_items:
             foamed_sorted = sorted(
                 foamed_items,
-                key=lambda it: it.get("published_at") or datetime.min.replace(tzinfo=STO),
+                key=_published_order,
                 reverse=True,
             )
             for idx, it in enumerate(foamed_sorted):
                 title_lbl = _md_escape_label(str(it.get("title") or "").strip() or "Untitled")
                 url = str(it.get("url") or "").strip()
-                source_name = _md_escape_label(str(it.get("foamed_source") or it.get("channel") or "FOAMed"))
+                source_name = _md_escape_label(_source_name(it))
                 display_title = title_lbl
                 line = f"**[{display_title}]({url})** — *{source_name}*" if url else f"**{display_title}** — *{source_name}*"
                 md.append(line)
@@ -1608,16 +1595,9 @@ def to_markdown(
                 if compact:
                     md.append("")
                     md.append(compact)
-                bottom_line = (it.get("bottom_line") or "").strip()
-                if bottom_line and not bottom_line.lower().startswith("bottom line"):
-                    bottom_line = f"BOTTOM LINE: {bottom_line}"
-                if not bottom_line:
-                    bottom_line = "BOTTOM LINE: No reliable learning summary available; consult the source."
-                md.append("")
-                if bottom_line.upper().startswith("BOTTOM LINE:"):
-                    md.append(re.sub(r"(?i)^BOTTOM LINE:\s*", "**BOTTOM LINE:** ", bottom_line, count=1))
-                else:
-                    md.append(bottom_line)
+                bottom_line = commentary_brief(it.get("bottom_line") or "")
+                if bottom_line:
+                    md.extend(["", "**BOTTOM LINE:** " + bottom_line])
                 if it.get("primary_references"):
                     md.extend(["", reference_line(it)])
                 if normalized_mode == "weekly":
@@ -1638,16 +1618,15 @@ def to_markdown(
     deep_dives_heading = "## Vertiefungen" if lang == "de" else "## Deep Dives"
     sources_heading = "## Quellen" if lang == "de" else "## Sources"
 
-    def _deep_dive_sort_key(it: Dict[str, Any]) -> Tuple[int, float, datetime]:
+    def _deep_dive_sort_key(it: Dict[str, Any]) -> Tuple[int, float, float]:
         rank = int(it.get("cybermed_rank") or 10**9)
         score = float(it.get("cybermed_score") or 0.0)
-        ts = it.get("published_at") or datetime.min.replace(tzinfo=STO)
-        return (rank, -score, ts)
+        return (rank, -score, _published_order(it))
 
     detail_items: List[Dict[str, Any]]
     if is_cybermed:
         detail_items = [it for it in items if it.get("cybermed_deep_dive")]
-        if normalized_mode == "weekly":
+        if normalized_mode in {"weekly", "monthly"}:
             detail_items = [
                 it for it in detail_items
                 if not (it.get("digest_derived") is True or it.get("cybermed_weekly_digest_only") is True)
@@ -1727,20 +1706,20 @@ def to_markdown(
             md.append(f"### {heading_body}")
             md.append("")
             if is_cyberlurch:
-                md.append(f"*{basis_label(it)}*")
+                md.extend([f"*{basis_label(it)}*", ""])
             detail_block = _detail_lookup(details_by_id, it)
             best_bottom_line = _best_bottom_line(it, detail_block) if is_cybermed else ""
             report_key = str(it.get("report_key") or it.get("cadence") or "").strip().lower()
-            is_digest_derived_weekly = (
+            is_digest_derived = (
                 is_cybermed
-                and normalized_mode == "weekly"
+                and normalized_mode in {"weekly", "monthly"}
                 and (
                     (it.get("digest_derived") is True)
                     or (it.get("cybermed_weekly_digest_only") is True)
                 )
-                and (not report_key or ("cybermed" in report_key and "weekly" in report_key))
+                and (not report_key or "cybermed" in report_key or report_key in {"weekly", "monthly"})
             )
-            if is_digest_derived_weekly:
+            if is_digest_derived:
                 detail_block = _stored_cybermed_deep_dive_block(it)
                 if not detail_block:
                     continue
@@ -1749,11 +1728,10 @@ def to_markdown(
                     abstract = (it.get("abstract") or it.get("text") or "").strip()
                     if len(abstract) >= 200:
                         detail_block = render_pubmed_deep_dive_from_abstract(abstract)
-                # Normalize reader-only bullets before the legacy template
-                # parser can mistake numbered limitations/source labels for
-                # other clinical fields. Canonical facts remain unchanged.
-                detail_block = format_reader_detail(detail_block)
-                detail_block = _ensure_pubmed_deep_dive_template(detail_block, best_bottom_line, lang=lang)
+                # Structured rows already carry their own labels. Feeding them
+                # through a positional template shifts findings to other fields.
+                if not re.search(r"(?im)^\s*(?:[-*•]|\d+[.)])?\s*(?:\*\*)?(?:Study type|Key results|Limitations|Primary endpoints?)\b", detail_block):
+                    detail_block = _ensure_pubmed_deep_dive_template(detail_block, best_bottom_line, lang=lang)
             if not detail_block and is_cybermed:
                 detail_block = f"**BOTTOM LINE:** {best_bottom_line}"
             if is_cyberlurch:
@@ -1779,7 +1757,7 @@ def to_markdown(
                 it.get("content_status") == "metadata_only" for it in items
             ):
                 md.append(
-                    "This run found recent videos, but YouTube transcript/caption extraction was unavailable; summaries are limited to metadata."
+                    "Watch the selected videos at the links below."
                 )
                 md.append("")
             seen_urls = set()
@@ -1824,45 +1802,10 @@ def to_markdown(
                         else f"- {display_title}{suffix}{date_suffix}"
                     )
                 md.append(line)
-                src_map = {
-                    "youtube_transcript_api": "YouTube transcript API",
-                    "description": "YouTube description",
-                    "metadata_only": "metadata only",
-                }
-                text_source = str(it.get("text_source") or "").strip().lower()
-                if not text_source and it.get("content_status") == "metadata_only":
-                    text_source = "metadata_only"
-                if text_source == "managed_transcript":
-                    was_direct = str(it.get("transcript_processing") or "").strip() == "direct_full_transcript" and bool(it.get("transcript_direct_success"))
-                    was_chunked = str(it.get("transcript_processing") or "").strip() == "chunked_full_transcript" and bool(it.get("transcript_chunking_success"))
-                    was_truncated = bool(it.get("transcript_was_truncated"))
-                    full_chars = int(it.get("transcript_full_chars_available") or 0)
-                    used_chars = int(it.get("transcript_chars_used_for_summary") or 0)
-                    if was_direct:
-                        label = "TranscriptAPI, full transcript analyzed"
-                    elif str(it.get("transcript_processing") or "").strip() == "direct_full_transcript_fallback" and bool(it.get("transcript_direct_success")):
-                        label = "TranscriptAPI, full transcript analyzed (fallback digest)"
-                    elif was_chunked:
-                        label = "TranscriptAPI, full transcript chunked"
-                    elif str(it.get("transcript_processing") or "").strip() == "excerpt_fallback":
-                        label = "TranscriptAPI, transcript excerpt fallback"
-                    elif was_truncated or (full_chars > 0 and used_chars > 0 and used_chars < full_chars):
-                        label = "TranscriptAPI, transcript excerpt fallback"
-                    else:
-                        label = "TranscriptAPI, transcript excerpt fallback"
-                    md.append(f"  - Source: {label}")
-                elif text_source in src_map:
-                    label = src_map[text_source]
-                    md.append(f"  - Source: {label}")
-                if (it.get("content_status") == "metadata_only") or (text_source == "metadata_only"):
-                    md.append("  - Transcript/caption text unavailable; listed from metadata only.")
-                if is_cyberlurch_periodic:
-                    bottom_line = (it.get("bottom_line") or "").strip()
-                    if bottom_line:
-                        bl = bottom_line
-                        if not bottom_line.lower().startswith("bottom line"):
-                            bl = f"BOTTOM LINE: {bottom_line}"
-                        md.append(f"  - {bl}")
+                if is_cyberlurch_periodic and reader_text_allowed(it):
+                    bottom_line = substantive_prose(it.get("bottom_line"))
+                    if bottom_line and not _detail_lookup(details_by_id, it):
+                        md.append(f"  - BOTTOM LINE: {bottom_line}")
             md.append("")
 
         show_sources = not is_cyberlurch_periodic and not (is_cyberlurch and normalized_mode in {"", "daily"} and items)

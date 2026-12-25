@@ -96,6 +96,11 @@
     ],
 
     "journal_allowlist_mode": "prefer",
+    "respiratory_journals_requiring_clinical_domain": [
+      "Am J Respir Crit Care Med",
+      "Lancet Respir Med",
+      "Chest"
+    ],
     "max_per_domain_deep_dive": 3,
     "tiers": {
       "tier1_core": [

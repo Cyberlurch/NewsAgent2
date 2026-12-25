@@ -9,7 +9,7 @@ import unicodedata
 from dataclasses import dataclass
 from urllib.parse import unquote
 
-from .pubmed_facts import sections, result_direction, build_pubmed_facts
+from .pubmed_facts import sections, build_pubmed_facts
 
 
 def normalized(value):
@@ -41,6 +41,78 @@ NOTICE_REFS = {"RetractionOf": "retraction_notice", "ErratumFor": "correction_no
 STATUS_REFS = {"RetractionIn", "ErratumIn", "ExpressionOfConcernIn", "CorrectedandRepublishedIn"}
 
 
+NOTICE_KINDS = {*NOTICE_TYPES.values(), "retracted_original", "ambiguous_notice", "source_status_update"}
+NOTICE_RELATIONS = STATUS_REFS | NOTICE_REFS.keys()
+
+
+def is_source_notice(item: dict) -> bool:
+    """Keep record-status changes out of clinical rankings, including old digests."""
+    paper = item.get("paper_delivery") or {}
+    if item.get("paper_update") in NOTICE_KINDS or paper.get("kind") in NOTICE_KINDS:
+        return True
+    if any(normalized(t).casefold() in {*NOTICE_TYPES, "retracted publication"}
+           for t in (item.get("publication_types") or [])):
+        return True
+    return any(isinstance(ref, dict) and ref.get("ref_type") in NOTICE_RELATIONS
+               for ref in (paper.get("relations") or item.get("comments_corrections") or []))
+
+
+def apply_publication_status(rows: list[dict]) -> list[dict]:
+    """A later notice supersedes the older conclusion, even under a different PMID."""
+    affected = set()
+    for item in rows:
+        if not is_source_notice(item):
+            continue
+        paper = item.get("paper_delivery") or {}
+        affected.add(str(item.get("pmid") or paper.get("pmid") or ""))
+        for ref in paper.get("relations") or item.get("comments_corrections") or []:
+            if isinstance(ref, dict) and ref.get("ref_type") in NOTICE_REFS:
+                affected.add(str(ref.get("pmid") or ""))
+    affected.discard("")
+    return [row for row in rows if is_source_notice(row) or str(row.get("pmid") or "") not in affected]
+
+
+def notice_markdown(items):
+    """Show the publication and the linked notices without reinterpreting their results."""
+    if not items:
+        return ""
+    labels = {"retraction_notice": "Retraction notice", "correction_notice": "Correction",
+              "expression_of_concern_notice": "Expression of concern",
+              "corrected_republication": "Corrected republication", "retracted_original": "Retracted paper"}
+    relationships = {"ErratumIn": "Correction", "ErratumFor": "Original paper",
+                     "RetractionIn": "Retraction", "RetractionOf": "Retracted paper",
+                     "ExpressionOfConcernIn": "Expression of concern", "ExpressionOfConcernFor": "Original paper",
+                     "CorrectedandRepublishedIn": "Corrected paper"}
+    lines = ["", "## PubMed source updates", ""]
+    records = [(item, item.get("paper_delivery") or paper_metadata(item) or {}) for item in items]
+    # PubMed often supplies both directions of the same single correction.
+    # Keep the actual notice with its original link. Never hide a separate alert.
+    reciprocal = {"ErratumIn": "ErratumFor", "RetractionIn": "RetractionOf",
+                  "ExpressionOfConcernIn": "ExpressionOfConcernFor"}
+    edges = {(str(paper.get("pmid")), ref.get("ref_type"), str(ref.get("pmid")))
+             for _, paper in records for ref in paper.get("relations") or []}
+    for item, paper in records:
+        refs = paper.get("relations") or []
+        if len(refs) == 1 and paper.get("kind") == "original" and refs[0].get("ref_type") in reciprocal:
+            ref = refs[0]
+            if (str(ref.get("pmid")), reciprocal[ref["ref_type"]], str(paper.get("pmid"))) in edges:
+                continue
+        pmid = str(paper.get("pmid") or item.get("pmid") or "")
+        kind = paper.get("kind") or item.get("paper_update")
+        label = labels.get(kind, labels.get(item.get("paper_update"), "Publication update"))
+        title = " ".join(str(item.get("title") or "").split()) or (f"PMID {pmid}" if pmid else label)
+        title = title.replace("[", r"\[").replace("]", r"\]")
+        link = f"[{title}](https://pubmed.ncbi.nlm.nih.gov/{pmid}/)" if pmid.isdigit() else title
+        related = []
+        for ref in paper.get("relations") or []:
+            target = str(ref.get("pmid") or "")
+            if target.isdigit():
+                name = relationships.get(ref.get("ref_type"), "Related paper")
+                related.append(f"[{name} · PMID {target}](https://pubmed.ncbi.nlm.nih.gov/{target}/)")
+        lines.append(f"- **{label}** — " + " · ".join([link, *dict.fromkeys(related)]))
+    return "\n".join(lines) + "\n"
+
+
 def paper_metadata(item):
     """Metadata v1 is captured from collector source, before model enrichment."""
     pmid = str(item.get("pmid") or item.get("id") or "").strip()
@@ -65,7 +137,7 @@ def paper_metadata(item):
     evidence = {"results": digest(results), "results_known": bool(facts.primary_endpoint and parsed.get("methods") and numbers and not facts.input_omitted),
                 "numbers": digest(numbers), "endpoint": digest(normalized(facts.primary_endpoint)),
                 "methods": digest(normalized(parsed.get("methods"))),
-                "direction": result_direction(primary)}
+                "direction": facts.direction}
     return {"version": 1, "pmid": pmid, "doi": normalize_doi(item.get("doi")), "kind": kind,
             "source_version": digest(fields), "fields": fields, "evidence": evidence,
             "relations": [{"ref_type": t, "pmid": p} for t, p in relations]}
@@ -145,6 +217,10 @@ class PaperLedger:
                 return Decision("review", "unmapped_delivery_uncertain", (row["edition_id"],))
             for item in shown:
                 old = item.get("paper_delivery")
+                if (old and paper["kind"] == "original" and not paper["relations"]
+                        and any(ref["ref_type"] in NOTICE_REFS and ref["pmid"] == paper["pmid"]
+                                for ref in old.get("relations", []))):
+                    return Decision("review", "original_with_linked_notice", (row["edition_id"],))
                 same_id = item["id"] == paper["pmid"]
                 same_doi = bool(old and paper["doi"] and old["doi"] == paper["doi"])
                 # Notices remain independent documents even with a shared DOI.
@@ -204,17 +280,6 @@ def describe_update(item, category):
              else labels.get(category, "Source update"))
     refs = ", ".join(f"{r['ref_type']}: PMID {r['pmid']}" for r in paper["relations"] if r["pmid"])
     return f"{label}. Primary record: PMID {paper['pmid']}. {refs}".strip()
-
-
-def notice_markdown(items):
-    if not items:
-        return ""
-    lines = ["", "## PubMed source updates", "",
-             "Source notices are reported as recorded by PubMed; no independent reassessment of the original findings is claimed.", ""]
-    for item in items:
-        paper = item["paper_delivery"]
-        lines.append(f"- [PMID {paper['pmid']}](https://pubmed.ncbi.nlm.nih.gov/{paper['pmid']}/): {describe_update(item, item['paper_update'])}")
-    return "\n".join(lines) + "\n"
 
 
 def audit_review():

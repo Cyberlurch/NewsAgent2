@@ -18,7 +18,7 @@ _HEADINGS = re.compile(
     r"(?im)(?:^|\b)(background|objectives?|aims?|design|study design|methods?|"
     r"setting|population|subjects|participants|patients|interventions?|comparators?|"
     r"measurements and main results|measurements|primary (?:endpoints?|outcomes?)|"
-    r"main outcomes? and measures|main results|findings|results|conclusions?|limitations?)\s*(?::|\n)\s*"
+    r"main outcomes? and measures|main results|findings|results|interpretation|conclusions? and relevance|conclusions?|limitations?)\s*(?::|\n)\s*"
 )
 _ALIASES = {
     "objective": "objectives", "aim": "objectives", "aims": "objectives",
@@ -26,7 +26,8 @@ _ALIASES = {
     "patients": "population", "subjects": "population", "intervention": "interventions",
     "comparator": "comparators", "main results": "results",
     "measurements and main results": "results", "conclusion": "conclusions",
-    "findings": "results", "main outcomes and measures": "endpoint", "main outcome and measures": "endpoint",
+    "interpretation": "conclusions", "findings": "results", "main outcomes and measures": "endpoint", "main outcome and measures": "endpoint",
+    "conclusion and relevance": "conclusions", "conclusions and relevance": "conclusions",
     "limitation": "limitations", "primary endpoint": "endpoint",
     "primary endpoints": "endpoint", "primary outcome": "endpoint", "primary outcomes": "endpoint",
 }
@@ -75,6 +76,8 @@ def evidence_input(item: dict[str, Any], *, budget: int = 6000) -> tuple[str, st
     if not abstract:
         # Collector metadata precedes a blank line; do not make it evidence.
         abstract = text.split("\n\n", 1)[-1] if "\n\n" in text else text
+        if text.startswith(("Journal: ", "PMID: ")) and abstract.strip() == str(item.get("title") or "").strip():
+            abstract = ""
     chunks: list[str] = []
     omitted = False
     for label, source in (("Abstract", abstract), ("Fulltext excerpt", full)):
@@ -113,7 +116,14 @@ def evidence_input(item: dict[str, Any], *, budget: int = 6000) -> tuple[str, st
 def result_direction(text: str) -> str:
     low = (text or "").lower()
     if re.search(r"non[- ]?inferior", low):
-        return "noninferiority" if not re.search(r"not (?:shown|demonstrated|established)|failed", low) else "unclear"
+        if re.search(r"\b(?:not|never|failed|unable|inconclusive|uncertain|neither)\b", low):
+            return "unclear"
+        # A noninferiority margin or hypothesis alone is not a successful result.
+        if re.search(r"\bnon[- ]?inferiority\b", low) and not re.search(
+            r"\b(?:met|achieved|established|demonstrated|confirmed|showed|shown|supported|non[- ]?inferior)\b", low
+        ):
+            return "unclear"
+        return "noninferiority"
     if re.search(r"no (?:statistically )?significant|not (?:statistically )?significant|did not|"
                  r"no (?:difference|benefit)|not significantly|nicht signifikant", low):
         return "negative_or_null"
@@ -194,6 +204,32 @@ class PubMedFacts:
         return "\n".join(rows)
 
 
+_OUTCOME = re.compile(
+    r"\b(?:mortality|survival|delirium|infection|complications|composite|pain|"
+    r"aki|acute kidney injury|re-?intubation|hypotension|readmission|length of stay)\b", re.I
+)
+
+
+def endpoint_evidence(endpoint: str, results: str) -> str:
+    """Identify unambiguous results for a named outcome, retaining complete sentences.
+
+    A mixed sentence about AKI and mortality is insufficient evidence of the
+    direction of either one. Keep all original wording for the detailed view.
+    """
+    def outcomes(text):
+        return {match.casefold().replace("acute kidney injury", "aki").replace("-", "")
+                for match in _OUTCOME.findall(text)}
+    target = outcomes(endpoint)
+    if len(target) != 1 or "composite" in target:
+        return results
+    selected = [s for s in sentences(results) if outcomes(s) == target]
+    if not selected:
+        return "" if outcomes(results) - target else results
+    overall = [s for s in selected if not re.search(
+        r"\b(?:exploratory|subgroup|post[- ]hoc|interaction|sensitivity analysis)\b", s, re.I)]
+    return " ".join(overall or selected)
+
+
 def build_pubmed_facts(item: dict[str, Any]) -> PubMedFacts:
     evidence, basis, omitted = evidence_input(item)
     # Parse the complete Abstract separately, not the reordered input labels.
@@ -241,7 +277,7 @@ def build_pubmed_facts(item: dict[str, Any]) -> PubMedFacts:
             primary = " ".join(selected)
             secondary = " ".join(filter(None, [secondary, " ".join(other)]))
     primary = _bounded(primary, 3500)
-    direction = result_direction(primary)
+    direction = result_direction(endpoint_evidence(endpoint, primary))
     limitation = s.get("limitations", "") or " ".join(x for x in sentences(results + " " + conclusions)
         if re.search(r"missing|documented|assessed in|limited|uncertain|only \d|incomplete", x, re.I))
     uncertainty = "Primary results unknown" if not primary else (
@@ -250,7 +286,9 @@ def build_pubmed_facts(item: dict[str, Any]) -> PubMedFacts:
     return PubMedFacts(str(item.get("pmid") or item.get("id") or ""), _bounded(design, 1200), _bounded(population, 1600),
                        _bounded(intervention, 1200), _bounded(endpoint, 1200), _bounded(results, 3500), primary, _bounded(secondary, 1800),
                        _bounded(conclusions, 1800), _bounded(limitation, 1600), uncertainty,
-                       basis, evidence, omitted, direction, bool(re.search(r"observational|cohort", design, re.I)))
+                       basis, evidence, omitted, direction, bool(re.search(
+                           r"\b(?:observational|cohort|case[- ]control|registry[- ]based)\b",
+                           " ".join([design, str(item.get("title") or ""), *map(str, item.get("publication_types") or [])]), re.I)))
 
 
 def candidate_issues(facts: PubMedFacts, text: str, *, finish_reason: str | None = None) -> list[str]:

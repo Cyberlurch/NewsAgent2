@@ -132,11 +132,11 @@ def test_cybermed_yearly_partial_coverage_note():
             "cybermed_yearly_coverage_incomplete": True,
         },
     )
-    assert "## Coverage note" in md
-    assert "Coverage incomplete: YES" in md
+    assert "Months included: January" in md
+    assert "Direct Daily inputs" not in md and "Monthly rollups" not in md
     assert "## Top papers of the year" in md
-    assert "## Potentially practice-changing items" in md
-    assert "## Clinical themes of the year" in md
+    assert "## Potentially practice-changing items" not in md
+    assert "Stored rollups" not in md and "Signal A" in md
 
 
 def test_cybermed_yearly_reads_monthly_rollups_only(monkeypatch, tmp_path):

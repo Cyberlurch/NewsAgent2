@@ -10,7 +10,7 @@ Medical research for readers interested in **anaesthesia, intensive care and eme
 
 ### The Cyberlurch Report
 
-A general news and analysis briefing based on a selected set of YouTube channels and other configured sources. It highlights the main stories, explains why they matter and provides deeper coverage of a few topics. Source links make it possible to check the original reporting or commentary. English, German and Swedish are supported where configured.
+A general news and analysis briefing based on a selected set of YouTube channels and other configured sources. The Daily links each selected story to its channel. The Weekly groups material by topic, balancing channels and publication dates and expanding a few stories from saved source material. Source links make it possible to check the original reporting or commentary. English, German and Swedish are supported where configured.
 
 Both newsletters are editorial selections, **not exhaustive news feeds**. An AI-generated summary is not independent fact-checking; medical interpretations should be checked against the original research.
 
@@ -33,8 +33,9 @@ The original **NewsAgent** was a personal tool for gathering and summarizing onl
 
 The application uses **Python 3.12** and GitHub Actions. Newsletter configuration is stored in `data/`, production code in `src/newsagent2/`, and persisted report history in `state/`. Passwords, service keys and mailing lists belong in GitHub Secrets, not repository files.
 
-Technical details are kept in separate guides:
+The following guides cover operations and editorial policy.
 
+- [Source and editorial review, 25 December 2026](docs/editorial-review-2026-12-25.md)
 - [Development and tests](docs/development.md)
 - [Schedule and edition dates](docs/calendar-and-timing.md)
 - [Delivery, failures and recovery](docs/delivery-recovery.md)

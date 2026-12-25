@@ -79,11 +79,12 @@ def test_layout_preserves_text_numbers_negation_links_and_list_structure():
 
 
 @pytest.mark.parametrize("cadence", ["daily", "weekly", "monthly", "yearly"])
-def test_cyberlurch_keeps_its_existing_html_and_soft_break_behavior(cadence):
+def test_cyberlurch_all_cadences_share_mobile_layout_and_soft_break_behavior(cadence):
     original = emailer._safe_markdown_to_html(LAYOUT_MD)
-    expected = (emailer._style_cyberlurch_longform_html(original)
-                if cadence in {"monthly", "yearly"} else original)
-    assert emailer._render_email_html(LAYOUT_MD, report_key="cyberlurch", cadence=cadence) == expected
+    html = emailer._render_email_html(LAYOUT_MD, report_key="cyberlurch", cadence=cadence)
+    assert "max-width:700px" in html and "font-size:16px" in html
+    assert dom(html).get_text(" ", strip=True) == dom(original).get_text(" ", strip=True)
+    assert not dom(html).find("br")
     assert not dom(original).find("br")
 
 
@@ -160,5 +161,6 @@ def test_actual_mime_has_styled_html_plaintext_and_unchanged_receipt_identity(mo
              for part in messages[0].walk() if part.get_content_type() in {"text/plain", "text/html"}}
     assert dom(parts["text/html"]).find("table", role="presentation")
     assert dom(parts["text/html"]).find("br")
-    assert "**Population:**" in parts["text/plain"]
+    assert "Population: Adults" in parts["text/plain"] and "**" not in parts["text/plain"]
+    assert "https://example.test/paper" in parts["text/plain"]
     assert not any("private diagnostic" in body or "Run Metadata" in body for body in parts.values())

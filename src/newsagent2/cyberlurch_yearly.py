@@ -354,7 +354,7 @@ def render_yearly(target_year: int, synthesis: dict[str, Any], registry: list[di
     detailed = month_names(diagnostics["semantic_v2_months"])
     archive = month_names(diagnostics["thin_legacy_months"])
     missing = month_names(diagnostics["missing_months"])
-    coverage_parts = [f"Detailed Monthly evidence is available for {detailed}."]
+    coverage_parts = [f"This review draws on the monthly reports for {detailed}."] if diagnostics["semantic_v2_months"] else []
     for month in diagnostics["enriched_legacy_months"]:
         dates = diagnostics.get("enriched_legacy_source_date_coverage", {}).get(month, {})
         if dates.get("earliest") and dates.get("latest"):
@@ -363,17 +363,13 @@ def render_yearly(target_year: int, synthesis: dict[str, Any], registry: list[di
         else:
             coverage_parts.append(f"{month_names([month])} has partial detailed coverage.")
     if diagnostics["thin_legacy_months"]:
-        coverage_parts.append(f"{archive} are represented only by archive-level records and are therefore not used as factual foundations.")
+        coverage_parts.append(f"The reports for {archive} lack enough detail for analysis.")
     if diagnostics["missing_months"]:
-        coverage_parts.append(f"{missing} are not yet available.")
-    if partial_audit:
-        coverage_parts.append("This is a partial-year audit.")
-    if diagnostics.get("history_coverage_status", "unknown") != "complete":
-        coverage_parts.append("Historical edition coverage is not verified as complete; Monthly calendar slots and substantive evidence are assessed separately.")
-    else:
-        coverage_parts.append("This is a partial-year audit." if partial_audit else "Calendar coverage is complete.")
+        coverage_parts.append(f"Missing reports: {missing}.")
+    if not coverage_parts and (partial_audit or diagnostics.get("history_coverage_status") != "complete"):
+        coverage_parts.append("Some editions were unavailable for this review.")
     diagnostics["partial_coverage_guard_applied"] = bool(partial_audit or diagnostics.get("history_coverage_status") != "complete")
-    lines = [f"# The Cyberlurch Year in Review — {target_year}", "", "**Year in Review**", "", "---", "", "## Coverage Note", "",
+    lines = [f"# The Cyberlurch Year in Review — {target_year}", "", "## Coverage Note", "",
              " ".join(coverage_parts), ""]
 
     def add_section(title: str, values: list[dict[str, Any]], label: str, *, optional: bool = False) -> None:

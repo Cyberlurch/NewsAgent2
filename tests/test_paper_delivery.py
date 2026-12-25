@@ -275,7 +275,7 @@ def test_main_notice_no_model_or_original_refetch(monkeypatch,tmp_path):
         monkeypatch.setattr(main,name,lambda *a,**k:pytest.fail('notice must use source-only path'))
     main.main()
     report=next((tmp_path/'out').glob('cybermed_daily_summary*.md')).read_text()
-    assert 'Retraction notice' in report and 'RetractionOf: PMID 1' in report
+    assert 'Retraction notice' in report and '[Retracted paper · PMID 1](https://pubmed.ncbi.nlm.nih.gov/1/)' in report
     stored=json.loads(next((tmp_path/'out').rglob('cybermed_daily_digests.json')).read_text())
     assert stored['digests'][0]['items']['pubmed'][0]['paper_delivery']['kind']=='retraction_notice'
 
@@ -447,3 +447,12 @@ def test_clinically_sensitive_case_is_not_discarded():
     original=paper();changed=copy.deepcopy(original)
     original['abstract']+='Concentration was 5 mM.';changed['abstract']+='Concentration was 5 mm.'
     assert p.paper_metadata(original)['source_version']!=p.paper_metadata(changed)['source_version']
+
+
+def test_prior_notice_blocks_late_unannotated_original():
+    notice = paper("9000", doi="10.1000/retraction")
+    notice["publication_types"] = ["Retraction of Publication"]
+    notice["comments_corrections"] = [{"ref_type": "RetractionOf", "pmid": "9001"}]
+    receipt(notice)
+    result = ledger().decide(p.paper_metadata(paper("9001")))
+    assert result.action == "review" and result.category == "original_with_linked_notice"

@@ -87,14 +87,14 @@ def test_cybermed_summarizers_raise_only_safe_categorized_errors(
     assert "sk-stage4-secret" not in capsys.readouterr().out
 
 
-def test_cyberlurch_overview_error_fallback_is_unchanged(monkeypatch):
+def test_cyberlurch_overview_omits_raw_provider_error(monkeypatch, capsys):
     monkeypatch.setenv("REPORT_KEY", "cyberlurch")
     monkeypatch.setattr(summarizer, "_get_client", lambda: _FailingClient())
 
     rendered = summarizer.summarize([], language="en", profile="general")
 
-    assert "**Error:** Failed to create overview" in rendered
-    assert "RateLimitError" in rendered
+    assert rendered == ""
+    assert RAW_PROVIDER_ERROR not in capsys.readouterr().out
 
 
 def test_cybermed_reporter_blocks_provider_error_text(monkeypatch):

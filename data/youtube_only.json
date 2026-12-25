@@ -3,14 +3,14 @@
     {
       "topic": "mixed",
       "channels": [
-        {"name": "Prepper News Flash", "url": "https://www.youtube.com/@preppernewsflash"},
-        {"name": "Behold Israel", "url": "https://www.youtube.com/@beholdisrael"},
-        {"name": "Vermietertagebuch", "url": "https://www.youtube.com/@Vermietertagebuch"},
-        {"name": "BlackScoutSurvival", "url": "https://www.youtube.com/@BlackScoutSurvival"},
-        {"name": "Klartext Winkler", "url": "https://www.youtube.com/@klartextwinkler"},
-        {"name": "Redacted", "url": "https://www.youtube.com/@RedactedNews"},
-        {"name": "The Poplar Report", "url": "https://www.youtube.com/@ThePoplarReport"},
-        {"name": "Israel English News", "url": "https://www.youtube.com/@IsraelEnglishNews"}
+        {"name": "Prepper News Flash", "url": "https://www.youtube.com/@preppernewsflash", "channel_id": "UCOJSWmN_GEez96BakAV7QGA"},
+        {"name": "Behold Israel", "url": "https://www.youtube.com/@beholdisrael", "channel_id": "UCa3C7WpFobavsDJdkKUtodw"},
+        {"name": "Vermietertagebuch", "url": "https://www.youtube.com/@Vermietertagebuch", "channel_id": "UCiTJladOHCMkKndVBsn23VQ"},
+        {"name": "BlackScoutSurvival", "url": "https://www.youtube.com/@BlackScoutSurvival", "channel_id": "UC4YOBmzRey4X3lLCjhw3UaQ"},
+        {"name": "Klartext Winkler", "url": "https://www.youtube.com/@klartextwinkler", "channel_id": "UCO54vlI90U-ke5uRyYB2b4g"},
+        {"name": "Redacted", "url": "https://www.youtube.com/@RedactedNews", "channel_id": "UCoJhK5kMc4LjBKdiYrDtzlA"},
+        {"name": "The Poplar Report", "url": "https://www.youtube.com/@ThePoplarReport", "channel_id": "UCZdQpi66gvQfgOEPi9hvzHg"},
+        {"name": "Israel English News", "url": "https://www.youtube.com/@IsraelEnglishNews", "channel_id": "UCuxgEyMeaks7HS5gAw6Tt7w"}
       ]
     }
   ]

@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 import json
-from .clinical_editorial import clinical_text, context_for, attach_context, finalize_favorite
+from .clinical_editorial import is_study_plan, clinical_text, context_for, attach_context, finalize_favorite
+from .foamed_sources import commentary_identity
 import os
 import re
 from collections import Counter
@@ -135,7 +136,12 @@ def _contains_any_keyword(text: str, keywords: List[str]) -> bool:
         kk = (k or "").strip().lower()
         if not kk:
             continue
-        if kk in t:
+        # STEM matches are useful for ventilat* and anaesth*, but e.g.
+        # particular, hazards, systems and infarct are not ICU, ARDS, EMS or RCT.
+        if kk in {"icu", "ards", "ems", "rct", "crrt", "ecmo", "auc", "auroc"}:
+            if re.search(rf"\b{kk}s?\b", t):
+                return True
+        elif kk in t:
             return True
     return False
 
@@ -388,7 +394,7 @@ def _pubmed_v1_scores(item: Dict[str, Any], hay: str, domain_flags: Dict[str, bo
             penalties.append("evidence_tag_overridden_by_publication_type")
         else:
             evidence += 3.0; reasons.append("high_evidence_publication_type")
-    if _contains_any_keyword(hay,["prospective cohort","diagnostic accuracy","randomized","clinical trial"]):
+    if _contains_any_keyword(hay,["prospective cohort","diagnostic accuracy","randomized","randomised","clinical trial"]):
         evidence += 1.5
     if pub_types & LOW_PRIORITY_PUB_TYPES:
         evidence -= 1.5; penalties.append("publication_type_low_priority")
@@ -396,13 +402,13 @@ def _pubmed_v1_scores(item: Dict[str, Any], hay: str, domain_flags: Dict[str, bo
         evidence -= 1.5; penalties.append("possible_offtopic")
 
     clinical_terms=["mortality","intubation","airway","ventilation","ards","sepsis","septic shock","vasopressor","resuscitation","cardiac arrest","trauma","anesthesia safety","perioperative","regional anesthesia","analgesia","icu length of stay","delirium","sedation","antimicrobial","infection","hemodynamic"]
-    clinical_hits=sum(1 for t in clinical_terms if t in hay)
+    clinical_hits=sum(1 for t in clinical_terms if _contains_any_keyword(hay, [t]))
     clinical += min(4.0, clinical_hits*0.7)
     if any(domain_flags.values()): clinical += 1.0; reasons.append("strong_clinical_relevance")
     if clinical < 1.0: penalties.append("low_clinical_relevance")
 
     if _contains_any_keyword(hay,["guideline","consensus","recommendation"]): practice += 2.0; reasons.append("guideline_or_consensus")
-    if _contains_any_keyword(hay,["randomized","rct"]): practice += 1.5; reasons.append("randomized_trial")
+    if _contains_any_keyword(hay,["randomized","randomised","rct"]): practice += 1.5; reasons.append("randomized_trial")
     if _contains_any_keyword(hay,["systematic review","meta-analysis"]): practice += 1.5; reasons.append("systematic_review_or_meta_analysis")
     if _contains_any_keyword(hay,["mortality","length of stay","safety","adverse event"]): practice += 1.0; reasons.append("patient_centered_outcomes")
     if _contains_any_keyword(journal,["nejm","jama","lancet","bmj"]): practice += 0.8; reasons.append("high_impact_journal")
@@ -545,6 +551,7 @@ def select_cybermed_pubmed_items(
     min_score_overview = float(sel.get("min_score_overview", min_score))
     min_score_deep_dive = float(sel.get("min_score_deep_dive", min_score))
     pain_requires_keywords = bool(sel.get("pain_requires_keywords", True))
+    broad_respiratory = sel.get("respiratory_journals_requiring_clinical_domain", [])
     reconsider_unsent_hours = int(sel.get("reconsider_unsent_hours", 36) or 36)
 
     journal_mode = str(sel.get("journal_allowlist_mode", "prefer") or "prefer").strip().lower()
@@ -627,6 +634,12 @@ def select_cybermed_pubmed_items(
             continue
 
         title = str(it.get("title") or "")
+        # Trials in the planning stage should not inherit the parent design's
+        # evidence rating. A completed trial *of* a care protocol stays eligible.
+        if is_study_plan(it):
+            exclusion_reason_counts["study_plan_without_results"] += 1
+            hard_excluded_total += 1
+            continue
         pub_types_raw = it.get("publication_types")
         pubtype_penalty_hit = False
         if isinstance(pub_types_raw, list):
@@ -652,6 +665,13 @@ def select_cybermed_pubmed_items(
         if tier in {"tier2_general_high_impact", "tier2_high_impact", "tier2_high_impact_fallback"} and context_for(it)["track"] == "unknown":
             excluded_overview_offtopic += 1
             exclusion_reason_counts["general_journal_without_clinical_domain"] += 1
+            continue
+        if (isinstance(broad_respiratory, list) and _journal_matches(it, broad_respiratory)
+                and context_for(it)["track"] == "unknown"
+                and not any(domain_flags.get(k) for k in ("icu_ccm", "emergency_resus", "anesthesia_periop"))
+                and not re.search(r"\b(?:hfno|hfnc|niv|peep|cpr|ecls|rosc|extracorporeal)\b", hay)):
+            excluded_overview_offtopic += 1
+            exclusion_reason_counts["respiratory_journal_without_clinical_domain"] += 1
             continue
 
         for flag, active in domain_flags.items():
@@ -1298,10 +1318,16 @@ def _attach_evidence_hint_labels(item: Dict[str, Any], *, foamed: bool=False) ->
     has_patient_outcome = any(k in hay for k in ["mortality", "intubation", "ventilation", "shock", "sepsis", "cardiac arrest", "safety", "patient-centered", "patient centred"])
     has_guideline = any(x in pub_types for x in {"practice guideline", "guideline"}) or ("consensus" in hay and "recommend" in hay)
     is_meta_or_sr = any(x in pub_types for x in {"meta-analysis", "systematic review"}) or any(x in hay for x in ["meta-analysis", "meta analysis", "systematic review"])
-    is_rct = ("randomized controlled trial" in pub_types) or ("randomized" in hay and "trial" in hay) or ("phase 3" in hay or "phase iii" in hay)
-    is_observational = any(x in hay for x in ["prospective cohort", "retrospective cohort", "registry", "observational", "secondary analysis", "interrupted time series", "before-after"])
+    explicit_secondary = bool(re.search(r"\b(?:secondary|post[- ]hoc|subgroup) analys(?:is|es)\b", str(item.get("title") or ""), re.I))
+    is_observational = ("observational study" in pub_types or explicit_secondary
+                        or any(x in hay for x in ["prospective cohort", "retrospective cohort", "registry", "observational", "secondary analysis", "interrupted time series", "before-after"]))
+    is_rct = (not explicit_secondary and ("randomized controlled trial" in pub_types
+              or (not is_observational and bool(re.search(r"\brandomi[sz]ed\b", hay)) and "trial" in hay)))
     is_low_evidence_type = any(x in pub_types for x in {"editorial", "letter", "comment", "news", "published erratum", "erratum", "correction"})
-    is_metadata_only = not str(item.get("text") or "").strip() and not str(item.get("abstract") or "").strip()
+    is_metadata_only = not str(item.get("abstract") or "").strip() and (
+        not str(item.get("text") or "").strip() or
+        (str(item.get("text") or "").startswith(("Journal: ", "PMID: ")) and
+         "\n\n" in item["text"] and item["text"].split("\n\n", 1)[1].strip() == str(item.get("title") or "").strip()))
     is_narrative_or_expert = any(x in hay for x in ["narrative review", "how i do it", "expert opinion", "expert synthesis", "physiology"])
     basis = "score_fallback"
     if is_metadata_only:
@@ -1524,6 +1550,10 @@ def select_cybermed_foamed_items(
             keys.append(("pmid", src, pmid))
         if src == "journalfeed" and ("/category/" in canon_key or "/blog/" in canon_key) and (pmid or fp):
             keys.append(("jf_overlap", src, pmid or fp))
+        # Dated CCR entries share a landing page and may reuse the same
+        # heading or introduction. The adapter binds date and source identity.
+        if identity := commentary_identity(it):
+            keys = [(identity[0], src, identity[1])]
         prior = None
         prior_reason = None
         for tag, s, kval in keys:
@@ -1538,6 +1568,7 @@ def select_cybermed_foamed_items(
                     "pmid":"duplicate_same_pmid",
                     "fp":"duplicate_same_content_fingerprint",
                     "jf_overlap":"duplicate_journalfeed_category_overlap",
+                    "commentary_id":"duplicate_same_commentary_id",
                 }[tag]
                 break
         if prior is None:

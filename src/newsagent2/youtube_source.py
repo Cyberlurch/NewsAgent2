@@ -74,7 +74,8 @@ def owner_identity(html, requested_url):
     """Only root ytInitialData.metadata.channelMetadataRenderer, never cards."""
     target = source_url(requested_url)
     parser = _OwnerHTML()
-    parser.feed(html[:2_000_000])
+    # Large channel pages put the end of ytInitialData past 3 MB.
+    parser.feed(html[:4_000_000])
     owners = []
     for script in parser.scripts:
         match = re.search(r'(?:var\s+ytInitialData|window\["ytInitialData"\]|ytInitialData)\s*=\s*', script)
@@ -85,7 +86,10 @@ def owner_identity(html, requested_url):
             owner = obj.get("metadata", {}).get("channelMetadataRenderer", {})
             cid = owner.get("externalId", "")
             urls = {source_url(owner.get(k, "")) for k in ("channelUrl", "vanityChannelUrl")}
-            if CHANNEL_ID.fullmatch(cid) and target in urls:
+            if target and CHANNEL_ID.fullmatch(cid) and target in urls:
+                owner_channel = source_url(owner.get("channelUrl", ""))
+                if "/channel/" in owner_channel and owner_channel.rsplit("/channel/", 1)[1] != cid:
+                    return Identity("conflict", evidence="owner_metadata_mismatch", source_url=target)
                 owners.append(cid)
         except (ValueError, TypeError, AttributeError):
             continue
@@ -210,9 +214,12 @@ def digest_valid(value):
 
 def basis_label(item):
     b = stored_basis(item)
-    names = {"description": "Description", "transcript": "Transcript", "metadata_only": "Metadata only", "unknown": "Text basis unknown (legacy)"}
-    coverage = {"available_text": "available text processed", "partial": "partial processing", "none": "summary unavailable", "unknown": "coverage unknown"}
-    return names[b["kind"]] + " · " + coverage[b["coverage"]]
+    if b["kind"] == "metadata_only" or b["coverage"] == "none":
+        return "Original video"
+    name = {"description": "Description", "transcript": "Transcript"}.get(b["kind"])
+    if not name or b["coverage"] == "unknown":
+        return "Source text unspecified"
+    return name + (" excerpt" if b["coverage"] == "partial" else "")
 
 
 def apply_basis(item, result):

@@ -1,7 +1,7 @@
 # src/newsagent2/summarizer.py
 from __future__ import annotations
 from .youtube_generation import ATTRIBUTION_RULE, parsed_output, unavailable, extracted_text
-from .youtube_source import basis_label
+from .youtube_source import stored_basis
 
 import json
 from .cyberlurch_editorial import infer_channel_tone_profile
@@ -1171,7 +1171,7 @@ def summarize_youtube_transcript_chunks(item: Dict[str, Any], *, language="de", 
     chunks = _chunk_text_ordered(text, chunk_chars=chunk_chars, overlap_chars=overlap)
     client = _get_client()
     per, transmitted = [], 0
-    context = f"Source: the current item's channel, identified separately in the report. Text basis: {basis_label(item).split(' · ')[0]}; video completeness unknown. Output language: {language}. "
+    context = f"Source: the current item's channel, identified separately in the report. Text basis: {stored_basis(item)['kind'].capitalize()}; video completeness unknown. Output language: {language}. "
     for idx, ch in enumerate(chunks, 1):
         prompt = (context + ATTRIBUTION_RULE +
             " Return JSON with summary (one short sentence), key_points, notable_claims, uncertainties (arrays of short complete sentences). "
@@ -1217,7 +1217,7 @@ def summarize_youtube_transcript_direct(item: Dict[str, Any], *, language: str =
         else "- In this same extraction call, detect the dominant language from the original title and supplied transcript/description. If it is English, German, or Swedish, use that language for every generated factual value; for any other language, use English. Ignore isolated foreign words, quotations, names, and channel boilerplate when detecting the dominant language."
     )
     user_prompt = (
-        f"Extract from the supplied text only. Source: the current item's channel, identified separately in the report. Text basis: {basis_label(item).split(' · ')[0]}; video completeness unknown. Return ONLY valid JSON with keys:\n"
+        f"Extract from the supplied text only. Source: the current item's channel, identified separately in the report. Text basis: {stored_basis(item)['kind'].capitalize()}; video completeness unknown. Return ONLY valid JSON with keys:\n"
         "{\n"
         '  "transcript_full_summary": "...",\n'
         '  "transcript_key_points": ["..."],\n'
@@ -1414,9 +1414,8 @@ def summarize(items: List[Dict[str, Any]], *, language: str = "de", profile: str
     except Exception as e:
         if report_key == "cybermed":
             _raise_safe_cybermed_generation_error(e, stage="overview")
-        if lang == "en":
-            return f"## Executive Summary\n\n**Error:** Failed to create overview: `{e!r}`\n"
-        return f"## Kurzüberblick\n\n**Fehler:** Konnte Kurzüberblick nicht erzeugen: `{e!r}`\n"
+        print(f"[summarize] omitted unsafe output category={type(e).__name__}")
+        return ""
 
 
 def synthesize_cyberlurch_monthly_json(system_prompt: str, user_prompt: str) -> str:
@@ -1826,9 +1825,8 @@ def summarize_item_detail(item: Dict[str, Any], *, language: str = "de", profile
     except Exception as e:
         if is_cybermed:
             _raise_safe_cybermed_generation_error(e, stage="deep_dive")
-        if lang == "en":
-            return f"**Error:** Failed to create deep dive: `{e!r}`\n"
-        return f"**Fehler:** Konnte Vertiefung nicht erzeugen: `{e!r}`\n"
+        print(f"[summarize] omitted unsafe output category={type(e).__name__}")
+        return ""
 
 
 def summarize_pubmed_bottom_line(item: Dict[str, Any], *, language: str = "en") -> str:
@@ -1930,8 +1928,8 @@ def summarize_pubmed_bottom_line(item: Dict[str, Any], *, language: str = "en") 
     except Exception as e:
         if _is_cybermed_generation():
             _raise_safe_cybermed_generation_error(e, stage="pubmed_bottom_line")
-        fallback = "(Failed to generate bottom line)" if lang == "en" else "(Konnte Bottom Line nicht erzeugen)"
-        return f"{fallback} — {e!r}"
+        print(f"[summarize] omitted unsafe output category={type(e).__name__}")
+        return ""
 
 
 def summarize_cyberlurch_bottom_line(item: Dict[str, Any], *, language: str = "en") -> str:
@@ -2050,9 +2048,9 @@ def summarize_foamed_bottom_line(item: Dict[str, Any], *, language: str = "en") 
     }
 
     sys_prompt = (
-        "You are a concise clinical summarizer. Write one sentence, 40–55 words, starting with 'BOTTOM LINE:'. "
-        "Base your statement strictly on the provided title/excerpt. If the content is commentary or education without new data, state that plainly. "
-        "State a concrete learning point supported by the excerpt; a generic no-original-research disclaimer alone is insufficient. "
+        "You are a concise clinical summarizer. Write one or two sentences, up to 45 words, starting with 'BOTTOM LINE:'. "
+        "Base your statement strictly on the provided title/excerpt. Lead with a concrete learning point. Use a short attribution such as 'The authors suggest' for opinion. "
+        "Do not routinely open with a disclaimer about lack of original research. "
         "Separate the author’s recommendation from study results; cite no URLs absent from the supplied provenance. "
         "Avoid speculation and do not invent study results."
     )
@@ -2095,9 +2093,8 @@ def summarize_foamed_bottom_line(item: Dict[str, Any], *, language: str = "en") 
                 return ""
             # Conservative local guards, not an efficacy assessment. Unsafe
             # outputs are omitted without another model call.
-            source = json.dumps(meta, ensure_ascii=False).lower()
-            numbers = re.findall(r"\b\d+(?:\.\d+)?%?", clean)
-            if any(number not in source for number in numbers):
+            from .clinical_reader import supported_quantities
+            if not supported_quantities(clean, meta["title"] + " " + meta["text"]):
                 return ""
             if re.search(r"\b(?:reduc\w*|prevent\w*|improv\w*|senk\w*|verhinder\w*)[^.!?]{0,70}(?:mortality|delirium|survival|infection|complications|sterblichkeit)", clean, re.I):
                 return ""
@@ -2109,5 +2106,5 @@ def summarize_foamed_bottom_line(item: Dict[str, Any], *, language: str = "en") 
     except Exception as e:
         if _is_cybermed_generation():
             _raise_safe_cybermed_generation_error(e, stage="foamed_bottom_line")
-        fallback = "BOTTOM LINE: Unable to summarize this FOAMed item reliably." if lang == "en" else "BOTTOM LINE: Zusammenfassung für diesen FOAMed-Beitrag nicht möglich."
-        return f"{fallback} ({e!r})"
+        print(f"[summarize] omitted unsafe output category={type(e).__name__}")
+        return ""

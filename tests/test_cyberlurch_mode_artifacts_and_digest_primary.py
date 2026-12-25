@@ -62,9 +62,14 @@ def test_weekly_digest_primary_skips_collection(tmp_path, monkeypatch):
     ch = tmp_path / "channels.json"; _channels(ch)
     _digest_state(tmp_path/"state"/"cyberlurch_digests.json")
     _common(monkeypatch, tmp_path, "weekly")
+    called = []
+    for name in ("summarize", "summarize_item_detail", "summarize_cyberlurch_bottom_line",
+                 "summarize_youtube_transcript_direct", "summarize_youtube_transcript_chunks"):
+        monkeypatch.setattr(main_mod, name, lambda *a, operation=name, **kw: called.append(operation))
     monkeypatch.setattr(main_mod, "list_recent_videos", lambda *a, **k: (_ for _ in ()).throw(AssertionError("should not collect")))
     monkeypatch.setattr(sys, "argv", ["main", "--channels", str(ch), "--hours", "36"])
     main_mod.main()
+    assert called == []
     assert list((tmp_path/"out").glob("cyberlurch_weekly_summary_*.md"))
     d = json.loads((tmp_path/"out"/"cyberlurch_weekly_youtube_diagnostics.json").read_text(encoding="utf-8"))
     assert d["digest_store_used_as_primary"] is True

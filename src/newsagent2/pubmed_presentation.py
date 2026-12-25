@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from types import SimpleNamespace
 
-from .pubmed_facts import build_pubmed_facts, result_direction, sentences
+from .pubmed_facts import build_pubmed_facts, endpoint_evidence, result_direction, sentences
 from .cybermed_quality import safe_generated_text
 from .clinical_reader import verified_reader_summary, source_comparison
 
@@ -59,7 +59,9 @@ def _population(facts, item: dict) -> str:
         value = re.sub(r"^(?:a total of\s+)?[\d,]+\s+", "", sentence, flags=re.I)
         value = re.split(r"\b(?:were|was|are|underwent|received|randomi[sz]ed|enrolled|assigned)\b", value, maxsplit=1, flags=re.I)[0].strip(" .;,")
         if (re.search(r"\bpatients|participants|adults|children|infants|neonates\b", value, re.I)
-                and len(value.split()) <= 14 and not re.search(r"\d", value)):
+                and len(value.split()) <= 14 and not re.search(r"\d", value)
+                and not re.search(r"\b(?:subgroup|analysis|evaluated|study|included|recruited|examined|among|we|in)\b", value, re.I)
+                and value.casefold() not in {"the patients", "the participants", "participants", "patients"}):
             return _lower_start(value)
     return {"adult": "adults", "pediatric": "children", "neonatal": "neonates", "mixed": "adults and children"}.get(
         (item.get("clinical_context") or {}).get("population"), "")
@@ -93,7 +95,7 @@ def _qualitative(sentence: str) -> str:
         return ""
     # Times in outcome names (e.g. 28-day mortality) are meaningful; dense
     # counts, ranges, ratios and estimates belong in Key results.
-    without_times = re.sub(r"\b\d+[- ](?:day|week|month|year)s?\b", "", value, flags=re.I)
+    without_times = re.sub(r"\b\d+[- ](?:hour|day|week|month|year)s?\b", "", value, flags=re.I)
     if re.search(r"\d", without_times) or len(value.split()) > 46 or len(value) > 320:
         return ""
     return value if re.search(r"[.!?]$", value) else value.rstrip(";,") + "."
@@ -112,7 +114,11 @@ def _source_finding(item: dict, *, language: str = "en") -> str:
         return legacy
     facts = _facts(item)
     population, endpoint = _population(facts, item), _endpoint(facts)
-    primary = str(facts.primary_results or "")
+    reported = str(facts.primary_results or "")
+    primary = endpoint_evidence(str(facts.primary_endpoint or ""), reported)
+    # Older stored classifications may include a different outcome's P-value.
+    # Re-evaluate only this view, never rewrite the saved record.
+    direction = result_direction(primary) if primary != reported else facts.direction
     subgroup_only = bool(re.search(r"subgroup|post[- ]hoc|exploratory|only (?:in|among)", primary, re.I))
     # English is the Cybermed publication language. Other languages receive a
     # short safe fallback rather than an untranslated source paraphrase.
@@ -125,13 +131,13 @@ def _source_finding(item: dict, *, language: str = "en") -> str:
                 # A reported recommendation is not a demonstrated trial effect.
                 # Retain conditional wording and the source's stated scope.
                 return re.sub(r"^We\b", "The guideline authors", recommendation)
-    anchors = set(re.findall(r"[a-z]{4,}", endpoint.lower())) - {
-        "primary", "clinical", "outcome", "outcomes", "endpoint", "endpoints", "days", "weeks", "months", "years"}
-    if primary and facts.primary_endpoint and facts.direction not in {"unclear", "mixed_or_unclear"}:
+    anchors = set(re.findall(r"[a-z]{3,}", endpoint.lower())) - {
+        "primary", "clinical", "outcome", "outcomes", "endpoint", "endpoints", "the", "and", "for", "was", "within", "hours", "days", "weeks", "months", "years"}
+    if primary and facts.primary_endpoint and direction not in {"unclear", "mixed_or_unclear"}:
         for source in (primary, str(facts.conclusions or "")):
             for sentence in sentences(source):
                 candidate = _qualitative(sentence)
-                if not candidate or _direction(candidate) != facts.direction:
+                if not candidate or _direction(candidate) != direction:
                     continue
                 if anchors and not any(word in candidate.lower() for word in anchors):
                     continue
@@ -142,21 +148,21 @@ def _source_finding(item: dict, *, language: str = "en") -> str:
                 if facts.observational and (not re.search(r"associat|correlat|linked", candidate, re.I)
                         or re.search(r"\bcaused?|\bprevents?|\bproves?|will reduce|led to", candidate, re.I)):
                     continue
-                if facts.direction == "noninferiority" and re.search(r"superior|equivalen|as effective", candidate, re.I):
+                if direction == "noninferiority" and re.search(r"superior|equivalen|as effective", candidate, re.I):
                     continue
                 if population and not re.search(r"patients|participants|adults|children|neonat", candidate, re.I):
                     candidate = f"In {population}, " + _lower_start(candidate)
                 if len(candidate.split()) <= 60:
                     return candidate
-    if primary and not facts.primary_endpoint and facts.direction not in {"unclear", "mixed_or_unclear"}:
+    if primary and not facts.primary_endpoint and direction not in {"unclear", "mixed_or_unclear"}:
         for sentence in sentences(primary):
             candidate = _qualitative(sentence)
-            if not candidate or _direction(candidate) != facts.direction:
+            if not candidate or _direction(candidate) != direction:
                 continue
             if facts.observational and (not re.search(r"associat|correlat|linked", candidate, re.I)
                     or re.search(r"\bcaused?|\bprevents?|\bproves?|will reduce|led to", candidate, re.I)):
                 continue
-            if facts.direction == "noninferiority" and re.search(r"superior|equivalen|as effective", candidate, re.I):
+            if direction == "noninferiority" and re.search(r"superior|equivalen|as effective", candidate, re.I):
                 continue
             if subgroup_only and not re.search(r"subgroup|post[- ]hoc|exploratory|only (?:in|among)", candidate, re.I):
                 continue
@@ -166,17 +172,17 @@ def _source_finding(item: dict, *, language: str = "en") -> str:
     if not primary or not facts.primary_endpoint:
         finding = ("The clinical implication of the reported findings remains uncertain." if primary else
                    "The primary clinical result is not reported in the available source.")
-    elif facts.direction == "negative_or_null":
+    elif direction == "negative_or_null":
         finding = (f"No clear association with {endpoint} was demonstrated." if facts.observational else
                    f"No clear improvement in {endpoint} was demonstrated.")
-    elif facts.direction == "noninferiority":
+    elif direction == "noninferiority":
         finding = f"Noninferiority was reported for {endpoint}; superiority was not established."
-    elif facts.direction == "positive" and subgroup_only:
+    elif direction == "positive" and subgroup_only:
         finding = f"An overall benefit for {endpoint} remains uncertain."
-    elif facts.direction == "positive":
+    elif direction == "positive":
         finding = (f"An association with improved {endpoint} was reported." if facts.observational else
                    f"An improvement in {endpoint} was reported.")
-    elif facts.direction == "harm":
+    elif direction == "harm":
         finding = f"Worse {endpoint} was reported."
     else:
         finding = f"The finding for {endpoint} remains inconclusive."
@@ -186,7 +192,9 @@ def _source_finding(item: dict, *, language: str = "en") -> str:
 def _study_context(item: dict, facts, language: str) -> str:
     population = _population(facts, item)
     design = str(facts.design or "")
-    kind = ("noninferiority trial" if re.search(r"noninferior", design, re.I) else
+    kind = ("meta-analysis" if re.search(r"meta[- ]analysis", design + " " + str(item.get("title") or ""), re.I) else
+            "systematic review" if re.search(r"systematic review", design + " " + str(item.get("title") or ""), re.I) else
+            "noninferiority trial" if re.search(r"noninferior", design, re.I) else
             "randomized trial" if re.search(r"randomi[sz]|\bRCT\b", design, re.I) else
             "observational study" if facts.observational else "study")
     comparison = source_comparison(str(facts.intervention_comparator or ""))
@@ -232,6 +240,16 @@ def reader_bottom_line(item: dict, *, language: str = "en") -> str:
     return context + " " + finding
 
 
+def commentary_brief(value: str) -> str:
+    """Shorten the stock opening on saved commentary, retaining attribution."""
+    value = re.sub(r"(?i)^\s*(?:\*\*)?BOTTOM LINE:(?:\*\*)?\s*", "", value.strip())
+    return re.sub(
+        r"(?i)^This (?:educational )?(overview|commentary|review|roundup) presents no "
+        r"(?:new|original) data(?: and |; it )(?=explains|reports|highlights|recommends|cautions|distinguishes)",
+        lambda match: "The " + match[1].lower() + " ", value,
+    )
+
+
 def reader_rating_line(item: dict) -> str:
     """Classic compact labels; retain actual values, never invent a high score."""
     fields = (("Source quality", "source_quality_label"), ("Usefulness", "clinical_usefulness_1_5"),
@@ -257,7 +275,7 @@ _DETAIL_LABELS = {
     label.casefold(): label for label in (
         "Study type", "Population/setting", "Population", "Intervention/exposure & comparator",
         "Intervention/exposure", "Primary endpoints", "Key results", "Secondary results",
-        "Limitations", "Why this matters", "Source", "Source basis", "Reported result (saved report)",
+        "Limitations", "Why this matters", "Source", "Source basis", "Reported result",
         "Background", "Importance", "Objectives", "Design", "Methods", "Setting", "Participants",
         "Interventions", "Main outcomes and measures", "Results", "Findings", "Conclusions",
         "Conclusions and relevance", "Interpretation", "Design, setting, and participants",
@@ -289,12 +307,25 @@ def format_reader_detail(detail: str) -> str:
     detail = re.sub(r"(?i)\bSecondary results \(do not replace the primary outcome\):\s*",
                     "\n- Secondary results: ", detail)
     rows, values, label = [], [], ""
+    seen = set()
+    # Prefer the result and limitation fields for repeated source sentences.
+    # Never use fuzzy matching for measurements, units or negative findings.
+    reserved = {sentence for line in detail.splitlines()
+                if (field := _DETAIL_FIELD.match(line)) and _DETAIL_LABELS[field[1].casefold()]
+                in {"Key results", "Limitations", "Primary endpoints", "Study type"}
+                for sentence in sentences(field[2]) if len(sentence.split()) >= 8}
 
     def flush():
         if label and values:
             text = " ".join(values).strip().rstrip(";")
             if label not in {"Source", "Source basis"}:
-                rows.append(f"- **{label}:** {text}")
+                if text.casefold().rstrip(".") == "not reported":
+                    return
+                if label in {"Interpretation", "Population/setting", "Population", "Conclusions"}:
+                    text = " ".join(s for s in sentences(text) if s not in reserved)
+                if text and (label, text) not in seen:
+                    rows.append(f"- **{label}:** {text}")
+                    seen.add((label, text))
             elif re.search(r"https?://", text):
                 rows.extend(["", text, ""])  # Keep a real citation, omit its redundant label.
 
@@ -319,12 +350,15 @@ def format_reader_detail(detail: str) -> str:
             label, values = "", []
             rows.append(raw)
     flush()
-    return "\n".join(rows).strip()
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(rows)).strip()
 
 
 def reader_deep_dive(item: dict, detail: str, *, language: str = "en") -> str:
     """Keep detailed primary results and limitations, with one short core."""
     rows, old_core = [], str(item.get("_reader_original_bottom_line") or item.get("bottom_line") or "")
+    # A legacy multiline audit core may repeat the very same interpretation
+    # inside several fields. Preserve unique qualifiers and all references.
+    detail = re.sub(r"(?<=\.) +Limitations: +", "\n- Limitations: ", detail)
     for line in detail.splitlines():
         if re.match(r"\s*(?:\*\*)?BOTTOM LINE:(?:\*\*)?", line, re.I):
             old_core = re.sub(r"^\s*(?:\*\*)?BOTTOM LINE:(?:\*\*)?\s*", "", line, flags=re.I)
@@ -334,6 +368,12 @@ def reader_deep_dive(item: dict, detail: str, *, language: str = "en") -> str:
         rows.append(line)
     if _STATISTICS.search(old_core) and not _STATISTICS.search("\n".join(rows)):
         reported = old_core.split("Reported results:", 1)[-1].strip()
-        rows.extend(["", "- Reported result (saved report): " + reported])
+        rows.extend(["", "- Reported result: " + reported])
     brief = _legacy_prose(old_core) if _legacy(item) else ""
-    return f"**BOTTOM LINE:** {brief or reader_bottom_line(item, language=language)}\n\n" + format_reader_detail("\n".join(rows))
+    formatted = format_reader_detail("\n".join(rows))
+    # Keep one complete copy of nested, repeated interpretation paragraphs.
+    lines = formatted.splitlines()
+    interpretations = [line for line in lines if line.startswith("- **Interpretation:** ")]
+    lines = [line for line in lines if line not in interpretations or
+             not any(other.startswith(line + " ") for other in interpretations)]
+    return f"**BOTTOM LINE:** {brief or reader_bottom_line(item, language=language)}\n\n" + "\n".join(lines).strip()

@@ -4,12 +4,12 @@ import datetime as dt
 import os
 import re
 from typing import Any, Dict, List
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urlsplit
 
 import feedparser
 import requests
 
-
+_VIDEO_ID = re.compile(r"[0-9A-Za-z_-]{8,64}")
 
 
 def _diag_inc(diagnostics: dict[str, Any] | None, key: str, amount: int = 1) -> None:
@@ -32,54 +32,82 @@ def _parse_feed_dt(value: Any) -> dt.datetime | None:
         try:
             text = value.strip().replace("Z", "+00:00")
             return _utc(dt.datetime.fromisoformat(text))
-        except Exception:
+        except (ValueError, OverflowError):
             pass
-    try:
-        parsed = feedparser._parse_date(value)  # type: ignore[attr-defined]
-        if parsed:
-            return dt.datetime(*parsed[:6], tzinfo=dt.timezone.utc)
-    except Exception:
-        return None
+    if isinstance(value, tuple) and len(value) >= 6:
+        try:
+            return dt.datetime(*value[:6], tzinfo=dt.timezone.utc)
+        except (ValueError, TypeError, OverflowError):
+            return None
     return None
 
 
 def _video_id_from_entry(entry: Any) -> str:
+    ids = set()
     for key in ("yt_videoid", "yt_videoId", "videoid", "id"):
         val = str(getattr(entry, key, "") or "").strip()
         if val.startswith("yt:video:"):
             val = val.rsplit(":", 1)[-1]
-        if re.fullmatch(r"[0-9A-Za-z_-]{8,}", val):
-            return val
+        if _VIDEO_ID.fullmatch(val):
+            ids.add(val)
     link = str(getattr(entry, "link", "") or "").strip()
-    if link:
-        qs = parse_qs(urlparse(link).query)
-        if qs.get("v"):
-            return qs["v"][0]
-    return ""
+    # Atom parsers can expose a bare <id> as the link when no alternate
+    # URL is given. Never use an arbitrary feed URL for later acquisition.
+    if link and link != getattr(entry, "id", None):
+        try:
+            uri = urlsplit(link)
+            if uri.scheme not in {"https", "http"} or uri.netloc.lower() not in {
+                "www.youtube.com", "youtube.com", "m.youtube.com",
+            }:
+                return ""
+            if uri.path == "/watch":
+                values = parse_qs(uri.query).get("v", [])
+                if len(values) != 1:
+                    return ""
+                linked = values[0]
+            elif uri.path.startswith(("/shorts/", "/live/")):
+                linked = uri.path.split("/", 2)[2].rstrip("/")
+            else:
+                return ""
+            if not _VIDEO_ID.fullmatch(linked):
+                return ""
+            ids.add(linked)
+        except ValueError:
+            return ""
+    return ids.pop() if len(ids) == 1 else ""
 
 
 def parse_youtube_rss(xml_text: str, *, hours: int = 24, max_items: int = 10, now_utc: dt.datetime | None = None) -> List[Dict[str, Any]]:
+    return _parse_entries(feedparser.parse(xml_text or ""), hours, max_items, now_utc)
+
+
+def _published(entry):
+    return _parse_feed_dt(getattr(entry, "published", "")) or _parse_feed_dt(getattr(entry, "published_parsed", None))
+
+
+def _parse_entries(feed, hours, max_items, now_utc):
+    if max_items <= 0:
+        return []
     if now_utc is None:
         now_utc = dt.datetime.now(dt.timezone.utc)
     else:
         now_utc = _utc(now_utc) or dt.datetime.now(dt.timezone.utc)
     cutoff = now_utc - dt.timedelta(hours=hours)
-    feed = feedparser.parse(xml_text or "")
     channel_name = str(getattr(feed.feed, "title", "") or "").strip()
     out: List[Dict[str, Any]] = []
+    seen = set()
     for entry in getattr(feed, "entries", []) or []:
         video_id = _video_id_from_entry(entry)
-        if not video_id:
+        if not video_id or video_id in seen:
             continue
-        published = _parse_feed_dt(getattr(entry, "published", "") or getattr(entry, "published_parsed", None))
-        updated = _parse_feed_dt(getattr(entry, "updated", "") or getattr(entry, "updated_parsed", None))
-        effective_dt = published or updated
-        if effective_dt is None:
+        # A description edit is not evidence that an old upload is new.
+        published = _published(entry)
+        if published is None or not cutoff <= published <= now_utc:
             continue
-        if not (cutoff <= effective_dt <= now_utc + dt.timedelta(hours=1)):
-            continue
+        seen.add(video_id)
+        updated = _parse_feed_dt(entry.get("updated")) or _parse_feed_dt(entry.get("updated_parsed"))
         title = str(getattr(entry, "title", "") or "").strip()
-        url = str(getattr(entry, "link", "") or "").strip() or f"https://www.youtube.com/watch?v={video_id}"
+        url = f"https://www.youtube.com/watch?v={video_id}"
         summary = str(getattr(entry, "summary", "") or getattr(entry, "description", "") or "").strip()
         entry_channel = str(getattr(entry, "author", "") or channel_name).strip()
         out.append(
@@ -87,7 +115,7 @@ def parse_youtube_rss(xml_text: str, *, hours: int = 24, max_items: int = 10, no
                 "id": video_id,
                 "title": title,
                 "channel": entry_channel,
-                "published_at": effective_dt,
+                "published_at": published,
                 "updated_at": updated,
                 "url": url,
                 "description": summary,
@@ -176,19 +204,26 @@ def list_recent_videos_rss(channel, *, hours=24, max_items=10, diagnostics=None,
         atom = "{http://www.w3.org/2005/Atom}"
         if root.tag != atom + "feed":
             raise ValueError("not_atom_feed")
-        feed_id = root.findtext(atom + "id", "")
-        if feed_id.startswith("yt:channel:") and feed_id.rsplit(":", 1)[-1] != identity.channel_id:
-            return Listing(status="identity_conflict", identity=Identity("conflict", identity.channel_id, "feed_mismatch", identity.source_url), http_status=http_status)
+        yt = "{http://www.youtube.com/xml/schemas/2015}"
+        # YouTube emits the bare 22-character suffix on the feed root
+        # and the full UC-prefixed ID on individual uploads.
+        channel_id = identity.channel_id
+        root_ids = {channel_id, channel_id[2:]}
+        feed_id = root.findtext(atom + "id", "").strip()
+        feed_uploader = root.findtext(yt + "channelId", "").strip()
         entries = root.findall(atom + "entry")
-        uploaders = [e.findtext("{http://www.youtube.com/xml/schemas/2015}channelId", "") for e in [root] + entries]
-        if any(cid and cid != identity.channel_id for cid in uploaders):
+        author_urls = [e.findtext(atom + "author/" + atom + "uri", "").strip() for e in [root, *entries]]
+        if ((feed_id.startswith("yt:channel:") and feed_id.removeprefix("yt:channel:") not in root_ids)
+                or (feed_uploader and feed_uploader not in root_ids)
+                or any(e.findtext(yt + "channelId", channel_id).strip() != channel_id for e in entries)
+                or any("/channel/" in url and url.rstrip("/").rsplit("/channel/", 1)[1] != channel_id for url in author_urls)):
             return Listing(status="identity_conflict", identity=Identity("conflict", identity.channel_id, "feed_mismatch", identity.source_url), http_status=http_status)
-        items = parse_youtube_rss(text, hours=hours, max_items=max_items, now_utc=now_utc)
+        parsed = feedparser.parse(text)
+        items = _parse_entries(parsed, hours, max_items, now_utc)
         # A malformed entry is not evidence of a valid old/empty channel.
         if entries and not items:
-            parsed = feedparser.parse(text)
-            if any(not _video_id_from_entry(e) or not _parse_feed_dt(getattr(e, "published", "") or getattr(e, "updated", "")) for e in parsed.entries):
-                return Listing(status="parse_error", identity=identity, http_status=http_status)
+            if len(parsed.entries) != len(entries) or any(not _video_id_from_entry(e) or not _published(e) for e in parsed.entries):
+                raise ValueError("invalid_youtube_entry")
         _diag_inc(diagnostics, "rss_fallback_success_total")
         _diag_inc(diagnostics, "videos_listed_total", len(entries))
         _diag_inc(diagnostics, "videos_kept_after_date_total", len(items))
