@@ -456,3 +456,26 @@ def test_prior_notice_blocks_late_unannotated_original():
     receipt(notice)
     result = ledger().decide(p.paper_metadata(paper("9001")))
     assert result.action == "review" and result.category == "original_with_linked_notice"
+
+
+def test_same_run_notice_withholds_linked_original_before_selection(monkeypatch, tmp_path):
+    main = configure_main(monkeypatch, tmp_path, [{'source': 'pubmed', 'name': 'ICU', 'query': 'ICU'}])
+    mock_source(monkeypatch, ['1', '2'])
+    from newsagent2 import collectors_pubmed as collector
+    original = collector.fetch_pubmed_records
+
+    def records(ids):
+        rows = original(ids)
+        for row in rows:
+            if row["id"] == "2":
+                row["publication_types"] = ["Retraction of Publication"]
+                row["comments_corrections"] = [{"ref_type": "RetractionOf", "pmid": "1"}]
+        return rows
+
+    monkeypatch.setattr(collector, 'fetch_pubmed_records', records)
+    main.main()
+    saved = json.loads(next((tmp_path / 'out').rglob('cybermed_pubmed_ingestion.json')).read_text())
+    review = next(iter(saved['queries'].values()))["review"]
+    assert [r["record"]["id"] for r in review.values()] == ["1"]
+    digests = json.loads(next((tmp_path / 'out').rglob('cybermed_daily_digests.json')).read_text())
+    assert [r["pmid"] for r in digests["digests"][0]["items"]["pubmed"]] == ["2"]

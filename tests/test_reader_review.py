@@ -73,7 +73,8 @@ def test_other_endpoint_null_does_not_reverse_an_association_in_new_or_old_diges
         "Conclusions: Exposure was associated with a lower incidence of postoperative AKI."))
     facts = build_pubmed_facts(item)
     assert facts.direction == "positive"
-    legacy = {**item, "pubmed_facts": {**facts.to_dict(), "direction": "negative_or_null"}}
+    legacy = {**item, "pubmed_facts": {**facts.to_dict(), "primary_results": facts.reported_results,
+                                      "direction": "negative_or_null"}}
     for record in (item, legacy):
         brief = reader_bottom_line(record)
         assert "associated with" in brief and "AKI" in brief and "mortality" not in brief
@@ -131,3 +132,37 @@ def test_saved_commentary_keeps_author_caution():
     text = "BOTTOM LINE: This educational review presents no new data and cautions that evidence is limited."
     assert commentary_brief(text) == "The review cautions that evidence is limited."
     assert commentary_brief("This paper presents no new data.") == "This paper presents no new data."
+
+
+def test_exact_quote_for_another_endpoint_does_not_validate_a_summary():
+    from newsagent2.clinical_reader import reader_summary_issues
+    primary = "Exposure was associated with lower odds of AKI."
+    unrelated = "Mortality was lower in the exposed group."
+    row = paper("1083", title="Postoperative AKI after exposure to the medication", abstract="Design: Retrospective cohort. Primary outcome: Postoperative AKI within 7 days. "
+                f"Results: {primary} {unrelated}")
+    facts = build_pubmed_facts(row)
+    summary = "The retrospective cohort evaluated postoperative AKI after exposure to the medication. " + primary
+    assert "unbound_result_quote" in reader_summary_issues(row, facts, summary, unrelated)
+    from dataclasses import replace
+    stored = replace(facts, primary_results=facts.reported_results)
+    assert "quote_outside_primary_endpoint" in reader_summary_issues(row, stored, summary, unrelated)
+    assert reader_summary_issues(row, facts, summary, primary) == []
+
+
+@pytest.mark.parametrize("endpoint", ["AKI", "Mortality", "Re-intubation", "Pain"])
+@pytest.mark.parametrize("qualifier", [
+    "This difference was not statistically significant.", "The difference was not significant (P=.28).",
+    "The adjusted estimate remained uncertain.",
+])
+def test_primary_follow_up_qualifier_survives_another_endpoint(endpoint, qualifier):
+    other = "AKI" if endpoint == "Mortality" else "Mortality"
+    finding = f"{endpoint} incidence was lower with Drug A than Drug B."
+    row = paper("1099", title="Randomized medication comparison", abstract=(
+        f"Design: Randomized trial. Primary outcome: {endpoint}. Results: "
+        f"{finding} {qualifier} {other} improved with Drug A."))
+    facts = build_pubmed_facts(row)
+    assert qualifier in facts.primary_results
+    assert facts.direction in {"negative_or_null", "mixed_or_unclear"}
+    assert "incidence was lower" not in reader_bottom_line(row)
+    assert "incidence was lower" not in reader_bottom_line({**row, "pubmed_facts": facts.to_dict()})
+    assert f"{other} improved" in facts.secondary_results

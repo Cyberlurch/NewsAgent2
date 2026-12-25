@@ -210,24 +210,42 @@ _OUTCOME = re.compile(
 )
 
 
-def endpoint_evidence(endpoint: str, results: str) -> str:
-    """Identify unambiguous results for a named outcome, retaining complete sentences.
+def _outcomes(text: str) -> set[str]:
+    return {match.casefold().replace("acute kidney injury", "aki").replace("-", "")
+            for match in _OUTCOME.findall(text)}
 
-    A mixed sentence about AKI and mortality is insufficient evidence of the
-    direction of either one. Keep all original wording for the detailed view.
+
+def endpoint_evidence(endpoint: str, results: str) -> str:
+    """Keep the outcome with its qualifiers, including follow-up sentences.
+
+    A mixed sentence about AKI and mortality cannot establish which one
+    a P-value refers to. Keep the complete sentence in the detailed view.
     """
-    def outcomes(text):
-        return {match.casefold().replace("acute kidney injury", "aki").replace("-", "")
-                for match in _OUTCOME.findall(text)}
-    target = outcomes(endpoint)
+    target = _outcomes(endpoint)
     if len(target) != 1 or "composite" in target:
         return results
-    selected = [s for s in sentences(results) if outcomes(s) == target]
-    if not selected:
-        return "" if outcomes(results) - target else results
-    overall = [s for s in selected if not re.search(
-        r"\b(?:exploratory|subgroup|post[- ]hoc|interaction|sensitivity analysis)\b", s, re.I)]
-    return " ".join(overall or selected)
+    # Keep qualifications and estimates with their preceding comparison.
+    # An independently named measure (e.g. adherence) starts a new block.
+    overall, subgroup = [], []
+    current = None
+    for sentence in sentences(results):
+        named = _outcomes(sentence)
+        exploratory = re.search(
+            r"\b(?:exploratory|subgroup|post[- ]hoc|interaction|sensitivity analysis)\b", sentence, re.I)
+        if named:
+            current = (subgroup if exploratory else overall) if named == target else None
+        elif not re.match(
+                r"^(?:this|these|it|neither|however|although|but|yet|after adjustment|"
+                r"compared (?:to|with)|(?:the |an? |no )?(?:adjusted |absolute |relative |estimated |"
+                r"statistically |significant )*(?:difference|estimate|effect|result|finding|association|"
+                r"reduction|change|(?:odds|risk|hazard) ratio|confidence interval|significance)|"
+                r"p\s*[<=>≤≥]|\d+% CI|(?:OR|HR|RR|CI)\b)", sentence, re.I):
+            current = None
+        if current is not None:
+            current.append(sentence)
+    if not overall and not subgroup:
+        return "" if _outcomes(results) - target else results
+    return " ".join(overall or subgroup)
 
 
 def build_pubmed_facts(item: dict[str, Any]) -> PubMedFacts:
@@ -267,15 +285,14 @@ def build_pubmed_facts(item: dict[str, Any]) -> PubMedFacts:
     intervention = " versus ".join(filter(None, [s.get("interventions"), s.get("comparators")]))
     if not intervention:
         intervention = " ".join(x for x in sentences(methods) if re.search(r"versus|\bvs\b|control|intervention", x, re.I))
-    # Bind primary interpretation to explicit endpoint sentences where possible.
-    # Do not let an unrelated secondary/safety endpoint determine polarity.
-    endpoint_terms = set(re.findall(r"\b(?:mortality|survival|delirium|infection|complications|composite|pain)\b", endpoint, re.I))
-    if endpoint_terms:
-        selected = [x for x in sentences(primary) if any(re.search(r"\b" + re.escape(t) + r"\b", x, re.I) for t in endpoint_terms)]
-        other = [x for x in sentences(primary) if x not in selected]
-        if selected:
-            primary = " ".join(selected)
-            secondary = " ".join(filter(None, [secondary, " ".join(other)]))
+    # Use one endpoint boundary for the audit core and the reader. Rejected
+    # sentences stay available in the detail view, including mixed endpoints.
+    focused = endpoint_evidence(endpoint, primary)
+    if focused and focused != primary:
+        included = set(sentences(focused))
+        other = [sentence for sentence in sentences(primary) if sentence not in included]
+        secondary = " ".join(filter(None, [secondary, " ".join(other)]))
+        primary = focused
     primary = _bounded(primary, 3500)
     direction = result_direction(endpoint_evidence(endpoint, primary))
     limitation = s.get("limitations", "") or " ".join(x for x in sentences(results + " " + conclusions)

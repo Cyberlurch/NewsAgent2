@@ -11,7 +11,7 @@ import re
 from dataclasses import fields
 
 from .cybermed_quality import contains_generation_error_text, safe_generated_text
-from .pubmed_facts import PubMedFacts, result_direction, sentences
+from .pubmed_facts import PubMedFacts, endpoint_evidence, result_direction, sentences
 
 
 _COMMON = set("a an the and or of to in on for with from by as at is was were are this these those study trial clinical primary secondary outcome outcomes results result reported reports finding findings implication implications remains remain uncertain uncertainty patients patient participants adults adult children treatment treatments group groups compared comparison versus control intervention interventions randomized randomised abstract source evidence authors evaluated evaluate effect effects benefit benefits demonstrated significant statistically available examined investigate investigated including routine usual care synthetic illustrative".split())
@@ -135,6 +135,11 @@ def reader_summary_issues(item: dict, facts: PubMedFacts, text: str, quote: str,
     if source:
         if not quote.strip() or len(quote) > 600 or _normal(quote) not in _normal(source):
             issues.append("unbound_result_quote")
+        elif facts.primary_results and facts.primary_endpoint:
+            # Even a verbatim quotation can describe an unrelated outcome.
+            relevant = endpoint_evidence(facts.primary_endpoint, source)
+            if _normal(quote) not in _normal(relevant):
+                issues.append("quote_outside_primary_endpoint")
     elif not _unstructured_result(facts, quote) and (quote.strip() or re.search(r"\b(?:reduced|improved|beneficial|effective|superior|noninferior)\b", " ".join(parts[1:]), re.I)):
         issues.append("results_unavailable")
     finding = " ".join(parts[1:])

@@ -15,8 +15,10 @@ built from copies of saved material. They do not prove inbox delivery.
 - A saved cohort summary applied the null result for a different endpoint to
   the primary one. A targeted regression test uses invented data to reproduce
   this. The reader now uses endpoint-specific statements and retains the full
-  comparisons in the detail view. Numeric validation checks units as well as
-  values. A text match alone does not establish clinical validity.
+  comparisons in the detail view. A following significance or uncertainty
+  statement stays with the comparison it qualifies. A quote about a different
+  endpoint cannot support the primary result. Numeric validation checks units
+  as well as values. A text match alone does not establish clinical validity.
 - The Weekly replay for 21–23 December produced 14 papers, 15 identified
   educational articles and three top picks. The correction appeared separately.
   In a Monthly layout comparison using the same eight papers and six educational
@@ -62,8 +64,11 @@ and clinical inequalities. These checks do not simulate every email client.
 
 The offline suite, configuration checks and ten cadence scenarios exercise
 delivery with stubs. The current daily digest archive has no Cybermed entry
-for 1 December. A gap alone does not establish why a message was absent.
-No history was synthesized and no edition was retried.
+for 1 December. The [scheduled run](https://github.com/Cyberlurch/NewsAgent2/actions/runs/46767115210)
+was created at 23:10 UTC, already 2 December in Stockholm. Edition planning
+stopped because the logical date was ambiguous. The [3 December change](https://github.com/Cyberlurch/NewsAgent2/commit/e7b5713285b80265b99064c1a1bbf0875e603dd4)
+already separates morning dispatch from native fallback scheduling. No history
+was synthesized and no edition was retried.
 
 After deployment, monitor the next scheduled ingestion checkpoints and the
 oldest pending day, new review records, feed access failures, transcript
