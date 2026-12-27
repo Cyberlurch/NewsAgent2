@@ -187,7 +187,33 @@ added. The previous calendar anniversary is excluded and clamped to the last
 valid day of a shorter month. Weeks span exactly seven dates. The UI shows
 both included dates. These preferences have no effect on email delivery. Shared links include
 only the paper ID. Copying a journal club question is a local action.
-Papers added after the editorial edition can take the cover. The weekly feature also supplies a discussion prompt for a selected paper.
+## Weekly front page
+
+The first successful reader export of each Stockholm week publishes up to
+three eligible top picks in `edition.cover`. The trigger runs on Mondays
+at 10:35 Stockholm time and after successful Cybermed runs. Daily refreshes
+update the index, while retaining the cover positions. Withdrawn or affected
+entries are replaced immediately on the next export. The Journal Club is
+chosen separately and can refer to a different article.
+
+The exporter reads the prior public JSON as data only, checks that the reader
+branch has not moved and stores at most eight preceding Mondays with lists
+of public IDs. A nine-paper pool can protect the lead for eight prior weeks.
+With at least 27 distinct eligible papers no slot needs to repeat. Smaller
+pools rotate least recently used leads before repeating them. Parallel
+publications and duplicate identifiers are grouped. Publications newly added
+since the previous Monday get priority among unused papers. Older material
+is labelled *Ur arkivet*, including newly added papers with a known publication
+date over 30 days before the issue Monday. Topic diversity, ICU relevance,
+guidance and trials break ties.
+
+All visitors see the same published selection. The issue stamp uses ISO weeks.
+If GitHub is unavailable the embedded copy retains its actual issue stamp.
+Each topic illustration is decorative, drawn locally from fixed SVG shapes.
+Article metadata selects the theme and never supplies markup. No external
+image service, additional tracking, mailing or model call is involved.
+
+The weekly feature also supplies a discussion prompt for a selected paper.
 Study-specific editorial text is matched by identifier. Generic reading
 questions for other papers are distinct from clinical findings. Never infer
 a clinical claim from an automated archive title.

@@ -95,15 +95,29 @@ async function copyText(value,button){
   button.parentNode.after(area);area.select();
  }
 }
+// Use the last published issue, even if a browser has a different local date.
+function coverEdition(){
+ const c=archive.edition?.cover;
+ if(!c||typeof c.monday!=='string'||!/^\d{4}-\d\d-\d\d$/.test(c.monday)||
+   new Date(c.monday).getUTCDay()!==1||!Array.isArray(c.ids)||c.ids.length>3||
+   !Array.isArray(c.archived)||c.archived.length>3||new Set(c.ids).size!==c.ids.length||
+   !c.ids.every(k=>typeof k==='string'&&/^(?:[1-9]\d{0,9}|WHO-9789240127418)$/.test(k))||
+   !c.archived.every(k=>c.ids.includes(k)))return null;
+ return c;
+}
+function coverWeek(monday){
+ const thursday=new Date(Date.parse(monday)+3*86400000);
+ const year=thursday.getUTCFullYear();
+ const week=Math.floor((thursday-Date.UTC(year,0,1))/604800000)+1;
+ return 'V. '+week+' · '+year;
+}
 function selectCovers(){
- const today=allDates();
- const ordered=all.filter(p=>p.top&&p.kind!=='notice'&&p.added<=today)
-  .sort((a,b)=>Number(b.added>bundle.updated)-Number(a.added>bundle.updated)||
-    b.added.localeCompare(a.added)||Number(!!b.cover)-Number(!!a.cover)||
-    Number(discussed(b))-Number(discussed(a))||Number(isGuide(b))-Number(isGuide(a))||
-    b.date.localeCompare(a.date));
- const fresh=ordered.filter(p=>age(today,p.added)<31);
- return (fresh.length?fresh:ordered).slice(0,3);
+ const c=coverEdition();
+ if(c)return c.ids.map(k=>byId.get(k)).filter(p=>p?.top&&p.kind!=='notice');
+ // Older portable indices predate the weekly edition.
+ return all.filter(p=>p.top&&p.kind!=='notice'&&p.added<=allDates())
+  .sort((a,b)=>b.added.localeCompare(a.added)||Number(!!b.cover)-Number(!!a.cover)||
+               Number(discussed(b))-Number(discussed(a))||b.date.localeCompare(a.date)).slice(0,3);
 }
 // Match an entire identifier or an AND search of Swedish/English concepts.
 const concepts=[
@@ -293,40 +307,16 @@ function article(p){
  ${p.related?.length?`<h3>${p.kind==='notice'?'Berörda publikationer':'Samma titel i tidskriften'}</h3>${p.related.map(id=>link('https://pubmed.ncbi.nlm.nih.gov/'+id+'/','PMID '+esc(id))).join(' · ')}`:''}
  <div class="note">${p.id.startsWith('WHO')?'ISBN 9789240127418':'PMID '+p.id}${p.doi?' · DOI '+esc(p.doi):''}<br>${p.summary?(p.top?'Redaktionellt urval':'Ämnesfördjupning'):'Arkiverad'} ${fmt(p.summary?bundle.updated:p.added)}</div>`,'article');
 }
-function art(){
- // Decorative spherical engraving. Orthographic Fibonacci lattices, clipped to the masthead.
- function sphere(x,y,r,alpha,seed){
- let m=`<g opacity="${alpha}" transform="translate(${x} ${y}) scale(${r/100})"><circle r="106" fill="url(#glow)"/><circle r="95" fill="url(#core)" stroke="#6cdbcc" stroke-width=".6"/>`;
- for(let i=0;i<520;i++){
- let z=i/520,a=i*2.39996+seed,s=95*Math.sqrt(1-z*z),u=Math.sin(a)*s,v=Math.cos(a)*s;
- m+=`<circle cx="${u.toFixed(1)}" cy="${v.toFixed(1)}" r="${(.53+Math.cos(i)*.27).toFixed(2)}" fill="#b9f1d8" opacity="${(.32+.45*z).toFixed(2)}"/>`;
- }
- for(let i=0;i<72;i++){
- let z=i/72,a=i*2.39996+seed,s=Math.sqrt(1-z*z),l=110+6*Math.cos(4*i);
- m+=`<g transform="rotate(${a*57.2958})" stroke="#90dbc4" stroke-width="1.1" opacity="${.8-z*.43}"><path d="M${92*s} 0H${l*s}" /><g transform="translate(${l*s} 0)" fill="#b7e5c4" stroke-width=".65"><circle cy="2.3" r="1.9"/><circle cy="-2.3" r="1.9"/><circle cx="2.9" r="1.9"/></g></g>`;
- }
- return m+'</g>';
- }
- return `<svg class="illustration" viewBox="0 0 420 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="core" cx=".35" cy=".27" r=".74"><stop stop-color="#4ab7a2"/><stop offset=".5" stop-color="#137677"/><stop offset=".86" stop-color="#075058"/><stop offset="1" stop-color="#032d37"/></radialGradient><radialGradient id="glow"><stop offset=".7" stop-color="#6ac9c1" stop-opacity=".47"/><stop offset="1" stop-color="#86e4be" stop-opacity="0"/></radialGradient><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#8bd3cb" opacity=".32"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"/><g stroke="#6ed4c2" opacity=".3" fill="none" stroke-width=".7"><circle cx="236" cy="171" r="175"/><circle cx="236" cy="171" r="186"/><circle cx="236" cy="171" r="155" stroke-dasharray="2 5"/></g>${sphere(393,15,56,.48,.5)}${sphere(92,317,46,.7,1)}${sphere(236,171,122,1,1.8)}</svg>`;
-}
-// A lighter print-style illustration for non-influenza covers.
-function waves(){
- let lines='';
- for(let i=0;i<42;i++){
-  const y=30+i*7;
-  lines+=`<path d="M0 ${y} C95 ${y-155} 165 ${y+95} 213 ${y-24} S320 ${315-i*6} 470 ${110+i*3}" opacity="${.22+.3*Math.sin(i/15)}"/>`;
- }
- return `<svg class="illustration" viewBox="0 0 420 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#9ef7d8" stroke-width="1.25">${lines}</g></svg>`;
-}
-let engraving='',featureKey='';
+/* COVER_ART */
+let featureKey='';
 function feature(p,covers){
- if(p.art==='influenza'&&!engraving)engraving=art();
+ const c=coverEdition();
  const pos=covers.indexOf(p);
- const tip=age(allDates(),p.added)>=31?'Ur arkivet':'I fokus';
- return `<article class="hero">${p.art==='influenza'?engraving:waves()}<div class="heroBody">
- <div class="overline">${icon('star')} ${tip} <span class="dot"></span> ${esc(p.trial||kinds[p.kind])}</div>
+ const tip=(c?c.archived.includes(p.id):age(allDates(),p.added)>=31)?'Ur arkivet':'I fokus';
+ return `<article class="hero" aria-label="Veckans urval">${coverArt(p,c?Math.floor(Date.parse(c.monday)/604800000)+pos:0)}<div class="heroBody">
+ <div class="overline">${icon('star')} ${tip}${c?' <span class="dot"></span> <span class="stamp">'+coverWeek(c.monday)+'</span>':''}</div>
  <h2 lang="en">${esc(p.question||p.title)}</h2>${p.summary?'<p lang="en">'+esc(p.summary)+'</p>':''}
- <div class="meta">${esc(p.journal)} · ${fmt(p.date)}${p.trial?' · '+kinds[p.kind]:''}</div>
+ <div class="meta">${p.trial?'<strong>'+esc(p.trial)+'</strong> · ':''}${esc(p.journal)} · ${fmt(p.date)} · ${kinds[p.kind]}</div>
  <div class="row">${weekly?.id===p.id?'<button class="link" data-short="club">Veckans journal club →</button>':'<button class="link" data-read="'+p.id+'">'+(p.discuss?'Journal club':'Läs mer')+' →</button>'}${bookmark(p,true)}${p.free?link(p.free,icon('open')+(['41869847','41869844'].includes(p.id)?' Rekommendationer':' Fri fulltext'),'bare'):link(sid(p),'PubMed ↗','bare')}</div></div>
  ${covers.length>1?`<div class="coverNav"><button aria-label="Föregående utvalda artikel" data-turn="-1">←</button><span aria-live="polite">${pos+1} / ${covers.length}</span><button aria-label="Nästa utvalda artikel" data-turn="1">→</button></div>`:''}</article>`;
 }
@@ -503,7 +493,7 @@ document.addEventListener('click',e=>{
  if(k==='teamCopy'){copyText($('.requestText').textContent,b);return}
  if(d.turn){
   const n=selectCovers().length;
-  if(n){focusIndex=(focusIndex+Number(d.turn)+n)%n;render()}
+  if(n){focusIndex=(focusIndex+Number(d.turn)+n)%n;render();$(d.turn==='1'?'[data-turn="1"]':'[data-turn="-1"]')?.focus?.({preventScroll:true})}
   return;
  }
  if(d.short){
@@ -543,6 +533,7 @@ document.addEventListener('click',e=>{
  if(k==='method')modal(`<h2 id="modalTitle">Så görs urvalet</h2>
  <p>Cybermed är ett litteratururval från NewsAgent, Democrit. Webbplatsen är fristående från Region Halland.</p>
  <h3>Top picks</h3><p>Det redaktionella urvalet omfattar ${bundle.picks.filter(p=>p.top).length} top picks och ${bundle.picks.filter(p=>!p.top).length} fördjupning för enskilda områden. Riktlinjer, stora kliniska prövningar och relevanta översikter prioriteras. Flera oberoende kommentarer tyder på uppmärksamhet, inte på starkare evidens.</p>
+ <h3>Veckans urval</h3><p>Varje måndag väljer vi upp till tre top picks. Huvudartikeln får vila i åtta veckor när det finns tillräckligt med material. Äldre arbeten märks ”Ur arkivet”. Nya artiklar dyker upp i litteraturarkivet under veckan.</p>
  <h3>Veckokontroll</h3><p>Varje måndag jämförs lagrade utgåvor med externa urval och litteratursökningar för de senaste 42 dagarna. Försenade publikationer och otillgängliga källor särredovisas. En möjlig lucka behöver granskas. ${link('https://github.com/Cyberlurch/NewsAgent2/actions/workflows/cybermed-coverage.yml','Öppna veckokontroller på GitHub ↗')}</p>
  <h3>Practice changing?</h3><p>En fråga att diskutera när ni ser över lokala rutiner. Läs alltid originalet och jämför med gällande riktlinjer. Veckans artikel på webben väljs från arkivet. Veckobrevet använder en artikel i den aktuella utgåvan.</p>
  <h3>Litteraturarkiv</h3><p>Arkivet omfattar ${archive.papers.length} poster från ordinarie Cybermed Daily till och med ${fmt(archive.asOf)}. Nyckelord i rubriken kopplar artiklar till ansvarsområden. Samma studie kan höra till flera grupper. Administrativa uppdrag och personnamn ingår inte.</p>
