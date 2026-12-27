@@ -109,6 +109,34 @@ class TestCoverage(unittest.TestCase):
         self.assertLessEqual(spy.call_count, qc.MAX_BATCHES+len(qc.SEARCHES))
         self.assertEqual(qc.audit(store(), {}, TODAY, result)["unresolved"], 169)
 
+    def test_curated_and_parallel_site_matches_are_distinct_from_daily(self):
+        picks = [{"id": "1", "doi": "10.1234/abc2", "refs": [
+            ["Parallellpublikation", "https://pubmed.ncbi.nlm.nih.gov/3/"],
+            ["Commentary", "https://pubmed.ncbi.nlm.nih.gov/4/"]]}, {"id": "5"}]
+        report = qc.audit(store(edition("2026-12-23", 5)), {}, TODAY,
+                          sample(*(article(i) for i in range(1, 6))), picks)
+        self.assertEqual(report["counters"], {"site only": 3, "check": 1, "daily": 1})
+        self.assertEqual(report["sample"][0]["pmid"], "4")
+        self.assertIn("site only 3", qc.summary(report))
+
+    def test_trials_interleaved_and_title_markup_removed(self):
+        rows = [article(i) for i in range(1, 30)] + [
+            article(30, title="Quality improvement guidelines for dental anesthesia"),
+            article(31, title="ICU [ventilation] | randomized trial *example*"),
+            article(32, title="ESAIC consensus document")]
+        ins = sample(*rows)
+        ins[1]["31"] = {"MED trials"}
+        ins[1]["32"] = {"MED guidance"}
+        report = qc.audit(store(edition("2026-12-23", 33)), {}, TODAY, ins)
+        self.assertEqual(len(report["sample"]), 32)
+        self.assertEqual(report["sample"][1]["pmid"], "31")
+        self.assertEqual(report["sample"][-1]["priority"], "other")
+        self.assertEqual(next(r for r in report["sample"] if r["pmid"] == "32")["priority"], "priority")
+        self.assertIn("ICU ventilation randomized trial example", qc.summary(report))
+        for title in ("[My](https://example.test/)", "@user", "<b>hello</b>", "secret: x", "token=abc"):
+            self.assertEqual(qc.short_title(title), "See PubMed")
+        self.assertLessEqual(len(qc.short_title("Important detail " * 60)), 135)
+
     def test_rate_limit_stops_lookup_and_invalid_matches_are_held(self):
         with patch.object(qc, "fetch", return_value=""), patch.object(qc, "search", side_effect=qc.RateLimit) as search:
             result = qc.collect(TODAY, time.monotonic()+60)

@@ -4,7 +4,7 @@ The audit compares an independent sample to the stored production editions.
 It does not send mail, change ranking, edit history or mark a paper as delivered.
 The job uses the Python standard library and no credentials for source retrieval.
 Treat the summary and JSON as public. They contain generated PubMed links, fixed
-labels, counts, dates and topic codes only. No raw publisher text, author fields,
+labels, counts, dates, sanitized short titles and topic codes. No raw page text, author fields,
 source URLs supplied by a response or content from subscriber records is copied.
 
 ## Editorial routine
@@ -45,6 +45,15 @@ source URLs supplied by a response or content from subscriber records is copied.
 - Screened records exclude recognized notices, protocols, pilot and secondary
   analyses. Conflicting IDs, known affected papers and undated records are counted
   separately. Topic codes are title-based hints. Read the PubMed entry to confirm.
+- Within each priority group the table alternates guidance and trial candidates.
+  ICU topics and society guidance are promoted. Survey, experimental, and
+  peripheral material stays available later in the list. This order is a
+  review aid, never a clinical recommendation. Public titles use plain text,
+  a 135-character limit and a placeholder for unsafe content.
+- An unmatched reference already in the editorial website cards is marked
+  `site only` by PMID, DOI or a specifically labeled parallel publication.
+  Other article links do not count as matches. Check these references separately
+  for newsletter coverage. The complete JSON includes all discrepancies.
 - The script matches exact PMIDs and normalized DOIs against real Daily digests
   and Weekly snapshots explicitly marked production. Replays, backfills, test
   editions and legacy Weeklies without this marker do not count. A match in a
