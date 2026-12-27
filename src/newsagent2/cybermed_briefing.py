@@ -132,7 +132,11 @@ def _compact_body(soup, papers):
 def brief(soup: BeautifulSoup):
     papers = _heading(soup, "Papers")
     # Unknown or legacy Markdown must keep its exact text and links.
-    if not papers or not any(_article(tag) for tag in _section(papers)):
+    if not papers:
+        return
+    sections = _section(papers)
+    if not any(_article(tag) for tag in sections) or not any(
+            tag.name == "p" and _text(tag.strong) == "BOTTOM LINE:" for tag in sections):
         return
     _compact_body(soup, papers)
     # Bring alerts that the ingestion layer appends to the end back above
