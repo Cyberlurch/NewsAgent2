@@ -16,7 +16,7 @@ from urllib.parse import urlencode
 HOST = "www.ebi.ac.uk"
 SEARCH = "/europepmc/webservices/rest/search"
 BASE = "https://pmc.ncbi.nlm.nih.gov/articles/"
-BATCH, REQUESTS, SECONDS = 100, 12, 24
+BATCH, REQUESTS, SECONDS = 100, 12, 120
 MAX_BYTES = 1_048_576
 FIELDS = {"id", "title", "journal", "date", "added", "doi", "kind", "areas", "top", "free"}
 NOTICE = re.compile(r"\b(?:retract(?:ion|ed)|erratum|corrigendum|correction|withdrawn|withdrawal notice|"
@@ -28,7 +28,7 @@ def _search(ids, deadline):
         "EXT_ID:" + i for i in ids) + ")"
     params = urlencode({"query": query, "format": "json", "resultType": "lite", "pageSize": BATCH})
     # Direct TLS connection with default certificate validation, no proxy, cookies or redirects.
-    conn = http.client.HTTPSConnection(HOST, timeout=min(4, max(0.1, deadline - time.monotonic())))
+    conn = http.client.HTTPSConnection(HOST, timeout=min(12, max(0.1, deadline - time.monotonic())))
     try:
         conn.request("GET", SEARCH + "?" + params, headers={"Accept": "application/json"})
         with conn.getresponse() as response:
@@ -68,7 +68,7 @@ def _verified(row, paper, blocked):
     )
 
 
-def enrich(data):
+def enrich(data, *, progress=None):
     if (type(data.get("version")) is not int or data["version"] != 1
             or set(data) - {"version", "asOf", "papers", "blockedPmids", "blockedDois"}
             or not isinstance(data.get("papers"), list) or not data.get("asOf")):
@@ -101,12 +101,25 @@ def enrich(data):
             rows = _search(list(batch), deadline)
             seen = Counter(r.get("pmid") for r in rows)
             counts.update(r.get("pmcid") for r in rows)
+            verified = []
             for row in rows:
                 pmid = row.get("pmid")
                 if pmid in batch and seen[pmid] == 1 and _verified(row, batch[pmid], blocked):
-                    valid.append((batch[pmid], row["pmcid"]))
+                    verified.append((batch[pmid], row["pmcid"]))
+            valid.extend(verified)
+            if progress is not None:
+                progress["checked"] += len(batch)
+                progress["matches"] += len(rows)
+        except TimeoutError:
+            # One slow batch must not hide every older article. No retries.
+            if progress is not None:
+                progress["timeouts"] += 1
+            continue
         except (OSError, http.client.HTTPException, ValueError, TypeError, KeyError, AttributeError):
-            break  # No retries or request/response logging. Keep completed batches.
+            # Stop on refusal (including rate limiting) or unexpected structure.
+            if progress is not None:
+                progress["stopped"] += 1
+            break
     added = 0
     for p, pmc in valid:
         if counts[pmc] == 1:
@@ -115,13 +128,13 @@ def enrich(data):
     return added
 
 
-def main(path):
+def main(path, *, progress=None):
     try:
         if path.name != "archive.json" or path.is_symlink() or "state" in path.resolve().parts:
             return
         original = path.read_bytes()
         data = json.loads(original)
-        if not enrich(data):
+        if not enrich(data, progress=progress):
             return
         with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
             output = Path(tmp.name)
@@ -139,4 +152,7 @@ def main(path):
 
 
 if __name__ == "__main__" and len(sys.argv) == 2:
-    main(Path(sys.argv[1]))
+    stats = Counter()
+    main(Path(sys.argv[1]), progress=stats)
+    print("PMC coverage", stats["checked"], "checked,", stats["matches"], "matches,",
+          stats["timeouts"], "timeouts,", stats["stopped"], "early stops")
