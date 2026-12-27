@@ -6,6 +6,13 @@ import vm from "node:vm";
 const html = readFileSync(process.argv[2], "utf8");
 const payload = html.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1];
 const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const isPublic = process.argv[3] === "--public";
+if (isPublic) {
+  assert.doesNotMatch(code, /recipient|data-page="mail"|data-act="import"|OPIVA|Nyhetsbrev/i);
+  assert.match(code, /credentials:'omit'/);
+  assert.match(code, /cybermed-reader\/archive\.json/);
+  assert.match(html, /Content-Security-Policy/);
+}
 const listener = {}, nodes = {}, saved = {};
 function element(key) {
   return nodes[key] ||= {
@@ -59,31 +66,35 @@ assert.match(results(),/ESICM/);
 click({act:"profile"});
 listener.submit({target:{id:"personal"},preventDefault(){}});
 assert.equal(element("#pageTitle").textContent,"Mitt urval");
-click({page:"mail"});
-click({act:"new"});
-element('#email').value='example@example.test';
-element('#interval').value='monthly';
-element('#enabled').checked=false;
-listener.submit({target:{id:"recipient"},preventDefault(){}});
-assert.match(results(),/Pausad/);
-assert(!JSON.stringify(saved).includes("example.test"));
-click({preview:"0"});
-assert.match(dialog(),/Inget skickas/);
-click({act:"close"});
-click({remove:"0"});
-assert.doesNotMatch(results(),/example\.test/);
+if(!isPublic){
+  click({page:"mail"});
+  click({act:"new"});
+  element('#email').value='example@example.test';
+  element('#interval').value='monthly';
+  element('#enabled').checked=false;
+  listener.submit({target:{id:"recipient"},preventDefault(){}});
+  assert.match(results(),/Pausad/);
+  assert(!JSON.stringify(saved).includes("example.test"));
+  click({preview:"0"});
+  assert.match(dialog(),/Inget skickas/);
+  click({act:"close"});
+  click({remove:"0"});
+  assert.doesNotMatch(results(),/example\.test/);
+}
 click({page:"archive"});
 assert.throws(()=>evaluate("applyArchive({...archive,asOf:'1900-01-01'})"));
 assert.throws(()=>evaluate("applyArchive({...archive,papers:[{...archive.papers[0],free:'javascript:bad'}]})"));
-evaluate("preview({cadence:'daily',areas:Object.keys(names),enabled:false})");
-assert(dialog().includes(evaluate("fmt(archive.asOf)")));
-if(evaluate("archive.papers.some(p=>p.added===archive.asOf&&p.areas.length&&byId.has(p.id))"))
- assert.match(dialog(),/<article/);
-click({act:"close"});
+if(!isPublic){
+  evaluate("preview({cadence:'daily',areas:Object.keys(names),enabled:false})");
+  assert(dialog().includes(evaluate("fmt(archive.asOf)")));
+  if(evaluate("archive.papers.some(p=>p.added===archive.asOf&&p.areas.length&&byId.has(p.id))"))
+   assert.match(dialog(),/<article/);
+  click({act:"close"});
+}
 assert.throws(()=>evaluate("applyArchive({...archive,blockedPmids:'x'})"));
 evaluate("applyArchive({...archive,blockedPmids:[...(archive.blockedPmids||[]),'43198583'],blockedDois:[...(archive.blockedDois||[]),bundle.picks.find(p=>p.id==='42873070').doi]})");
 assert(!evaluate("byId.has('43198583')||byId.has('42873070')"));
 evaluate("applyArchive({...archive,blockedPmids:[],papers:[{...archive.papers[0],kind:'notice',id:'11111222',related:['43198583'],title:'<b>notice</b>'}]})");
 assert(!evaluate("byId.get('43198583')?.summary"));
 assert.match(results(),/&lt;b&gt;notice/);
-console.log("Passed archive merge, navigation, filters, source links, local profile, recipient preview, notice precedence and escaping.", count,"distinct records.");
+console.log("Passed archive merge, navigation, filters, source links, local profile, notice precedence and escaping.", isPublic ? "Public reader." : "Recipient preview.", count,"distinct records.");

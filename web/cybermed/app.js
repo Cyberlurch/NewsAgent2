@@ -4,14 +4,14 @@ const bundle=JSON.parse($('#data').textContent);
 const names={'general-icu':'Allmän intensivvård',cns:'CNS / Smärta',resp:'Respiration',circ:'Cirkulation',renal:'Elimination / Dialys',nutrition:'Nutrition',access:'Kärlaccess',ethics:'Etik',donation:'Donation',infection:'Infektion / Koagulation','general-op':'Allmän anestesi',nora:'Uteanestesi',surgery:'Kirurgi / Urologi',obs:'Gyn / Obstetrik',ent:'ÖNH / Tand',ortho:'Ortopedi / Blockader',paeds:'Barn',transport:'Transport / Katastrof / Beredskap',acute:'Akutsjukvård',education:'Utbildning',research:'Forskning',documentation:'Dokumentation / Cosmic'};
 const groups=[['IVA / UVE','pulse',Object.keys(names).slice(0,10)],['Operation','cross',Object.keys(names).slice(10,17)],['Klinikgemensamt','book',Object.keys(names).slice(17)]];
 const kinds={rct:'RCT',guideline:'Riktlinje',review:'Översikt',consensus:'Konsensus',notice:'Publikationsnotis',other:'Artikel'};
-const pages={home:'Översikt',archive:'Litteraturarkiv',sources:'Källor',saved:'Sparat',mail:'Nyhetsbrev'};
-const paths={search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',menu:'M3 5h18M3 12h18M3 19h18',down:'M6 9l6 6 6-6',close:'M5 5l14 14M19 5L5 19',book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',cross:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',pulse:'M2 12h5l3-9 4 18 3-9h5',bookmark:'M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1z',profile:'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m8 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',mail:'M2 5h20v14H2zM2 5l10 8L22 5',star:'M12 2l3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1z',open:'M7 10V7a5 5 0 0 1 10 0M5 10h14v11H5zM12 14v3',check:'M4 13l5 5L20 6'};
+const pages={home:'Översikt',archive:'Litteraturarkiv',sources:'Källor',saved:'Sparat'/* offline */,mail:'Nyhetsbrev'/* end offline */};
+const paths={search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',menu:'M3 5h18M3 12h18M3 19h18',down:'M6 9l6 6 6-6',close:'M5 5l14 14M19 5L5 19',book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',cross:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',pulse:'M2 12h5l3-9 4 18 3-9h5',bookmark:'M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1z',profile:'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m8 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'/* offline */,mail:'M2 5h20v14H2zM2 5l10 8L22 5'/* end offline */,star:'M12 2l3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1z',open:'M7 10V7a5 5 0 0 1 10 0M5 10h14v11H5zM12 14v3',check:'M4 13l5 5L20 6'};
 const icon=k=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
 const esc=v=>String(v??'').replace(/[<>"'&]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function read(k){try{let v=JSON.parse(localStorage.getItem('cybermed.'+k));return Array.isArray(v)?v:[]}catch{return []}}
 function persist(k,values){try{localStorage.setItem('cybermed.'+k,JSON.stringify([...values]));return true}catch{return false}}
 let saved=new Set(read('saved')),profile=new Set(read('profile').filter(k=>Object.hasOwn(names,k)));
-let page='home',area='',tab='',limit=16,order='recent',onlyMine=false,archive=bundle.archive,all=[],byId=new Map(),recipients=[],edit=-1,timer;
+let page='home',area='',tab='',limit=16,order='recent',onlyMine=false,archive=bundle.archive,all=[],byId=new Map()/* offline */,recipients=[],edit=-1/* end offline */,timer;
 const sid=p=>/^\d+$/.test(p.id)?'https://pubmed.ncbi.nlm.nih.gov/'+p.id+'/':p.free;
 const fmt=d=>!d?'Datum saknas':d.length===4?d:new Date(d+'T12:00:00Z').toLocaleDateString('sv-SE',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const link=(url,txt,cls='textlink')=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="${cls}">${txt}</a>`;
@@ -100,7 +100,7 @@ function rail(){
  $('#nav').innerHTML=nav;$('#mobnav').innerHTML=nav;
  $('#saves').innerHTML=icon('bookmark')+`<span>${saved.size||''}</span>`;
  $('#saves').classList.toggle('active',page==='saved');$('#profile').innerHTML=icon('profile')+'Mitt urval';
- $('#subscribe').innerHTML=icon('mail')+'Nyhetsbrev';$('#searchIcon').innerHTML=icon('search');$('#hamburger').innerHTML=icon('menu');
+ /* offline */$('#subscribe').innerHTML=icon('mail')+'Nyhetsbrev';/* end offline */$('#searchIcon').innerHTML=icon('search');$('#hamburger').innerHTML=icon('menu');
  const pool=page==='sources'?bundle.sources:page==='saved'?all.filter(p=>saved.has(p.id)):all;
  let key=k=>`<button data-area="${k}" class="area ${area===k&&!onlyMine?'active':''}">${k?names[k]:icon('grid')+'Alla områden'}<span>${pool.filter(p=>!k||p.areas.includes(k)).length}</span></button>`;
  const old=$$('.group').map(x=>x.open);
@@ -117,15 +117,15 @@ function render(){
  const query=$('#query').value.trim(),today=archive.asOf>bundle.updated?archive.asOf:bundle.updated;
  const spotlight=page==='home'&&!area&&!query&&!onlyMine;
  $('#query').placeholder=page==='sources'?'Sök källa eller område':'Sök artikel, tidskrift, PMID eller DOI';
- $('#searchBox').hidden=page==='mail';
- $('#eyebrow').textContent=page==='mail'?'OPIVA · HSH':(page==='sources'?'Källförteckning':('Uppdaterad '+fmt(today)));
- $('#pageTitle').textContent=page==='mail'?pages.mail:onlyMine?'Mitt urval':area?names[area]:page==='home'?'Klinisk översikt':pages[page];
+/* offline */ $('#searchBox').hidden=page==='mail';
+/* end offline */ $('#eyebrow').textContent=/* offline */page==='mail'?'OPIVA · HSH':/* end offline */(page==='sources'?'Källförteckning':('Uppdaterad '+fmt(today)));
+ $('#pageTitle').textContent=/* offline */page==='mail'?pages.mail:/* end offline */onlyMine?'Mitt urval':area?names[area]:page==='home'?'Klinisk översikt':pages[page];
  let hero=spotlight&&!tab&&byId.get('43198583')?.summary&&today===bundle.updated?byId.get('43198583'):null;
  $('#feature').innerHTML=hero?feature(hero):'';
  $('#footer').innerHTML=`<div>Cybermed · Democrit &nbsp; / &nbsp; Urval från ${fmt(bundle.updated)} · Arkiv till ${fmt(archive.asOf)}</div>
  <button class="textlink" data-act="method">Så görs urvalet</button><button class="textlink" data-act="import">Läs in arkivfil</button><input type="file" id="file" accept=".json,application/json" hidden>`;
- if(page==='mail')return mail();
- if(page==='sources'){
+/* offline */ if(page==='mail')return mail();
+/* end offline */ if(page==='sources'){
   let sources=bundle.sources.filter(match);
   $('#content').innerHTML=`<p>${sources.length} källor för riktlinjer, litteraturbevakning och fortbildning. Listan innehåller även källor som granskas manuellt.</p><div class="sourcegrid">${sources.map(p=>link(p.url,`${icon('book')}<strong>${esc(p.name)}</strong><span class="sub">${esc(p.desc)}</span>`,'source')).join('')}</div>${sources.length?'':empty()}`;return;
  }
@@ -149,7 +149,7 @@ function tree(selected){
  return `<div class="tree">${groups.map(([label,ic,keys])=>`<fieldset><legend>${label}</legend>${keys.map(k=>`<label><input type="checkbox" name="area" value="${k}" ${selected.has(k)?'checked':''}>${names[k]}</label>`).join('')}</fieldset>`).join('')}</div>`;
 }
 function selectProfile(){modal(`<h2 id="modalTitle">Mitt urval</h2><p>Välj ett eller flera ansvarsområden. Du ser artiklar som hör till minst ett av dem. Urvalet sparas i den här webbläsaren.</p><form id="personal">${tree(profile)}<div class="toolbar"><button class="btn">Visa mitt urval</button><button type="button" class="textlink" data-act="reset">Rensa val</button><button type="button" class="textlink" data-page="mail">Nyhetsbrev</button></div></form>`)}
-function mail(){
+/* offline */function mail(){
  $('#content').innerHTML=`<section class="box"><h2>Ämnesspecifika utskick</h2>
  <p>Förbered en personlig läslista för varje kollega. Adresser finns endast i den här öppna fliken. Ingen e-post skickas och den ordinarie sändlistan ändras inte.</p>
  <p class="note">Använd enbart bekräftade önskemål. Avmarkera för att pausa ett utskick. En artikel som matchar flera områden visas bara en gång.</p>
@@ -178,13 +178,13 @@ function preview(r){
 function config(input){
  modal(`<h2 id="modalTitle">${input?'Läs in lista':'Mottagarlista'}</h2><p>Privat konfiguration för ämnesurval. Klistra aldrig in SMTP-uppgifter eller API-nycklar. Listan försvinner när du stänger fliken.</p><form id="config"><textarea class="field" rows="9" spellcheck="false" aria-label="JSON" autocomplete="off" ${input?'required':'readonly'}>${input?'':esc(JSON.stringify({version:1,recipients},null,2))}</textarea><p id="err" role="alert"></p><button class="btn" type="submit">${input?'Läs in som pausade':'Markera text'}</button></form>`);
 }
-function visit(dest){page=dest;area='';onlyMine=false;tab='';limit=16;$('#query').value='';if($('#dialog').open)$('#dialog').close();document.body.classList.remove('menu');render();window.scrollTo(0,0)}
+/* end offline */function visit(dest){page=dest;area='';onlyMine=false;tab='';limit=16;$('#query').value='';if($('#dialog').open)$('#dialog').close();document.body.classList.remove('menu');render();window.scrollTo(0,0)}
 document.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target,data=new FormData(f),ks=data.getAll('area');
  if(f.id==='personal'){
   profile=new Set(ks);let ok=persist('profile',profile);visit('archive');onlyMine=!!profile.size;render();if(!ok)notify('Urvalet gäller bara den här fliken.');return;
  }
- if(f.id==='recipient'){
+/* offline */ if(f.id==='recipient'){
   let email=$('#email').value.toLowerCase().trim();
   if(!ks.length||recipients.some((r,i)=>i!==edit&&r.email===email)){ $('#err').textContent=ks.length?'Adressen finns redan. Ändra den befintliga mottagaren.':'Välj minst ett ansvarsområde.';return }
   recipients[edit<0?recipients.length:edit]={email,areas:ks,cadence:$('#interval').value,enabled:$('#enabled').checked};
@@ -201,7 +201,7 @@ document.addEventListener('submit',e=>{
    if(new Set(tmp.map(r=>r.email)).size!==tmp.length||tmp.some(r=>recipients.some(old=>old.email===r.email)))throw Error();
    recipients.push(...tmp);$('#dialog').close();mail();
   }catch{$('#err').textContent='Ogiltig lista eller dubblett. Inga ändringar gjordes.'}
- }
+ }/* end offline */
 });
 
 document.addEventListener('click',e=>{
@@ -218,13 +218,13 @@ document.addEventListener('click',e=>{
   let ok=persist('saved',saved);render();if(dialog.open)article(byId.get(id));
   notify((saved.has(id)?'Artikeln är sparad':'Borttagen från sparade')+(ok?'':' · endast i fliken'));return;
  }
- if(d.edit!==undefined)return recipient(Number(d.edit));
+/* offline */ if(d.edit!==undefined)return recipient(Number(d.edit));
  if(d.remove!==undefined){recipients.splice(Number(d.remove),1);mail();return}
  if(d.preview!==undefined)return preview(recipients[Number(d.preview)]);
- if(k==='menu')document.body.classList.toggle('menu');
- if(k==='new')recipient(-1);
+/* end offline */ if(k==='menu')document.body.classList.toggle('menu');
+/* offline */ if(k==='new')recipient(-1);
  if(k==='config'||k==='loadconfig')config(k==='loadconfig');
- if(k==='profile')selectProfile();
+/* end offline */ if(k==='profile')selectProfile();
  if(k==='reset')$$('#personal input').forEach(el=>el.checked=false);
  if(k==='close')dialog.close();
  if(k==='more'){limit+=24;render()}
@@ -234,20 +234,21 @@ document.addEventListener('click',e=>{
  <h3>Litteraturarkiv</h3><p>Arkivet omfattar ${archive.papers.length} poster från ordinarie Cybermed Daily till och med ${fmt(archive.asOf)}. Nyckelord i rubriken kopplar artiklar till ansvarsområden. Samma studie kan höra till flera grupper. Administrativa uppdrag och personnamn ingår inte.</p>
  <h3>Källor och fulltext</h3><p>Utgivningsdatum och arkivdatum kan skilja sig. Kontrollera originalartikeln för förbehåll och senare rättelser. Fri tillgång länkar till en öppen text eller till utgivarens rekommendationer. Saknas en direktlänk kan du söka i Europe PMC. Tillgången varierar. Inga artiklar kopieras hit.</p>
  <h3>Uppdatering</h3><p>Senaste inlästa arkiv är daterat ${fmt(archive.asOf)}. Läs in en ny arkivfil från NewsAgent vid behov. Sparade artiklar och ämnesval lagras lokalt, mottagarlistor endast i flikens minne.</p>`,'article');
- if(k==='import')$('#file').click();
+/* offline */ if(k==='import')$('#file').click();/* end offline */
 });
 $('#query').addEventListener('input',()=>{limit=16;tab='';render()});
 document.addEventListener('change',async e=>{
  const t=e.target;
  if(t.id==='sort'){order=t.value;render()}
- if(t.dataset.enable!==undefined){recipients[Number(t.dataset.enable)].enabled=t.checked;mail()}
+/* offline */ if(t.dataset.enable!==undefined){recipients[Number(t.dataset.enable)].enabled=t.checked;mail()}
  if(t.id==='file'&&t.files.length){
   try{if(t.files[0].size>25000000)throw Error();applyArchive(JSON.parse(await t.files[0].text()));notify('Arkiv inläst för den här fliken.')}
   catch{notify('Äldre eller ogiltig fil. Det befintliga arkivet används.')}
- }
+ }/* end offline */
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('menu')});
 assemble();render();
+/* offline */
 // Only the public metadata file beside this document can refresh the snapshot.
 if(location.protocol==='https:'||location.protocol==='http:'){
  fetch('./archive.json',{cache:'no-store',redirect:'error',mode:'same-origin',credentials:'same-origin'}).then(async r=>{
@@ -256,3 +257,4 @@ if(location.protocol==='https:'||location.protocol==='http:'){
   const data=JSON.parse(text);if(data.asOf>=archive.asOf)applyArchive(data);
  }).catch(()=>{notify('Visar medföljande arkiv från '+fmt(archive.asOf))});
 }
+/* end offline */
