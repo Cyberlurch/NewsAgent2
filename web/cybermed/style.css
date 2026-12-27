@@ -75,4 +75,8 @@ article .row .link{min-height:40px}
 .period #amount{width:4.3rem}
 #personal .toolbar{position:sticky;bottom:-1.9rem;margin:1rem 0 0;background:white;padding:.9rem 0;border-top:1px solid var(--border)}
 @media(max-width:640px){.period{padding:.6rem .75rem;gap:.5rem}.period .range{gap:.4rem}#personal .toolbar{bottom:-1.25rem}}
-@media(max-width:380px){.period .range label{width:100%}}
+@media(max-width:640px){
+ .period .range{display:grid;width:100%;grid-template-columns:4.7rem minmax(0,1fr)}
+ .period .range label{grid-column:1/-1}
+ .period #amount,.period #unit{width:100%;min-width:0;height:2.55rem}
+}

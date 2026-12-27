@@ -266,14 +266,14 @@ function render(){
  const spotlight=page==='home'&&!area&&!query&&!onlyMine;
  $('#query').placeholder=page==='sources'?'Sök källa eller område':'Sök artikel, tidskrift, PMID eller DOI';
 /* offline */ $('#searchBox').hidden=page==='mail';
-/* end offline */ $('#eyebrow').textContent=/* offline */page==='mail'?'OPIVA · HSH':/* end offline */(page==='sources'?'Källförteckning':(page==='home'&&!query?'Kliniskt urval · '+fmt(today):'Arkiv t.o.m. '+fmt(archive.asOf)));
+/* end offline */ $('#eyebrow').textContent=/* offline */page==='mail'?'OPIVA · HSH':/* end offline */(page==='sources'?'Källförteckning':(page==='home'&&!query?'Kliniskt urval · '+fmt(today):'Urval t.o.m. '+fmt(today)));
  $('#pageTitle').textContent=/* offline */page==='mail'?pages.mail:/* end offline */onlyMine?'Mitt urval':area?names[area]:page==='home'&&!query?'Klinisk översikt':query?'Sökresultat':pages[page];
  const covers=spotlight&&!tab&&!freeOnly?selectCovers():[];
  const hero=covers.length?covers[focusIndex%covers.length]:null;
- const marker=(hero?.id||'-')+':'+(hero&&saved.has(hero.id))+':'+profile.size;
+ const marker=(hero?.id||'-')+':'+(hero&&saved.has(hero.id))+':'+[...profile,...period].join(',');
  if(spotlight&&!tab&&!freeOnly){
   if(marker!==featureKey){$('#feature').innerHTML=(hero?feature(hero,covers):'')+quickLinks();featureKey=marker}
- }else if(featureKey){$('#feature').innerHTML='';featureKey=''}
+ }else if(featureKey||$('#feature').innerHTML){$('#feature').innerHTML='';featureKey=''}
  $('#footer').innerHTML=`<div>Cybermed · Democrit &nbsp; / &nbsp; Urval från ${fmt(bundle.updated)} · Arkiv till ${fmt(archive.asOf)}</div>
  <button class="textlink" data-act="method">Så görs urvalet</button><button class="textlink" data-act="import">Läs in arkivfil</button><input type="file" id="file" accept=".json,application/json" hidden>`;
 /* offline */ if(page==='mail')return mail();
@@ -370,7 +370,7 @@ document.addEventListener('submit',e=>{
   const selected=periodValue([Number($('#amount').value),$('#unit').value]);
   if($('#recentTime').checked&&!selected.length){updatePeriod();return}
   period=$('#recentTime').checked?selected:[];
-  profile=new Set(ks.filter(k=>Object.hasOwn(names,k)));featureKey='';
+  profile=new Set(ks.filter(k=>Object.hasOwn(names,k)));
   const topicsSaved=persist('profile',profile),rangeSaved=persist('period',period);
   visit('archive');onlyMine=hasSelection();render();
   if(!topicsSaved||!rangeSaved)notify('Urvalet gäller bara den här fliken.');
