@@ -70,9 +70,14 @@ if(location.protocol==='https:' && typeof AbortSignal.timeout==='function'){
     html = head.replace('<meta name="referrer"', f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<meta name="referrer"') + script + page[end:]
     forbidden = ('OPIVA', 'HSH', 'Mottagar', 'data-page="mail"', 'Nyhetsbrev', 'Cosmic',
                  '/state/', 'Region Halland', 'type="email"', 'mailto:', 'type="file"', 'EMAIL_MODE', 'SMTP')
-    if (any(term.lower() in html.lower() for term in forbidden) or 'recipient' in script.lower()
+    # One fixed editorial mailbox, already published by Democrit. No subscriber data.
+    public_contact = "const contact='mailto:frank@democrit.org?subject=';"
+    if script.count(public_contact) != 1:
+        raise ValueError("Unexpected editorial contact")
+    checked = html.replace(public_contact, "", 1)
+    if (any(term.lower() in checked.lower() for term in forbidden) or 'recipient' in script.lower()
             or script.count("fetch(") != 1
-            or html.count(FEED) != 2 or re.search(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]+", html)):
+            or html.count(FEED) != 2 or re.search(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]+", checked)):
         raise ValueError("Unexpected content in public reader")
     return html
 

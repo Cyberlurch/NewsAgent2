@@ -187,8 +187,9 @@ added. The previous calendar anniversary is excluded and clamped to the last
 valid day of a shorter month. Weeks span exactly seven dates. The UI shows
 both included dates. These preferences have no effect on email delivery. Shared links include
 only the paper ID. Copying a journal club question is a local action.
-Papers added after the editorial edition can take the cover. Only supplied
-editorial cards have discussion questions and edited summaries. Never infer
+Papers added after the editorial edition can take the cover. The weekly feature also supplies a discussion prompt for a selected paper.
+Study-specific editorial text is matched by identifier. Generic reading
+questions for other papers are distinct from clinical findings. Never infer
 a clinical claim from an automated archive title.
 
 The separate public export optionally checks Europe PMC for up to 12 batches
@@ -200,6 +201,24 @@ canonical PMC URL is generated. A failed check can remove an optional link
 from the latest refresh. It cannot change a delivery or block the base export.
 Check the published link count, notice handling, availability and lag after
 each major change. This is a conservative subset of available full texts.
+
+## Team editions, clinical interpretation and oversight
+
+The public reader now links to the existing editorial contact through a
+reviewed, user-initiated mail draft. No address fields, subscription database,
+administrator UI or credentials are served. A submitted mail is a request.
+Administration requires confirmed preferences and a separate protected update.
+Use the [team administration guide](team-editions.md) and its dedicated
+standalone editor. The original portable preview is a demonstration only.
+
+The weekly reader is refreshed on Mondays and after successful Daily
+publication. A date-labelled feature can come from the archive. Reader
+and inbox selections can differ because each uses its own eligible set.
+See [clinical prompts](practice-review.md) and the [coverage review](cybermed-coverage.md).
+The separate team-delivery branch contains only keyed opaque reservations
+in claims.txt. Production commits each before the SMTP handoff. No automatic
+retry after an ambiguous failure. Do not delete the branch, reset the signing
+key or infer acceptance from the presence of a reservation.
 
 ## Verification and rollback
 

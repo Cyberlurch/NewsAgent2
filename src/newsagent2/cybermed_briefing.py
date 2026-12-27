@@ -5,6 +5,8 @@ import re
 
 from bs4 import BeautifulSoup
 
+from .practice_review import PRIOR_GUIDANCE, club_prompts
+
 _PORTAL = "https://democrit.org/cybermed/"
 _RATING = re.compile(
     r"(?:Evidence [A-E]|Source quality [A-Za-z0-9 -]{1,28}|"
@@ -129,7 +131,88 @@ def _compact_body(soup, papers):
             line.decompose()
 
 
-def brief(soup: BeautifulSoup):
+_SOURCE = re.compile(r"https://pubmed\.ncbi\.nlm\.nih\.gov/([1-9][0-9]{0,9})/?")
+
+
+def _clinical_candidates(soup, sections):
+    """Match complete report blocks before reordering or removing ratings."""
+    blocked = set()
+    for alert in soup.find_all("h2", string="PubMed source updates"):
+        for tag in _section(alert):
+            for link in tag.find_all("a", href=True):
+                if match := _SOURCE.fullmatch(link["href"]):
+                    blocked.add(match[1])
+    rows = []
+    for title in sections:
+        key = _article(title)
+        if not key:
+            continue
+        match = _SOURCE.fullmatch(key[0])
+        if not match or match[1] in blocked:
+            continue
+        next_tag = title.find_next_sibling()
+        if not next_tag:
+            continue
+        # A source update between heading and rating disqualifies this paper
+        # from editorial interpretation, but its original alert remains visible.
+        rating = _ratings(next_tag)
+        line = next_tag.find_next_sibling() if rating else next_tag
+        if not line or line.name != "p" or _text(line.strong) != "BOTTOM LINE:":
+            continue
+        finding = _text(line).removeprefix("BOTTOM LINE:").strip()
+        if not finding or finding.lower().startswith(("see the original paper", "not reported")):
+            continue
+        star, labels = rating or (False, [])
+        if any(s in labels for s in ("Confidence Low", "Confidence Unknown")):
+            continue
+        card = club_prompts({"id": match[1], "title": key[1]}, blocked)
+        if card:
+            rows.append((star, line, card))
+    return rows
+
+
+def _add_prompts(soup, rows, weekly):
+    if not rows:
+        return
+    # Prefer the issue's own starred articles, then verified prior guidance.
+    # An unstarred weekly paper may host a discussion without acquiring a star.
+    host = max(rows, key=lambda row: (row[0], bool(row[2]["also"]), row[2]["practice"] != "context")) if weekly else None
+    used = set()
+    for row in rows:
+        star, line, card = row
+        if star and card["why"] not in used:
+            note = soup.new_tag("p", attrs={"class": "practice"})
+            emphasis = soup.new_tag("strong")
+            emphasis.string = "Practice changing?"
+            note.append(emphasis)
+            note.append(" " + card["why"])
+            used.add(card["why"])
+            line.insert_after(note)
+            line = note
+        if row is not host:
+            continue
+        block = soup.new_tag("p", attrs={"class": "journal-club"})
+        label = soup.new_tag("strong")
+        label.string = "Journal club of the week"
+        block.append(label)
+        block.append(soup.new_tag("br"))
+        block.append(card["question"])
+        block.append(soup.new_tag("br"))
+        if card["also"]:
+            prior = soup.new_tag("a", href="https://pubmed.ncbi.nlm.nih.gov/" + card["also"] + "/")
+            prior.string = "Earlier guidance · " + PRIOR_GUIDANCE[card["id"]][1]
+            block.append(prior)
+        else:
+            block.append("No earlier guideline matched for this issue.")
+        block.append(soup.new_tag("br"))
+        cue = soup.new_tag("em")
+        cue.string = "Discuss together"
+        block.append(cue)
+        block.append(" · " + card["discussion"])
+        line.insert_after(block)
+
+
+def brief(soup: BeautifulSoup, *, cadence=""):
     papers = _heading(soup, "Papers")
     # Unknown or legacy Markdown must keep its exact text and links.
     if not papers:
@@ -138,7 +221,9 @@ def brief(soup: BeautifulSoup):
     if not any(_article(tag) for tag in sections) or not any(
             tag.name == "p" and _text(tag.strong) == "BOTTOM LINE:" for tag in sections):
         return
+    candidates = _clinical_candidates(soup, sections)
     _compact_body(soup, papers)
+    _add_prompts(soup, candidates, cadence == "weekly")
     # Bring alerts that the ingestion layer appends to the end back above
     # ordinary reading, preserving all links and the original alert wording.
     for alert in reversed(soup.find_all("h2", string="PubMed source updates")):

@@ -12,6 +12,9 @@ if (isPublic) {
   assert.match(code, /credentials:'omit'/);
   assert.match(code, /cybermed-reader\/archive\.json/);
   assert.match(html, /Content-Security-Policy/);
+  assert(!html.includes("TEAM_SUBSCRIPTIONS_JSON")&&!html.includes('type="email"'));
+  assert.equal((html.match(/mailto:/g)||[]).length,1);
+  assert(html.includes('mailto:frank@democrit.org?subject='));
 }
 const listener = {}, nodes = {}, saved = {};
 function element(key) {
@@ -65,6 +68,25 @@ assert(evaluate("!location.hash&&page==='home'"));
 evaluate("location.protocol='file:'");
 click({short:"club"});
 assert.match(results(),/Journal club/);
+if(evaluate("weekly?.id")){
+ assert.match(results(), /Veckans journal club/);
+ assert.equal((results().match(/data-agenda=/g)||[]).length,1);
+ assert.match(results(), /Practice changing\?/);
+ assert(evaluate("agenda().includes(weekly.discussion)&&agenda().includes(paperURL(weekly.paper))"));
+ assert(!results().includes('data-read="'+evaluate("weekly.id")+'" lang="en">'+evaluate("title(weekly.paper)")+'</button></h3>'));
+}
+click({act:'team'});
+assert.match(dialog(),/Teambrev/);
+assert.match(dialog(),/Varje fredag/);
+assert.equal(evaluate("requestText([], 'weekly')"),'');
+evaluate("reviewTeam(['renal','resp'],'weekly')");
+assert.match(dialog(),/Elimination \/ Dialys/);
+assert.match(dialog(),/Respiration/);
+assert.match(dialog(),/mailto:frank@democrit.org\?subject=/);
+assert(!JSON.stringify(saved).includes("frank@"));
+click({act:'pauseTeam'});
+assert.match(dialog(), /Pausa eller avsluta/);
+click({act:'close'});
 click({short:"guideline"});
 assert(evaluate("tab==='guideline'"));
 await listener.change({target:{id:"freeOnly",checked:true,dataset:{}}});
@@ -151,6 +173,7 @@ assert.match(element("#feature").innerHTML,/New priority/);
 click({page:"archive"});
 evaluate("applyArchive({...archive,blockedPmids:[...(archive.blockedPmids||[]),'43198583'],blockedDois:[...(archive.blockedDois||[]),bundle.picks.find(p=>p.id==='42873070').doi]})");
 assert(!evaluate("byId.has('43198583')||byId.has('42873070')"));
+assert(!evaluate("weekly&&['43198583','42873070'].includes(weekly.id)"));
 evaluate("applyArchive({...archive,blockedPmids:[],papers:[{...archive.papers[0],kind:'notice',id:'11111222',related:['43198583'],title:'<b>notice</b>'}]})");
 assert(!evaluate("byId.get('43198583')?.summary"));
 assert.match(results(),/&lt;b&gt;notice/);
