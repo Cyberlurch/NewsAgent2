@@ -167,6 +167,38 @@ period, independent delivery receipts and the existing suppression handling.
 Do not place addresses or credentials in reader assets. Real delivery remains
 separate from this preview.
 
+## Reading and sharing
+
+In the December 2026 revision, the initial export groups three matching pairs
+of long titles in the same journal and year. Alternate PubMed IDs remain
+searchable and linked. 960 cards represent 963 PMIDs in that snapshot, including
+14 publication notices. The merged reader has 976 entries after editorial
+overlap. Title-only tagging left 45 archive cards without a topic, down from
+89 in the previous export. This measures coverage, not tagging accuracy.
+
+The site can open `#week`, `#guidelines`, `#club`, and `#paper/PMID`.
+Seven days means recently added to the latest available edition, including
+editorial additions. It is not a publication-date cutoff. Swedish aliases,
+PMID URLs and DOI links are handled in the browser.
+Mitt urval stores an optional rolling count of weeks, months or years with
+the local topic choices. An empty set of topics includes all subjects.
+The range ends on the latest loaded Cybermed edition and filters by date
+added. The previous calendar anniversary is excluded and clamped to the last
+valid day of a shorter month. Weeks span exactly seven dates. The UI shows
+both included dates. These preferences have no effect on email delivery. Shared links include
+only the paper ID. Copying a journal club question is a local action.
+Papers added after the editorial edition can take the cover. Only supplied
+editorial cards have discussion questions and edited summaries. Never infer
+a clinical claim from an automated archive title.
+
+The separate public export optionally checks Europe PMC for up to 12 batches
+of 100 public PMIDs within 24 seconds plus a pending request timeout. It
+requires concordant identifiers, open access and PMC availability. Only the
+canonical PMC URL is generated. A failed check can remove an optional link
+from the latest refresh. It cannot change a delivery or block the base export.
+Check the published link count, notice handling, availability and lag after
+each major change. This is a conservative subset of available full texts.
+
 ## Verification and rollback
 
 Use the repository offline suite, check the exact PR head, and inspect the

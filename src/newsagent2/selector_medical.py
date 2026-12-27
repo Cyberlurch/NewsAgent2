@@ -90,7 +90,16 @@ def _journal_candidates(item: Dict[str, Any]) -> List[str]:
         if ch:
             candidates.append(ch)
 
-    return candidates
+    # ISO abbreviations are absent on some records, especially saved exports.
+    # Preserve the configured domain checks when only the title is available.
+    aliases = {
+        "americanjournalofrespiratoryandcriticalcaremedicine": "Am J Respir Crit Care Med",
+        "thelancetrespiratorymedicine": "Lancet Respir Med",
+        "thenewenglandjournalofmedicine": "N Engl J Med",
+        "thelancet": "Lancet",
+        "bmjclinicalresearched": "BMJ",
+    }
+    return candidates + [aliases[t] for t in map(_normalize_journal_token, candidates) if t in aliases]
 
 
 def _journal_matches(item: Dict[str, Any], names: List[str] | set[str]) -> bool:
@@ -141,7 +150,11 @@ def _contains_any_keyword(text: str, keywords: List[str]) -> bool:
             continue
         # STEM matches are useful for ventilat* and anaesth*, but e.g.
         # particular, hazards, systems and infarct are not ICU, ARDS, EMS or RCT.
-        if kk in {"icu", "ards", "ems", "rct", "crrt", "ecmo", "auc", "auroc"}:
+        if kk == "operative":
+            # "Eastern Cooperative Oncology Group" is not operative care.
+            if re.search(r"\b(?:(?:peri|pre|intra|post)[- ]?)?operative\w*\b", t):
+                return True
+        elif kk in {"icu", "ards", "ems", "rct", "crrt", "ecmo", "auc", "auroc"}:
             if re.search(rf"\b{kk}s?\b", t):
                 return True
         elif kk in t:
@@ -153,6 +166,8 @@ def _domain_signals(hay: str, cfg: Dict[str, Any]) -> Tuple[bool, Dict[str, bool
     if not isinstance(cfg, dict):
         return False, {}
 
+    # Avoid classifying an ambulatory study by an emergency visit outcome.
+    hay = re.sub(r"\bemergency department visits?\b", "", hay, flags=re.I)
     flags: Dict[str, bool] = {}
     for name, kws in cfg.items():
         flags[name] = _contains_any_keyword(hay, [str(x) for x in kws]) if isinstance(kws, list) else False
@@ -398,6 +413,9 @@ def _pubmed_v1_scores(item: Dict[str, Any], hay: str, domain_flags: Dict[str, bo
     clinical_hits=sum(1 for t in clinical_terms if _contains_any_keyword(hay, [t]))
     clinical += min(4.0, clinical_hits*0.7)
     if any(domain_flags.values()): clinical += 1.0; reasons.append("strong_clinical_relevance")
+    if is_guidance and re.search(r"\b(?:icus?|intensive care|critical care|resuscitation)\b",
+                                 str(item.get("title") or ""), re.I):
+        clinical = max(clinical, 2.0)
     if clinical < 1.0: penalties.append("low_clinical_relevance")
 
     if is_guidance: practice += 2.0; reasons.append("guideline_or_consensus")
@@ -660,9 +678,11 @@ def select_cybermed_pubmed_items(
             exclusion_reason_counts["general_journal_without_clinical_domain"] += 1
             continue
         if (isinstance(broad_respiratory, list) and _journal_matches(it, broad_respiratory)
-                and context_for(it)["track"] == "unknown"
-                and not any(domain_flags.get(k) for k in ("icu_ccm", "emergency_resus", "anesthesia_periop"))
-                and not re.search(r"\b(?:hfno|hfnc|niv|peep|cpr|ecls|rosc|extracorporeal)\b", hay)):
+                and context_for(it)["track"] == "unknown" and not guidance(it)
+                and not re.search(r"\b(?:hfno|hfnc|niv|peep|cpr|ecls|rosc|extracorporeal|"
+                                  r"ventilator(?:s|[- ]free)?|(?:invasive|assisted|pressure) ventilation|"
+                                  r"airway management|(?:airway|tracheal) intubation|extubation|"
+                                  r"respiratory distress syndrome)\b", hay)):
             excluded_overview_offtopic += 1
             exclusion_reason_counts["respiratory_journal_without_clinical_domain"] += 1
             continue
@@ -1370,7 +1390,8 @@ def _attach_evidence_hint_labels(item: Dict[str, Any], *, foamed: bool=False) ->
     item['evidence_strength_score_0_5']=max(0,min(5,int(round(ev))))
     rel_base = float(item.get('clinical_relevance_score',0.0) or 0.0)
     impact_base = float(item.get('practice_changing_score',0.0) or 0.0)
-    direct_clinical_bonus = 0.4 if any(k in hay for k in ["icu", "critical care", "emergency", "anesthesia", "anaesthesia", "perioperative", "bedside"]) else 0.0
+    direct_clinical_bonus = 0.4 if _contains_any_keyword(
+        _text_haystack(item), ["icu", "critical care", "emergency", "anesthesia", "anaesthesia", "perioperative", "bedside"]) else 0.0
     outcome_bonus = 0.5 if has_patient_outcome else 0.0
     rel = int(round(rel_base + 1 + direct_clinical_bonus + outcome_bonus))
     impact_bonus = 0.5 if (has_guideline or is_meta_or_sr or is_rct) and has_patient_outcome else (0.2 if is_observational and has_patient_outcome else 0.0)

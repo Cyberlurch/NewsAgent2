@@ -20,6 +20,7 @@ from typing import Dict, List, Tuple, Union
 from markdown import markdown
 
 from .cybermed_quality import assert_no_generation_error_text
+from .cybermed_briefing import brief
 from .delivery import Coordinator, DeliveryResult, DeliveryError
 from .run_context import email_mode, send_enabled
 from .store_io import StoreError
@@ -458,6 +459,7 @@ def _style_cybermed_html(html: str) -> str:
     intact. No external fonts, images or stylesheets are requested.
     """
     soup = BeautifulSoup(html, "html.parser")
+    brief(soup)
     styles = {
         "h1": "font-size:28px;line-height:1.25;margin:0 0 12px;font-weight:700;",
         "h2": "font-size:22px;line-height:1.3;color:#075b5a;margin:26px 0 14px;padding-bottom:8px;border-bottom:2px solid #a6d9d3;",
@@ -478,16 +480,29 @@ def _style_cybermed_html(html: str) -> str:
         "pre": "white-space:pre-wrap;overflow-wrap:break-word;word-wrap:break-word;font-size:14px;line-height:1.6;margin:0 0 16px;",
         "code": "font-family:Consolas,monospace;font-size:14px;",
     }
-    for tag in soup.find_all(list(styles)):
+    # Children first so a generic link style cannot overwrite a paper title.
+    for tag in reversed(soup.find_all(list(styles))):
         tag["style"] = styles[tag.name]
         if tag.name == "p":
             text = tag.get_text(strip=True)
-            if re.match(r"^(?:⭐ Top pick · |Evidence [A-E] · |Source quality )", text):
+            if "archive-nav" in tag.get("class", []):
+                tag["style"] = "font-size:15px;line-height:1.7;margin:30px 0 5px;padding:17px 0;border-top:2px solid #00776f;"
+            elif text.startswith("⭐ Top pick"):
+                tag["style"] = "font-size:13px;font-weight:700;line-height:1.4;margin:16px 0 4px;color:#79510b;letter-spacing:1px;text-transform:uppercase;"
+            elif re.match(r"^(?:Evidence [A-E] · |Source quality |Limited source information)", text):
                 tag["style"] = "font-size:14px;line-height:1.5;color:#465b71;margin:0 0 8px;"
             elif tag.find("strong", recursive=False) and tag.find("a"):
-                tag["style"] = "font-size:17px;line-height:1.45;margin:20px 0 6px;"
+                tag["style"] = "font-size:18px;line-height:1.4;margin:12px 0 6px;color:#466167;"
+                if tag.strong.a:
+                    tag.strong.a["style"] = "font:700 20px/1.26 Georgia,serif;color:#0b414b;text-decoration:underline;overflow-wrap:anywhere;"
             elif text.startswith("BOTTOM LINE:"):
-                tag["style"] = "font-size:16px;line-height:1.55;margin:0 0 20px;padding:12px 14px;background:#eff8f6;border-left:3px solid #00776f;"
+                tag["style"] = "font-size:16px;line-height:1.55;margin:6px 0 18px;padding:0 0 0 12px;border-left:3px solid #8ccdc0;"
+                if tag.strong:
+                    tag.strong["style"] = "font-size:12px;letter-spacing:.5px;color:#00665e;"
+        if tag.name == "h2" and tag.get_text(strip=True) == "Top Picks":
+            tag["style"] = "margin:22px 0 14px;padding:12px 16px;font:700 22px/1.3 Georgia,serif;color:#fff;background:#083a43;border-left:5px solid #e8ba67;"
+        if tag.name == "h2" and "alert" in tag.get("class", []):
+            tag["style"] = "font-size:18px;line-height:1.35;margin:16px 0 8px;padding:10px 12px;color:#823d11;background:#fff2e1;"
 
     _masthead(soup, medical=True)
     # A presentation table works without flex/grid or a retained <head> block.

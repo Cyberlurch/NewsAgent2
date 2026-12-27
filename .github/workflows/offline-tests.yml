@@ -47,6 +47,12 @@ jobs:
           bash -n tools/install_dependencies.sh tools/install_actionlint.sh
       - name: Verify actual multi-cadence workflow control flow with a sender stub
         run: python tools/check_cadence_loops.py
+      - name: Check both Cybermed reader builds without external requests
+        run: |
+          python tools/build_cybermed_site.py --output "$RUNNER_TEMP/portable"
+          node tools/check_cybermed_site.mjs "$RUNNER_TEMP/portable/index.html"
+          python tools/build_democrit.py --output "$RUNNER_TEMP/democrit"
+          node tools/check_cybermed_site.mjs "$RUNNER_TEMP/democrit/index.html" --public
       - name: Run isolated offline suite
         run: python -m pytest -q --junitxml=.ci-results/pytest.xml
       - name: Verify exact test result files
