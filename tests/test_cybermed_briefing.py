@@ -82,3 +82,10 @@ def test_a_partial_or_mixed_index_remains_visible():
     plain = _plain_email(_render_email_html(md, report_key="cybermed", cadence="weekly"))
     assert "https://example.test/lesson" in plain
     assert "The endpoint was not met." in plain and "https://example.test/free" in plain
+
+
+def test_source_update_stays_with_its_top_pick():
+    md = _MD.replace("⭐ Top pick", "*Source update: revised figures.*\n\n⭐ Top pick")
+    plain = _plain_email(_render_email_html(md, report_key="cybermed", cadence="daily"))
+    assert plain.count("Source update: revised figures.") == 1
+    assert plain.index("Comparison B") < plain.index("Source update:") < plain.index("The endpoint") < plain.index("Comparison A")

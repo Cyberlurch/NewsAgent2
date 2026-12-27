@@ -77,6 +77,10 @@ def _compact_body(soup, papers):
             continue
         lead, values = rating
         title = tag.find_previous_sibling()
+        update = []
+        if title and title.name == "p" and title.em and _text(title).startswith("Source update:"):
+            update.append(title)
+            title = title.find_previous_sibling()
         key = _article(title)
         line = tag.find_next_sibling()
         if not key or not line or line.name != "p" or _text(line.strong) != "BOTTOM LINE:":
@@ -95,15 +99,15 @@ def _compact_body(soup, papers):
             tag.decompose()
         seen.add((key[0], _text(line)))
         if lead and is_paper:
-            highlights.append((key, title, tag, line))
+            highlights.append((key, tag, title, *update, line))
 
     if highlights and _remove_repeated_index(soup, [row[0] for row in highlights]):
         heading = soup.new_tag("h2")
         heading.string = "Top Picks"
         papers.insert_before(heading)
-        for _, title, tag, line in highlights:
+        for _, *parts in highlights:
             # Move full blocks, retaining direct original and free-text links.
-            for part in (tag, title, line):
+            for part in parts:
                 papers.insert_before(part.extract())
         for node in reversed(_section(papers)):
             if node.name in ("h3", "h4", "hr"):
@@ -127,7 +131,8 @@ def _compact_body(soup, papers):
 
 def brief(soup: BeautifulSoup):
     papers = _heading(soup, "Papers")
-    if not papers:
+    # Unknown or legacy Markdown must keep its exact text and links.
+    if not papers or not any(_article(tag) for tag in _section(papers)):
         return
     _compact_body(soup, papers)
     # Bring alerts that the ingestion layer appends to the end back above

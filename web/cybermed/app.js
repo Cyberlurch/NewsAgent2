@@ -23,6 +23,34 @@ const paperURL=p=>portalURL+'#paper/'+p.id;
 const allDates=()=>archive.asOf>bundle.updated?archive.asOf:bundle.updated;
 const age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;
 const inWeek=p=>age(allDates(),p.added)>=0&&age(allDates(),p.added)<7;
+const units={weeks:['vecka','veckor'],months:['månad','månader'],years:['år','år']};
+function periodValue([n,unit]){
+ return Number.isInteger(n)&&n>=1&&n<=999&&typeof unit==='string'&&Object.hasOwn(units,unit)?[n,unit]:[];
+}
+let period=periodValue(read('period'));
+const hasSelection=()=>profile.size>0||period.length>0;
+// Compare civil dates, not elapsed local hours. The previous anniversary
+// is exclusive. Clamp it to the last day of a shorter month first.
+function periodStart(end,[n,unit]){
+ const d=new Date(end+'T00:00:00Z');
+ if(unit==='weeks')d.setUTCDate(d.getUTCDate()-7*n);
+ else{
+  const day=d.getUTCDate();
+  d.setUTCMonth(d.getUTCMonth()-n*(unit==='years'?12:1),1);
+  const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
+  d.setUTCDate(Math.min(day,last));
+ }
+ d.setUTCDate(d.getUTCDate()+1);
+ return d.toISOString().slice(0,10);
+}
+function profileMatch(end=allDates()){
+ const start=period.length?periodStart(end,period):'';
+ return p=>(!profile.size||p.areas.some(k=>profile.has(k)))&&
+  (!start||!p.added||(p.added>=start&&p.added<=end));
+}
+function periodLabel([n,unit]){
+ return 'Senaste '+n+' '+units[unit][n===1?0:1];
+}
 const isGuide=p=>['guideline','consensus'].includes(p.kind);
 const discussed=p=>p.refs?.length>=2||new Set(p.mentions||[]).size>=2;
 let freeOnly=false,weekOnly=false,focusIndex=0,opened='';
@@ -212,7 +240,7 @@ function feature(p,covers){
 }
 function quickLinks(){
  const actions=[['week','Senaste veckan',inWeek],['guideline','Alla riktlinjer',isGuide],['club','Journal club',p=>p.discuss]];
- if(profile.size)actions.unshift(['mine','Mitt urval',p=>p.areas.some(k=>profile.has(k))]);
+ if(hasSelection())actions.unshift(['mine','Mitt urval',profileMatch()]);
  return '<div class="shortcuts">'+actions.map(([key,label,fn])=>`<button data-short="${key}"><span>${label} <small>${all.filter(fn).length}</small></span><span aria-hidden="true">↗</span></button>`).join('')+'</div>';
 }
 function rail(){
@@ -224,16 +252,17 @@ function rail(){
  const pool=page==='sources'?bundle.sources:page==='saved'?all.filter(p=>saved.has(p.id)):all;
  let key=k=>`<button data-area="${k}" class="area ${area===k&&!onlyMine?'active':''}">${k?names[k]:icon('grid')+'Alla områden'}<span>${pool.filter(p=>!k||p.areas.includes(k)).length}</span></button>`;
  const old=$$('.group').map(x=>x.open);
- $('#areas').innerHTML='<h2>Ansvarsområden</h2>'+key('')+(profile.size?`<button data-act="mine" class="area ${onlyMine?'active':''}">${icon('check')}Mitt urval<span>${profile.size}</span></button>`:'')+groups.map(([name,ic,ks],i)=>`<details class="group" ${(ks.includes(area)||(old[i]??(i===0)))?'open':''}><summary>${icon(ic)}${name}${icon('down')}</summary>${ks.map(key).join('')}</details>`).join('');
+ $('#areas').innerHTML='<h2>Ansvarsområden</h2>'+key('')+(hasSelection()?`<button data-act="mine" class="area ${onlyMine?'active':''}">${icon('check')}Mitt urval<span>${pool.filter(profileMatch()).length}</span></button>`:'')+groups.map(([name,ic,ks],i)=>`<details class="group" ${(ks.includes(area)||(old[i]??(i===0)))?'open':''}><summary>${icon(ic)}${name}${icon('down')}</summary>${ks.map(key).join('')}</details>`).join('');
 }
 function match(p){
- if(area&&!p.areas.includes(area)||onlyMine&&!p.areas.some(k=>profile.has(k)))return false;
+ if(area&&!p.areas.includes(area))return false;
  let q=norm($('#query').value.trim());if(!q)return true;
  return matchesQuery(p,q);
 }
 function render(){
  rail();
  const query=$('#query').value.trim(),today=allDates();
+ const mine=onlyMine?profileMatch(today):()=>true,dated=onlyMine&&period.length>0;
  const spotlight=page==='home'&&!area&&!query&&!onlyMine;
  $('#query').placeholder=page==='sources'?'Sök källa eller område':'Sök artikel, tidskrift, PMID eller DOI';
 /* offline */ $('#searchBox').hidden=page==='mail';
@@ -249,10 +278,10 @@ function render(){
  <button class="textlink" data-act="method">Så görs urvalet</button><button class="textlink" data-act="import">Läs in arkivfil</button><input type="file" id="file" accept=".json,application/json" hidden>`;
 /* offline */ if(page==='mail')return mail();
 /* end offline */ if(page==='sources'){
-  let sources=bundle.sources.filter(match);
+  let sources=bundle.sources.filter(p=>match(p)&&mine(p));
   $('#content').innerHTML=`<p>${sources.length} källor för riktlinjer, litteraturbevakning och fortbildning. Listan innehåller även källor som granskas manuellt.</p><div class="sourcegrid">${sources.map(p=>link(p.url,`${icon('book')}<strong>${esc(p.name)}</strong><span class="sub">${esc(p.desc)}</span>`,'source')).join('')}</div>${sources.length?'':empty()}`;return;
  }
- let pool=all.filter(p=>(page!=='saved'||saved.has(p.id))&&match(p));
+ let pool=all.filter(p=>(page!=='saved'||saved.has(p.id))&&mine(p)&&match(p));
  if(spotlight&&tab!=='discussed')pool=pool.filter(p=>p.top);
  if(freeOnly)pool=pool.filter(p=>p.free);
  if(weekOnly)pool=pool.filter(inWeek);
@@ -265,7 +294,8 @@ function render(){
  $('#content').innerHTML=`<div class="hd"><h2>${head} <span class="sub" aria-live="polite">${pool.length} träffar</span></h2>
  <label class="select"><select aria-label="Sortering" id="sort">${Object.entries({recent:'Senast publicerat',added:'Senast tillagt',journal:'Tidskrift A–Ö'}).map(([v,t])=>`<option value="${v}" ${order===v?'selected':''}>${t}</option>`).join('')}</select>${icon('down')}</label></div>
  <div class="tabs">${Object.entries(tabs).map(([v,t])=>`<button class="tab ${v===tab?'active':''}" aria-pressed="${v===tab}" data-tab="${v}">${t}</button>`).join('')}</div>
- <div class="toggles"><label><input type="checkbox" id="freeOnly" ${freeOnly?'checked':''}> Fri tillgång</label>${spotlight?'':'<label><input type="checkbox" id="weekOnly" '+(weekOnly?'checked':'')+'> Tillagt senaste 7 dagarna</label>'}</div>
+ <div class="toggles"><label><input type="checkbox" id="freeOnly" ${freeOnly?'checked':''}> Fri tillgång</label>${spotlight||dated?'':'<label><input type="checkbox" id="weekOnly" '+(weekOnly?'checked':'')+'> Tillagt senaste 7 dagarna</label>'}</div>
+ ${dated?`<div class="filterNote"><button class="textlink" data-act="profile">${periodLabel(period)} · Ändra</button> &nbsp; Tillagt ${fmt(periodStart(today,period))} – ${fmt(today)}</div>`:''}
  ${weekOnly?'<p class="filterNote">Tillagt under sju dagar t.o.m. '+fmt(today)+'. Publiceringsdatum kan vara äldre.</p>':''}
  ${tab==='discussed'?'<p class="note">Minst två olika redaktioner eller organisationer har länkat till samma arbete. Antalet omnämnanden säger inget om evidensstyrkan.</p><br>':''}
  ${rows.length?rows.slice(0,limit).map(entry).join(''):hero?'':empty()}
@@ -275,7 +305,32 @@ function empty(){return `<div class="box empty"><h2>${page==='saved'&&!saved.siz
 function tree(selected){
  return `<div class="tree">${groups.map(([label,ic,keys])=>`<fieldset><legend>${label}</legend>${keys.map(k=>`<label><input type="checkbox" name="area" value="${k}" ${selected.has(k)?'checked':''}>${names[k]}</label>`).join('')}</fieldset>`).join('')}</div>`;
 }
-function selectProfile(){modal(`<h2 id="modalTitle">Mitt urval</h2><p>Välj ett eller flera ansvarsområden. Du ser artiklar som hör till minst ett av dem. Urvalet sparas i den här webbläsaren.</p><form id="personal">${tree(profile)}<div class="toolbar"><button class="btn">Visa mitt urval</button><button type="button" class="textlink" data-act="reset">Rensa val</button><button type="button" class="textlink" data-page="mail">Nyhetsbrev</button></div></form>`)}
+function selectProfile(){
+ const [n,unit]=period.length?period:[3,'months'];
+ modal(`<h2 id="modalTitle">Mitt urval</h2><p>Välj ett eller flera ansvarsområden. Lämna alla tomma för att se samtliga ämnen. Dina val sparas i den här webbläsaren.</p>
+ <form id="personal">
+ <fieldset class="period"><legend>Tidsperiod</legend>
+ <label><input type="radio" name="range" id="allTime" ${!period.length?'checked':''}> Hela arkivet</label>
+ <div class="range"><label><input type="radio" name="range" id="recentTime" ${period.length?'checked':''}> Senaste</label>
+ <input class="field" aria-label="Antal" id="amount" type="number" inputmode="numeric" min="1" max="999" step="1" required value="${n}">
+ <select class="field" id="unit" aria-label="Tidsenhet">${Object.entries(units).map(([v,labels])=>`<option value="${v}" ${unit===v?'selected':''}>${labels[n===1?0:1]}</option>`).join('')}</select></div>
+ <div class="note" aria-live="polite" id="bounds"></div></fieldset>
+ ${tree(profile)}<div class="toolbar"><button class="btn">Visa mitt urval</button><button type="button" class="textlink" data-act="reset">Rensa val</button><button type="button" class="textlink" data-page="mail">Nyhetsbrev</button></div></form>`);
+ updatePeriod();
+}
+function updatePeriod(){
+ const input=$('#amount'),recent=$('#recentTime'),unit=$('#unit');
+ if(!recent.checked&&input.validity&&!input.validity.valid)input.value=3;
+ const n=Number(input.value),range=periodValue([n,unit.value]);
+ for(const opt of unit.options||[])opt.textContent=units[opt.value][n===1?0:1];
+ $('#bounds').textContent=!recent.checked?'Alla datum till och med '+fmt(allDates()):
+  range.length?'Tillagt i Cybermed '+fmt(periodStart(allDates(),range))+' – '+fmt(allDates()):'Ange ett heltal mellan 1 och 999.';
+}
+document.addEventListener('input',e=>{
+ const id=e.target.id;
+ if(id==='amount'||id==='unit')$('#recentTime').checked=true;
+ if(['amount','unit','allTime','recentTime'].includes(id))updatePeriod();
+});
 /* offline */function mail(){
  $('#content').innerHTML=`<section class="box"><h2>Ämnesspecifika utskick</h2>
  <p>Förbered en personlig läslista för varje kollega. Adresser finns endast i den här öppna fliken. Ingen e-post skickas och den ordinarie sändlistan ändras inte.</p>
@@ -309,7 +364,14 @@ function config(input){
 document.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target,data=new FormData(f),ks=data.getAll('area');
  if(f.id==='personal'){
-  profile=new Set(ks);let ok=persist('profile',profile);visit('archive');onlyMine=!!profile.size;render();if(!ok)notify('Urvalet gäller bara den här fliken.');return;
+  const selected=periodValue([Number($('#amount').value),$('#unit').value]);
+  if($('#recentTime').checked&&!selected.length){updatePeriod();return}
+  period=$('#recentTime').checked?selected:[];
+  profile=new Set(ks.filter(k=>Object.hasOwn(names,k)));featureKey='';
+  const topicsSaved=persist('profile',profile),rangeSaved=persist('period',period);
+  visit('archive');onlyMine=hasSelection();render();
+  if(!topicsSaved||!rangeSaved)notify('Urvalet gäller bara den här fliken.');
+  return;
  }
 /* offline */ if(f.id==='recipient'){
   let email=$('#email').value.toLowerCase().trim();
@@ -367,7 +429,10 @@ document.addEventListener('click',e=>{
 /* offline */ if(k==='new')recipient(-1);
  if(k==='config'||k==='loadconfig')config(k==='loadconfig');
 /* end offline */ if(k==='profile')selectProfile();
- if(k==='reset')$$('#personal input').forEach(el=>el.checked=false);
+ if(k==='reset'){
+  $$('#personal input[name=area]').forEach(el=>el.checked=false);
+  $('#allTime').checked=true;$('#amount').value=3;$('#unit').value='months';updatePeriod();
+ }
  if(k==='close'){clearPaper();dialog.close()}
  if(k==='more'){limit+=24;render()}
  if(k==='method')modal(`<h2 id="modalTitle">Så görs urvalet</h2>
@@ -378,7 +443,7 @@ document.addEventListener('click',e=>{
  <h3>Uppdatering</h3><p>Senaste inlästa arkiv är daterat ${fmt(archive.asOf)}. Läs in en ny arkivfil från NewsAgent vid behov. Sparade artiklar och ämnesval lagras lokalt, mottagarlistor endast i flikens minne.</p>`,'article');
 /* offline */ if(k==='import')$('#file').click();/* end offline */
 });
-$('#query').addEventListener('input',()=>{limit=16;tab='';render()});
+$('#query').addEventListener('input',()=>{limit=16;render()});
 document.addEventListener('change',async e=>{
  const t=e.target;
  if(t.id==='weekOnly'||t.id==='freeOnly'){if(t.id==='weekOnly')weekOnly=t.checked;else freeOnly=t.checked;limit=16;render()}

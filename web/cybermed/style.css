@@ -64,3 +64,15 @@ article .row .link{min-height:40px}
 }
 @media(max-width:370px){.brand{font-size:1.12rem}.brand svg{width:25px;height:25px}.top .btn{font-size:.78rem;padding:.6rem}.hero .overline{flex-wrap:wrap;gap:.2rem}.top{gap:.28rem}.hero h2{font-size:1.53rem}}
 @media print{.shortcuts,.coverNav,.toggles,.tools{display:none!important}.hero{background:white;color:#111}}
+
+.period{border:1px solid #bddcd6;background:#f1faf7;border-radius:12px;margin:1.15rem 0 0;padding:.8rem 1rem;display:flex;align-items:center;gap:.65rem 1.4rem;flex-wrap:wrap;min-width:0}
+.period legend{padding:0 .4rem;color:var(--teal);font-weight:650}
+.period label,.range{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.period label{cursor:pointer;font-size:.95rem;min-height:2rem}
+.period input[type=radio]{accent-color:var(--teal);width:1.06rem;height:1.06rem;margin:0}
+.period .note{width:100%;font-size:.85rem}
+.period .field{margin:0;width:auto;padding:.46rem .45rem;font-size:1rem}
+.period #amount{width:4.3rem}
+#personal .toolbar{position:sticky;bottom:-1.9rem;margin:1rem 0 0;background:white;padding:.9rem 0;border-top:1px solid var(--border)}
+@media(max-width:640px){.period{padding:.6rem .75rem;gap:.5rem}.period .range{gap:.4rem}#personal .toolbar{bottom:-1.25rem}}
+@media(max-width:380px){.period .range label{width:100%}}

@@ -81,6 +81,32 @@ assert.match(results(),/ESICM/);
 click({act:"profile"});
 listener.submit({target:{id:"personal"},preventDefault(){}});
 assert.equal(element("#pageTitle").textContent,"Mitt urval");
+assert.match(dialog(),/Tidsperiod/);
+assert.equal(evaluate("periodStart('2027-01-03',[1,'weeks'])"),'2026-12-28');
+assert.equal(evaluate("periodStart('2028-03-31',[1,'months'])"),'2028-03-01');
+assert.equal(evaluate("periodStart('2028-02-29',[1,'years'])"),'2027-03-01');
+assert.equal(evaluate("periodStart('2026-12-27',[3,'months'])"),'2026-09-28');
+assert(evaluate("!periodValue([0,'years']).length&&!periodValue([1,'__proto__']).length&&!periodValue([1.5,'weeks']).length"));
+click({act:'profile'});
+element('#amount').value='2';
+element('#unit').value='weeks';
+listener.input({target:elementWithId('amount')});
+function elementWithId(id){return Object.assign(element('#'+id),{id})}
+assert(element('#recentTime').checked);
+listener.submit({target:{id:"personal"},preventDefault(){}});
+assert.equal(saved["cybermed.period"],'[2,"weeks"]');
+assert.match(results(),/Senaste 2 veckor/);
+assert.doesNotMatch(results(),/id="weekOnly"/);
+assert(evaluate("profileMatch('2026-12-27')({areas:['renal'],added:'2026-12-14'})"));
+assert(!evaluate("profileMatch('2026-12-27')({areas:['renal'],added:'2026-12-13'})"));
+assert(!evaluate("profileMatch('2026-12-27')({areas:['obs'],added:'2026-12-14'})"));
+assert(evaluate("profileMatch('2026-12-27')({areas:['renal']})")); // sources are undated
+evaluate("profile=new Set()");
+assert(evaluate("hasSelection()&&profileMatch('2026-12-27')({areas:[],added:'2026-12-27'})"));
+assert(!evaluate("profileMatch('2026-12-28')({areas:[],added:'2026-12-14'})"));
+element('#recentTime').checked=false;
+listener.submit({target:{id:"personal"},preventDefault(){}});
+assert.equal(saved['cybermed.period'],'[]');
 if(!isPublic){
   click({page:"mail"});
   click({act:"new"});

@@ -179,7 +179,13 @@ overlap. Title-only tagging left 45 archive cards without a topic, down from
 The site can open `#week`, `#guidelines`, `#club`, and `#paper/PMID`.
 Seven days means recently added to the latest available edition, including
 editorial additions. It is not a publication-date cutoff. Swedish aliases,
-PMID URLs and DOI links are handled in the browser. Shared links include
+PMID URLs and DOI links are handled in the browser.
+Mitt urval stores an optional rolling count of weeks, months or years with
+the local topic choices. An empty set of topics includes all subjects.
+The range ends on the latest loaded Cybermed edition and filters by date
+added. The previous calendar anniversary is excluded and clamped to the last
+valid day of a shorter month. Weeks span exactly seven dates. The UI shows
+both included dates. These preferences have no effect on email delivery. Shared links include
 only the paper ID. Copying a journal club question is a local action.
 Papers added after the editorial edition can take the cover. Only supplied
 editorial cards have discussion questions and edited summaries. Never infer
