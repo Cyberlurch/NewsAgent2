@@ -265,12 +265,76 @@ def classify(row, refs):
     return ""
 
 
-def audit(daily, weekly, end, collected):
+ICU = re.compile(r"\b(?:intensive care|critical care|critically ill|icu|ards|ecmo|resuscitation|"
+                 r"cardiac arrest|mechanical ventilation|patient.ventilator|septic shock|"
+                 r"organ support|respiratory failure|sepsis|acute kidney injury)\b", re.I)
+SOCIETY = re.compile(r"\b(?:ESICM|ESAIC|SSAI|SCCM|SFAI|ERS|ATS|ELSO|AAST|ICAROS|ILCOR|"
+                     r"surviving sepsis campaign|European Society|American Society|"
+                     r"clinical practice guidelines?|international consensus)\b", re.I)
+TANGENT = re.compile(r"\b(?:dental|dentistry|veterinary|audit|quality improvement|survey|bibliometric|"
+                     r"cross.sectional|case report|experimental model|simulation|manikin|mice|rats|"
+                     r"guideline concordance|machine learning|survey of|cost.effectiveness)\b", re.I)
+
+
+def short_title(raw):
+    # Plain text only in public Markdown and JSON. Do not copy URLs, table
+    # delimiters, HTML, mentions, raw control characters or provider errors.
+    title = archive._text(raw, 3000)
+    if not title or re.search(r"[<>]|(?:\w\.){2,}\w|(?i:\b[a-z0-9-]+\.[a-z]{2,}\b)", title):
+        return "See PubMed"
+    plain = " ".join(re.sub(r"[^\w ,.;:%–—+\-()/?!'’]", " ", title).replace("_", " ").split())
+    if not plain:
+        return "See PubMed"
+    return plain if len(plain) <= 135 else plain[:134].rsplit(" ", 1)[0]+"…"
+
+
+def site_ids(picks):
+    # Other references on a card are commentary, not necessarily this study.
+    result = set()
+    for pick in picks:
+        result.update(keys(archive._pmid(pick.get("id")), archive._doi(pick.get("doi"))))
+        for label, url in pick.get("refs", []):
+            if label == "Parallellpublikation" and (key := identifier(url)):
+                result.add(key)
+    return result
+
+
+def priority(row, refs, kind):
+    title = row["title"]
+    if TANGENT.search(title):
+        return "other"
+    society = SOCIETY.search(title) or refs.intersection({"ESICM", "SSAI", "ESAIC", "SFAI", "SCCM"})
+    if ((kind == "guidance" and (society or "CCR guidelines" in refs))
+            or "CCR trials" in refs or ICU.search(title)):
+        return "priority"
+    return "standard"
+
+
+def review_order(rows):
+    # Alternate guidance and trials in the leading positions of each tier.
+    # An entire series of statements must not bury major randomized trials.
+    rows = list(rows)
+    result = []
+    for tier in ("priority", "standard", "other"):
+        subset = sorted((r for r in rows if r["priority"] == tier),
+                        key=lambda r: (-r["editors"], -day(r["published"]).toordinal(), r["pmid"]))
+        guides = [r for r in subset if r["kind"] == "guidance"]
+        trials = [r for r in subset if r["kind"] == "trial screen"]
+        for pos in range(max(len(guides), len(trials))):
+            for group in (guides, trials):
+                if pos < len(group):
+                    result.append(group[pos])
+        result.extend(r for r in subset if r["kind"] not in {"guidance", "trial screen"})
+    return result
+
+
+def audit(daily, weekly, end, collected, picks=()):
     statuses, mentions, articles, failed, ambiguous = collected
     selected, rolled, held, editions, weeks = history(daily, weekly, end)
     start = end - timedelta(days=WINDOW-1)
     latest = max(editions, default="")
     recent = [d for d in editions if d >= start.isoformat()]
+    web = site_ids(picks)
     tally, sample, resolved = Counter(), [], set()
     doi_counts = Counter(str(r.get("doi") or "").lower() for r in articles.values())
     for pmid, row in articles.items():
@@ -298,6 +362,8 @@ def audit(daily, weekly, end, collected):
             status = "daily" if daily_date >= start.isoformat() else "earlier"
         elif weekly_date:
             status = "weekly only"
+        elif ids & web:
+            status = "site only"
         elif not recent:
             status = "no baseline"
         elif first.isoformat() > latest:
@@ -306,12 +372,13 @@ def audit(daily, weekly, end, collected):
             status = "check"
         tally[status] += 1
         sample.append({"pmid": pmid, "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+                       "title": short_title(row["title"]), "priority": priority(row, refs, kind),
                        "published": first.isoformat(), "kind": kind, "status": status, "daily": daily_date,
                        "areas": archive.classify_areas(row["title"][:1000])[:3],
                        "weekly": weekly_date, "sources": sorted(refs),
                        "editors": len({s.split()[0] for s in refs if not s.startswith("MED ")})})
-    sample.sort(key=lambda x: (x["status"] != "check", x["kind"] != "guidance", -x["editors"],
-                               x["kind"] != "trial screen", -day(x["published"]).toordinal(), x["pmid"]))
+    gaps = review_order(r for r in sample if r["status"] == "check")
+    sample = gaps + [r for r in sample if r["status"] != "check"]
     return {"version": 1, "start": start.isoformat(), "through": end.isoformat(), "lastDaily": latest,
             "lastWeekly": max(weeks, default=""), "dailyEditions": len(recent),
             "weeklyEditions": sum(d >= start.isoformat() for d in weeks), "sources": statuses,
@@ -329,16 +396,22 @@ def summary(report):
              f"Weekly through {report['lastWeekly'] or 'unavailable'} ({report['weeklyEditions']} editions).", "",
              f"**{len(gaps)} candidates for editorial review** in a sample of {len(rows)}. "
              f"Daily matches {c['daily']}, earlier {c['earlier']}, Weekly only {c['weekly only']}, "
-             f"newer than Daily {c['pending']}, no recent baseline {c['no baseline']}.", "",
+             f"site only {c['site only']}, newer than Daily {c['pending']}, no recent baseline {c['no baseline']}.", "",
              "Check publication status, scope and indexing lag in PubMed. A match means inclusion in stored "
              "editions. Unmatched papers are leads for review, not confirmed omissions. Trial screens do "
              "not establish study size or quality.", ""]
     if gaps:
-        lines += ["### Check first", "", "| PubMed | First published | Screen | Topic | Sources |",
-                  "| --- | --- | --- | --- | --- |"]
+        lines += ["### Check first", "",
+                  "Priority favors ICU material and society guidance. The full list is in the JSON file.", "",
+                  "| PubMed | Short title | Published | Screen | Sources |", "| --- | --- | --- | --- | --- |"]
         for r in gaps[:25]:
-            lines.append(f"| [{r['pmid']}]({r['url']}) | {r['published']} | {r['kind']} | "
-                         + (", ".join(r["areas"]) or "–") + " | " + ", ".join(r["sources"]) + " |")
+            lines.append(f"| [{r['pmid']}]({r['url']}) | {r['title']} | {r['published']} | {r['kind']} | "
+                         + ", ".join(r["sources"]) + " |")
+    web = [r for r in rows if r["status"] == "site only"]
+    if web:
+        lines += ["", "### On the website only", "",
+                  "No matching production edition. Check these separately for newsletter inclusion.", ""]
+        lines.extend(f"- [{r['pmid']}]({r['url']}) · {r['title']}" for r in web[:10])
     lines += ["", "### Source health", "", "| Source | Status | IDs | Sampled |", "| --- | --- | --- | --- |"]
     for name, entry in report["sources"].items():
         label = f"[{name}]({SOURCES[name]})" if name in SOURCES else name
@@ -365,10 +438,19 @@ def main():
     daily = json.loads((state/"cybermed_daily_digests.json").read_bytes())
     weekly_file = state/"cybermed_weekly_digests.json"
     weekly = json.loads(weekly_file.read_bytes()) if weekly_file.is_file() else {}
-    result = audit(daily, weekly, args.as_of, collect(args.as_of, time.monotonic()+140))
+    picks = json.loads((ROOT / "web/cybermed/picks.json").read_bytes())
+    result = audit(daily, weekly, args.as_of, collect(args.as_of, time.monotonic()+140), picks)
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     with args.summary.open("a", encoding="utf-8") as file:
         file.write(summary(result))
+    counts = Counter(result["counters"])
+    candidates = [r for r in result["sample"] if r["status"] == "check"]
+    print("Edition matches", counts["daily"], "earlier", counts["earlier"], "weekly only", counts["weekly only"],
+          "site only", counts["site only"], "pending", counts["pending"], "no baseline", counts["no baseline"])
+    print("Review priorities", sum(r["priority"] == "priority" for r in candidates),
+          "guidance candidates", sum(r["kind"] == "guidance" for r in candidates),
+          "trial candidates", sum(r["kind"] == "trial screen" for r in candidates))
+    print("Sources", dict(Counter(r["status"] for r in result["sources"].values())))
     print("Coverage sample", len(result["sample"]), "candidates", result["counters"].get("check", 0),
           "failed queries", result["failedQueries"], "unresolved IDs", result["unresolved"])
 
