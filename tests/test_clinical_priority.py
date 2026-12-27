@@ -42,6 +42,14 @@ def test_guideline_and_major_trial_precede_core_journal_niche_studies():
     assert {r["pmid"] for r in result.deep_dive_items} == {"20", "3"}
 
 
+def test_patient_ventilator_guidelines_use_the_icu_track():
+    from newsagent2.clinical_editorial import context_for
+    for sep in (" ", "-", "–"):
+        record = {"title": f"Clinical practice guideline on patient{sep}ventilator interaction",
+                  "publication_types": ["Practice Guideline"], "source": "pubmed"}
+        assert context_for(record)["track"] == "Critical Care"
+
+
 def test_background_mentions_and_derived_tags_do_not_create_a_guideline():
     text = ("Background: Previous guidelines and expert consensus recommend ventilation.\n"
             "Methods: We reviewed the ICU registry of 850 patients with sepsis.\n"

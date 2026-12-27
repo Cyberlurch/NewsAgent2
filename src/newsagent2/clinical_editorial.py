@@ -38,7 +38,8 @@ def context_for(item: dict) -> dict:
           r"resuscitat|vasopressor|cardiac arrest|\bcrrt\b|\bemergency\b|\btrauma\b|mechanical ventilat|"
           r"respiratory failure|pre-?hospital|out-of-hospital|organ don(?:ation|or)|"
           r"(?:renal|kidney) replacement therapy|extracorporeal membrane oxygenation|"
-          r"noninvasive respiratory support|central venous access|major bleeding")
+          r"patient[- –]ventilator|invasive ventilation|respiratory support|ventilator waveforms|"
+          r"central venous access|major bleeding")
     ana = r"anaesth|anesth|perioper|postoper|neuraxial|epidural|nerve block|difficult airway|\bpain\b|analgesi"
     if _hits(setting, cc):
         track = "Critical Care"

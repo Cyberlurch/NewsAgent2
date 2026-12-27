@@ -95,6 +95,26 @@ class ArchiveExportTests(unittest.TestCase):
                 self.assertEqual((result[0]["id"], result[0]["related"], result[0]["kind"]), ("2", ["1"], "notice"))
                 self.assertFalse(result[0]["top"] or result[0]["free"])
 
+    def test_suppressed_notice_still_blocks_editorial_copies(self):
+        blob = archive.build_archive(store(daily(
+            "2026-07-14", item(1, doi="10.1234/Abc"), item(3),
+            item(2, title="contact@example.test",
+                 comments_corrections=[{"ref_type": "RetractionOf", "pmid": "1"}]),
+        )))
+        self.assertEqual(blob["blockedPmids"], ["1", "2"])
+        self.assertEqual(blob["blockedDois"], ["10.1234/abc"])
+        self.assertEqual([row["id"] for row in blob["papers"]], ["3"])
+
+    def test_secondary_design_and_resuscitation_consensus(self):
+        rows = project(
+            item(1, title="ICU consultations in a randomized clinical trial",
+                 pubmed_facts={"design": "This is a secondary analysis of ICU consultations."}),
+            item(2, title="Consensus on Science With Treatment Recommendations: Implementation and Teams",
+                 publication_types=["Review"]),
+            item(3, title="Randomized sepsis trial", clinical_priority={"version": 1, "kind": "secondary"}),
+        )
+        self.assertEqual([rows[str(i)]["kind"] for i in (1, 2, 3)], ["other", "guideline", "other"])
+
     def test_reverse_status_and_malformed_notice_cannot_restore_old_copy(self):
         rows = project(item(1), item(1, title="", publication_types=["Retracted Publication"]),
                        item(2, paper_delivery={"relations": [{"ref_type": "ErratumIn", "pmid": "3"}]}),

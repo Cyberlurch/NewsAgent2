@@ -19,14 +19,14 @@ const norm=v=>String(v).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCa
 function notify(msg){const o=$('#toast');o.textContent=msg;o.hidden=false;clearTimeout(timer);timer=setTimeout(()=>o.hidden=true,3200)}
 function assemble(){
  const notices=archive.papers.filter(p=>p.kind==='notice');
- const blocked=new Set(notices.flatMap(p=>[p.id,...(p.related||[])]));
- const withdrawnDOI=new Set(notices.map(p=>p.doi?.toLowerCase()).filter(Boolean));
+ const blocked=new Set([...(archive.blockedPmids||[]),...notices.flatMap(p=>[p.id,...(p.related||[])])]);
+ const withdrawnDOI=new Set([...(archive.blockedDois||[]),...notices.map(p=>p.doi?.toLowerCase()).filter(Boolean)]);
  const picks=bundle.picks.filter(p=>!blocked.has(p.id)&&!withdrawnDOI.has(p.doi.toLowerCase())).map(p=>{
   const original=archive.papers.find(r=>r.id===p.id);
   return {...p,mentions:original?.mentions,added:original?.added||p.added,free:p.free||original?.free||''};
  });
  const ids=new Set(picks.map(p=>p.id)),dois=new Set(picks.map(p=>p.doi.toLowerCase()).filter(Boolean));
- all=[...picks,...archive.papers.filter(p=>p.kind==='notice'||(!ids.has(p.id)&&!dois.has(p.doi.toLowerCase())&&!(p.id==='43191192'&&ids.has('43191224'))))];
+ all=[...picks,...archive.papers.filter(p=>p.kind==='notice'||(!blocked.has(p.id)&&!withdrawnDOI.has(p.doi.toLowerCase())&&!ids.has(p.id)&&!dois.has(p.doi.toLowerCase())&&!(p.id==='43191192'&&ids.has('43191224'))))];
  byId=new Map(all.map(p=>[p.id,p]));
 }
 function applyArchive(a){
@@ -38,13 +38,17 @@ function applyArchive(a){
   return {id:p.id,title:p.title,journal:p.journal,areas:p.areas,date:p.date,added:p.added,kind:p.kind,doi:p.doi,free:p.kind==='notice'?'':p.free,top:p.kind!=='notice'&&p.top===true,related:p.related,mentions:Array.isArray(p.mentions)?p.mentions.filter(x=>['CCR','SSAI','ESICM','TBL','EAST'].includes(x)):[]};
  });
  if(new Set(papers.map(p=>p.id)).size!==papers.length)throw Error();
- archive={version:1,asOf:a.asOf,papers}; assemble();render();
+ const {blockedPmids=[],blockedDois=[]}=a;
+ if(!Array.isArray(blockedPmids)||!Array.isArray(blockedDois)||
+    blockedPmids.some(id=>typeof id!=='string'||!/^[1-9]\d{0,9}$/.test(id))||
+    blockedDois.some(doi=>typeof doi!=='string'||!/^10\.\d{4,9}\/[-a-z0-9._;()/+:]{1,190}$/i.test(doi)))throw Error();
+ archive={version:1,asOf:a.asOf,papers,blockedPmids,blockedDois:blockedDois.map(d=>d.toLowerCase())}; assemble();render();
 }
 function bookmark(p,wide=false){
  const active=saved.has(p.id),label=active?'Sparad':'Spara';
  return `<button class="bare save ${active?'active':''}" data-save="${p.id}" aria-pressed="${active}" aria-label="${active?'Ta bort från sparade':'Spara artikel'}">${icon('bookmark')}${wide?label:''}</button>`;
 }
-function meta(p){return `<div class="meta"><span class="badge ${p.kind}">${kinds[p.kind]}</span> ${esc(p.journal)} <span class="dot"></span> ${fmt(p.date)} ${p.free?'<span class="open">'+icon('open')+' Fri tillgång</span>':''}</div>`}
+function meta(p){return `<div class="meta"><span class="badge ${p.kind}">${kinds[p.kind]}</span> ${esc(p.journal)} <span class="dot"></span> ${p.date?.length===4?'Tryckår '+p.date+' · tillagd '+fmt(p.added):fmt(p.date)} ${p.free?'<span class="open">'+icon('open')+' Fri tillgång</span>':''}</div>`}
 function tags(p){return `<div class="tags">${p.areas.slice(0,4).map(k=>`<button class="tag" data-area="${k}">${names[k]}</button>`).join('')}</div>`}
 function primary(p){return link(sid(p),p.id.startsWith('WHO')?'WHO':'PubMed')+(p.doi?' '+link('https://doi.org/'+p.doi,'DOI'):'')}
 function freeLink(p){return p.free?link(p.free,icon('open')+(['41869847','41869844'].includes(p.id)?'Rekommendationer':'Fri fulltext'),'link'):''}
@@ -61,11 +65,11 @@ function article(p){
  if(!p)return;
  modal(`<h2 id="modalTitle" lang="en">${title(p)}</h2>${meta(p)}
  ${p.summary?`<h3>Bottom line</h3><p lang="en">${esc(p.summary)}</p>`:'<p>Arkivpost från Cybermed. Läs sammanfattningen och kontrollera aktuell publikationsstatus i PubMed.</p>'}
- ${tags(p)}<div class="row">${p.free?freeLink(p):''} ${primary(p)}${bookmark(p,true)}</div>
+ ${tags(p)}<div class="row">${p.free?freeLink(p):''} ${primary(p)}${!p.free&&p.kind!=='notice'&&/^\d+$/.test(p.id)?link('https://europepmc.org/article/MED/'+p.id,'Sök fulltext i Europe PMC'):''}${bookmark(p,true)}</div>
  ${p.refs?.length?`<h3>${p.id==='43191224'?'Samma riktlinje':'Också uppmärksammad av'}</h3><ul>${p.refs.map(([n,u])=>'<li>'+link(u,esc(n))+'</li>').join('')}</ul>`:''}
  ${p.mentions?.length?'<h3>Registrerad hos</h3>'+esc(p.mentions.join(' · ')):''}
  ${p.related?.length?`<h3>Berörda publikationer</h3>${p.related.map(id=>link('https://pubmed.ncbi.nlm.nih.gov/'+id+'/','PMID '+esc(id))).join(' · ')}`:''}
- <div class="note">${p.id.startsWith('WHO')?'ISBN 9789240127418':'PMID '+p.id}${p.doi?' · DOI '+esc(p.doi):''}<br>${p.summary?'Redaktionellt urval':'Arkiverad'} ${fmt(p.summary?bundle.updated:p.added)}</div>`,'article');
+ <div class="note">${p.id.startsWith('WHO')?'ISBN 9789240127418':'PMID '+p.id}${p.doi?' · DOI '+esc(p.doi):''}<br>${p.summary?(p.top?'Redaktionellt urval':'Ämnesfördjupning'):'Arkiverad'} ${fmt(p.summary?bundle.updated:p.added)}</div>`,'article');
 }
 function art(){
  // Decorative spherical engraving. Orthographic Fibonacci lattices, clipped to the masthead.
@@ -128,7 +132,7 @@ function render(){
  let pool=all.filter(p=>(page!=='saved'||saved.has(p.id))&&match(p));
  if(spotlight&&tab!=='discussed')pool=pool.filter(p=>p.top);
  if(tab)pool=pool.filter(p=>tab==='discussed'?(p.refs?.length>=2||new Set(p.mentions||[]).size>=2):tab==='free'?p.free:tab==='top'?p.top:tab==='guideline'?['guideline','consensus'].includes(p.kind):p.kind===tab);
- const key=p=>order==='added'?p.added:p.date||'';
+ const key=p=>order==='added'||p.date?.length!==10||p.date>today?p.added:p.date;
  pool.sort((a,b)=>order==='journal'?a.journal.localeCompare(b.journal):key(b).localeCompare(key(a))||Number(b.top)-Number(a.top));
  let tabs={'':'Alla',...(!spotlight?{top:'Top picks'}:{}),guideline:'Riktlinjer',rct:'RCT',review:'Översikter',discussed:'Omdiskuterat',free:'Fri tillgång',...(!spotlight?{notice:'Notiser'}:{})};
  let head=spotlight?'Top picks':page==='saved'?'Sparade artiklar':'Publikationer';
@@ -163,10 +167,11 @@ function recipient(i){
  <p class="note" id="err" role="alert"></p><div class="toolbar"><button class="btn">Spara i fliken</button><button type="button" data-act="close">Avbryt</button></div></form>`);
 }
 function preview(r){
- let end=archive.asOf>bundle.updated?archive.asOf:bundle.updated,cutoff=new Date(end+'T00:00:00Z');
+ let end=archive.asOf,cutoff=new Date(end+'T00:00:00Z');
  cutoff.setUTCDate(cutoff.getUTCDate()-({daily:1,weekly:7,monthly:30}[r.cadence]-1));
  const start=cutoff.toISOString().slice(0,10);
- let pool=all.filter(p=>p.added>=start&&p.added<=end&&(!p.summary||p.date>=start)&&p.areas.some(k=>r.areas.includes(k))).sort((a,b)=>Number(b.kind==='notice')-Number(a.kind==='notice')||Number(b.top)-Number(a.top)||b.added.localeCompare(a.added)||b.date.localeCompare(a.date));
+ const fromDaily=new Set(archive.papers.map(p=>p.id));
+ let pool=all.filter(p=>fromDaily.has(p.id)&&p.added>=start&&p.added<=end&&p.areas.some(k=>r.areas.includes(k))).sort((a,b)=>Number(b.kind==='notice')-Number(a.kind==='notice')||Number(b.top)-Number(a.top)||b.added.localeCompare(a.added)||b.date.localeCompare(a.date));
  let list=pool.slice(0,12);
  modal(`<h2 id="modalTitle">Cybermed · ${cadence[r.cadence]}</h2><p>${r.areas.map(k=>names[k]).join(' · ')}</p><p class="note">Förhandsvisning · ${fmt(start)} – ${fmt(end)} · ${r.enabled?'Vald':'Pausad'} · Inget skickas</p><br>${list.length?list.map(p=>`<article class="box">${meta(p)}<h3 lang="en">${title(p)}</h3><p lang="en">${esc(p.summary||'')}</p><div class="row">${primary(p)}${freeLink(p)}</div></article>`).join(''):'Inga nya artiklar för perioden. Inget utskick.'}`);
 }
@@ -225,9 +230,9 @@ document.addEventListener('click',e=>{
  if(k==='more'){limit+=24;render()}
  if(k==='method')modal(`<h2 id="modalTitle">Så görs urvalet</h2>
  <p>Cybermed är ett litteratururval från NewsAgent, Democrit. Webbplatsen är fristående från Region Halland.</p>
- <h3>Top picks</h3><p>Den redaktionella startlistan omfattar ${bundle.picks.length} arbeten. Riktlinjer, stora kliniska prövningar och relevanta översikter prioriteras. Flera oberoende kommentarer tyder på uppmärksamhet, inte på starkare evidens.</p>
+ <h3>Top picks</h3><p>Det redaktionella urvalet omfattar ${bundle.picks.filter(p=>p.top).length} top picks och ${bundle.picks.filter(p=>!p.top).length} fördjupning för enskilda områden. Riktlinjer, stora kliniska prövningar och relevanta översikter prioriteras. Flera oberoende kommentarer tyder på uppmärksamhet, inte på starkare evidens.</p>
  <h3>Litteraturarkiv</h3><p>Arkivet omfattar ${archive.papers.length} poster från ordinarie Cybermed Daily till och med ${fmt(archive.asOf)}. Nyckelord i rubriken kopplar artiklar till ansvarsområden. Samma studie kan höra till flera grupper. Administrativa uppdrag och personnamn ingår inte.</p>
- <h3>Källor och fulltext</h3><p>Utgivningsdatum och arkivdatum kan skilja sig. Kontrollera originalartikeln för förbehåll och senare rättelser. Fri tillgång länkar till en öppen text eller till utgivarens rekommendationer. Inga artiklar kopieras hit.</p>
+ <h3>Källor och fulltext</h3><p>Utgivningsdatum och arkivdatum kan skilja sig. Kontrollera originalartikeln för förbehåll och senare rättelser. Fri tillgång länkar till en öppen text eller till utgivarens rekommendationer. Saknas en direktlänk kan du söka i Europe PMC. Tillgången varierar. Inga artiklar kopieras hit.</p>
  <h3>Uppdatering</h3><p>Senaste inlästa arkiv är daterat ${fmt(archive.asOf)}. Läs in en ny arkivfil från NewsAgent vid behov. Sparade artiklar och ämnesval lagras lokalt, mottagarlistor endast i flikens minne.</p>`,'article');
  if(k==='import')$('#file').click();
 });

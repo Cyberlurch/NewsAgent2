@@ -145,6 +145,9 @@ def _kind(title: str, types: set[str], priority: str) -> str:
     if types & {"guideline", "practice guideline", "consensus statement", "consensus development conference"} \
             or priority == "guidance":
         return "guideline"
+    if re.search(r"\bconsensus on science with treatment recommendations\b", title, re.I) \
+            and not re.search(r"\b(?:adherence|appraisal|commentary|impact|survey|audit)\b", title, re.I):
+        return "guideline"
     if (re.search(r"\b(?:clinical practice guidelines?|guidelines? (?:for|from|on)|consensus "
                   r"(?:statement|guidelines?|recommendations?))\b", title, re.I)
             and not re.search(r"\b(?:adherence|compliance|evaluation|audit|impact|survey|review|draft|"
@@ -221,6 +224,13 @@ def build_archive(store: dict) -> dict:
             rank = (priority.get("kind") if isinstance(priority, dict)
                     and type(priority.get("version")) is int and priority["version"] == 1 else "")
             kind = "notice" if notice else _kind(title, types, rank)
+            facts = row.get("pubmed_facts")
+            design = str(facts.get("design") or "") if isinstance(facts, dict) else ""
+            if kind == "rct" and (rank == "secondary" or re.search(
+                r"^[^.\n]{0,100}\b(?:secondary|subgroup|post[ -]?hoc|exploratory|ancillary)"
+                r"(?: \w+){0,2} analys[ei]s\b", design, re.I
+            )):
+                kind = "other"
             pmc = row.get("verified_pmc")
             free = (f"https://pmc.ncbi.nlm.nih.gov/articles/{pmc}/" if not notice
                     and isinstance(pmc, str) and re.fullmatch(r"PMC[1-9][0-9]{0,10}", pmc) else "")
@@ -252,7 +262,11 @@ def build_archive(store: dict) -> dict:
         papers.append(entry)
     if not papers:
         raise ValueError("No eligible papers for export")
-    return {"version": 1, "asOf": as_of, "papers": papers}
+    # Carry identifiers even when a notice itself has no safe public title.
+    blocked = sorted((superseded | notices) - {""})
+    return {"version": 1, "asOf": as_of, "papers": papers,
+            **({"blockedPmids": blocked} if blocked else {}),
+            **({"blockedDois": sorted(blocked_dois)} if blocked_dois else {})}
 
 
 def export(source: Path, output: Path) -> None:

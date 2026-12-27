@@ -1,0 +1,89 @@
+// Offline logic and HTML-generation checks. No browser, network or local account required.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+const html = readFileSync(process.argv[2], "utf8");
+const payload = html.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1];
+const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const listener = {}, nodes = {}, saved = {};
+function element(key) {
+  return nodes[key] ||= {
+    textContent: key === "#data" ? payload : "", value: "", innerHTML: "",
+    open: false, showModal(){ this.open = true; }, close(){ this.open = false; },
+    classList:{toggle(){},remove(){}},
+    addEventListener(type, cb){ listener[key+type]=cb; }
+  };
+}
+const context = vm.createContext({
+  document: {
+    body:element('body'), querySelector:element, querySelectorAll:()=>[],
+    addEventListener(type, cb){listener[type]=cb}
+  },
+  window:{scrollTo(){}}, location:{protocol:"file:"},
+  localStorage:{getItem:k=>saved[k], setItem:(k,v)=>saved[k]=v},
+  setTimeout(){}, clearTimeout(){}, FormData:class { getAll(){return ['renal','resp']} }
+});
+const evaluate = src=>vm.runInContext(src, context, {timeout:5000});
+evaluate(code);
+const click = dataset=>listener.click({target:{closest:()=>({dataset})},preventDefault(){}});
+const results = ()=>element("#content").innerHTML;
+const dialog = ()=>element("#dialog").innerHTML;
+const pmid = "43198583";
+const count = evaluate("all.length");
+assert.equal(count,evaluate("byId.size"));
+assert(count>0);
+if(evaluate("byId.get('43198583')?.summary")){
+ click({read:pmid});
+ assert.match(dialog(),/sciencedirect\.com/);
+ assert.match(dialog(),/BMJ/);
+ click({act:"close"});
+ click({save:pmid});
+ click({page:"saved"});
+ assert.match(results(),/Oseltamivir/);
+ click({save:pmid});
+ assert.match(results(),/Inga sparade/);
+}
+click({area:"renal"});
+assert.equal(element("#pageTitle").textContent,"Elimination / Dialys");
+click({page:"archive"});
+element("#query").value="42873070";
+listener["#queryinput"]();
+if(evaluate("byId.has('42873070')"))assert.match(results(),/ICRAKI/);
+evaluate("article({id:'123456789',title:'Test',journal:'Test',kind:'other',areas:[],added:'2026-01-01'})");
+assert.match(dialog(),/europepmc\.org\/article\/MED\/123456789/);
+click({act:'close'});
+assert(evaluate("Object.keys(names).every(k=>bundle.sources.some(s=>s.areas.includes(k)))"));
+click({page:"sources"});
+assert.match(results(),/ESICM/);
+click({act:"profile"});
+listener.submit({target:{id:"personal"},preventDefault(){}});
+assert.equal(element("#pageTitle").textContent,"Mitt urval");
+click({page:"mail"});
+click({act:"new"});
+element('#email').value='example@example.test';
+element('#interval').value='monthly';
+element('#enabled').checked=false;
+listener.submit({target:{id:"recipient"},preventDefault(){}});
+assert.match(results(),/Pausad/);
+assert(!JSON.stringify(saved).includes("example.test"));
+click({preview:"0"});
+assert.match(dialog(),/Inget skickas/);
+click({act:"close"});
+click({remove:"0"});
+assert.doesNotMatch(results(),/example\.test/);
+click({page:"archive"});
+assert.throws(()=>evaluate("applyArchive({...archive,asOf:'1900-01-01'})"));
+assert.throws(()=>evaluate("applyArchive({...archive,papers:[{...archive.papers[0],free:'javascript:bad'}]})"));
+evaluate("preview({cadence:'daily',areas:Object.keys(names),enabled:false})");
+assert(dialog().includes(evaluate("fmt(archive.asOf)")));
+if(evaluate("archive.papers.some(p=>p.added===archive.asOf&&p.areas.length&&byId.has(p.id))"))
+ assert.match(dialog(),/<article/);
+click({act:"close"});
+assert.throws(()=>evaluate("applyArchive({...archive,blockedPmids:'x'})"));
+evaluate("applyArchive({...archive,blockedPmids:[...(archive.blockedPmids||[]),'43198583'],blockedDois:[...(archive.blockedDois||[]),bundle.picks.find(p=>p.id==='42873070').doi]})");
+assert(!evaluate("byId.has('43198583')||byId.has('42873070')"));
+evaluate("applyArchive({...archive,blockedPmids:[],papers:[{...archive.papers[0],kind:'notice',id:'11111222',related:['43198583'],title:'<b>notice</b>'}]})");
+assert(!evaluate("byId.get('43198583')?.summary"));
+assert.match(results(),/&lt;b&gt;notice/);
+console.log("Passed archive merge, navigation, filters, source links, local profile, recipient preview, notice precedence and escaping.", count,"distinct records.");
