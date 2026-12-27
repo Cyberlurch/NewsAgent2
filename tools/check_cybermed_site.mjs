@@ -32,7 +32,7 @@ const context = vm.createContext({
   },
   window:{scrollTo(){}}, location:{protocol:"file:"},
   localStorage:{getItem:k=>saved[k], setItem:(k,v)=>saved[k]=v},
-  setTimeout(){}, clearTimeout(){}, FormData:class { getAll(){return ['renal','resp']} }
+  setTimeout(){}, clearTimeout(){}, FormData:class { getAll(){return ['renal','resp']} get(key){return key==='pace'?'monthly':null} }
 });
 const evaluate = src=>vm.runInContext(src, context, {timeout:5000});
 evaluate(code);
@@ -79,14 +79,30 @@ click({act:'team'});
 assert.match(dialog(),/Teambrev/);
 assert.match(dialog(),/Varje fredag/);
 assert.equal(evaluate("requestText([], 'weekly')"),'');
-evaluate("reviewTeam(['renal','resp'],'weekly')");
+listener.submit({target:{id:"requestTeam"},preventDefault(){}});
+assert.match(dialog(),/Intervall · Månadsvis/);
 assert.match(dialog(),/Elimination \/ Dialys/);
 assert.match(dialog(),/Respiration/);
 assert.match(dialog(),/mailto:frank@democrit.org\?subject=/);
 assert(!JSON.stringify(saved).includes("frank@"));
+function editDraft(){
+ const match=dialog().match(/data-act="editTeam" data-topics="([^"]*)" data-pace="([^"]+)"/);
+ assert(match);
+ click({act:'editTeam',topics:match[1],pace:match[2]});
+ for(const value of ['monthly','renal','resp'])assert(dialog().includes('value="'+value+'" checked>'));
+ assert(!dialog().includes('value="weekly" checked>'));
+}
+editDraft();
 click({act:'pauseTeam'});
 assert.match(dialog(), /Pausa eller avsluta/);
+editDraft();
 click({act:'close'});
+evaluate("location.protocol='https:';location.hash='#team';followLink()");
+assert.match(dialog(), /value="weekly" checked/);
+assert(!dialog().includes('value="renal" checked>'));
+click({act:'close'});
+assert.equal(evaluate("location.hash"),'');
+evaluate("location.protocol='file:'");
 click({short:"guideline"});
 assert(evaluate("tab==='guideline'"));
 await listener.change({target:{id:"freeOnly",checked:true,dataset:{}}});

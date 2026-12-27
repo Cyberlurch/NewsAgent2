@@ -65,7 +65,7 @@ function openPaper(id,route=true){
  article(p);
 }
 function clearPaper(){
- if(opened&&location.protocol==='https:'&&location.hash.startsWith('#paper/'))history.replaceState(null,'',location.pathname);
+ if(location.protocol==='https:'&&(location.hash==='#team'||(opened&&location.hash.startsWith('#paper/'))))history.replaceState(null,'',location.pathname);
  opened='';
 }
 function followLink(){
@@ -200,12 +200,12 @@ function agenda(){
 // Only an explicit click opens the reader's mail app. No form endpoint.
 const contact='mailto:frank@democrit.org?subject=';
 const deliveryChoices={daily:'Vardagar',weekly:'Varje fredag',monthly:'Månadsvis'};
-function teamDialog(choices=profile){
+function teamDialog(choices=profile,pace='weekly'){
  modal(`<h2 id="modalTitle">Teambrev</h2>
  <p>Välj dina ämnen och hur ofta du vill läsa. Du får ett samlat brev på engelska när det finns nya träffar. Dina vanliga Cybermed-utskick påverkas inte.</p>
  <form id="requestTeam">
  <fieldset class="period"><legend>Hur ofta?</legend>
- ${Object.entries(deliveryChoices).map(([v,label])=>'<label><input type="radio" name="pace" value="'+v+'" '+(v==='weekly'?'checked':'')+'> '+label+'</label>').join('')}
+ ${Object.entries(deliveryChoices).map(([v,label])=>'<label><input type="radio" name="pace" value="'+v+'" '+(v===pace?'checked':'')+'> '+label+'</label>').join('')}
  </fieldset>
  ${tree(choices)}
  <p class="note teamNotice">Du granskar din förfrågan i ditt e-postprogram och skickar den själv från önskad adress. Redaktören bekräftar valet manuellt. Tidsfiltret i Mitt urval gäller bara webbplatsen.</p>
@@ -218,8 +218,10 @@ function requestText(ks,choice){
  return ['Hej!','Jag vill få eller ändra mitt teambrev från Cybermed till den adress jag skickar från.',
  'Intervall · '+deliveryChoices[choice],...items.map(k=>'• '+names[k]),'Jag samtycker till att Democrit använder min e-postadress och mina ämnesval för detta utskick. Jag kan när som helst be om en paus eller avsluta prenumerationen.'].join('\n');
 }
-function reviewTeam(ks=[],choice=''){
- const cancel=!choice;
+function reviewTeam(ks,choice,cancel=false){
+ // Keep edits within the open dialog. No subscription draft is saved.
+ const topics=Object.keys(names).filter(k=>ks.includes(k)).join(',');
+ const pace=Object.hasOwn(deliveryChoices,choice)?choice:'weekly';
  const subject=cancel?'Cybermed · Pausa eller avsluta':'Cybermed · Teambrev';
  const body=cancel?'Hej! Jag vill avsluta mitt teambrev från Cybermed för den adress jag skickar från.':requestText(ks,choice);
  if(!body){$('#teamStatus').textContent='Välj minst ett ämne.';$('#teamStatus').scrollIntoView?.();return}
@@ -228,7 +230,7 @@ function reviewTeam(ks=[],choice=''){
  <div class="requestText">${esc(body)}</div>
  <p class="note">Inget har skickats. Förfrågan behandlas manuellt av Democrit. Saknar du ett e-postprogram kan du kopiera texten och skicka den till ${esc(contact.slice(7,contact.indexOf('?')))}.</p>
  <div class="toolbar"><a class="btn" href="${esc(url)}">Öppna mejl</a><button type="button" class="textlink" data-act="teamCopy">Kopiera text</button>
- <button type="button" class="textlink" data-act="team">Ändra val</button></div>`);
+ <button type="button" class="textlink" data-act="editTeam" data-topics="${topics}" data-pace="${pace}">Ändra val</button></div>`);
 }
 function assemble(){
  const notices=archive.papers.filter(p=>p.kind==='notice');
@@ -494,7 +496,10 @@ document.addEventListener('click',e=>{
  const d=b.dataset,k=d.act,dialog=$('#dialog');
  if(d.agenda&&weekly?.id===d.agenda){copyText(agenda(),b);return}
  if(k==='team'){const f=$('#personal');teamDialog(f&&dialog.open?new Set(new FormData(f).getAll('area')):profile);return}
- if(k==='pauseTeam'){reviewTeam();return}
+ if(k==='editTeam'){teamDialog(new Set(d.topics.split(',')),d.pace);return}
+ if(k==='pauseTeam'){
+  const data=new FormData($('#requestTeam'));reviewTeam(data.getAll('area'),data.get('pace'),true);return;
+ }
  if(k==='teamCopy'){copyText($('.requestText').textContent,b);return}
  if(d.turn){
   const n=selectCovers().length;
