@@ -480,7 +480,8 @@ def _style_cybermed_html(html: str) -> str:
         "pre": "white-space:pre-wrap;overflow-wrap:break-word;word-wrap:break-word;font-size:14px;line-height:1.6;margin:0 0 16px;",
         "code": "font-family:Consolas,monospace;font-size:14px;",
     }
-    for tag in soup.find_all(list(styles)):
+    # Children first so a generic link style cannot overwrite a paper title.
+    for tag in reversed(soup.find_all(list(styles))):
         tag["style"] = styles[tag.name]
         if tag.name == "p":
             text = tag.get_text(strip=True)

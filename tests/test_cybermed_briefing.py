@@ -66,7 +66,10 @@ def test_alert_then_picks_then_other_papers_keep_every_link_and_qualifier(cadenc
     assert "No difference was demonstrated." in plain and "No new FOAMed" not in plain
     assert all("https://example.test/" + s in plain for s in ("a", "b", "free", "correction"))
     assert all("https://democrit.org/cybermed/#" + s in plain for s in ("guidelines", "week", "club"))
-    assert not BeautifulSoup(html, "html.parser").find_all(["script", "img", "style", "iframe"])
+    soup = BeautifulSoup(html, "html.parser")
+    assert not soup.find_all(["script", "img", "style", "iframe"])
+    assert "Georgia" in soup.find("a", string="Comparison B")["style"]
+    assert "Georgia" not in soup.find("a", href="https://example.test/free")["style"]
 
 
 def test_different_deep_dive_or_source_update_is_never_folded():

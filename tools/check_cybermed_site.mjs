@@ -58,6 +58,11 @@ assert(evaluate("matchesQuery({id:'12345678'},'https://pubmed.ncbi.nlm.nih.gov/1
 assert(evaluate("matchesQuery({id:'1',related:['12345678']},'pmid: 12345678')"));
 assert(evaluate("matchesQuery({doi:'10.1016/ab.cd'},'https://doi.org/10.1016/AB.CD')"));
 assert.equal(evaluate("paperURL({id:'12345678'})"),'https://democrit.org/cybermed/#paper/12345678');
+evaluate("location.protocol='https:';location.hash='#guidelines';globalThis.history={replaceState(a,b,url){location.hash=''}};followLink()");
+assert(evaluate("location.hash==='#guidelines'&&tab==='guideline'"));
+click({page:"home"});
+assert(evaluate("!location.hash&&page==='home'"));
+evaluate("location.protocol='file:'");
 click({short:"club"});
 assert.match(results(),/Journal club/);
 click({short:"guideline"});

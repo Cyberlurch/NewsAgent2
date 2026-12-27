@@ -81,7 +81,7 @@ function followLink(){
   return;
  }
  if(hash==='#guidelines'||hash==='#week'||hash==='#archive'||hash==='#club'){
-  visit('archive');weekOnly=hash==='#week';tab=hash==='#guidelines'?'guideline':hash==='#club'?'club':'';
+  visit('archive',true);weekOnly=hash==='#week';tab=hash==='#guidelines'?'guideline':hash==='#club'?'club':'';
   render();
  }
 }
@@ -360,7 +360,10 @@ function preview(r){
 function config(input){
  modal(`<h2 id="modalTitle">${input?'Läs in lista':'Mottagarlista'}</h2><p>Privat konfiguration för ämnesurval. Klistra aldrig in SMTP-uppgifter eller API-nycklar. Listan försvinner när du stänger fliken.</p><form id="config"><textarea class="field" rows="9" spellcheck="false" aria-label="JSON" autocomplete="off" ${input?'required':'readonly'}>${input?'':esc(JSON.stringify({version:1,recipients},null,2))}</textarea><p id="err" role="alert"></p><button class="btn" type="submit">${input?'Läs in som pausade':'Markera text'}</button></form>`);
 }
-/* end offline */function visit(dest){clearPaper();weekOnly=false;freeOnly=false;focusIndex=0;page=dest;area='';onlyMine=false;tab='';limit=16;$('#query').value='';if($('#dialog').open)$('#dialog').close();document.body.classList.remove('menu');render();window.scrollTo(0,0)}
+/* end offline */function visit(dest,keepRoute=false){
+ clearPaper();
+ if(!keepRoute&&location.protocol==='https:'&&location.hash)history.replaceState(null,'',location.pathname);
+ weekOnly=false;freeOnly=false;focusIndex=0;page=dest;area='';onlyMine=false;tab='';limit=16;$('#query').value='';if($('#dialog').open)$('#dialog').close();document.body.classList.remove('menu');render();window.scrollTo(0,0)}
 document.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target,data=new FormData(f),ks=data.getAll('area');
  if(f.id==='personal'){
