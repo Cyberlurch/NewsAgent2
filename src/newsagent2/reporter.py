@@ -1,5 +1,6 @@
 from __future__ import annotations
 from .youtube_source import basis_label
+from .curated_sources import verified_pmc
 from .paper_delivery import apply_publication_status, is_source_notice, notice_markdown
 from .cybermed_quality import safe_generated_text
 from .clinical_editorial import context_for, finalize_favorite, favorite_label, reference_line
@@ -1542,6 +1543,8 @@ def to_markdown(
                             bottom = (it.get("bottom_line") or "").strip() if normalized_mode == "weekly" else _best_bottom_line(it, detail)
                         heading = f"**[{display_title}]({url})**" if url else f"**{display_title}**"
                         md.append(heading + (f" — *{label}*" if label else ""))
+                        if pmc := verified_pmc(it):
+                            md.append(f"[Free full text · PMC](https://pmc.ncbi.nlm.nih.gov/articles/{pmc}/)")
                         compact = _pubmed_compact_line(it)
                         if normalized_mode == "daily" and it.get("paper_update") == "reported_results_update":
                             md.append("")

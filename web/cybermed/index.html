@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Cybermed · Democrit</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <button class="bare mobile" data-act="menu" aria-label="Öppna meny" id="hamburger"></button>
+  <a class="brand" href="#home" data-page="home"><svg width="37" height="37" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#00756e"/><path d="M5 22h8l4-11 7 21 5-14 3 4h5" stroke="white" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Cybermed</a>
+  <nav id="nav" aria-label="Huvudmeny"></nav>
+  <div class="actions"><button id="saves" data-page="saved" class="bare" aria-label="Sparade artiklar"></button><button class="btn" data-act="profile" id="profile"></button></div>
+ </div>
+</header>
+<div id="shade" data-act="menu"></div>
+<div class="layout">
+ <aside id="rail"><div class="mobile" id="mobnav"></div><div id="areas"></div><div class="sidefoot"><button class="bare" data-page="mail" id="subscribe"></button><span>Democrit · NewsAgent</span></div></aside>
+ <main id="main">
+ <div class="heading"><div><div class="kicker" id="eyebrow"></div><h1 id="pageTitle"></h1></div>
+ <label id="searchBox"><span id="searchIcon"></span><input id="query" type="search" aria-label="Sök i arkivet" placeholder="Sök artikel, tidskrift, PMID eller DOI" autocomplete="off"></label></div>
+ <section id="feature" aria-label="I fokus"></section>
+ <div id="content"></div>
+ <footer id="footer"></footer>
+ </main>
+</div>
+<dialog id="dialog" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<script id="data" type="application/json">/* ARCHIVE */</script>
+<script>/* APPLICATION */</script>
+</body></html>

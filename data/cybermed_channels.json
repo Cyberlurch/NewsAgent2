@@ -43,7 +43,7 @@
     },
     {
       "name": "Intensivmedizin",
-      "weight": 4,
+      "weight": 6,
       "channels": [
         {
           "name": "PubMed: Intensive Care Medicine",
@@ -89,6 +89,16 @@
           "name": "PubMed: Journal of Intensive Care",
           "source": "pubmed",
           "query": "\"J Intensive Care\"[jour]"
+        },
+        {
+          "name": "PubMed: Clinical guidance across journals",
+          "source": "pubmed",
+          "query": "(Guideline[pt] OR \"Practice Guideline\"[pt] OR guideline*[ti] OR consensus[ti] OR \"practice advisory\"[ti] OR \"clinical recommendations\"[ti]) AND (\"critical care\"[tiab] OR \"intensive care\"[tiab] OR \"critically ill\"[tiab] OR ICU[tiab] OR sepsis[tiab] OR \"septic shock\"[tiab] OR ARDS[tiab] OR \"mechanical ventilation\"[tiab] OR \"patient-ventilator\"[tiab] OR ECMO[tiab] OR \"extracorporeal membrane oxygenation\"[tiab] OR \"cardiac arrest\"[tiab] OR resuscitation[tiab] OR \"renal replacement therapy\"[tiab] OR \"organ donation\"[tiab] OR \"difficult airway\"[tiab] OR \"vascular access\"[ti] OR \"major bleeding\"[ti] OR prehospital[ti] OR anaesthe*[ti] OR anesthe*[ti] OR perioperative[ti] OR ESICM[tiab] OR SCCM[tiab] OR ESAIC[tiab] OR SSAI[tiab])"
+        },
+        {
+          "name": "PubMed: Major trials and evidence reviews",
+          "source": "pubmed",
+          "query": "((\"year in review\"[ti] OR \"year in\"[ti] OR \"annual update\"[ti] OR \"Cochrane Database Syst Rev\"[jour]) OR ((randomized[tiab] OR randomised[tiab] OR \"Randomized Controlled Trial\"[pt]) AND (multicent*[tiab] OR pragmatic[tiab] OR \"platform trial\"[tiab] OR \"Multicenter Study\"[pt]) AND (mortality[tiab] OR survival[tiab] OR \"organ support\"[tiab] OR \"days alive\"[tiab] OR \"ventilator-free\"[tiab] OR \"major complications\"[tiab] OR disability[tiab]))) AND (\"critical care\"[tiab] OR \"intensive care\"[tiab] OR \"critically ill\"[tiab] OR ICU[tiab] OR sepsis[tiab] OR \"septic shock\"[tiab] OR ARDS[tiab] OR \"mechanical ventilation\"[tiab] OR \"patient-ventilator\"[tiab] OR ECMO[tiab] OR \"extracorporeal membrane oxygenation\"[tiab] OR \"cardiac arrest\"[tiab] OR resuscitation[tiab] OR \"renal replacement therapy\"[tiab] OR \"organ donation\"[tiab] OR \"difficult airway\"[tiab] OR \"vascular access\"[ti] OR \"major bleeding\"[ti] OR prehospital[ti] OR anaesthe*[ti] OR anesthe*[ti] OR perioperative[ti] OR ESICM[tiab] OR SCCM[tiab] OR ESAIC[tiab] OR SSAI[tiab]) NOT (\"Clinical Trial Protocol\"[pt] OR \"study protocol\"[ti])"
         }
       ]
     },
@@ -105,7 +115,7 @@
     },
     {
       "name": "Schmerztherapie",
-      "weight": 2,
+      "weight": 1,
       "channels": [
         {
           "name": "PubMed: Pain",

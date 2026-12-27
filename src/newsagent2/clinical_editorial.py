@@ -8,10 +8,11 @@ import math
 import re
 
 from .paper_delivery import is_source_notice
+from .clinical_priority import guidance, priority_key
 from .pubmed_facts import build_pubmed_facts, evidence_input
 
 CONTEXT_FIELDS = ("clinical_context", "top_pick_decision", "stored_top_pick",
-                  "clinical_summary", "pubmed_facts", "facts_version")
+                  "clinical_summary", "pubmed_facts", "facts_version", "clinical_priority", "verified_pmc", "curated_by")
 
 
 def clinical_text(item: dict) -> str:
@@ -33,8 +34,13 @@ def context_for(item: dict) -> dict:
     hay = clinical_text(item)
     # Explicit setting takes precedence over incidental intervention mentions.
     setting = " ".join((title, facts.population, str(item.get("population_setting") or ""))).lower()
-    cc = r"\bicu\b|intensive care|critical care|sepsis|septic|\bards\b|\becmo\b|resuscitat|vasopressor|cardiac arrest|\bcrrt\b|\bemergency\b|\btrauma\b|mechanical ventilat|respiratory failure"
-    ana = r"anaesth|anesth|perioper|postoper|neuraxial|epidural|nerve block|\bpain\b|analgesi"
+    cc = (r"\bicus?\b|intensive care|critical care|critically ill|sepsis|septic|\bards\b|\becmo\b|"
+          r"resuscitat|vasopressor|cardiac arrest|\bcrrt\b|\bemergency\b|\btrauma\b|mechanical ventilat|"
+          r"respiratory failure|pre-?hospital|out-of-hospital|organ don(?:ation|or)|"
+          r"(?:renal|kidney) replacement therapy|extracorporeal membrane oxygenation|"
+          r"patient[- –]ventilator|invasive ventilation|respiratory support|ventilator waveforms|"
+          r"central venous access|major bleeding")
+    ana = r"anaesth|anesth|perioper|postoper|neuraxial|epidural|nerve block|difficult airway|\bpain\b|analgesi"
     if _hits(setting, cc):
         track = "Critical Care"
     elif _hits(setting, ana):
@@ -74,7 +80,7 @@ def context_for(item: dict) -> dict:
     raw = str(item.get("abstract") or item.get("text") or "").strip()
     basis = (source or "excerpt") if foamed and raw else facts.source_basis if raw else "unknown"
     primary_known = bool(facts.primary_results and facts.primary_endpoint)
-    guideline = any(str(x).lower() in {"practice guideline", "guideline"} for x in item.get("publication_types", []))
+    guideline = guidance(item)
     recommendation_known = bool(guideline and facts.conclusions and _hits(facts.conclusions, r"recommend|suggest|conditional"))
     coverage = "unknown" if not raw else "bounded_excerpt" if facts.input_omitted or foamed else "results_reported" if primary_known else "results_unknown"
     return {"version": 1, "track": track, "subcategory": sub, "population": population,
@@ -124,6 +130,8 @@ def favorite_eligible(item: dict) -> tuple[bool, str]:
         if item.get("source_quality_label") not in {"core", "important"} or item.get("text_confidence_label") not in {"high", "moderate"} or context.get("text_basis") == "unknown":
             return False, "source_text_floor"
     else:
+        if priority_key(item)[0] < 0:
+            return False, "limited_editorial_priority"
         if _score(item, "clinical_relevance_1_5") < 3 or _score(item, "practice_change_potential_1_5") < 3:
             return False, "display_score_floor"
         if item.get("evidence_strength_label") not in {"A", "B", "C"} or item.get("low_evidence_radar") or item.get("floor_rejection_reason"):

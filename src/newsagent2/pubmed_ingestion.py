@@ -250,7 +250,13 @@ class IngestionSession:
                 return self.initial_days
             return _lag(row, self.today) + min(7, row.get("recovery", {}).get("stalled_runs", 0))
 
-        for i, ch in zip(slots, rotated[:1] + sorted(rotated[1:], key=priority, reverse=True)):
+        # A rotating first slot remains guaranteed. Reserve the next two turns
+        # for cross-journal searches, within the same global retrieval budget.
+        sentinel_names = {"PubMed: Clinical guidance across journals",
+                          "PubMed: Major trials and evidence reviews"}
+        def ordering(ch):
+            return (ch.get("name") in sentinel_names, priority(ch))
+        for i, ch in zip(slots, rotated[:1] + sorted(rotated[1:], key=ordering, reverse=True)):
             ordered[i] = ch
         self.data["rotation"] += 1
         self.save()

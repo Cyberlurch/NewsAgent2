@@ -3,6 +3,9 @@ from __future__ import annotations
 import json
 from .clinical_editorial import is_study_plan, clinical_text, context_for, attach_context, finalize_favorite
 from .foamed_sources import commentary_identity
+from .clinical_priority import (
+    balanced_order, classify, guidance, primary_trial, priority_key, sample_hint, secondary_analysis,
+)
 import os
 import re
 from collections import Counter
@@ -207,24 +210,6 @@ def _journal_name(item: Dict[str, Any]) -> str:
     return candidates[0] if candidates else ""
 
 
-def _extract_sample_size(hay: str) -> int:
-    # Try structured patterns first (e.g., "n=1234")
-    direct_match = re.search(r"\bn\s*[=:]\s*(\d{2,5})", hay, flags=re.IGNORECASE)
-    if direct_match:
-        return int(direct_match.group(1))
-
-    # Heuristic: number followed by population noun
-    noun_match = re.search(
-        r"(\d{2,5})\s+(patients|participants|subjects|cases|adults|children|neonates|infants)",
-        hay,
-        flags=re.IGNORECASE,
-    )
-    if noun_match:
-        return int(noun_match.group(1))
-
-    return 0
-
-
 def _deep_dive_score(
     item: Dict[str, Any],
     hay: str,
@@ -274,12 +259,12 @@ def _deep_dive_score(
                 reasons.append(f"pubtype:{pt}")
                 break
 
-    n = _extract_sample_size(hay)
+    n = sample_hint(hay)
     power_hit = _contains_any_keyword(hay, power_kw)
     if n > 0:
         size_score = min(3.0, n / 500.0) * w_sample
         score += size_score
-        reasons.append(f"n={n}")
+        reasons.append("sample_size_hint")
     elif power_hit:
         score += w_power * 0.5
         reasons.append("power_hint")
@@ -376,7 +361,6 @@ def _pubmed_v1_scores(item: Dict[str, Any], hay: str, domain_flags: Dict[str, bo
     penalties: List[str] = []
     hard_exclusion: str | None = None
     pub_types = _pub_types(item)
-    evidence_tags = _evidence_tags(item)
     journal = str(item.get("journal") or "").lower()
     text = str(item.get("text") or "")
     has_content = bool(text.strip())
@@ -389,7 +373,13 @@ def _pubmed_v1_scores(item: Dict[str, Any], hay: str, domain_flags: Dict[str, bo
     practice = 0.0
     text_conf = 0.0
 
-    if pub_types & HIGH_EVIDENCE_PUB_TYPES or (evidence_tags & HIGH_EVIDENCE_PUB_TYPES):
+    # The collector adds a "guideline" tag for every mention, including
+    # adherence studies. Only the publication itself can earn that signal.
+    is_guidance = guidance(item)
+    # New RCTs may only be indexed as Journal Article. Require direct source
+    # evidence of the primary design rather than a mention or inherited tag.
+    is_trial = primary_trial(item)
+    if pub_types & HIGH_EVIDENCE_PUB_TYPES or is_guidance or is_trial:
         if _low_priority_only(pub_types) and not _has_real_evidence_pubtype(pub_types):
             penalties.append("evidence_tag_overridden_by_publication_type")
         else:
@@ -401,15 +391,18 @@ def _pubmed_v1_scores(item: Dict[str, Any], hay: str, domain_flags: Dict[str, bo
     if _contains_any_keyword(hay,["animal","murine","in vitro","preclinical","basic science"]):
         evidence -= 1.5; penalties.append("possible_offtopic")
 
-    clinical_terms=["mortality","intubation","airway","ventilation","ards","sepsis","septic shock","vasopressor","resuscitation","cardiac arrest","trauma","anesthesia safety","perioperative","regional anesthesia","analgesia","icu length of stay","delirium","sedation","antimicrobial","infection","hemodynamic"]
+    clinical_terms=["mortality","intubation","airway","ventilation","ards","sepsis","septic shock","vasopressor","resuscitation","cardiac arrest","trauma","anesthesia safety","perioperative","regional anesthesia","analgesia","icu length of stay","delirium","sedation","antimicrobial","infection","hemodynamic",
+                    "organ donation","renal replacement","kidney replacement","vascular access",
+                    "major bleeding","extracorporeal membrane oxygenation","respiratory support",
+                    "acute kidney injury","mechanically ventilated","critical illness","hemoadsorption","haemoadsorption"]
     clinical_hits=sum(1 for t in clinical_terms if _contains_any_keyword(hay, [t]))
     clinical += min(4.0, clinical_hits*0.7)
     if any(domain_flags.values()): clinical += 1.0; reasons.append("strong_clinical_relevance")
     if clinical < 1.0: penalties.append("low_clinical_relevance")
 
-    if _contains_any_keyword(hay,["guideline","consensus","recommendation"]): practice += 2.0; reasons.append("guideline_or_consensus")
-    if _contains_any_keyword(hay,["randomized","randomised","rct"]): practice += 1.5; reasons.append("randomized_trial")
-    if _contains_any_keyword(hay,["systematic review","meta-analysis"]): practice += 1.5; reasons.append("systematic_review_or_meta_analysis")
+    if is_guidance: practice += 2.0; reasons.append("guideline_or_consensus")
+    if is_trial: practice += 1.5; reasons.append("randomized_trial")
+    if not is_trial and _contains_any_keyword(hay,["systematic review","meta-analysis"]): practice += 1.5; reasons.append("systematic_review_or_meta_analysis")
     if _contains_any_keyword(hay,["mortality","length of stay","safety","adverse event"]): practice += 1.0; reasons.append("patient_centered_outcomes")
     if _contains_any_keyword(journal,["nejm","jama","lancet","bmj"]): practice += 0.8; reasons.append("high_impact_journal")
 
@@ -513,7 +506,7 @@ def select_cybermed_pubmed_items(
       - each item may contain: title, journal, channel, text(abstract), year, url, etc.
 
     Output:
-      - selected list (subset, ordered by score desc)
+      - eligible subset, ordered by editorial priority and specialty balance
       - stats dict (counts + non-sensitive diagnostics)
     """
     path = config_path or os.getenv("CYBERMED_SELECTION_CONFIG", "data/cybermed_selection.json")
@@ -861,6 +854,7 @@ def select_cybermed_pubmed_items(
         enriched["low_evidence_radar"] = low_evidence_radar
         enriched["floor_rejection_reason"] = "" if enriched["overview_eligible"] else (floor_block_reasons[0] if floor_block_reasons else ("low_evidence_commentary" if low_evidence_radar else "no_primary_evidence_signal"))
         _attach_evidence_hint_labels(enriched, foamed=False)
+        enriched["clinical_priority"] = classify(enriched, hay)
         label = str(enriched.get("evidence_strength_label") or "").upper()
         d_label = label == "D"
         e_label = label == "E"
@@ -906,10 +900,12 @@ def select_cybermed_pubmed_items(
     overview_sorted = sorted(
         overview_pool,
         key=lambda x: (
-            _tier_priority(str(x.get("cybermed_tier") or "")),
-            -float(x.get("cybermed_score", 0.0)),
-            -float(x.get("cybermed_deep_dive_score", 0.0)),
+            priority_key(x),
+            float(x.get("cybermed_score", 0.0)),
+            float(x.get("cybermed_deep_dive_score", 0.0)),
+            -_tier_priority(str(x.get("cybermed_tier") or "")),
         ),
+        reverse=True,
     )
 
     overview_items: List[Dict[str, Any]] = []
@@ -931,11 +927,12 @@ def select_cybermed_pubmed_items(
                 low_evidence_radar_reason_counts[r] += 1
             final_context_radar_items.append(cand)
             continue
-        if len(overview_items) >= max_overview:
-            continue
         overview_items.append(cand)
 
-    for cand in overview_items:
+    overview_items = balanced_order(overview_items)[:max_overview]
+    selected_picks = 0
+    for rank, cand in enumerate(overview_items, start=1):
+        cand["cybermed_rank"] = rank
         top_pick = (
             float(cand.get("cybermed_score",0.0)) >= max(min_score_overview+2.5,6.0)
             and float(cand.get("evidence_strength_score",0.0)) >= 2.0
@@ -954,9 +951,13 @@ def select_cybermed_pubmed_items(
         if top_pick and not (float(cand.get("clinical_relevance_score",0.0)) > 0 or float(cand.get("practice_changing_score",0.0)) > 0):
             top_pick = False
             top_pick_floor_rejection_counts["clinical_or_practice"] += 1
+        if top_pick and selected_picks >= 3:
+            top_pick_floor_rejection_counts["daily_limit"] += 1
+            top_pick = False
         cand["top_pick"] = bool(top_pick)
         finalize_favorite(cand, cadence="daily")
         top_pick = cand["top_pick"]
+        selected_picks += int(top_pick)
         star_reasons=[r for r in cand.get("reason_labels",[]) if r in {"guideline_or_consensus","randomized_trial","systematic_review_or_meta_analysis","high_impact_journal","patient_centered_outcomes","strong_clinical_relevance"}]
         if top_pick and not star_reasons:
             star_reasons=["practice_changing_signal"]
@@ -973,18 +974,24 @@ def select_cybermed_pubmed_items(
     deep_candidates = sorted(
         overview_items,
         key=lambda x: (
+            priority_key(x),
+            bool(x.get("top_pick")),
             float(x.get("cybermed_deep_dive_score", 0.0)),
             float(x.get("cybermed_score", 0.0)),
         ),
         reverse=True,
     )
 
+    deep_candidates = balanced_order(deep_candidates)
     domain_counts: Dict[str, int] = {}
     for cand in deep_candidates:
         if len(deep_dive_items) >= max_deep_dives:
             break
 
         if cand.get("cybermed_deep_dive_hard_excluded"):
+            continue
+        if priority_key(cand)[0] < 0:
+            deep_dive_floor_rejection_counts["limited_editorial_priority"] += 1
             continue
         ev_label = str(cand.get("evidence_strength_label") or "").upper()
         has_real_evidence_pubtype = _has_real_evidence_pubtype(_pub_types(cand))
@@ -998,10 +1005,13 @@ def select_cybermed_pubmed_items(
             continue
 
         domain_key = _domain_key_for_quota(cand.get("cybermed_domain_flags", {}))
+        # Track the ICU focus by system so that unrelated ICU work (e.g.
+        # renal and ventilation trials) does not exhaust one general quota.
+        if cand["clinical_priority"]["domain"] == "icu":
+            domain_key = "icu:" + str(cand["clinical_context"].get("subcategory") or "other")
         if domain_counts.get(domain_key, 0) >= max_per_domain_dd:
             continue
 
-        domain_counts[domain_key] = domain_counts.get(domain_key, 0) + 1
         if float(cand.get("evidence_strength_score",0.0)) <= 0:
             excluded_deep_dive_low_score += 1
             deep_dive_floor_rejection_counts["evidence_strength_score"] += 1
@@ -1010,6 +1020,7 @@ def select_cybermed_pubmed_items(
             excluded_deep_dive_low_score += 1
             deep_dive_floor_rejection_counts["clinical_or_practice"] += 1
             continue
+        domain_counts[domain_key] = domain_counts.get(domain_key, 0) + 1
         cand["cybermed_deep_dive"] = True
         cand["cybermed_deep_dive_rank"] = len(deep_dive_items) + 1
         deep_dive_items.append(cand)
@@ -1077,6 +1088,9 @@ def select_cybermed_pubmed_items(
             "publication_type_penalty_hits": publication_type_penalty_hits,
             "title_penalty_hits": title_penalty_hits,
             "tier_counts": dict(tier_counts),
+            "priority_selected": dict(Counter(it["clinical_priority"]["kind"] for it in overview_items)),
+            "priority_domains": dict(Counter(it["clinical_priority"]["domain"] for it in overview_items)),
+            "priority_independent_mentions": dict(Counter(str(it["clinical_priority"]["mentions"]) for it in overview_items)),
             "domain_signal_counts": dict(domain_signal_counts),
             "clinical_intent_counts": dict(clinical_intent_counts),
             "pubmed_relevance_score_distribution": dict(relevance_dist),
@@ -1316,9 +1330,9 @@ def _attach_evidence_hint_labels(item: Dict[str, Any], *, foamed: bool=False) ->
     ev_tags = {str(v).strip().lower() for v in (item.get("evidence_tags") or []) if str(v).strip()}
     hay = f"{item.get('title') or ''} {item.get('abstract') or ''} {item.get('text') or ''}".lower()
     has_patient_outcome = any(k in hay for k in ["mortality", "intubation", "ventilation", "shock", "sepsis", "cardiac arrest", "safety", "patient-centered", "patient centred"])
-    has_guideline = any(x in pub_types for x in {"practice guideline", "guideline"}) or ("consensus" in hay and "recommend" in hay)
+    has_guideline = guidance(item)
     is_meta_or_sr = any(x in pub_types for x in {"meta-analysis", "systematic review"}) or any(x in hay for x in ["meta-analysis", "meta analysis", "systematic review"])
-    explicit_secondary = bool(re.search(r"\b(?:secondary|post[- ]hoc|subgroup) analys(?:is|es)\b", str(item.get("title") or ""), re.I))
+    explicit_secondary = secondary_analysis(item)
     is_observational = ("observational study" in pub_types or explicit_secondary
                         or any(x in hay for x in ["prospective cohort", "retrospective cohort", "registry", "observational", "secondary analysis", "interrupted time series", "before-after"]))
     is_rct = (not explicit_secondary and ("randomized controlled trial" in pub_types
@@ -1336,6 +1350,8 @@ def _attach_evidence_hint_labels(item: Dict[str, Any], *, foamed: bool=False) ->
         lbl, basis = "E", "low_evidence_publication_type"
     elif has_guideline:
         lbl, basis = ("A" if has_patient_outcome else "B"), "guideline_or_consensus"
+    elif primary_trial(item):
+        lbl, basis = ("A" if has_patient_outcome else "B"), "randomized_trial_clinical"
     elif is_meta_or_sr:
         lbl, basis = ("A" if (has_patient_outcome or is_rct) else "B"), "meta_analysis_clinical"
     elif is_rct:

@@ -3,7 +3,8 @@
 This policy adds deterministic source-based hints to Cybermed. It is not a
 medical validation service, a formal GRADE assessment, or proof of treatment
 benefit. Cyberlurch selection, source configuration, languages, and models are
-unchanged. There are no additional model calls or source requests.
+unchanged. The priority rules add no model calls. See the [archive and
+source review](cybermed-archive.md) for the bounded source checks.
 
 ## Clinical content before journal name
 
@@ -28,15 +29,14 @@ No new medical finding is inferred from that placement.
 For NEJM, Nature, Science, Lancet, JAMA, and BMJ, a local clinical-domain gate
 prevents journal prestige alone from promoting an unrelated contribution.
 Existing hard exclusions, core journals, and type floors remain. Nature/Science
-already had query filters; none of the queries are changed here. The broad NEJM
+retain their query filters. Two new cross-journal searches use separate cursors. The broad NEJM
 query can still consume a bounded retrieval slot on an off-topic record before
 local filtering. This limitation remains explicit: no query-version reset,
 cursor loss, API-budget increase, or new catch-up/backfill is introduced.
 
-ESICM/SCCM/ESAIC guideline sentinels remain unactivated pending reviewed dated
-primary-source adapters and provenance. BJA Education would be a separate
-learning role, not automatically original research. No sources are expanded in
-this policy. Historical coverage and reviewed reconstruction are documented
+Society resources appear in the reader directory. ESICM and SSAI links can
+corroborate an existing PubMed identity. A society page alone does not generate
+a paper or a new publication date. Historical coverage and reconstruction are documented
 separately in [history-coverage.md](history-coverage.md) and
 [reviewed-maintenance.md](reviewed-maintenance.md).
 
@@ -149,9 +149,9 @@ criteria. There is no percentage target, quota or one-star limit; zero or severa
 papers may qualify in an edition. A desired visual density never lowers the
 quality floors or invents an endorsement.
 
-FOAMed retains its usefulness/relevance/source/text floors and needs an actual
-learning summary before it can remain a new favorite. Thin/unsafe output does
-not earn a star just because the original candidate was promising.
+New Daily editions reserve up to three favorites for eligible papers. FOAMed
+retains its learning section, with a five-item Daily limit and no new Daily
+stars. Legacy entries retain their original context and delivery history.
 
 `top_pick_decision` records version, cadence, selected status and reason.
 `stored_top_pick` retains the upstream flag/cadence/run date when available.
@@ -219,7 +219,7 @@ removal. Additive context/decision fields can be retained. Older renderers will
 not understand the legacy-ranking label and may present historical flags as
 fresh favorites again; older main may force stars for deep dives. Do not treat
 that downgrade as equivalent behavior, and do not regenerate/resend history.
-README updates remain the final step 08.
+
 
 ## Daily cross-check of selected publications
 

@@ -1,0 +1,156 @@
+# Cybermed selection and OPIVA literature archive
+
+## Why change the selection?
+
+At the 23 December 2026 snapshot, the last real Daily had nine PubMed records
+(including a notice), 15 FOAMed records and two stars, both from NYSORA.
+ROCKet, SAVE-ICU and PITSTOP show why relying on final indexing is fragile.
+The underlying trial can arrive under the generic Journal Article type.
+A trial mentioned in the background can also cause a false design match.
+These are examples from stored selections. They do not measure recall against
+all eligible literature or prove delivery to an inbox.
+
+The 26 existing PubMed cursors at that snapshot had next dates from 26 November
+to 22 December. Open dates measure unfinished work, not the number of missed
+studies. Preserve all cursors and monitor lag per channel, including the two
+new channels. The first rotating slot is protected. The two cross-journal
+searches then receive priority within the same request, record and time limits.
+Neither search resets an existing query. No historical rescan is run here.
+
+## How a paper reaches a reader
+
+1. PubMed remains the primary record. Cross-journal searches cover guidance,
+   consensus, large clinical trials, Cochrane reviews and annual reviews.
+   Existing eligibility, status and deduplication checks still apply.
+2. Check title, publication type, setting, design, outcomes and available
+   evidence. A randomized clinical trial with a patient-relevant endpoint and
+   either a multicentre design or a sample hint of at least 500 ranks highly.
+   Pilot studies, samples below 100 and identifiable secondary analyses lose
+   priority. The sample is a ranking hint only. Subgroup numbers and abstract
+   wording can mislead this rule. High-impact regional studies can still qualify.
+3. Within a comparable band, take up to two intensive care papers for each
+   turn of the other clinical fields. Retain perioperative, acute, paediatric
+   and other relevant material. A new Daily may have zero to three paper
+   favorites, independent of how many deep dives it contains. FOAMed has a
+   separate limit of five Daily, eight Weekly and six Monthly items.
+4. Saved editions carry versioned priority and source identifiers. Missing
+   legacy priority remains neutral. Weekly, Monthly and Yearly consumers
+   operate on stored material. The website excludes legacy stars without
+   traceable new ranking data. Its initial editorial selection is independent
+   of delivered newsletters and never changes newsletter history.
+
+## Independent signals and gaps
+
+The [reader directory](../web/cybermed/sources.json) contains society guidance,
+peer-reviewed literature, Swedish sources, journal clubs, weekly and monthly
+summaries, annual reviews and teaching resources. It is organized by clinical
+responsibility. Only the following five endpoints supply automated signals.
+
+| Service | Purpose | Important limitation |
+| --- | --- | --- |
+| [Critical Care Reviews](https://criticalcarereviews.com/latest-evidence/journal-watch) | Current ICU selection and weekly reading | Publisher links may lack a parseable DOI |
+| [ESICM](https://www.esicm.org/resources/guidelines-consensus-statements/) | European guidance and statements | A web update date is not a publication date |
+| [SSAI](https://ssai.info/guidelines/) | Nordic recommendations | Some entries link only to PDFs |
+| [The Bottom Line](https://www.thebottomline.org.uk/feed/) | Critical appraisal and roundups | Only direct identifiers in the current feed count |
+| [EAST](https://www.east.org/education-resources/east-monthly-literature-reviews) | Trauma literature reviews | An index linking only to child pages contributes no votes |
+
+A matching PMID or DOI supplies one mention per service, capped at two for
+ranking. A mention breaks ties within priority, and never raises evidence
+strength. The reader's Omdiskuterat filter also accepts two editorial references
+in the checked starter list. These signals measure attention among selected
+sources. They cannot establish a global trend or guarantee complete coverage.
+Society-only releases, paywalled or indirect links, missing abstracts, incomplete
+indexing, non-English terms and collection lag need editorial review. Compare
+the weekly selection to CCR Hot Trials, CCR Hot Guidelines, ESICM, SFAI, SSAI
+and SCCM. Check annual reviews for gaps, retaining original publication dates.
+
+The workflow variable `CYBERMED_CURATED_SOURCES=false` disables the new list
+lookups and extra top-link checks. The workflow default is enabled. Up to five
+list requests share a nominal 12-second window, with a 2 MB limit per response.
+For at most three top papers, one batch conversion and three PMC OA metadata
+checks can add up to four calls. The upper estimate is nine extra logical
+requests per Daily, or 180 for 20 runs before retries. Network timeouts are
+best effort. An unavailable source adds no votes. Check `curated_sources`,
+`priority_selected`, `priority_domains`, `priority_independent_mentions`
+and `top_pick_extra_pmc_links` after rollout. Watch for recurring zero-identifier
+sources. No extra model step or change to the model, token or dollar limits.
+The PubMed searches share the existing 60-request, 650-record, 120-second cap.
+
+## Build and update the reader
+
+From the repository root, with Python 3.12 and Node installed, run
+
+```sh
+python tools/build_cybermed_site.py --output out/reader
+node tools/check_cybermed_site.mjs out/reader/index.html
+```
+
+Open `index.html` directly for an offline reading copy. The Node smoke test
+checks generated markup and UI logic with simulated DOM objects. It does not
+verify browser layout. An HTTP deployment serves that file and `archive.json`
+side by side. The page checks the same origin at load and retains its embedded
+copy on failure. The footer also accepts a newer validated archive locally.
+Update the reader HTML when editorial cards, sources or code change.
+
+After successful production Daily state publication the workflow builds these
+two files into a separate 14-day Actions artifact. Its failure cannot trigger
+another SMTP attempt. An artifact inherits repository read access. As of
+27 December 2026 this repository is public. Treat artifacts as public data.
+[GitHub artifact access](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/downloading-workflow-artifacts)
+includes signed-in users who can read the repository. Never attach a saved
+recipient list, private notes or credentials to a build. The interactive
+recipient example starts empty and has no delivery capability.
+
+To connect Democrit, publish only these two
+files from a trusted deployment job. Replace the JSON atomically after each
+successful export. No external host, upload credential, or public deployment
+is configured by this change. Never expose a private GitHub token in the
+browser, publish a checkout or serve raw state, logs or mail artifacts.
+
+The export projects allowlisted fields from ordinary production Daily PubMed
+records, removing duplicates, protocols and superseded papers. Notices and
+affected IDs override editorial cards. Unknown or absent status information
+remains a limitation. Check PubMed before relying on an archived result.
+The snapshot from 26 May through 23 December 2026 contains 142 real Daily
+editions, 949 articles and 14 notices after filtering. Its metadata occupies
+about 326 kB. Older records often lack curated links and summaries. The
+starter cards add a separate editorial layer. New cards require identity,
+source/date, design, scope and link checks in [picks.json](../web/cybermed/picks.json).
+
+The reader links to the publisher, PubMed, Europe PMC or the society.
+A link to recommendations is labelled separately. PMC access and the
+[PMC reuse terms](https://pmc.ncbi.nlm.nih.gov/tools/openftlist/) vary by
+article. Retain links by default. A future mirror would need per-version licence
+checks, attribution, a withdrawal mechanism and separate storage. For scale,
+243 historical starred PMIDs over 142 editions project to about 428 papers per
+250 editions. At 2 MB each that is 0.86 GB a year if every file is eligible.
+Three files every weekday edition would take about 1.5 GB a year at that size.
+Neither estimate includes supplements or backups. No PDFs are hosted here.
+
+## Personal selection and delivery
+
+The 22 Swedish topic filters follow the OPIVA clinical structure with added
+general and acute-care views. They omit personal assignments. A title can
+match several teams or none. Topic tags are heuristic, particularly for sparse
+areas like donation and documentation. Bookmarks and topic preferences stay
+in local browser storage when available. The recipient editor keeps addresses
+only in the current tab. Explicitly copied JSON contains addresses and must
+remain private. Imports start paused. No editor action sends mail or modifies
+existing recipient lists. Previews use the latest Daily date and rolling
+1/7/30-day windows, independent of actual production scheduling.
+
+For eventual delivery, use a protected administration service with confirmed
+opt-in, pause and unsubscribe, a single deduplicated issue per recipient and
+period, independent delivery receipts and the existing suppression handling.
+Do not place addresses or credentials in reader assets. Real delivery remains
+separate from this preview.
+
+## Verification and rollback
+
+Use the repository offline suite, check the exact PR head, and inspect the
+next ordinary run for cursor progress, source availability, label counts,
+receipts and archive generation after release. Preserve the journal and
+production state. To roll back, disable supplemental lookups or revert the code
+through review. Retain the additive fields and new cursors for a compatible
+restart. Restore a known-good reader independently. Never resend an issue or
+move a watermark just to rebuild the archive.

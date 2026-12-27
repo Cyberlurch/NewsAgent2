@@ -1,6 +1,7 @@
 from __future__ import annotations
 from .foamed_sources import commentary_identity
 from .clinical_editorial import is_study_plan, limitation_value, reference_line
+from .clinical_priority import balanced_order, priority_key
 from .paper_delivery import apply_publication_status, is_source_notice, notice_markdown
 from .pubmed_presentation import commentary_brief, reader_bottom_line, reader_rating_line, reader_deep_dive
 
@@ -767,7 +768,7 @@ def render_yearly_markdown(
             evidence = (_number(it.get("evidence_strength_1_5")) or
                         {"A": 5, "B": 4, "C": 3, "D": 2, "E": 1}.get(it.get("evidence_strength_label"), 0))
             relevance = _number(it.get("clinical_relevance_1_5")) or _number(it.get("practice_relevance_1_5")) or 0
-            return (bool(it.get("bottom_line")), _number(it.get("practice_change_potential_1_5")) or 0,
+            return (bool(it.get("bottom_line")), priority_key(it), _number(it.get("practice_change_potential_1_5")) or 0,
                     evidence, relevance, bool(it.get("top_pick")))
 
         def article_link(it: dict) -> str:
@@ -788,6 +789,8 @@ def render_yearly_markdown(
                                     _number(it.get("practice_relevance_1_5")) or 0), reverse=True)
         ranked = sorted((it for it in all_items if it not in foamed and not is_source_notice(it) and not is_study_plan(it)),
                         key=_score, reverse=True)
+        ranked = (balanced_order([it for it in ranked if it.get("bottom_line")])
+                  + balanced_order([it for it in ranked if not it.get("bottom_line")]))
         md = [f"# Cybermed Year in Review – {year}", ""]
         if not coverage.get("cybermed_yearly_coverage_complete"):
             months = ", ".join(datetime.strptime(entry["month"], "%Y-%m").strftime("%B")
