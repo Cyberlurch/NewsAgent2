@@ -1,0 +1,64 @@
+name: Cybermed team editions
+
+on:
+  schedule:
+    - cron: "15 11 * * *"
+      timezone: Europe/Stockholm
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Manual preview goes only to the single Cybermed Daily test recipient"
+        type: choice
+        required: true
+        default: check
+        options:
+          - check
+          - test
+
+permissions: {}
+concurrency:
+  group: cybermed-team-editions
+  cancel-in-progress: false
+
+jobs:
+  teams:
+    if: >-
+      github.repository == 'Cyberlurch/NewsAgent2' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install checked dependencies
+        run: bash tools/install_dependencies.sh runtime
+      - name: Validate isolated dispatch
+        env:
+          REQUEST: ${{ inputs.action }}
+          EMAIL_MODE: none
+          SEND_EMAIL: '0'
+          PYTHONPATH: src
+        run: python tools/run_team_editions.py --check
+      - name: Isolated team dispatch
+        if: github.event_name == 'schedule' || inputs.action == 'test'
+        env:
+          PYTHONPATH: src
+          REQUEST: ${{ inputs.action }}
+          EMAIL_MODE: ${{ github.event_name == 'schedule' && 'real' || 'test' }}
+          SEND_EMAIL: ${{ github.event_name == 'workflow_dispatch' && '1' || vars.SEND_EMAIL || '1' }}
+          TEAM_SUBSCRIPTIONS_JSON: ${{ github.event_name == 'schedule' && secrets.TEAM_SUBSCRIPTIONS_JSON || '' }}
+          TEST_RECIPIENTS_CONFIG_JSON: ${{ github.event_name == 'workflow_dispatch' && inputs.action == 'test' && secrets.TEST_RECIPIENTS_CONFIG_JSON || '' }}
+          DELIVERY_RECIPIENT_HMAC_KEY: ${{ secrets.DELIVERY_RECIPIENT_HMAC_KEY }}
+          GH_TOKEN: ${{ github.event_name == 'schedule' && github.token || '' }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM || '' }}
+        run: python tools/run_team_editions.py

@@ -1,6 +1,9 @@
 name: Cybermed reader archive
 
 on:
+  schedule:
+    - cron: "35 10 * * 1"
+      timezone: Europe/Stockholm
   # Pushes by GITHUB_TOKEN do not usually trigger a push workflow.
   workflow_run:
     workflows: [NewsAgent2 Cybermed]
@@ -11,6 +14,9 @@ on:
     paths:
       - .github/workflows/cybermed-reader.yml
       - tools/export_cybermed.py
+      - tools/reader_editions.py
+      - src/newsagent2/practice_review.py
+      - web/cybermed/picks.json
       - tools/enrich_archive_links.py
       - state/cybermed_daily_digests.json
 
@@ -25,7 +31,7 @@ jobs:
       github.repository == 'Cyberlurch/NewsAgent2' &&
       github.event.repository.private == false &&
       github.ref == 'refs/heads/main' &&
-      (github.event_name == 'push' ||
+      (github.event_name == 'push' || github.event_name == 'schedule' ||
        (github.event.workflow_run.conclusion == 'success' &&
         github.event.workflow_run.head_repository.full_name == github.repository &&
         github.event.workflow_run.head_branch == 'main' &&
@@ -46,13 +52,17 @@ jobs:
           # Never run code from a triggering ref, branch checkout, artifact or cache.
           git init -q
           git fetch -q --no-tags --depth=1 "$REMOTE" refs/heads/main
-          mkdir tools state
+          mkdir -p tools state src/newsagent2 web/cybermed
+          git show FETCH_HEAD:tools/reader_editions.py > tools/reader_editions.py
+          git show FETCH_HEAD:src/newsagent2/practice_review.py > src/newsagent2/practice_review.py
+          git show FETCH_HEAD:web/cybermed/picks.json > web/cybermed/picks.json
           git show FETCH_HEAD:tools/export_cybermed.py > tools/export_cybermed.py
           git show FETCH_HEAD:tools/enrich_archive_links.py > tools/enrich_archive_links.py
           git show FETCH_HEAD:state/cybermed_daily_digests.json > state/cybermed_daily_digests.json
           python3 -I -B tools/export_cybermed.py --output "$RUNNER_TEMP/archive.json"
           # Only article IDs from the public projection reach Europe PMC.
           python3 -I -B tools/enrich_archive_links.py "$RUNNER_TEMP/archive.json"
+          python3 -I -B tools/reader_editions.py "$RUNNER_TEMP/archive.json"
           python3 -I -B - "$RUNNER_TEMP/archive.json" <<'PY'
           import json, re, sys
           from pathlib import Path
@@ -62,7 +72,9 @@ jobs:
           obj = json.loads(file.read_bytes())
           pmid = re.compile(r"[1-9][0-9]{0,9}")
           doi = re.compile(r"10\.[0-9]{4,9}/[-a-z0-9._;()/+:]{1,190}")
-          if (set(obj) - {"blockedPmids", "blockedDois"} != {"version", "asOf", "papers"}
+          if (set(obj) - {"blockedPmids", "blockedDois"} != {"version", "asOf", "papers", "edition"}
+                  or set(obj["edition"]) != {"notes", "club"}
+                  or "@" in json.dumps(obj["edition"])
                   or obj["version"] != 1 or not obj["papers"]
                   or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", obj["asOf"])
                   or not isinstance(obj.get("blockedPmids", []), list)

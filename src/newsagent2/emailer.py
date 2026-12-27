@@ -451,15 +451,15 @@ def _style_cyberlurch_longform_html(html: str) -> str:
 _style_cyberlurch_monthly_html = _style_cyberlurch_longform_html
 
 
-def _style_cybermed_html(html: str) -> str:
+def _style_cybermed_html(html: str, *, cadence: str = "") -> str:
     """Give Cybermed explicit spacing without relying on mail-client defaults.
 
     Styles are inline because many email clients discard document stylesheets.
-    This only changes presentation; source text, links and list structure stay
-    intact. No external fonts, images or stylesheets are requested.
+    Editorial prompts stay beside the source finding in both MIME parts.
+    No external fonts, images or stylesheets are requested.
     """
     soup = BeautifulSoup(html, "html.parser")
-    brief(soup)
+    brief(soup, cadence=cadence)
     styles = {
         "h1": "font-size:28px;line-height:1.25;margin:0 0 12px;font-weight:700;",
         "h2": "font-size:22px;line-height:1.3;color:#075b5a;margin:26px 0 14px;padding-bottom:8px;border-bottom:2px solid #a6d9d3;",
@@ -485,7 +485,13 @@ def _style_cybermed_html(html: str) -> str:
         tag["style"] = styles[tag.name]
         if tag.name == "p":
             text = tag.get_text(strip=True)
-            if "archive-nav" in tag.get("class", []):
+            if "journal-club" in tag.get("class", []):
+                tag["style"] = "font-size:16px;line-height:1.55;margin:10px 0 22px;padding:14px 16px;background:#e6f4f2;border-left:4px solid #00776f;color:#103e43;"
+                tag.strong["style"] = "font:700 19px/1.35 Georgia,serif;color:#073e46;"
+            elif "practice" in tag.get("class", []):
+                tag["style"] = "font-size:15px;line-height:1.5;margin:0 0 18px;color:#29474a;"
+                tag.strong["style"] = "color:#00665e;"
+            elif "archive-nav" in tag.get("class", []):
                 tag["style"] = "font-size:15px;line-height:1.7;margin:30px 0 5px;padding:17px 0;border-top:2px solid #00776f;"
             elif text.startswith("⭐ Top pick"):
                 tag["style"] = "font-size:13px;font-weight:700;line-height:1.4;margin:16px 0 4px;color:#79510b;letter-spacing:1px;text-transform:uppercase;"
@@ -529,7 +535,7 @@ def _render_email_html(md_body: str, *, report_key: str, cadence: str) -> str:
     clean, _, _ = _extract_run_metadata_for_email(md_body)
     html = _reader_html(_safe_markdown_to_html(clean, preserve_line_breaks=report_key == "cybermed"))
     if report_key == "cybermed":
-        return _style_cybermed_html(html)
+        return _style_cybermed_html(html, cadence=cadence)
     if report_key == "cyberlurch":
         return _style_cyberlurch_longform_html(html)
     return html

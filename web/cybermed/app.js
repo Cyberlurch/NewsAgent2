@@ -80,6 +80,7 @@ function followLink(){
   }
   return;
  }
+ if(hash==='#team'){teamDialog();return}
  if(hash==='#guidelines'||hash==='#week'||hash==='#archive'||hash==='#club'){
   visit('archive',true);weekOnly=hash==='#week';tab=hash==='#guidelines'?'guideline':hash==='#club'?'club':'';
   render();
@@ -142,6 +143,93 @@ function matchesQuery(p,q){
   return group.some(term=>words.includes(' '+term+' '));
  });
 }
+const practiceLabels={guidance:'Jämför med lokalt PM',trial:'Granska studien',review:'Jämför underlagen',context:'För diskussion'};
+let weekly=null;
+function prepareEditorial(blocked){
+ weekly=null;
+ const ed=archive.edition||bundle.archive.edition;
+ if(!ed||!ed.notes)return;
+ const valid=s=>typeof s==='string'&&s.length>0&&s.length<=460&&!/[<>@\\\r\n]/.test(s);
+ for(const p of all){
+  if(p.kind==='notice'||!p.top)continue;
+  const n=ed.notes[p.id];
+  if(!n||typeof n.code!=='string'||!Object.hasOwn(practiceLabels,n.code)||!valid(n.why))continue;
+  p.review={code:n.code,why:n.why};
+  if(typeof n.also==='string'&&/^[1-9]\d{0,9}$/.test(n.also)&&!blocked.has(n.also)&&valid(n.guide)){
+   p.review.prior=n.also;p.review.label=n.guide;
+  }
+ }
+ const c=ed.club,p=byId.get(c?.id);
+ if(!p?.review||!valid(c.question)||!valid(c.discussion)||!/^\d{4}-W\d\d$/.test(c.week)||!['current','archive'].includes(c.context))return;
+ weekly={...c,paper:p};
+ if(!p.discuss)p.discuss=c.discussion;
+}
+function actionNote(p,compact=false){
+ const r=p.review;
+ if(!r)return '';
+ return compact?`<button class="practiceHint" data-read="${p.id}">${practiceLabels[r.code]} ↗</button>`:
+  `<div class="practiceBox"><strong>Practice changing?</strong> · ${practiceLabels[r.code]}<p lang="en">${esc(r.why)}</p></div>`;
+}
+function priorLink(p){
+ const r=p.review;
+ if(!r?.prior)return '';
+ const local=byId.get(r.prior);
+ return local?'<button class="textlink" data-read="'+local.id+'">'+esc(r.label)+' ↗</button>':
+  link('https://pubmed.ncbi.nlm.nih.gov/'+r.prior+'/',esc(r.label)+' ↗');
+}
+function weeklyBlock(){
+ const c=weekly,p=c.paper,earlier=priorLink(p);
+ return `<article class="weekly">
+ <div class="clubFlag">${icon('book')} Veckans journal club <span>${esc(c.week.replace('-W',' · v. '))}${c.context==='archive'?' · Ur arkivet':''}</span></div>
+ <h2 lang="en">${esc(c.question)}</h2>
+ <button class="weeklyTitle" data-read="${p.id}" lang="en">${title(p)} ↗</button>
+ <div class="meta">${esc(p.journal)} · ${fmt(p.date)}</div>
+ ${p.summary?'<p lang="en">'+esc(p.summary)+'</p>':''}
+ ${actionNote(p)}
+ <div class="prior">${earlier?'Tidigare riktlinje · '+earlier:'Ingen matchad riktlinje. Ta gärna med ert lokala PM.'}</div>
+ <div class="debate"><strong>Diskutera tillsammans</strong><p lang="en">${esc(c.discussion)}</p></div>
+ <div class="tools"><button class="link" data-agenda="${p.id}">Kopiera mötesunderlag</button>${primary(p)} ${freeLink(p)} ${bookmark(p,true)}</div>
+ </article>`;
+}
+function agenda(){
+ const c=weekly,p=c.paper;
+ return ['Cybermed · '+c.week,c.question,[p.trial,p.title].filter(Boolean).join(' · '),p.journal+' · '+fmt(p.date),p.summary,
+ 'Practice changing? '+p.review.why,p.review.prior?p.review.label+' · https://pubmed.ncbi.nlm.nih.gov/'+p.review.prior+'/':'Ta med lokalt PM.',
+ 'Diskutera · '+c.discussion,sid(p),paperURL(p)].filter(Boolean).join('\n\n');
+}
+// Only an explicit click opens the reader's mail app. No form endpoint.
+const contact='mailto:frank@democrit.org?subject=';
+const deliveryChoices={daily:'Vardagar',weekly:'Varje fredag',monthly:'Månadsvis'};
+function teamDialog(choices=profile){
+ modal(`<h2 id="modalTitle">Teambrev</h2>
+ <p>Välj dina ämnen och hur ofta du vill läsa. Du får ett samlat brev på engelska när det finns nya träffar. Dina vanliga Cybermed-utskick påverkas inte.</p>
+ <form id="requestTeam">
+ <fieldset class="period"><legend>Hur ofta?</legend>
+ ${Object.entries(deliveryChoices).map(([v,label])=>'<label><input type="radio" name="pace" value="'+v+'" '+(v==='weekly'?'checked':'')+'> '+label+'</label>').join('')}
+ </fieldset>
+ ${tree(choices)}
+ <p class="note teamNotice">Du granskar din förfrågan i ditt e-postprogram och skickar den själv från önskad adress. Redaktören bekräftar valet manuellt. Tidsfiltret i Mitt urval gäller bara webbplatsen.</p>
+ <div class="note" role="alert" id="teamStatus"></div>
+ <div class="toolbar"><button class="btn">Granska val</button><button type="button" class="textlink" data-act="pauseTeam">Pausa eller avsluta</button></div></form>`);
+}
+function requestText(ks,choice){
+ const items=Object.keys(names).filter(k=>ks.includes(k));
+ if(!items.length||!Object.hasOwn(deliveryChoices,choice))return '';
+ return ['Hej!','Jag vill få eller ändra mitt teambrev från Cybermed till den adress jag skickar från.',
+ 'Intervall · '+deliveryChoices[choice],...items.map(k=>'• '+names[k]),'Jag samtycker till att Democrit använder min e-postadress och mina ämnesval för detta utskick. Jag kan när som helst be om en paus eller avsluta prenumerationen.'].join('\n');
+}
+function reviewTeam(ks=[],choice=''){
+ const cancel=!choice;
+ const subject=cancel?'Cybermed · Pausa eller avsluta':'Cybermed · Teambrev';
+ const body=cancel?'Hej! Jag vill avsluta mitt teambrev från Cybermed för den adress jag skickar från.':requestText(ks,choice);
+ if(!body){$('#teamStatus').textContent='Välj minst ett ämne.';$('#teamStatus').scrollIntoView?.();return}
+ const url=contact+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ modal(`<h2 id="modalTitle">${cancel?'Pausa eller avsluta':'Din förfrågan'}</h2><p>${cancel?'Ändra ”avsluta” till ”pausa” i mejlet om du vill göra ett uppehåll.':'Kontrollera valen och skicka sedan mejlet själv.'}</p>
+ <div class="requestText">${esc(body)}</div>
+ <p class="note">Inget har skickats. Förfrågan behandlas manuellt av Democrit. Saknar du ett e-postprogram kan du kopiera texten och skicka den till ${esc(contact.slice(7,contact.indexOf('?')))}.</p>
+ <div class="toolbar"><a class="btn" href="${esc(url)}">Öppna mejl</a><button type="button" class="textlink" data-act="teamCopy">Kopiera text</button>
+ <button type="button" class="textlink" data-act="team">Ändra val</button></div>`);
+}
 function assemble(){
  const notices=archive.papers.filter(p=>p.kind==='notice');
  const blocked=new Set([...(archive.blockedPmids||[]),...notices.flatMap(p=>[p.id,...(p.related||[])])]);
@@ -152,7 +240,7 @@ function assemble(){
  });
  const ids=new Set(picks.map(p=>p.id)),dois=new Set(picks.map(p=>p.doi.toLowerCase()).filter(Boolean));
  all=[...picks,...archive.papers.filter(p=>p.kind==='notice'||(!blocked.has(p.id)&&!withdrawnDOI.has(p.doi.toLowerCase())&&!ids.has(p.id)&&!dois.has(p.doi.toLowerCase())&&!(p.id==='43191192'&&ids.has('43191224'))))];
- byId=new Map(all.map(p=>[p.id,p]));
+ byId=new Map(all.map(p=>[p.id,p]));prepareEditorial(blocked);
 }
 function applyArchive(a){
  if(a?.version!==1||!/^\d{4}-\d\d-\d\d$/.test(a.asOf)||a.asOf<archive.asOf||!Array.isArray(a.papers)||!a.papers.length||a.papers.length>60000)throw Error();
@@ -167,7 +255,7 @@ function applyArchive(a){
  if(!Array.isArray(blockedPmids)||!Array.isArray(blockedDois)||
     blockedPmids.some(id=>typeof id!=='string'||!/^[1-9]\d{0,9}$/.test(id))||
     blockedDois.some(doi=>typeof doi!=='string'||!/^10\.\d{4,9}\/[-a-z0-9._;()/+:]{1,190}$/i.test(doi)))throw Error();
- archive={version:1,asOf:a.asOf,papers,blockedPmids,blockedDois:blockedDois.map(d=>d.toLowerCase())}; featureKey='';focusIndex=0;assemble();render();
+ archive={version:1,asOf:a.asOf,papers,edition:a.edition,blockedPmids,blockedDois:blockedDois.map(d=>d.toLowerCase())}; featureKey='';focusIndex=0;assemble();render();
  if(opened&&$('#dialog').open){const current=resolveID(opened);if(current)openPaper(current.id,false);else{$('#dialog').close();clearPaper();notify('Publikationen har ändrats eller tagits bort.')}}
 }
 function bookmark(p,wide=false){
@@ -181,7 +269,7 @@ function freeLink(p){return p.free?link(p.free,icon('open')+(['41869847','418698
 function title(p){return (p.trial?esc(p.trial)+' · ':'')+esc(p.title)}
 function entry(p){
  return `<article class="entry">${bookmark(p)}${meta(p)}<h3><button data-read="${p.id}" lang="en">${title(p)}</button></h3>
- ${p.summary?`<p lang="en">${esc(p.summary)}</p>`:''}<div class="foot">${tags(p)}<div class="row">${primary(p)}${p.free?freeLink(p):''}</div></div></article>`;
+ ${p.summary?`<p lang="en">${esc(p.summary)}</p>`:''}${actionNote(p,true)}<div class="foot">${tags(p)}<div class="row">${primary(p)}${p.free?freeLink(p):''}</div></div></article>`;
 }
 function modal(markup,cls=''){
  let d=$('#dialog');d.className=cls;d.innerHTML=`<button class="bare exit" aria-label="Stäng" data-act="close">${icon('close')}</button>${markup}`;
@@ -189,9 +277,11 @@ function modal(markup,cls=''){
 }
 function article(p){
  if(!p)return;
- const pair=byId.get(p.also);
+ const pair=p.review?.prior===p.also?null:byId.get(p.also);
  modal(`<h2 id="modalTitle" lang="en">${title(p)}</h2>${meta(p)}
  ${p.summary?`<h3>Bottom line</h3><p lang="en">${esc(p.summary)}</p>`:'<p>Arkivpost från Cybermed. Läs sammanfattningen och kontrollera aktuell publikationsstatus i PubMed.</p>'}
+ ${actionNote(p)}
+ ${p.review?.prior?'<div class="prior">Tidigare riktlinje · '+priorLink(p)+'</div>':''}
  ${p.discuss?'<section class="discussion"><strong>Journal club</strong><p>'+esc(p.discuss)+'</p></section>':''}
  ${tags(p)}<div class="row">${p.free?freeLink(p):''} ${primary(p)}${!p.free&&p.kind!=='notice'&&/^\d+$/.test(p.id)?link('https://europepmc.org/article/MED/'+p.id,'Sök fulltext i Europe PMC'):''}${bookmark(p,true)}</div>
  <div class="tools"><button class="textlink" data-copy="${p.id}">Kopiera länk</button><button class="textlink" data-cite="${p.id}">Kopiera referens</button>${p.discuss?'<button class="textlink" data-club="'+p.id+'">Kopiera diskussionsfråga</button>':''}</div>
@@ -235,7 +325,7 @@ function feature(p,covers){
  <div class="overline">${icon('star')} ${tip} <span class="dot"></span> ${esc(p.trial||kinds[p.kind])}</div>
  <h2 lang="en">${esc(p.question||p.title)}</h2>${p.summary?'<p lang="en">'+esc(p.summary)+'</p>':''}
  <div class="meta">${esc(p.journal)} · ${fmt(p.date)}${p.trial?' · '+kinds[p.kind]:''}</div>
- <div class="row"><button class="link" data-read="${p.id}">${p.discuss?'Journal club':'Läs mer'} →</button>${bookmark(p,true)}${p.free?link(p.free,icon('open')+(['41869847','41869844'].includes(p.id)?' Rekommendationer':' Fri fulltext'),'bare'):link(sid(p),'PubMed ↗','bare')}</div></div>
+ <div class="row">${weekly?.id===p.id?'<button class="link" data-short="club">Veckans journal club →</button>':'<button class="link" data-read="'+p.id+'">'+(p.discuss?'Journal club':'Läs mer')+' →</button>'}${bookmark(p,true)}${p.free?link(p.free,icon('open')+(['41869847','41869844'].includes(p.id)?' Rekommendationer':' Fri fulltext'),'bare'):link(sid(p),'PubMed ↗','bare')}</div></div>
  ${covers.length>1?`<div class="coverNav"><button aria-label="Föregående utvalda artikel" data-turn="-1">←</button><span aria-live="polite">${pos+1} / ${covers.length}</span><button aria-label="Nästa utvalda artikel" data-turn="1">→</button></div>`:''}</article>`;
 }
 function quickLinks(){
@@ -275,7 +365,7 @@ function render(){
   if(marker!==featureKey){$('#feature').innerHTML=(hero?feature(hero,covers):'')+quickLinks();featureKey=marker}
  }else if(featureKey||$('#feature').innerHTML){$('#feature').innerHTML='';featureKey=''}
  $('#footer').innerHTML=`<div>Cybermed · Democrit &nbsp; / &nbsp; Urval från ${fmt(bundle.updated)} · Arkiv till ${fmt(archive.asOf)}</div>
- <button class="textlink" data-act="method">Så görs urvalet</button><button class="textlink" data-act="import">Läs in arkivfil</button><input type="file" id="file" accept=".json,application/json" hidden>`;
+ <button class="textlink" data-act="team">Teambrev</button><button class="textlink" data-act="method">Så görs urvalet</button><button class="textlink" data-act="import">Läs in arkivfil</button><input type="file" id="file" accept=".json,application/json" hidden>`;
 /* offline */ if(page==='mail')return mail();
 /* end offline */ if(page==='sources'){
   let sources=bundle.sources.filter(p=>match(p)&&mine(p));
@@ -290,7 +380,8 @@ function render(){
  pool.sort((a,b)=>order==='journal'?a.journal.localeCompare(b.journal):key(b).localeCompare(key(a))||Number(b.top)-Number(a.top));
  let tabs={'':'Alla',...(!spotlight?{top:'Top picks'}:{}),guideline:'Riktlinjer',rct:'RCT',review:'Översikter',discussed:'Omdiskuterat',...(!spotlight?{club:'Journal club',notice:'Notiser'}:{})};
  let head=tab==='discussed'?'Omdiskuterat':tab==='club'?'Journal club':spotlight?'Top picks':page==='saved'?'Sparade artiklar':'Publikationer';
- let rows=pool.filter(p=>p!==hero);
+ const showClub=tab==='club'&&weekly&&pool.includes(weekly.paper);
+ let rows=pool.filter(p=>p!==hero&&(!showClub||p!==weekly.paper));
  $('#content').innerHTML=`<div class="hd"><h2>${head} <span class="sub" aria-live="polite">${pool.length} träffar</span></h2>
  <label class="select"><select aria-label="Sortering" id="sort">${Object.entries({recent:'Senast publicerat',added:'Senast tillagt',journal:'Tidskrift A–Ö'}).map(([v,t])=>`<option value="${v}" ${order===v?'selected':''}>${t}</option>`).join('')}</select>${icon('down')}</label></div>
  <div class="tabs">${Object.entries(tabs).map(([v,t])=>`<button class="tab ${v===tab?'active':''}" aria-pressed="${v===tab}" data-tab="${v}">${t}</button>`).join('')}</div>
@@ -298,7 +389,8 @@ function render(){
  ${dated?`<div class="filterNote"><button class="textlink" data-act="profile">${periodLabel(period)} · Ändra</button> &nbsp; Tillagt ${fmt(periodStart(today,period))} – ${fmt(today)}</div>`:''}
  ${weekOnly?'<p class="filterNote">Tillagt under sju dagar t.o.m. '+fmt(today)+'. Publiceringsdatum kan vara äldre.</p>':''}
  ${tab==='discussed'?'<p class="note">Minst två olika redaktioner eller organisationer har länkat till samma arbete. Antalet omnämnanden säger inget om evidensstyrkan.</p><br>':''}
- ${rows.length?rows.slice(0,limit).map(entry).join(''):hero?'':empty()}
+ ${showClub?weeklyBlock():''}
+ ${rows.length?rows.slice(0,limit).map(entry).join(''):hero||showClub?'':empty()}
  ${rows.length>limit?`<button class="more link" data-act="more">Visa fler (${rows.length-limit} kvar)</button>`:spotlight?'<button class="more link" data-page="archive">Visa hela litteraturarkivet</button>':''}`;
 }
 function empty(){return `<div class="box empty"><h2>${page==='saved'&&!saved.size?'Inga sparade artiklar än':'Inga träffar'}</h2><p>${page==='saved'&&!saved.size?'Använd bokmärket vid en artikel för att hitta den här.':'Prova ett annat sökord eller välj ett bredare område.'}</p><button class="link" data-page="archive">Visa hela arkivet</button></div>`}
@@ -315,7 +407,7 @@ function selectProfile(){
  <input class="field" aria-label="Antal" id="amount" type="number" inputmode="numeric" min="1" max="999" step="1" required value="${n}">
  <select class="field" id="unit" aria-label="Tidsenhet">${Object.entries(units).map(([v,labels])=>`<option value="${v}" ${unit===v?'selected':''}>${labels[n===1?0:1]}</option>`).join('')}</select></div>
  <div class="note" aria-live="polite" id="bounds"></div></fieldset>
- ${tree(profile)}<div class="toolbar"><button class="btn">Visa mitt urval</button><button type="button" class="textlink" data-act="reset">Rensa val</button><button type="button" class="textlink" data-page="mail">Nyhetsbrev</button></div></form>`);
+ ${tree(profile)}<div class="toolbar"><button class="btn">Visa mitt urval</button><button type="button" class="textlink" data-act="reset">Rensa val</button><button type="button" class="textlink" data-act="team">Teambrev</button><button type="button" class="textlink" data-page="mail">Nyhetsbrev</button></div></form>`);
  updatePeriod();
 }
 function updatePeriod(){
@@ -366,6 +458,7 @@ function config(input){
  weekOnly=false;freeOnly=false;focusIndex=0;page=dest;area='';onlyMine=false;tab='';limit=16;$('#query').value='';if($('#dialog').open)$('#dialog').close();document.body.classList.remove('menu');render();window.scrollTo(0,0)}
 document.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target,data=new FormData(f),ks=data.getAll('area');
+ if(f.id==='requestTeam'){reviewTeam(ks,data.get('pace'));return}
  if(f.id==='personal'){
   const selected=periodValue([Number($('#amount').value),$('#unit').value]);
   if($('#recentTime').checked&&!selected.length){updatePeriod();return}
@@ -399,6 +492,10 @@ document.addEventListener('submit',e=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,[data-act],[data-page]');if(!b)return;
  const d=b.dataset,k=d.act,dialog=$('#dialog');
+ if(d.agenda&&weekly?.id===d.agenda){copyText(agenda(),b);return}
+ if(k==='team'){const f=$('#personal');teamDialog(f&&dialog.open?new Set(new FormData(f).getAll('area')):profile);return}
+ if(k==='pauseTeam'){reviewTeam();return}
+ if(k==='teamCopy'){copyText($('.requestText').textContent,b);return}
  if(d.turn){
   const n=selectCovers().length;
   if(n){focusIndex=(focusIndex+Number(d.turn)+n)%n;render()}
@@ -441,6 +538,8 @@ document.addEventListener('click',e=>{
  if(k==='method')modal(`<h2 id="modalTitle">Så görs urvalet</h2>
  <p>Cybermed är ett litteratururval från NewsAgent, Democrit. Webbplatsen är fristående från Region Halland.</p>
  <h3>Top picks</h3><p>Det redaktionella urvalet omfattar ${bundle.picks.filter(p=>p.top).length} top picks och ${bundle.picks.filter(p=>!p.top).length} fördjupning för enskilda områden. Riktlinjer, stora kliniska prövningar och relevanta översikter prioriteras. Flera oberoende kommentarer tyder på uppmärksamhet, inte på starkare evidens.</p>
+ <h3>Veckokontroll</h3><p>Varje måndag jämförs lagrade utgåvor med externa urval och litteratursökningar för de senaste 42 dagarna. Försenade publikationer och otillgängliga källor särredovisas. En möjlig lucka behöver granskas. ${link('https://github.com/Cyberlurch/NewsAgent2/actions/workflows/cybermed-coverage.yml','Öppna veckokontroller på GitHub ↗')}</p>
+ <h3>Practice changing?</h3><p>En fråga att diskutera när ni ser över lokala rutiner. Läs alltid originalet och jämför med gällande riktlinjer. Veckans artikel på webben väljs från arkivet. Veckobrevet använder en artikel i den aktuella utgåvan.</p>
  <h3>Litteraturarkiv</h3><p>Arkivet omfattar ${archive.papers.length} poster från ordinarie Cybermed Daily till och med ${fmt(archive.asOf)}. Nyckelord i rubriken kopplar artiklar till ansvarsområden. Samma studie kan höra till flera grupper. Administrativa uppdrag och personnamn ingår inte.</p>
  <h3>Källor och fulltext</h3><p>Utgivningsdatum och arkivdatum kan skilja sig. Kontrollera originalartikeln för förbehåll och senare rättelser. Fri tillgång länkar till en öppen text eller till utgivarens rekommendationer. Saknas en direktlänk kan du söka i Europe PMC. Tillgången varierar. Inga artiklar kopieras hit.</p>
  <h3>Uppdatering</h3><p>Senaste inlästa arkiv är daterat ${fmt(archive.asOf)}. Läs in en ny arkivfil från NewsAgent vid behov. Sparade artiklar och ämnesval lagras lokalt, mottagarlistor endast i flikens minne.</p>`,'article');

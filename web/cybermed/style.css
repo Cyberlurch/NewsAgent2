@@ -80,3 +80,23 @@ article .row .link{min-height:40px}
  .period .range label{grid-column:1/-1}
  .period #amount,.period #unit{width:100%;min-width:0;height:2.55rem}
 }
+
+.practiceHint{color:var(--teal);font-size:.84rem;margin:.75rem 0 0;letter-spacing:.01em;font-weight:650}
+.practiceHint:hover,.weeklyTitle:hover{text-decoration:underline}
+.prior{font-size:.93rem;margin:.9rem 0;line-height:1.55}
+.practiceBox,.debate{font-size:.97rem;background:#fff8e9;color:#583c14;padding:.9rem 1.1rem;border-left:3px solid #d5a252;margin:1.15rem 0;border-radius:0 10px 10px 0}
+.practiceBox p,.debate p{color:var(--ink);margin:.33rem 0 0}
+.weekly{padding:clamp(1rem,3vw,2rem);background:white;border:1px solid #c7dcd9;border-top:4px solid var(--teal);border-radius:14px;margin:0 0 1.3rem}
+.clubFlag{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;font-size:.81rem;text-transform:uppercase;letter-spacing:.09em;color:var(--teal);font-weight:680}
+.clubFlag span{margin-left:auto;color:var(--slate);letter-spacing:.045em;font-size:.78rem}
+.weekly h2{font:700 clamp(1.55rem,3vw,2.1rem)/1.14 Georgia,serif;letter-spacing:-.03em;color:#103d44;margin:1rem 0}
+.weeklyTitle{color:var(--teal);font-weight:640;line-height:1.35}
+.weekly .meta{margin:.5rem 0 1.1rem}
+.weekly .debate{color:#075b54;background:#eaf6f3;border-color:var(--teal)}
+.weekly .tools{margin-top:1.3rem}
+.teamNotice{margin:1rem 0}
+.requestText{white-space:pre-line;background:#eff8f5;border-radius:12px;padding:1rem 1.2rem;margin:1rem 0}
+.toolbar a{text-decoration:none}
+#requestTeam .toolbar{background:white;position:sticky;bottom:-1.9rem;padding:.9rem 0;border-top:1px solid var(--border)}
+@media(max-width:640px){.clubFlag{font-size:.72rem}.weekly .tools{gap:.7rem}.toolbar button{min-height:2.35rem}
+ #requestTeam .toolbar{bottom:-1.25rem}.toolbar{gap:.6rem}#personal .toolbar{font-size:.9rem}}

@@ -53,6 +53,10 @@ jobs:
           node tools/check_cybermed_site.mjs "$RUNNER_TEMP/portable/index.html"
           python tools/build_democrit.py --output "$RUNNER_TEMP/democrit"
           node tools/check_cybermed_site.mjs "$RUNNER_TEMP/democrit/index.html" --public
+      - name: Verify the isolated team administrator without addresses or network
+        run: |
+          python tools/build_team_admin.py --output "$RUNNER_TEMP/Cybermed-Teamverwaltung.html"
+          node tools/check_team_admin.mjs "$RUNNER_TEMP/Cybermed-Teamverwaltung.html"
       - name: Run isolated offline suite
         run: python -m pytest -q --junitxml=.ci-results/pytest.xml
       - name: Verify exact test result files

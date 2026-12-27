@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from reader_editions import edition
 from export_cybermed import ROOT, SOURCE, build_archive
 
 WEB = ROOT / "web" / "cybermed"
@@ -26,6 +27,7 @@ def build(destination):
             raise ValueError("Invalid public reference")
     payload = {"archive": archive, "sources": sources, "picks": picks,
                "updated": max(p["added"] for p in picks)}
+    archive["edition"] = edition(archive, picks, max(archive["asOf"], payload["updated"]))
     html = (WEB / "index.html").read_text(encoding="utf-8")
     for marker, value in {
         "/* STYLES */": (WEB / "style.css").read_text(encoding="utf-8"),
