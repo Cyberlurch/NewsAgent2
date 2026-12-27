@@ -276,6 +276,25 @@ jobs:
           git config user.email "newsagent-bot@users.noreply.github.com"
           python -m src.newsagent2.workflow_delivery publish --paths state/processed_items.json state/rollups.json state/delivery_journal.json state/cybermed_daily_digests.json state/cybermed_weekly_digests.json state/cybermed_pubmed_ingestion.json
 
+      # The private artifact is a portable website. Failure cannot retry SMTP.
+      - name: Build reader archive from finalized Cybermed digests
+        id: archive
+        if: success() && steps.plan.outputs.skip != 'true' && env.EMAIL_MODE == 'real' && contains(steps.plan.outputs.modes, 'daily')
+        continue-on-error: true
+        run: python tools/build_cybermed_site.py --output out/reader
+
+      - name: Retain private Cybermed reading copy
+        if: steps.archive.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: cybermed-archive-${{ github.run_id }}
+          path: |
+            out/reader/index.html
+            out/reader/archive.json
+          retention-days: 14
+          if-no-files-found: error
+
       - name: Upload cybermed delivery recovery
         if: always() && steps.plan.outcome == 'success' && steps.plan.outputs.skip != 'true'
         uses: actions/upload-artifact@v7

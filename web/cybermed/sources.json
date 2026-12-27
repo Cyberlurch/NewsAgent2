@@ -1,0 +1,328 @@
+[
+  {
+    "name": "ESICM",
+    "desc": "Riktlinjer och konsensus",
+    "areas": [
+      "general-icu",
+      "resp",
+      "circ",
+      "renal",
+      "ethics",
+      "infection"
+    ],
+    "url": "https://www.esicm.org/resources/guidelines-consensus-statements/"
+  },
+  {
+    "name": "SCCM",
+    "desc": "Riktlinjer för intensivvård",
+    "areas": [
+      "general-icu",
+      "cns",
+      "paeds",
+      "infection"
+    ],
+    "url": "https://www.sccm.org/clinical-resources/guidelines"
+  },
+  {
+    "name": "SSAI",
+    "desc": "Nordiska riktlinjer och ställningstaganden",
+    "areas": [
+      "general-icu",
+      "general-op",
+      "transport"
+    ],
+    "url": "https://ssai.info/guidelines/"
+  },
+  {
+    "name": "SFAI",
+    "desc": "Svenska råd och riktlinjer",
+    "areas": [
+      "general-op",
+      "nora",
+      "paeds",
+      "obs",
+      "ortho",
+      "ent"
+    ],
+    "url": "https://sfai.se/riktlinje/riktlinjetrad/"
+  },
+  {
+    "name": "ESAIC",
+    "desc": "Europeiska riktlinjer för anestesi",
+    "areas": [
+      "general-op",
+      "surgery",
+      "nora",
+      "obs"
+    ],
+    "url": "https://esaic.org/search-guidelines/"
+  },
+  {
+    "name": "Critical Care Reviews",
+    "desc": "Journal Watch · daglig bevakning och veckobrev",
+    "areas": [
+      "general-icu",
+      "resp",
+      "circ",
+      "cns",
+      "renal",
+      "nutrition",
+      "infection"
+    ],
+    "url": "https://criticalcarereviews.com/latest-evidence/journal-watch"
+  },
+  {
+    "name": "Critical Care Reviews",
+    "desc": "Hot Trials · stora kliniska prövningar",
+    "areas": [
+      "general-icu",
+      "research"
+    ],
+    "url": "https://www.criticalcarereviews.com/latest-evidence/hot-trials"
+  },
+  {
+    "name": "Critical Care Reviews",
+    "desc": "Hot Guidelines · utvalda riktlinjer",
+    "areas": [
+      "general-icu"
+    ],
+    "url": "https://www.criticalcarereviews.com/latest-evidence/hot-guidelines"
+  },
+  {
+    "name": "ESICM Journal Review Club",
+    "desc": "Artikelgranskningar inom intensivvård",
+    "areas": [
+      "general-icu",
+      "research",
+      "education"
+    ],
+    "url": "https://www.esicm.org/resources/article-review/"
+  },
+  {
+    "name": "The Bottom Line",
+    "desc": "FOAMed · kritiska granskningar och månadsöversikter",
+    "areas": [
+      "general-icu",
+      "renal",
+      "resp",
+      "circ",
+      "research"
+    ],
+    "url": "https://www.thebottomline.org.uk/"
+  },
+  {
+    "name": "EAST",
+    "desc": "Månadsöversikter om trauma och akutkirurgi",
+    "areas": [
+      "transport",
+      "acute",
+      "surgery",
+      "infection"
+    ],
+    "url": "https://www.east.org/education-resources/east-monthly-literature-reviews"
+  },
+  {
+    "name": "The Resus Room",
+    "desc": "FOAMed · Papers of the Month",
+    "areas": [
+      "transport",
+      "acute",
+      "circ"
+    ],
+    "url": "https://www.theresusroom.co.uk/"
+  },
+  {
+    "name": "2 Minute Medicine",
+    "desc": "Årsöversikt 2026 · anestesi",
+    "areas": [
+      "general-op",
+      "surgery"
+    ],
+    "url": "https://www.2minutemedicine.com/year-in-review/2026/anesthesiology/"
+  },
+  {
+    "name": "Minerva Anestesiologica",
+    "desc": "Årsöversikt 2025 · intensivvård",
+    "areas": [
+      "general-icu"
+    ],
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41711380/"
+  },
+  {
+    "name": "Minerva Anestesiologica",
+    "desc": "Årsöversikt 2025 · anestesi",
+    "areas": [
+      "general-op"
+    ],
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41960693/"
+  },
+  {
+    "name": "Neurocritical Care Society",
+    "desc": "Neurointensivvård",
+    "areas": [
+      "cns"
+    ],
+    "url": "https://www.neurocriticalcare.org/Resources-Publications/Neurocritical-Care-Guidelines"
+  },
+  {
+    "name": "European Resuscitation Council",
+    "desc": "HLR · 2025 års riktlinjer",
+    "areas": [
+      "circ",
+      "acute",
+      "transport"
+    ],
+    "url": "https://www.erc.edu/science-research/guidelines/guidelines-2025"
+  },
+  {
+    "name": "KDIGO",
+    "desc": "Akut njurskada · kontrollera versionsstatus",
+    "areas": [
+      "renal"
+    ],
+    "url": "https://kdigo.org/guidelines/acute-kidney-injury/"
+  },
+  {
+    "name": "ESPEN",
+    "desc": "Klinisk nutrition",
+    "areas": [
+      "nutrition"
+    ],
+    "url": "https://www.espen.org/guidelines-home/espen-guidelines"
+  },
+  {
+    "name": "Association of Anaesthetists",
+    "desc": "Säker kärlaccess 2025",
+    "areas": [
+      "access"
+    ],
+    "url": "https://anaesthetists.org/Guidelines-and-publications/Guidelines/Safe-vascular-access-2025"
+  },
+  {
+    "name": "ESICM",
+    "desc": "Vård i livets slutskede på IVA",
+    "areas": [
+      "ethics"
+    ],
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39361081/"
+  },
+  {
+    "name": "Socialstyrelsen",
+    "desc": "Organdonation och transplantation",
+    "areas": [
+      "donation",
+      "ethics"
+    ],
+    "url": "https://www.socialstyrelsen.se/kunskapsstod-och-regler/omraden/organ-vavnad-celler-och-blod/organ/"
+  },
+  {
+    "name": "ESCMID",
+    "desc": "Infektionsmedicin",
+    "areas": [
+      "infection"
+    ],
+    "url": "https://www.escmid.org/guidelines-journals/guidelines/published-guidelines/"
+  },
+  {
+    "name": "SSTH",
+    "desc": "Hemostas vid allvarlig blödning 2026 · PDF",
+    "areas": [
+      "infection",
+      "obs",
+      "transport"
+    ],
+    "url": "https://www.ssth.se/wp-content/uploads/2026/03/SSTH-Hemostas-vid-allvarlig-blodning-2026-Blodningsboken.pdf"
+  },
+  {
+    "name": "ERAS Society",
+    "desc": "Perioperativa vårdförlopp",
+    "areas": [
+      "surgery",
+      "ortho",
+      "general-op"
+    ],
+    "url": "https://erassociety.org/guidelines/"
+  },
+  {
+    "name": "SOAP",
+    "desc": "Obstetrisk anestesi",
+    "areas": [
+      "obs"
+    ],
+    "url": "https://www.soap.org/consensus-statements"
+  },
+  {
+    "name": "APAGBI",
+    "desc": "Barnanestesi",
+    "areas": [
+      "paeds"
+    ],
+    "url": "https://www.apagbi.org.uk/professional-resources/clinical-guidelines"
+  },
+  {
+    "name": "Difficult Airway Society",
+    "desc": "Svår luftväg",
+    "areas": [
+      "ent",
+      "general-op",
+      "nora"
+    ],
+    "url": "https://das.uk.com/guidelines/das_intubation_guidelines/"
+  },
+  {
+    "name": "ESRA · PROSPECT",
+    "desc": "Ingreppsspecifik smärtbehandling",
+    "areas": [
+      "ortho",
+      "cns",
+      "surgery"
+    ],
+    "url": "https://esraeurope.org/prospect/"
+  },
+  {
+    "name": "WHO",
+    "desc": "Masskadehändelser och beredskap",
+    "areas": [
+      "transport",
+      "acute"
+    ],
+    "url": "https://www.who.int/teams/integrated-health-services/clinical-services-and-systems/emergency-and-critical-care/mass-casualty-management"
+  },
+  {
+    "name": "SSAI",
+    "desc": "Nordisk specialistutbildning",
+    "areas": [
+      "education"
+    ],
+    "url": "https://ssai.info/education/"
+  },
+  {
+    "name": "EQUATOR",
+    "desc": "CONSORT · rapportering av prövningar",
+    "areas": [
+      "research",
+      "documentation"
+    ],
+    "url": "https://www.equator-network.org/reporting-guidelines/consort/"
+  },
+  {
+    "name": "OpenAnesthesia",
+    "desc": "FOAMed · utbildning inom anestesi",
+    "areas": [
+      "education",
+      "general-op",
+      "nora",
+      "ent"
+    ],
+    "url": "https://www.openanesthesia.org/"
+  },
+  {
+    "name": "EMCrit",
+    "desc": "FOAMed · intensivvård och akutmedicin",
+    "areas": [
+      "general-icu",
+      "acute"
+    ],
+    "url": "https://emcrit.org/"
+  }
+]

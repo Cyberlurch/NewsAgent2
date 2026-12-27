@@ -1,0 +1,452 @@
+[
+  {
+    "id": "43198583",
+    "date": "2026-12-16",
+    "journal": "The Lancet",
+    "kind": "rct",
+    "areas": [
+      "resp",
+      "infection"
+    ],
+    "title": "Oseltamivir for critically ill patients with influenza",
+    "trial": "REMAP-CAP",
+    "summary": "In patients receiving organ support, 90-day mortality was 20% after five days of oseltamivir, 19% after ten days and 14% without antivirals. The trial found no survival benefit and a possible harm signal.",
+    "doi": "10.1016/S0140-6736(26)02249-X",
+    "free": "https://www.sciencedirect.com/science/article/pii/S014067362602249X",
+    "refs": [
+      [
+        "BMJ",
+        "https://www.bmj.com/content/395/bmj-2026-101774"
+      ],
+      [
+        "Critical Care Reviews",
+        "https://criticalcarereviews.com/latest-evidence/journal-watch"
+      ],
+      [
+        "Lancet Editorial",
+        "https://pubmed.ncbi.nlm.nih.gov/43198582/"
+      ]
+    ],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "43202389",
+    "date": "2026-12-17",
+    "journal": "Respiratory Care",
+    "kind": "guideline",
+    "areas": [
+      "resp"
+    ],
+    "title": "Assessing dyspnea and patient–ventilator interaction",
+    "trial": "AARC",
+    "summary": "The guideline covers dyspnea, patient–ventilator interaction, waveforms and alarms. Recommendations for assessing dyspnea and interaction are conditional, with very low certainty.",
+    "doi": "10.1177/19433654261502533",
+    "free": "",
+    "refs": [],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "43191224",
+    "date": "2026-12-15",
+    "journal": "J Trauma Acute Care Surg",
+    "kind": "guideline",
+    "areas": [
+      "resp",
+      "circ",
+      "transport",
+      "acute"
+    ],
+    "title": "Extracorporeal membrane oxygenation for trauma patients",
+    "trial": "ELSO / AAST",
+    "summary": "This consensus guideline addresses ECMO in trauma. The two parallel publications represent one guideline. The PubMed abstract does not detail the recommendations.",
+    "doi": "10.1097/TA.0000000000005245",
+    "free": "",
+    "refs": [
+      [
+        "Parallellpublikation",
+        "https://pubmed.ncbi.nlm.nih.gov/43191192/"
+      ]
+    ],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "WHO-9789240127418",
+    "date": "2026-12-11",
+    "journal": "World Health Organization",
+    "kind": "guideline",
+    "areas": [
+      "infection",
+      "circ",
+      "paeds",
+      "acute"
+    ],
+    "title": "Clinical management of sepsis in adults and children",
+    "trial": "WHO",
+    "summary": "The first 48 hours of inpatient care are the focus, including fluids, perfusion assessment, vasopressors and transfusion. The guideline pays particular attention to resource-limited settings.",
+    "doi": "",
+    "free": "https://www.who.int/publications/i/item/9789240127418",
+    "refs": [],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "43167983",
+    "date": "2026-12-11",
+    "journal": "Am J Respir Crit Care Med",
+    "kind": "rct",
+    "areas": [
+      "resp"
+    ],
+    "title": "Electrical impedance tomography to guide PEEP in ARDS",
+    "trial": "PET",
+    "summary": "Among 676 patients with ARDS, EIT-guided PEEP did not lower 28-day mortality compared with a low PEEP/FiO₂ table (30.4% vs 30.0%, adjusted HR 1.01, 95% CI 0.77–1.33).",
+    "doi": "10.1093/ajrccm/aamag668",
+    "free": "",
+    "refs": [],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "43132082",
+    "date": "2026-12-03",
+    "journal": "The Lancet",
+    "kind": "rct",
+    "areas": [
+      "cns",
+      "surgery",
+      "general-op"
+    ],
+    "title": "Perioperative ketamine and persistent postsurgical pain",
+    "trial": "ROCKet",
+    "summary": "Ketamine did not significantly reduce persistent postsurgical pain or death at three months (22.6% vs 24.6%, RR 0.91, 95.1% CI 0.83–1.01).",
+    "doi": "10.1016/S0140-6736(26)01764-2",
+    "free": "",
+    "refs": [
+      [
+        "2 Minute Medicine",
+        "https://www.2minutemedicine.com/year-in-review/2026/anesthesiology/"
+      ]
+    ],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "43001740",
+    "date": "2026-12-03",
+    "journal": "N Engl J Med",
+    "kind": "other",
+    "areas": [
+      "transport",
+      "circ",
+      "acute"
+    ],
+    "title": "Prehospital extracorporeal CPR for refractory cardiac arrest",
+    "trial": "OnScene",
+    "summary": "In the subgroup aged 50 or younger, survival to discharge was 40% with ECPR-capable helicopter teams versus 20% without. This comparison was nonrandomized.",
+    "doi": "10.1056/NEJMoa2602919",
+    "free": "",
+    "refs": [],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "43078115",
+    "date": "2026-11-24",
+    "journal": "Lancet Respir Med",
+    "kind": "rct",
+    "areas": [
+      "circ",
+      "infection"
+    ],
+    "title": "Lactated Ringer’s versus saline in septic shock",
+    "trial": "FISSH",
+    "summary": "In-hospital mortality by day 30 did not differ significantly (33.6% vs 33.0%, RR 1.02, 95% CI 0.86–1.21).",
+    "doi": "10.1016/S2213-2600(26)00347-4",
+    "free": "",
+    "refs": [
+      [
+        "The Bottom Line",
+        "https://www.thebottomline.org.uk/blog/critical-care-evidence-updates-november-2026/"
+      ],
+      [
+        "Critical Care Reviews",
+        "https://criticalcarereviews.com/sepsis/fissh-trial"
+      ]
+    ],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "43076208",
+    "date": "2026-11-24",
+    "journal": "JAMA",
+    "kind": "rct",
+    "areas": [
+      "circ",
+      "transport",
+      "infection",
+      "acute"
+    ],
+    "title": "Prehospital fluid resuscitation in suspected sepsis",
+    "trial": "PITSTOP-Fluids",
+    "summary": "Liberal fluids did not lower in-hospital mortality through day 90 versus usual care (18.0% vs 18.3%, RR 0.98, 95% CI 0.80–1.20).",
+    "doi": "10.1001/jama.2026.25614",
+    "free": "",
+    "refs": [
+      [
+        "Critical Care Reviews",
+        "https://criticalcarereviews.com/sepsis/pitstop-fluids"
+      ]
+    ],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "42956771",
+    "date": "2026-10-31",
+    "journal": "The Lancet",
+    "kind": "rct",
+    "areas": [
+      "paeds",
+      "resp"
+    ],
+    "title": "Prone positioning and high-frequency oscillation in pediatric ARDS",
+    "trial": "PROSpect",
+    "summary": "Neither intervention significantly increased ventilator-free days through day 28. Recruitment stopped at 424 of 600 planned participants.",
+    "doi": "10.1016/S0140-6736(26)01949-5",
+    "free": "https://www.sciencedirect.com/science/article/pii/S0140673626019495",
+    "refs": [],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "42873070",
+    "date": "2026-10-14",
+    "journal": "N Engl J Med",
+    "kind": "rct",
+    "areas": [
+      "renal"
+    ],
+    "title": "Intermittent or continuous renal replacement in acute kidney injury",
+    "trial": "ICRAKI",
+    "summary": "Initial intermittent dialysis did not meet the noninferiority criterion for major adverse kidney events by day 90 (78.1% vs 71.6%). A mortality signal prompted early stopping.",
+    "doi": "10.1056/NEJMoa2608397",
+    "free": "",
+    "refs": [
+      [
+        "The Bottom Line",
+        "https://www.thebottomline.org.uk/summaries/icm/intermittent-or-continuous-renal-replacement-therapy-in-acute-kidney-injury/"
+      ],
+      [
+        "ACC",
+        "https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2026/10/20/19/27/Intermittent-Hemodialysis"
+      ]
+    ],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "42872958",
+    "date": "2026-10-14",
+    "journal": "JAMA",
+    "kind": "rct",
+    "areas": [
+      "cns",
+      "resp"
+    ],
+    "title": "Isoflurane versus intravenous sedation in acute hypoxemic respiratory failure",
+    "trial": "SAVE-ICU",
+    "summary": "In ventilated adults, isoflurane-based sedation did not reduce in-hospital mortality (42.5% vs 43.8%, RR 0.98, 95% CI 0.84–1.14).",
+    "doi": "10.1001/jama.2026.18471",
+    "free": "",
+    "refs": [
+      [
+        "Critical Care Reviews",
+        "https://www.criticalcarereviews.com/neuro/save-icu"
+      ]
+    ],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "43181837",
+    "date": "2026-09-24",
+    "journal": "Trials",
+    "kind": "review",
+    "areas": [
+      "donation",
+      "ethics",
+      "research"
+    ],
+    "title": "Consent in deceased organ donor research",
+    "trial": "",
+    "summary": "A scoping review of 14 guidance documents distinguishes consent for donation from consent for research. None directly addressed intervention trials in donation after circulatory death.",
+    "doi": "10.1186/s13063-026-09992-x",
+    "free": "https://link.springer.com/article/10.1186/s13063-026-09992-x",
+    "refs": [],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "42584898",
+    "date": "2026-09-22",
+    "journal": "JAMA",
+    "kind": "rct",
+    "areas": [
+      "general-op",
+      "surgery"
+    ],
+    "title": "Intravenous or volatile anesthesia for major noncardiac surgery?",
+    "trial": "",
+    "summary": "In 2,508 older adults, total intravenous anesthesia did not increase days alive at home by day 30 (22.5 vs 22.4 days).",
+    "doi": "10.1001/jama.2026.11065",
+    "free": "",
+    "refs": [],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "42371750",
+    "date": "2026-09-01",
+    "journal": "Am J Respir Crit Care Med",
+    "kind": "guideline",
+    "areas": [
+      "resp"
+    ],
+    "title": "Noninvasive respiratory support in adults",
+    "trial": "ATS",
+    "summary": "Following extubation, ATS suggests high-flow nasal oxygen for patients at low risk of reintubation and noninvasive ventilation for those at high risk.",
+    "doi": "10.1093/ajrccm/aamag302",
+    "free": "",
+    "refs": [],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "42365349",
+    "date": "2026-06-27",
+    "journal": "Critical Care",
+    "kind": "review",
+    "areas": [
+      "nutrition"
+    ],
+    "title": "Interpreting ICU protein dose trials",
+    "trial": "",
+    "summary": "This review of three trials found no benefit of higher protein doses on discharge outcomes. Optimal targets later in recovery remain uncertain.",
+    "doi": "10.1186/s13054-026-06116-4",
+    "free": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13332598/",
+    "refs": [],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "42217356",
+    "date": "2026-05-30",
+    "journal": "Intensive Crit Care Nurs",
+    "kind": "review",
+    "areas": [
+      "access"
+    ],
+    "title": "Arterial catheter care in intensive care units",
+    "trial": "",
+    "summary": "Six guidelines differed in quality. Many recommendations on arterial catheter care rested on indirect or low-level evidence.",
+    "doi": "10.1016/j.iccn.2026.104465",
+    "free": "https://www.sciencedirect.com/science/article/pii/S0964339726001333",
+    "refs": [],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "42128454",
+    "date": "2026-05-13",
+    "journal": "BMJ",
+    "kind": "rct",
+    "areas": [
+      "obs",
+      "infection"
+    ],
+    "title": "Tranexamic acid at cesarean delivery for placenta previa",
+    "trial": "",
+    "summary": "Adding tranexamic acid to oxytocin reduced the composite of calculated blood loss ≥1,000 mL or transfusion within two days (29.7% vs 35.1%). Transfusion alone did not differ significantly.",
+    "doi": "10.1136/bmj-2026-089636",
+    "free": "https://www.bmj.com/content/393/bmj-2026-089636",
+    "refs": [],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "42129846",
+    "date": "2026-05-13",
+    "journal": "Critical Care",
+    "kind": "consensus",
+    "areas": [
+      "renal",
+      "infection"
+    ],
+    "title": "Regional citrate anticoagulation during continuous renal replacement therapy",
+    "trial": "Delphi",
+    "summary": "A Delphi consensus on regional citrate anticoagulation in CRRT. This is expert consensus, not a comparative intervention trial.",
+    "doi": "10.1186/s13054-026-06066-x",
+    "free": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13340270/",
+    "refs": [],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "41869847",
+    "date": "2026-04-01",
+    "journal": "Crit Care Med",
+    "kind": "guideline",
+    "areas": [
+      "infection",
+      "circ"
+    ],
+    "title": "Surviving Sepsis Campaign 2026 in adults",
+    "trial": "SSC",
+    "summary": "The update includes 129 statements, 46 new, spanning prehospital care, inpatient treatment and follow-up after discharge.",
+    "doi": "10.1097/CCM.0000000000007075",
+    "free": "https://survivingsepsis.org/guidelines-and-resources/surviving-sepsis-campaign-adult-guidelines",
+    "refs": [],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "41869844",
+    "date": "2026-04-01",
+    "journal": "Pediatr Crit Care Med",
+    "kind": "guideline",
+    "areas": [
+      "infection",
+      "circ",
+      "paeds"
+    ],
+    "title": "Surviving Sepsis Campaign 2026 in children",
+    "trial": "SSC",
+    "summary": "The panel issued 61 statements, including five strong and 24 conditional recommendations. Only three recommendations had moderate- or high-certainty evidence.",
+    "doi": "10.1097/PCC.0000000000003927",
+    "free": "https://survivingsepsis.org/guidelines-and-resources/surviving-sepsis-campaign-pediatric-guidelines",
+    "refs": [],
+    "top": true,
+    "added": "2026-12-27"
+  },
+  {
+    "id": "41535952",
+    "date": "2026-01-14",
+    "journal": "Critical Care",
+    "kind": "guideline",
+    "areas": [
+      "renal"
+    ],
+    "title": "Renal replacement therapy in intensive care",
+    "trial": "",
+    "summary": "Clinical practice guidance on renal replacement therapy in critically ill adults. Read alongside the later ICRAKI trial on initial modality.",
+    "doi": "10.1186/s13054-025-05817-6",
+    "free": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12849416/",
+    "refs": [],
+    "top": true,
+    "added": "2026-12-27"
+  }
+]
