@@ -137,6 +137,23 @@ class TestCoverage(unittest.TestCase):
             self.assertEqual(qc.short_title(title), "See PubMed")
         self.assertLessEqual(len(qc.short_title("Important detail " * 60)), 135)
 
+    def test_discussion_demoted_and_only_display_deduplicated(self):
+        for title in ("Key changes in ICU guidelines", "Clinical guideline highlights for ICU",
+                      "Guideline review in intensive care", "Attitudes toward ICU guidance",
+                      "CPR in the European Resuscitation Council Guidelines", "ICU outpatient visits",
+                      "Skin care in preterm infants", "A Year in Review at Critical Care Nurse"):
+            self.assertEqual(qc.priority(article(1, title=title, journalTitle="Crit Care Nurse"),
+                                         {"CCR guidelines"}, "guidance"), "other")
+        for title in ("Paediatric sepsis", "CRRT", "ESAIC guidance", "ERS recommendations"):
+            self.assertEqual(qc.priority(article(1, title=title), set(), "guidance"), "priority")
+        rows = [article(1), article(2, title="ICU   Guidelines for Sepsis."), article(3, title="ICU guidelines 2")]
+        ins = sample(*rows)
+        data = qc.audit(store(edition("2026-12-23", 33)), {}, TODAY, ins)
+        self.assertEqual(len(data["sample"]), 3)
+        self.assertIn("3 high-priority candidates", qc.summary(data, ins[2]))
+        self.assertIn("| **High** |", qc.summary(data, ins[2]))
+        self.assertEqual(qc.summary(data, ins[2]).count("https://pubmed.ncbi.nlm.nih.gov/"), 2)
+
     def test_rate_limit_stops_lookup_and_invalid_matches_are_held(self):
         with patch.object(qc, "fetch", return_value=""), patch.object(qc, "search", side_effect=qc.RateLimit) as search:
             result = qc.collect(TODAY, time.monotonic()+60)

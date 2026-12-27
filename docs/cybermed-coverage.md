@@ -47,7 +47,10 @@ source URLs supplied by a response or content from subscriber records is copied.
   separately. Topic codes are title-based hints. Read the PubMed entry to confirm.
 - Within each priority group the table alternates guidance and trial candidates.
   ICU topics and society guidance are promoted. Survey, experimental, and
-  peripheral material stays available later in the list. This order is a
+  peripheral material stays available later in the list, as do guideline
+  discussions and outpatient topics. The first 25 displayed rows collapse
+  identical full titles after case, whitespace and final-period normalization.
+  The JSON retains each PMID. This order is a
   review aid, never a clinical recommendation. Public titles use plain text,
   a 135-character limit and a placeholder for unsafe content.
 - An unmatched reference already in the editorial website cards is marked

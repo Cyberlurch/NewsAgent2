@@ -265,7 +265,7 @@ def classify(row, refs):
     return ""
 
 
-ICU = re.compile(r"\b(?:intensive care|critical care|critically ill|icu|ards|ecmo|resuscitation|"
+ICU = re.compile(r"\b(?:intensive care|critical care|critically ill|icu|ards|ecmo|resuscitation|crrt|continuous (?:kidney|renal) replacement|"
                  r"cardiac arrest|mechanical ventilation|patient.ventilator|septic shock|"
                  r"organ support|respiratory failure|sepsis|acute kidney injury)\b", re.I)
 SOCIETY = re.compile(r"\b(?:ESICM|ESAIC|SSAI|SCCM|SFAI|ERS|ATS|ELSO|AAST|ICAROS|ILCOR|"
@@ -301,7 +301,11 @@ def site_ids(picks):
 
 def priority(row, refs, kind):
     title = row["title"]
-    if TANGENT.search(title):
+    if (TANGENT.search(title)
+            or re.search(r"\b(?:outpatients?|key changes in|guidelines? highlights?|guidelines? review|"
+                         r"attitudes towards?|in the (?:[\w-]+ ){1,6}guidelines?)\b", title, re.I)
+            or (re.search(r"\bskin care\b", title, re.I) and re.search(r"\bpreterm infants?\b", title, re.I))
+            or re.search(r"\byear in review at\b", title, re.I)):
         return "other"
     society = SOCIETY.search(title) or refs.intersection({"ESICM", "SSAI", "ESAIC", "SFAI", "SCCM"})
     if ((kind == "guidance" and (society or "CCR guidelines" in refs))
@@ -386,7 +390,22 @@ def audit(daily, weekly, end, collected, picks=()):
             "sample": sample}
 
 
-def summary(report):
+def display_rows(gaps, articles):
+    seen = set()
+    for row in gaps:
+        full = articles.get(row["pmid"], {}).get("title", row["title"])
+        key = " ".join(full.casefold().split()).rstrip(".")
+        if row["title"] == "See PubMed" or (row["pmid"] not in articles and full.endswith("…")):
+            key = row["pmid"]
+        if key in seen:
+            continue
+        seen.add(key)
+        yield row
+        if len(seen) == 25:
+            return
+
+
+def summary(report, articles=None):
     c = Counter(report["counters"])
     rows = report["sample"]
     gaps = [r for r in rows if r["status"] == "check"]
@@ -402,10 +421,12 @@ def summary(report):
              "not establish study size or quality.", ""]
     if gaps:
         lines += ["### Check first", "",
+                  f"**{sum(r['priority'] == 'priority' for r in gaps)} high-priority candidates** before grouping identical titles. "
                   "Priority favors ICU material and society guidance. The full list is in the JSON file.", "",
-                  "| PubMed | Short title | Published | Screen | Sources |", "| --- | --- | --- | --- | --- |"]
-        for r in gaps[:25]:
-            lines.append(f"| [{r['pmid']}]({r['url']}) | {r['title']} | {r['published']} | {r['kind']} | "
+                  "| Priority | PubMed | Short title | Published | Screen | Sources |", "| --- | --- | --- | --- | --- | --- |"]
+        for r in display_rows(gaps, articles or {}):
+            level = {"priority": "**High**", "standard": "Standard", "other": "Other"}[r["priority"]]
+            lines.append(f"| {level} | [{r['pmid']}]({r['url']}) | {r['title']} | {r['published']} | {r['kind']} | "
                          + ", ".join(r["sources"]) + " |")
     web = [r for r in rows if r["status"] == "site only"]
     if web:
@@ -439,10 +460,11 @@ def main():
     weekly_file = state/"cybermed_weekly_digests.json"
     weekly = json.loads(weekly_file.read_bytes()) if weekly_file.is_file() else {}
     picks = json.loads((ROOT / "web/cybermed/picks.json").read_bytes())
-    result = audit(daily, weekly, args.as_of, collect(args.as_of, time.monotonic()+140), picks)
+    collected = collect(args.as_of, time.monotonic()+140)
+    result = audit(daily, weekly, args.as_of, collected, picks)
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     with args.summary.open("a", encoding="utf-8") as file:
-        file.write(summary(result))
+        file.write(summary(result, collected[2]))
     counts = Counter(result["counters"])
     candidates = [r for r in result["sample"] if r["status"] == "check"]
     print("Edition matches", counts["daily"], "earlier", counts["earlier"], "weekly only", counts["weekly only"],
