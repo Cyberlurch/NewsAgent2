@@ -1,0 +1,41 @@
+name: Cybermed weekly coverage
+
+on:
+  schedule:
+    - cron: "15 12 * * 1"
+      timezone: Europe/Stockholm
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/cybermed-coverage.yml
+      - tools/cybermed_coverage.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cybermed-coverage
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    if: github.repository == 'Cyberlurch/NewsAgent2' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    env:
+      SEND_EMAIL: '0'
+      EMAIL_MODE: none
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Compare curated references with production editions
+        run: python3 -I -B tools/cybermed_coverage.py --output "$RUNNER_TEMP/coverage.json" --summary "$GITHUB_STEP_SUMMARY"
+      - name: Keep public identification and review evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: cybermed-coverage-${{ github.run_id }}
+          path: ${{ runner.temp }}/coverage.json
+          if-no-files-found: error
+          retention-days: 60
