@@ -21,7 +21,10 @@ function assemble(){
  const notices=archive.papers.filter(p=>p.kind==='notice');
  const blocked=new Set(notices.flatMap(p=>[p.id,...(p.related||[])]));
  const withdrawnDOI=new Set(notices.map(p=>p.doi?.toLowerCase()).filter(Boolean));
- const picks=bundle.picks.filter(p=>!blocked.has(p.id)&&!withdrawnDOI.has(p.doi.toLowerCase()));
+ const picks=bundle.picks.filter(p=>!blocked.has(p.id)&&!withdrawnDOI.has(p.doi.toLowerCase())).map(p=>{
+  const original=archive.papers.find(r=>r.id===p.id);
+  return {...p,mentions:original?.mentions,added:original?.added||p.added,free:p.free||original?.free||''};
+ });
  const ids=new Set(picks.map(p=>p.id)),dois=new Set(picks.map(p=>p.doi.toLowerCase()).filter(Boolean));
  all=[...picks,...archive.papers.filter(p=>p.kind==='notice'||(!ids.has(p.id)&&!dois.has(p.doi.toLowerCase())&&!(p.id==='43191192'&&ids.has('43191224'))))];
  byId=new Map(all.map(p=>[p.id,p]));
@@ -32,7 +35,7 @@ function applyArchive(a){
   if(!/^[1-9]\d{0,9}$/.test(p.id)||typeof p.id!=='string'||typeof p.title!=='string'||!p.title||typeof p.journal!=='string'||!Object.hasOwn(kinds,p.kind)||!Array.isArray(p.areas)||!p.areas.every(v=>Object.hasOwn(names,v))||
      !/^\d{4}-\d\d-\d\d$/.test(p.added)||p.added>a.asOf||!/^(\d{4}(-\d\d-\d\d)?)?$/.test(p.date)||typeof p.doi!=='string'||(p.doi&&!/^10\.\d{4,9}\/[-a-z0-9._;()/+:]{1,190}$/i.test(p.doi))||(p.free&&!/^https:\/\/pmc\.ncbi\.nlm\.nih\.gov\/articles\/PMC[1-9]\d*\/$/.test(p.free))||
      (p.related&&(!Array.isArray(p.related)||p.related.some(id=>!/^\d+$/.test(id)))))throw Error();
-  return {id:p.id,title:p.title,journal:p.journal,areas:p.areas,date:p.date,added:p.added,kind:p.kind,doi:p.doi,free:p.kind==='notice'?'':p.free,top:p.kind!=='notice'&&p.top===true,related:p.related};
+  return {id:p.id,title:p.title,journal:p.journal,areas:p.areas,date:p.date,added:p.added,kind:p.kind,doi:p.doi,free:p.kind==='notice'?'':p.free,top:p.kind!=='notice'&&p.top===true,related:p.related,mentions:Array.isArray(p.mentions)?p.mentions.filter(x=>['CCR','SSAI','ESICM','TBL','EAST'].includes(x)):[]};
  });
  if(new Set(papers.map(p=>p.id)).size!==papers.length)throw Error();
  archive={version:1,asOf:a.asOf,papers}; assemble();render();
@@ -60,8 +63,9 @@ function article(p){
  ${p.summary?`<h3>Bottom line</h3><p lang="en">${esc(p.summary)}</p>`:'<p>Arkivpost från Cybermed. Läs sammanfattningen och kontrollera aktuell publikationsstatus i PubMed.</p>'}
  ${tags(p)}<div class="row">${p.free?freeLink(p):''} ${primary(p)}${bookmark(p,true)}</div>
  ${p.refs?.length?`<h3>${p.id==='43191224'?'Samma riktlinje':'Också uppmärksammad av'}</h3><ul>${p.refs.map(([n,u])=>'<li>'+link(u,esc(n))+'</li>').join('')}</ul>`:''}
+ ${p.mentions?.length?'<h3>Registrerad hos</h3>'+esc(p.mentions.join(' · ')):''}
  ${p.related?.length?`<h3>Berörda publikationer</h3>${p.related.map(id=>link('https://pubmed.ncbi.nlm.nih.gov/'+id+'/','PMID '+esc(id))).join(' · ')}`:''}
- <div class="note">${p.id.startsWith('WHO')?'ISBN 9789240127418':'PMID '+p.id}${p.doi?' · DOI '+esc(p.doi):''}<br>${p.summary?'Redaktionellt urval':'Arkiverad'} ${fmt(p.added)}</div>`,'article');
+ <div class="note">${p.id.startsWith('WHO')?'ISBN 9789240127418':'PMID '+p.id}${p.doi?' · DOI '+esc(p.doi):''}<br>${p.summary?'Redaktionellt urval':'Arkiverad'} ${fmt(p.summary?bundle.updated:p.added)}</div>`,'article');
 }
 function art(){
  // Decorative spherical engraving. Orthographic Fibonacci lattices, clipped to the masthead.
@@ -122,8 +126,8 @@ function render(){
   $('#content').innerHTML=`<p>${sources.length} källor för riktlinjer, litteraturbevakning och fortbildning. Listan innehåller även källor som granskas manuellt.</p><div class="sourcegrid">${sources.map(p=>link(p.url,`${icon('book')}<strong>${esc(p.name)}</strong><span class="sub">${esc(p.desc)}</span>`,'source')).join('')}</div>${sources.length?'':empty()}`;return;
  }
  let pool=all.filter(p=>(page!=='saved'||saved.has(p.id))&&match(p));
- if(spotlight)pool=pool.filter(p=>p.top);
- if(tab)pool=pool.filter(p=>tab==='discussed'?p.refs?.length>=2:tab==='free'?p.free:tab==='top'?p.top:tab==='guideline'?['guideline','consensus'].includes(p.kind):p.kind===tab);
+ if(spotlight&&tab!=='discussed')pool=pool.filter(p=>p.top);
+ if(tab)pool=pool.filter(p=>tab==='discussed'?(p.refs?.length>=2||new Set(p.mentions||[]).size>=2):tab==='free'?p.free:tab==='top'?p.top:tab==='guideline'?['guideline','consensus'].includes(p.kind):p.kind===tab);
  const key=p=>order==='added'?p.added:p.date||'';
  pool.sort((a,b)=>order==='journal'?a.journal.localeCompare(b.journal):key(b).localeCompare(key(a))||Number(b.top)-Number(a.top));
  let tabs={'':'Alla',...(!spotlight?{top:'Top picks'}:{}),guideline:'Riktlinjer',rct:'RCT',review:'Översikter',discussed:'Omdiskuterat',free:'Fri tillgång',...(!spotlight?{notice:'Notiser'}:{})};
@@ -132,7 +136,7 @@ function render(){
  $('#content').innerHTML=`<div class="hd"><h2>${head} <span class="sub" aria-live="polite">${pool.length} träffar</span></h2>
  <label class="select"><select aria-label="Sortering" id="sort">${Object.entries({recent:'Senast publicerat',added:'Senast tillagt',journal:'Tidskrift A–Ö'}).map(([v,t])=>`<option value="${v}" ${order===v?'selected':''}>${t}</option>`).join('')}</select>${icon('down')}</label></div>
  <div class="tabs">${Object.entries(tabs).map(([v,t])=>`<button class="tab ${v===tab?'active':''}" aria-pressed="${v===tab}" data-tab="${v}">${t}</button>`).join('')}</div>
- ${tab==='discussed'?'<p class="note">Minst två separata redaktioner har uppmärksammat samma arbete. Antalet omnämnanden säger inget om evidensstyrkan.</p><br>':''}
+ ${tab==='discussed'?'<p class="note">Minst två olika redaktioner eller organisationer har länkat till samma arbete. Antalet omnämnanden säger inget om evidensstyrkan.</p><br>':''}
  ${rows.length?rows.slice(0,limit).map(entry).join(''):empty()}
  ${rows.length>limit?`<button class="more link" data-act="more">Visa fler (${rows.length-limit} kvar)</button>`:spotlight?'<button class="more link" data-page="archive">Visa hela litteraturarkivet</button>':''}`;
 }
@@ -162,7 +166,7 @@ function preview(r){
  let end=archive.asOf>bundle.updated?archive.asOf:bundle.updated,cutoff=new Date(end+'T00:00:00Z');
  cutoff.setUTCDate(cutoff.getUTCDate()-({daily:1,weekly:7,monthly:30}[r.cadence]-1));
  const start=cutoff.toISOString().slice(0,10);
- let pool=all.filter(p=>p.added>=start&&p.added<=end&&p.areas.some(k=>r.areas.includes(k))).sort((a,b)=>Number(b.kind==='notice')-Number(a.kind==='notice')||Number(b.top)-Number(a.top)||b.added.localeCompare(a.added)||b.date.localeCompare(a.date));
+ let pool=all.filter(p=>p.added>=start&&p.added<=end&&(!p.summary||p.date>=start)&&p.areas.some(k=>r.areas.includes(k))).sort((a,b)=>Number(b.kind==='notice')-Number(a.kind==='notice')||Number(b.top)-Number(a.top)||b.added.localeCompare(a.added)||b.date.localeCompare(a.date));
  let list=pool.slice(0,12);
  modal(`<h2 id="modalTitle">Cybermed · ${cadence[r.cadence]}</h2><p>${r.areas.map(k=>names[k]).join(' · ')}</p><p class="note">Förhandsvisning · ${fmt(start)} – ${fmt(end)} · ${r.enabled?'Vald':'Pausad'} · Inget skickas</p><br>${list.length?list.map(p=>`<article class="box">${meta(p)}<h3 lang="en">${title(p)}</h3><p lang="en">${esc(p.summary||'')}</p><div class="row">${primary(p)}${freeLink(p)}</div></article>`).join(''):'Inga nya artiklar för perioden. Inget utskick.'}`);
 }
@@ -244,6 +248,6 @@ if(location.protocol==='https:'||location.protocol==='http:'){
  fetch('./archive.json',{cache:'no-store',redirect:'error',mode:'same-origin',credentials:'same-origin'}).then(async r=>{
   if(!r.ok||Number(r.headers.get('Content-Length'))>25000000)throw Error();
   let text=await r.text();if(text.length>25000000)throw Error();
-  const data=JSON.parse(text);if(data.asOf>archive.asOf)applyArchive(data);
+  const data=JSON.parse(text);if(data.asOf>=archive.asOf)applyArchive(data);
  }).catch(()=>{notify('Visar medföljande arkiv från '+fmt(archive.asOf))});
 }

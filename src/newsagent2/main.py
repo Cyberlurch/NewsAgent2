@@ -20,7 +20,7 @@ from dotenv import load_dotenv
 
 from .collector_foamed import collect_foamed_items
 from .clinical_priority import balanced_order, priority_key
-from .curated_sources import annotate_sources, verified_pmc
+from .curated_sources import annotate_sources, complete_top_links, verified_pmc
 from .collectors_youtube import fetch_transcript, fetch_captions_text, list_recent_videos, get_yt_dlp_version
 from .collectors_youtube_rss import list_recent_videos_rss
 from .collectors_pubmed import fetch_pubmed_abstracts, search_recent_pubmed
@@ -3311,6 +3311,7 @@ def _main() -> None:
                 digest_store_collection_fallback_used = True
                 print(f"[digest-store] {report_mode} no digest records available; using collection fallback.")
 
+    curated_stats = {}
     ingestion = None
     paper_ledger = None
     source_updates = []
@@ -4006,7 +4007,7 @@ def _main() -> None:
         pubmed_new_items = [it for it in items_all_new if (it.get("source") or "").strip().lower() == "pubmed"]
         if ingestion is not None and current().production and pubmed_new_items:
             if _env_bool("CYBERMED_CURATED_SOURCES", False):
-                cybermed_diagnostics_payload["curated_sources"] = annotate_sources(pubmed_new_items)
+                curated_stats = annotate_sources(pubmed_new_items)
         pubmed_overview_items = list(pubmed_new_items)
         pubmed_deep_dive_items = list(pubmed_new_items)
 
@@ -4420,6 +4421,7 @@ def _main() -> None:
             pubmed_keyword_counts.update(str(v) for v in (it.get("keywords") or []) if str(v).strip())
 
         cybermed_diagnostics_payload = {
+            "curated_sources": curated_stats,
             "report_mode": report_mode,
             "effective_hours": int(args.hours),
             "effective_runtime_config": {
@@ -5857,6 +5859,12 @@ def _main() -> None:
             if not cybermed_digest_only_mode:
                 attach_context(it, refresh=True)
             finalize_favorite(it, cadence=report_mode, legacy_period=cybermed_digest_only_mode)
+        if (ingestion is not None and current().production and pubmed_use_pmc_oa_fulltext
+                and _env_bool("CYBERMED_CURATED_SOURCES", False)):
+            # Apply the same PMID + current-version checks even when the abstract
+            # sufficed for generation. A missing link never blocks the issue.
+            cybermed_diagnostics_payload["top_pick_extra_pmc_links"] = complete_top_links(
+                report_items, get_pmcids_for_pmids, get_oa_links)
         cybermed_run_stats['editorial_final_favorites_total'] = sum(it.get('top_pick') is True for it in report_items)
         cybermed_run_stats['editorial_favorite_reasons'] = dict(Counter(
             (it.get('top_pick_decision') or {}).get('reason', 'unknown') for it in report_items))

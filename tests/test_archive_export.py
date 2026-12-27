@@ -163,7 +163,7 @@ def test_daily_store_snapshot_only_public_fields(saved_store_snapshot, tmp_path)
     assert len({p["doi"] for p in papers if p["doi"]}) == sum(bool(p["doi"]) for p in papers)
     allowed = {"id", "title", "journal", "date", "added", "doi", "kind", "areas", "top", "free"}
     for row in papers:
-        assert set(row) in (allowed, allowed | {"related"})
+        assert allowed <= set(row) <= allowed | {"related", "mentions"}
         assert row["added"] <= data["asOf"]
         if row["kind"] == "notice":
             assert not row["top"] and not row["free"]
@@ -171,3 +171,9 @@ def test_daily_store_snapshot_only_public_fields(saved_store_snapshot, tmp_path)
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_export_mentions_only_allows_independent_known_sources():
+    row = item(1, curated_by=["CCR","SSAI","CCR","confidential@example.test", 5])
+    paper = archive.build_archive(store(daily("2026-07-14", row)))["papers"][0]
+    assert paper["mentions"] == ["CCR", "SSAI"]

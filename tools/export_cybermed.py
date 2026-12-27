@@ -224,6 +224,9 @@ def build_archive(store: dict) -> dict:
             pmc = row.get("verified_pmc")
             free = (f"https://pmc.ncbi.nlm.nih.gov/articles/{pmc}/" if not notice
                     and isinstance(pmc, str) and re.fullmatch(r"PMC[1-9][0-9]{0,10}", pmc) else "")
+            votes = row.get("curated_by")
+            labels = sorted({v for v in votes if isinstance(v, str) and
+                             v in {"CCR", "ESICM", "SSAI", "EAST", "TBL"}}) if isinstance(votes, list) else []
             by_id[pmid] = {
                 "id": pmid, "title": title, "journal": journal,
                 "date": _publication_date(row.get("published_at"), added),
@@ -231,6 +234,7 @@ def build_archive(store: dict) -> dict:
                 "kind": kind, "areas": classify_areas(title),
                 "top": (not notice and row.get("top_pick") is True
                         and rank in {"guidance", "major_trial", "synthesis", "trial", "clinical"}),
+                **({"mentions": labels} if labels and not notice else {}),
                 "free": free, **({"related": related} if related else {}),
             }
     # A separately published notice may follow its original months later. Resolve

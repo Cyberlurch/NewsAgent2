@@ -42,7 +42,7 @@ class _Links(HTMLParser):
             return
         try:
             url = urlsplit(dict(attrs).get("href") or "")
-            if url.scheme != "https" or not url.hostname:
+            if url.scheme != "https" or not url.hostname or url.username or url.password:
                 return
             host = url.hostname.removeprefix("www.")
             path = unquote(url.path).strip("/")
@@ -58,7 +58,8 @@ class _Links(HTMLParser):
 
 def identifiers(body: str) -> set[str]:
     parser = _Links()
-    parser.feed(body)
+    # RSS often embeds article links in the content:encoded CDATA section.
+    parser.feed(body.replace("<![CDATA[", "").replace("]]>", ""))
     parser.close()
     return parser.keys
 
@@ -107,3 +108,32 @@ def annotate_sources(items, read=_read):
                 hits += 1
         stats[label] = {"status": "ok" if keys else "no_identifiers", "ids": len(keys), "hits": hits}
     return stats
+
+
+def complete_top_links(rows, convert, metadata):
+    """Fill at most three missing top links without downloading article content."""
+    wanted = {}
+    for row in rows:
+        pmid = str(row.get("pmid") or "")
+        if (row.get("source") == "pubmed" and row.get("top_pick") is True
+                and re.fullmatch(r"[1-9][0-9]{0,9}", pmid) and not verified_pmc(row)):
+            wanted[pmid] = row
+            if len(wanted) == 3:
+                break
+    if not wanted:
+        return 0
+    try:
+        matches = convert(list(wanted), timeout=3.0)
+    except Exception:
+        return 0
+    found = 0
+    for pmid, row in wanted.items():
+        try:
+            candidate = matches.get(pmid, "")
+            if re.fullmatch(r"PMC[1-9][0-9]*\.[1-9][0-9]*", candidate) and metadata(
+                    candidate, timeout=2.0, expected_pmid=pmid):
+                row["verified_pmc"] = candidate.split(".")[0]
+                found += 1
+        except Exception:
+            continue
+    return found
