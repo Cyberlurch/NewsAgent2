@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from .paper_delivery import apply_publication_status, is_source_notice
 from .clinical_editorial import is_study_plan, favorite_eligible, finalize_favorite
+from .clinical_priority import balanced_order, priority_key
 from .foamed_sources import balanced_foamed, commentary_identity
 from .store_io import read_store, atomic_store, generated_store, digest_store, StoreError
 import copy
@@ -495,12 +496,12 @@ def aggregate_cybermed_digest_inputs(
 
     deduped, suppressed, reasons = dedupe_weekly_digest_items(pubmed + foamed)
     notices = [row for row in deduped if is_source_notice(row)]
-    ranked_pubmed = sorted(
+    ranked_pubmed = balanced_order(sorted(
         [row for row in deduped if _source_type(row) == "pubmed"
          and not is_source_notice(row) and not is_study_plan(row)],
-        key=lambda row: (_score_pubmed(row), dedupe_key(row)),
+        key=lambda row: (priority_key(row), _score_pubmed(row), dedupe_key(row)),
         reverse=True,
-    )[: max(0, int(pubmed_cap))]
+    ))[: max(0, int(pubmed_cap))]
     ranked_foamed = sorted(
         [row for row in deduped if _source_type(row) == "foamed"],
         key=lambda row: (_score_foamed(row), dedupe_key(row)),
@@ -526,6 +527,7 @@ def aggregate_cybermed_digest_inputs(
         # This is the production display ordering.  Python's stable sort and
         # reverse=True intentionally make later Daily records win date ties.
         key=lambda pair: (
+            priority_key(pair[1]),
             str(pair[1].get("published_at") or ""),
             _weekly_pubmed_merit(pair[1]),
             pair[0],

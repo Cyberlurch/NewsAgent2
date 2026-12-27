@@ -19,6 +19,8 @@ from zoneinfo import ZoneInfo
 from dotenv import load_dotenv
 
 from .collector_foamed import collect_foamed_items
+from .clinical_priority import balanced_order, priority_key
+from .curated_sources import annotate_sources, verified_pmc
 from .collectors_youtube import fetch_transcript, fetch_captions_text, list_recent_videos, get_yt_dlp_version
 from .collectors_youtube_rss import list_recent_videos_rss
 from .collectors_pubmed import fetch_pubmed_abstracts, search_recent_pubmed
@@ -127,8 +129,8 @@ STO = ZoneInfo("Europe/Stockholm")
 
 CYBERMED_WEEKLY_MAX_PUBMED = 20
 CYBERMED_MONTHLY_MAX_PUBMED = 8
-CYBERMED_WEEKLY_MAX_FOAMED = 15
-CYBERMED_MONTHLY_MAX_FOAMED = 6
+CYBERMED_WEEKLY_MAX_FOAMED = 8
+CYBERMED_MONTHLY_MAX_FOAMED = 4
 CYBERMED_WEEKLY_MAX_FOAMED_CANDIDATES = 15
 CYBERMED_MONTHLY_MAX_FOAMED_CANDIDATES = 12
 CYBERLURCH_WEEKLY_MAX_VIDEOS = 10
@@ -548,6 +550,7 @@ def _sanitize_cybermed_pubmed_item(item: Dict[str, Any]) -> Dict[str, Any]:
         **{key: item[key] for key in CONTEXT_FIELDS if key in item},
         "item_id": str(item.get("id") or item.get("item_id") or "").strip(),
         "source_type": "pubmed",
+        "verified_pmc": verified_pmc(item),
         "pubmed_facts": item.get("pubmed_facts"),
         "facts_version": item.get("facts_version", ""),
         "paper_delivery": item.get("paper_delivery"),
@@ -1074,6 +1077,7 @@ def _apply_pmc_fulltext(
         return False, False, False
 
     item["_deep_dive_pmc_oa_found"] = True
+    item["verified_pmc"] = pmcid.split(".")[0]
     text, skipped = fetch_and_extract_fulltext(
         links,
         timeout_s=float(timeout_s),
@@ -1607,7 +1611,7 @@ def _foamed_candidate_cap(report_mode: str) -> int:
 
 def _trim_foamed_overview(items: List[Dict[str, Any]], report_mode: str) -> List[Dict[str, Any]]:
     from .foamed_sources import balanced_foamed
-    cap = {"weekly": CYBERMED_WEEKLY_MAX_FOAMED, "monthly": CYBERMED_MONTHLY_MAX_FOAMED}.get(report_mode)
+    cap = {"daily": 5, "weekly": CYBERMED_WEEKLY_MAX_FOAMED, "monthly": CYBERMED_MONTHLY_MAX_FOAMED}.get(report_mode)
     if cap is None:
         return items
     return balanced_foamed(_curate_top_items(items, len(items), score_key="foamed_score"), cap)
@@ -2991,8 +2995,9 @@ def _main() -> None:
             pubmed_sorted = shared_weekly_aggregate["pubmed"]
             foamed_sorted = shared_weekly_aggregate["foamed"]
         else:
-            pubmed_sorted = sorted([it for it in deduped if str(it.get("source_type") or it.get("source") or "").strip().lower() == "pubmed"
+            pubmed_sorted = balanced_order(sorted([it for it in deduped if str(it.get("source_type") or it.get("source") or "").strip().lower() == "pubmed"
                                     and not is_source_notice(it) and not is_study_plan(it)], key=lambda x: (
+            priority_key(x),
             1 if bool(x.get("top_pick")) else 0,
             1 if bool(x.get("deep_dive_candidate")) else 0,
             {"a": 5, "b": 4, "c": 3, "d": 2, "e": 1}.get(str(x.get("evidence_strength_label") or "").strip().lower(), 0),
@@ -3000,7 +3005,7 @@ def _main() -> None:
             int(x.get("clinical_relevance_1_5") or 0),
             {"high": 3, "moderate": 2, "low": 1}.get(str(x.get("text_confidence_label") or "").strip().lower(), 0),
             str(x.get("published_at") or ""),
-            ), reverse=True)[:aggregate_pubmed_cap]
+            ), reverse=True))[:aggregate_pubmed_cap]
             pubmed_sorted.extend(it for it in deduped if is_source_notice(it))
             foamed_sorted = sorted([it for it in deduped if str(it.get("source_type") or it.get("source") or "").strip().lower() == "foamed"], key=lambda x: (
             1 if bool(x.get("top_pick")) else 0,
@@ -3018,8 +3023,8 @@ def _main() -> None:
             [row for row in pubmed_sorted if row.get("top_pick") is True]
             if shared_weekly_aggregate is not None
             else sorted(
-                [it for it in pubmed_sorted + foamed_sorted if it.get("top_pick") is True and not is_source_notice(it)],
-                key=lambda x: str(x.get("published_at") or ""),
+                [it for it in pubmed_sorted if it.get("top_pick") is True and not is_source_notice(it)],
+                key=lambda x: (priority_key(x), str(x.get("published_at") or "")),
                 reverse=True,
             )[:weekly_top_picks_cap]
         )
@@ -3027,7 +3032,7 @@ def _main() -> None:
         selected_deep_dives = (shared_weekly_aggregate["deep_dive_items"] if shared_weekly_aggregate is not None else sorted(
             [it for it in pubmed_sorted if not is_source_notice(it)
              and (it.get("deep_dive_candidate") is True or _cybermed_lookup_stored_deep_dive(it, deep_dive_lookup)[0] is not None)],
-            key=lambda x: str(x.get("published_at") or ""),
+            key=lambda x: (priority_key(x), str(x.get("published_at") or "")),
             reverse=True,
         )[:aggregate_deep_dive_cap])
         selected_deep_dive_ids = {
@@ -3999,6 +4004,9 @@ def _main() -> None:
         foamed_new_items = [it for it in items_all_new if (it.get("source") or "").strip().lower() == "foamed"]
         non_pubmed_nonfoamed = [it for it in non_pubmed_items if (it.get("source") or "").strip().lower() != "foamed"]
         pubmed_new_items = [it for it in items_all_new if (it.get("source") or "").strip().lower() == "pubmed"]
+        if ingestion is not None and current().production and pubmed_new_items:
+            if _env_bool("CYBERMED_CURATED_SOURCES", False):
+                cybermed_diagnostics_payload["curated_sources"] = annotate_sources(pubmed_new_items)
         pubmed_overview_items = list(pubmed_new_items)
         pubmed_deep_dive_items = list(pubmed_new_items)
 
@@ -4027,7 +4035,7 @@ def _main() -> None:
 
             if foamed_new_items:
                 foamed_sel = select_cybermed_foamed_items(
-                    foamed_new_items, max_overview=_foamed_candidate_cap(report_mode)
+                    foamed_new_items, max_overview=_foamed_candidate_cap(report_mode), max_top_picks=0
                 )
                 foamed_overview_items = list(getattr(foamed_sel, "overview_items", foamed_new_items))
                 foamed_top_picks = list(getattr(foamed_sel, "top_picks", []))
@@ -4051,7 +4059,7 @@ def _main() -> None:
         if isinstance(foamed_selection_stats, dict):
             foamed_selection_stats["top_picks"] = len(foamed_top_picks)
 
-        items = list(non_pubmed_nonfoamed) + foamed_overview_items + pubmed_overview_items
+        items = list(non_pubmed_nonfoamed) + pubmed_overview_items + foamed_overview_items
         print(f"[select] Cybermed selected {len(pubmed_overview_items)} of {len(pubmed_new_items)} new PubMed item(s) for the report.")
         print(f"[select] Cybermed included {len(foamed_overview_items)} FOAMed item(s) ({len(foamed_top_picks)} top picks).")
 
@@ -4911,11 +4919,8 @@ def _main() -> None:
         if report_mode in {"weekly", "monthly"}:
             overview_items = list(pubmed_overview_items)
         else:
-            overview_items = sorted(
-                pubmed_overview_items,
-                key=lambda it: it.get("published_at") or datetime.min.replace(tzinfo=timezone.utc),
-                reverse=True,
-            )[: max(0, max(1, overview_items_max) - len(source_updates))]
+            # Keep editorial order, including field diversity, when notices take slots.
+            overview_items = list(pubmed_overview_items)[: max(0, max(1, overview_items_max) - len(source_updates))]
 
         detail_items = list(pubmed_deep_dive_items)[: max(0, deep_dive_limit)]
         if ingestion is not None and current().production:
