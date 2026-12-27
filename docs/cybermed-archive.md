@@ -101,11 +101,33 @@ includes signed-in users who can read the repository. Never attach a saved
 recipient list, private notes or credentials to a build. The interactive
 recipient example starts empty and has no delivery capability.
 
-To connect Democrit, publish only these two
-files from a trusted deployment job. Replace the JSON atomically after each
-successful export. No external host, upload credential, or public deployment
-is configured by this change. Never expose a private GitHub token in the
-browser, publish a checkout or serve raw state, logs or mail artifacts.
+## Public reader at [Democrit](https://democrit.org/cybermed/)
+
+Run the following checks and publish only the generated public index to
+the cybermed directory. The offline example above is a separate build.
+
+```sh
+python tools/build_democrit.py --output out/democrit/cybermed
+node tools/check_cybermed_site.mjs out/democrit/cybermed/index.html --public
+```
+
+This HTML omits the recipient editor, address fields, import controls and
+local organizational labels. It contains a dated fallback snapshot. On HTTPS
+it requests a single bibliographic file from GitHub without credentials or
+a referrer. The footer indicates successful synchronization. A network failure
+or invalid file leaves the embedded version available. Rebuild the public HTML
+to refresh the fallback, editorial text or software.
+
+The independent Cybermed reader archive workflow runs after successful
+scheduled or dispatched Cybermed runs on main and on changes to the exporter,
+workflow or daily digest on main. It reads current public main, validates
+the export, and publishes only `archive.json` on an independent
+`cybermed-reader` branch. Identical exports cause no write. The workflow
+uses no mail, model or hosting credentials. Check the publication job, archive
+date and reader footer independently of the success of the newsletter.
+Disable this workflow to pause updates. Making the repository private stops
+fresh exports but does not remove previously distributed copies. Never put
+credentials, raw state or delivery data on the reader branch or web host.
 
 The export projects allowlisted fields from ordinary production Daily PubMed
 records, removing duplicates, protocols and superseded papers. Notices and
