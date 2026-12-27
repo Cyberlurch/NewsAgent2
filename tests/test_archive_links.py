@@ -110,6 +110,21 @@ class LinkTests(unittest.TestCase):
                     conn.reset_mock()
             self.assertEqual(output.getvalue(), "")
 
+    def test_slow_batch_does_not_hide_older_papers_but_refusals_stop(self):
+        for failure, linked in [(TimeoutError(), 2), (ValueError(), 1), (OSError(), 1)]:
+            papers = archive(paper(1), paper(2), paper(3))
+            progress = links.Counter()
+            with patch.object(links, "BATCH", 1), patch.object(links, "_search", side_effect=[
+                [record(1)], failure, [record(3)]
+            ]) as search:
+                self.assertEqual(links.enrich(papers, progress=progress), linked)
+                self.assertEqual(search.call_count, linked + 1)
+                self.assertEqual(progress["checked"], linked)
+                self.assertEqual(progress["timeouts"], linked - 1)
+                self.assertEqual(progress["stopped"], 2 - linked)
+                self.assertEqual(papers["papers"][1]["free"], "")
+                self.assertEqual(bool(papers["papers"][2]["free"]), linked == 2)
+
     def test_no_state_or_unsanitized_inputs(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(links, "_search") as search:
             for name in ("state/archive.json", "daily.json", "archive.json"):

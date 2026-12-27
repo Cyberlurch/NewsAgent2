@@ -192,7 +192,9 @@ editorial cards have discussion questions and edited summaries. Never infer
 a clinical claim from an automated archive title.
 
 The separate public export optionally checks Europe PMC for up to 12 batches
-of 100 public PMIDs within 24 seconds plus a pending request timeout. It
+of 100 public PMIDs within 120 seconds plus a pending request timeout.
+A timeout skips that batch. A refusal or unexpected response ends the lookup.
+The job reports aggregate coverage and timeout counts without request data. It
 requires concordant identifiers, open access and PMC availability. Only the
 canonical PMC URL is generated. A failed check can remove an optional link
 from the latest refresh. It cannot change a delivery or block the base export.
