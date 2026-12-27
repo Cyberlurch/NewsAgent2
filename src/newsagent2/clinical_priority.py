@@ -9,16 +9,17 @@ from .paper_delivery import is_source_notice
 
 _COMMENT = {"news", "letter", "comment", "editorial", "commentary", "published erratum"}
 _GUIDELINE = {"practice guideline", "guideline", "consensus development conference",
-              "consensus development conference, nih"}
+              "consensus development conference, nih", "consensus statement"}
 _REGIONAL = re.compile(r"\b(?:regional ana?esthe\w*|nerve blocks?|neuraxial|epidural|spinal ana?esthe\w*|"
                        r"plexus block|fascial plane block|adductor canal|fascia iliaca)\b", re.I)
-_SECONDARY = re.compile(r"\b(?:secondary|post[- ]?hoc|subgroup|exploratory) analys(?:is|es)\b", re.I)
+_SECONDARY = re.compile(r"\b(?:(?:secondary|post[- ]?hoc|subgroup|exploratory|ancillary|"
+                        r"randomi[sz]ation[- ]anchored) analys(?:is|es)|target[- ]trial emulation)\b", re.I)
 _COMMENT_TITLE = re.compile(r"\b(?:editorial|commentary|letter to the editor|reply to|comment on|"
                             r"correspondence|erratum|corrigendum|correction to|retraction of)\b", re.I)
 _CLINICAL_ENDPOINT = re.compile(
     r"\b(?:mortalit\w*|survival|deaths?|died|delirium|complications?|intubat\w*|organ support|"
     r"ventilator[- ]free|kidney replacement|renal replacement|days (?:at home|alive)|"
-    r"functional (?:status|outcome)|quality of life|disability|major bleeding|cardiac arrest)\b", re.I)
+    r"functional (?:status|outcome)|quality of life|disability|major bleeding|cardiac arrest|chronic post[- ]?surgical pain|acute kidney injury)\b", re.I)
 _LEVEL = {"guidance": 4, "major_trial": 3, "synthesis": 2, "trial": 2,
           "clinical": 1, "other": 0, "regional": -1, "secondary": -1, "small": -2, "comment": -3}
 
@@ -40,15 +41,47 @@ def guidance(item: dict) -> bool:
     if types & {"observational study", "randomized controlled trial", "systematic review",
                 "meta-analysis", "clinical trial", "clinical trial protocol"}:
         return False
-    if re.search(r"\b(?:adherence|compliance|survey|audit|impact|implement\w*|appraisal|comparison|"
+    if re.search(r"\b(?:adherence|compliance|survey|audit|impact|implement(?:ing|ation of|ation study)|appraisal|comparison|"
                  r"review|evaluation|evaluating|uptake|protocol|draft|concordance|knowledge)\b", title, re.I):
         return False
     # Some society publications enter PubMed before their final article type.
     return bool(re.search(r"\b(?:clinical practice guidelines?|international guidelines?|"
-                          r"guidelines? (?:for|on|from)|practice advisory|clinical recommendations|consensus (?:statement|recommendations?|guidelines?))\b",
+                          r"guidelines? (?:for|on|from)|practice advisory|clinical recommendations|"
+                          r"consensus (?:statement|recommendations?|guidelines?|on science with treatment recommendations))\b",
                           title, re.I)
                 and re.search(r"\b(?:recommend\w*|suggest\w*|consensus|task force|guideline panel)\b",
                               str(item.get("abstract") or item.get("text") or "")[:6000], re.I))
+
+
+def secondary_analysis(item: dict) -> bool:
+    # Parent RCTs are often in the title even when the publication is a
+    # secondary analysis. Use explicit methods, never a background citation.
+    abstract = str(item.get("abstract") or item.get("text") or "")
+    return bool(_SECONDARY.search(str(item.get("title") or "")) or re.search(
+        r"\b(?:methods?|design|population)\s*:\s*[^.\n]{0,100}\b(?:secondary|post[- ]?hoc|subgroup|"
+        r"ancillary|exploratory) analys(?:is|es)\b", abstract, re.I))
+
+
+def primary_trial(item: dict) -> bool:
+    """An explicit source design can precede indexing. Generic tags cannot."""
+    types = _types(item)
+    title = str(item.get("title") or "")
+    abstract = str(item.get("abstract") or item.get("text") or "")[:6000]
+    if (types & (_COMMENT | _GUIDELINE | {"clinical trial protocol", "observational study", "review",
+                                         "systematic review", "meta-analysis"})
+            or _COMMENT_TITLE.search(title) or secondary_analysis(item)
+            or re.search(r"\b(?:review|meta[- ]analysis|trial protocol|analysis plan|cohort)\b", title, re.I)):
+        return False
+    if "randomized controlled trial" in types:
+        return True
+    # Require concordance between title and source text, or the authors'
+    # explicit design in the methods. An RCT in the references is not enough.
+    if (re.search(r"\brandomi[sz]ed\b[^.]{0,60}\btrial\b", title, re.I)
+            and re.search(r"\brandomi[sz]ed\b", abstract, re.I)):
+        return True
+    return bool(re.search(r"\b(?:methods?|design)\s*:\s*(?:we (?:conducted|performed)|this was|"
+                          r"in this|we undertook)[^.\n]{0,100}\brandomi[sz]ed\b[^.\n]{0,45}\btrial\b",
+                          abstract, re.I))
 
 
 def sample_hint(hay: str) -> int:
@@ -77,15 +110,14 @@ def classify(item: dict, hay: str) -> dict:
     context = item.get("clinical_context") or {}
     track = context.get("track")
     flags = item.get("cybermed_domain_flags") or {}
-    acute = (re.search(r"\b(?:prehospital|pre-hospital|out-of-hospital|emergency department|"
+    acute = (re.search(r"\b(?:prehospital|pre-hospital|out-of-hospital|ems|emergency department|"
                        r"mass casualty|paramedic\w*)\b", title, re.I)
              or (flags.get("emergency_resus") and not flags.get("icu_ccm")))
     domain = ("acute" if acute else "icu" if track == "Critical Care" else
               "perioperative" if track == "Anaesthesiology" else "other")
     basis = item.get("evidence_strength_label_basis")
     n = sample_hint(hay)
-    randomized = ("randomized controlled trial" in types or
-                  bool(re.search(r"\brandomi[sz]ed\b.{0,50}\btrial\b", title, re.I)))
+    randomized = primary_trial(item)
     multicentre = "multicenter study" in types or re.search(r"\bmulti[- ]?cent(?:er|re)\b", hay, re.I)
     endpoints = "\n".join(line for line in hay.splitlines() if " / background:" not in line)
     if types & _COMMENT or _COMMENT_TITLE.search(title) or is_source_notice(item):
@@ -94,7 +126,7 @@ def classify(item: dict, hay: str) -> dict:
         kind = "other"
     elif guidance(item):
         kind = "guidance"
-    elif _SECONDARY.search(title):
+    elif secondary_analysis(item):
         kind = "secondary"
     elif (types & {"meta-analysis", "systematic review"}
           or re.search(r"\b(?:systematic review|meta[- ]analysis)\b", title, re.I)):

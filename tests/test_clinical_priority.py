@@ -118,3 +118,27 @@ def test_weekly_uses_saved_priority_without_overriding_notices_or_legacy(monkeyp
     assert rows == snapshot
     assert priority.priority_key(old) == (0, 0, 0)
     assert priority.priority_key({"clinical_priority": None}) == (0, 0, 0)
+
+
+def test_trial_before_indexing_does_not_inherit_the_background_design():
+    row = paper("22", "ICU sepsis management: a cluster randomized clinical trial")
+    abstract = "Background: A previous meta-analysis was inconclusive.\n" + row["abstract"]
+    row.update(publication_types=["Journal Article"], abstract=abstract, text=abstract)
+    selected = select(row).overview_items[0]
+    assert selected["clinical_priority"]["kind"] == "major_trial"
+    assert selected["evidence_strength_label_basis"] == "randomized_trial_clinical"
+    assert selected["top_pick"]
+    assert not priority.primary_trial(dict(row, title="ICU treatment strategies: target-trial emulation"))
+    assert not priority.primary_trial(dict(row, abstract="Methods: A secondary analysis of randomized participants."))
+    assert not priority.primary_trial(dict(row, title="A clinical commentary on the ICU randomized trial"))
+
+
+def test_consensus_statement_and_annual_resuscitation_update():
+    source = dict(guideline(), publication_types=["Journal Article", "Consensus Statement"],
+                  title="Consensus on clinical implementation of respiratory support in the ICU")
+    assert priority.guidance(source)
+    annual = dict(source, publication_types=["Journal Article", "Review"],
+                  title="Resuscitation Consensus on Science With Treatment Recommendations: "
+                        "Summary from Education, Implementation, and Teams")
+    assert priority.guidance(annual)
+    assert not priority.guidance(dict(annual, title="Implementation of clinical practice guidelines in the ICU"))

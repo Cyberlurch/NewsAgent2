@@ -12,7 +12,7 @@ from .clinical_priority import guidance, priority_key
 from .pubmed_facts import build_pubmed_facts, evidence_input
 
 CONTEXT_FIELDS = ("clinical_context", "top_pick_decision", "stored_top_pick",
-                  "clinical_summary", "pubmed_facts", "facts_version", "clinical_priority")
+                  "clinical_summary", "pubmed_facts", "facts_version", "clinical_priority", "verified_pmc", "curated_by")
 
 
 def clinical_text(item: dict) -> str:

@@ -3,7 +3,9 @@ from __future__ import annotations
 import json
 from .clinical_editorial import is_study_plan, clinical_text, context_for, attach_context, finalize_favorite
 from .foamed_sources import commentary_identity
-from .clinical_priority import balanced_order, classify, guidance, priority_key, sample_hint
+from .clinical_priority import (
+    balanced_order, classify, guidance, primary_trial, priority_key, sample_hint, secondary_analysis,
+)
 import os
 import re
 from collections import Counter
@@ -359,7 +361,6 @@ def _pubmed_v1_scores(item: Dict[str, Any], hay: str, domain_flags: Dict[str, bo
     penalties: List[str] = []
     hard_exclusion: str | None = None
     pub_types = _pub_types(item)
-    evidence_tags = _evidence_tags(item)
     journal = str(item.get("journal") or "").lower()
     text = str(item.get("text") or "")
     has_content = bool(text.strip())
@@ -375,7 +376,10 @@ def _pubmed_v1_scores(item: Dict[str, Any], hay: str, domain_flags: Dict[str, bo
     # The collector adds a "guideline" tag for every mention, including
     # adherence studies. Only the publication itself can earn that signal.
     is_guidance = guidance(item)
-    if pub_types & HIGH_EVIDENCE_PUB_TYPES or is_guidance or ((evidence_tags - {"guideline", "practice guideline"}) & HIGH_EVIDENCE_PUB_TYPES):
+    # New RCTs may only be indexed as Journal Article. Require direct source
+    # evidence of the primary design rather than a mention or inherited tag.
+    is_trial = primary_trial(item)
+    if pub_types & HIGH_EVIDENCE_PUB_TYPES or is_guidance or is_trial:
         if _low_priority_only(pub_types) and not _has_real_evidence_pubtype(pub_types):
             penalties.append("evidence_tag_overridden_by_publication_type")
         else:
@@ -389,15 +393,16 @@ def _pubmed_v1_scores(item: Dict[str, Any], hay: str, domain_flags: Dict[str, bo
 
     clinical_terms=["mortality","intubation","airway","ventilation","ards","sepsis","septic shock","vasopressor","resuscitation","cardiac arrest","trauma","anesthesia safety","perioperative","regional anesthesia","analgesia","icu length of stay","delirium","sedation","antimicrobial","infection","hemodynamic",
                     "organ donation","renal replacement","kidney replacement","vascular access",
-                    "major bleeding","extracorporeal membrane oxygenation","respiratory support"]
+                    "major bleeding","extracorporeal membrane oxygenation","respiratory support",
+                    "acute kidney injury","mechanically ventilated","critical illness","hemoadsorption","haemoadsorption"]
     clinical_hits=sum(1 for t in clinical_terms if _contains_any_keyword(hay, [t]))
     clinical += min(4.0, clinical_hits*0.7)
     if any(domain_flags.values()): clinical += 1.0; reasons.append("strong_clinical_relevance")
     if clinical < 1.0: penalties.append("low_clinical_relevance")
 
     if is_guidance: practice += 2.0; reasons.append("guideline_or_consensus")
-    if _contains_any_keyword(hay,["randomized","randomised","rct"]): practice += 1.5; reasons.append("randomized_trial")
-    if _contains_any_keyword(hay,["systematic review","meta-analysis"]): practice += 1.5; reasons.append("systematic_review_or_meta_analysis")
+    if is_trial: practice += 1.5; reasons.append("randomized_trial")
+    if not is_trial and _contains_any_keyword(hay,["systematic review","meta-analysis"]): practice += 1.5; reasons.append("systematic_review_or_meta_analysis")
     if _contains_any_keyword(hay,["mortality","length of stay","safety","adverse event"]): practice += 1.0; reasons.append("patient_centered_outcomes")
     if _contains_any_keyword(journal,["nejm","jama","lancet","bmj"]): practice += 0.8; reasons.append("high_impact_journal")
 
@@ -1327,7 +1332,7 @@ def _attach_evidence_hint_labels(item: Dict[str, Any], *, foamed: bool=False) ->
     has_patient_outcome = any(k in hay for k in ["mortality", "intubation", "ventilation", "shock", "sepsis", "cardiac arrest", "safety", "patient-centered", "patient centred"])
     has_guideline = guidance(item)
     is_meta_or_sr = any(x in pub_types for x in {"meta-analysis", "systematic review"}) or any(x in hay for x in ["meta-analysis", "meta analysis", "systematic review"])
-    explicit_secondary = bool(re.search(r"\b(?:secondary|post[- ]hoc|subgroup) analys(?:is|es)\b", str(item.get("title") or ""), re.I))
+    explicit_secondary = secondary_analysis(item)
     is_observational = ("observational study" in pub_types or explicit_secondary
                         or any(x in hay for x in ["prospective cohort", "retrospective cohort", "registry", "observational", "secondary analysis", "interrupted time series", "before-after"]))
     is_rct = (not explicit_secondary and ("randomized controlled trial" in pub_types
@@ -1345,6 +1350,8 @@ def _attach_evidence_hint_labels(item: Dict[str, Any], *, foamed: bool=False) ->
         lbl, basis = "E", "low_evidence_publication_type"
     elif has_guideline:
         lbl, basis = ("A" if has_patient_outcome else "B"), "guideline_or_consensus"
+    elif primary_trial(item):
+        lbl, basis = ("A" if has_patient_outcome else "B"), "randomized_trial_clinical"
     elif is_meta_or_sr:
         lbl, basis = ("A" if (has_patient_outcome or is_rct) else "B"), "meta_analysis_clinical"
     elif is_rct:
