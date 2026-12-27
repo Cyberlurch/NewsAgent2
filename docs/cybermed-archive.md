@@ -93,8 +93,15 @@ copy on failure. The footer also accepts a newer validated archive locally.
 Update the reader HTML when editorial cards, sources or code change.
 
 After successful production Daily state publication the workflow builds these
-two files into a separate private, 14-day Actions artifact. Its failure cannot
-trigger another SMTP attempt. To connect Democrit, publish only these two
+two files into a separate 14-day Actions artifact. Its failure cannot trigger
+another SMTP attempt. An artifact inherits repository read access. As of
+27 December 2026 this repository is public. Treat artifacts as public data.
+[GitHub artifact access](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/downloading-workflow-artifacts)
+includes signed-in users who can read the repository. Never attach a saved
+recipient list, private notes or credentials to a build. The interactive
+recipient example starts empty and has no delivery capability.
+
+To connect Democrit, publish only these two
 files from a trusted deployment job. Replace the JSON atomically after each
 successful export. No external host, upload credential, or public deployment
 is configured by this change. Never expose a private GitHub token in the
