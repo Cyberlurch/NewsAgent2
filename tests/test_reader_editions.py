@@ -17,6 +17,8 @@ class EditionTests(unittest.TestCase):
         data['blockedPmids'] = ['39374347']
         self.assertNotIn('also', editions.edition(data, [p], "2026-12-27")['notes'][p["id"]])
         data['blockedDois'] = ['10.1234/ABC']
-        self.assertEqual(editions.edition(data, [p], "2026-12-27"), {"club": {}, "notes": {}})
+        self.assertEqual(editions.edition(data, [p], "2026-12-27"), {
+            "club": {}, "notes": {}, "cover": {"monday": "2026-12-21", "ids": [], "history": [], "archived": []}})
         data = {"papers": [dict(id="88", kind="notice", related=["43198583"], added="2026-12-27")]}
-        self.assertEqual(editions.edition(data, [p], "2026-12-27"), {"club": {}, "notes": {}})
+        self.assertEqual(editions.edition(data, [p], "2026-12-27"), {
+            "club": {}, "notes": {}, "cover": {"monday": "2026-12-21", "ids": [], "history": [], "archived": []}})

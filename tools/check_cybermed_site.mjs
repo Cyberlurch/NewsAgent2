@@ -183,12 +183,37 @@ if(!isPublic){
 }
 assert.throws(()=>evaluate("applyArchive({...archive,blockedPmids:'x'})"));
 evaluate("const tomorrow=new Date(Date.parse(allDates())+86400000).toISOString().slice(0,10);applyArchive({...archive,asOf:tomorrow,papers:[...archive.papers,{...archive.papers[0],id:'9000000001',kind:'rct',added:tomorrow,top:true,doi:'',title:'New priority'}]})");
+// Daily entries join the index immediately, the cover stays put until the next issue.
+assert(evaluate("byId.has('9000000001') && !selectCovers().some(p=>p.id==='9000000001')"));
+assert.equal(evaluate("coverWeek('2026-12-28')"),"V. 53 · 2026");
+assert.equal(evaluate("coverWeek('2027-01-04')"),"V. 1 · 2027");
+assert.equal(evaluate("coverWeek('2029-12-31')"),"V. 1 · 2030");
+for (const [title,topic] of Object.entries({'Influenza':'virus','Dialysis':'filter','Sepsis':'microbes','Cardiac arrest':'pulse','ARDS':'lungs','Isoflurane':'mask','Neurocritical':'neurons','Reading':'evidence'})) {
+ const art=evaluate('coverArt({title:'+JSON.stringify(title+' <script>unsafe')+'})');
+ assert(art.includes('data-theme="'+topic+'"'));
+ assert(!/(unsafe|NaN|undefined|<script|onload=|href=)/i.test(art));
+}
+evaluate("const mockCover={monday:'2026-12-28',ids:['9000000001','43198583','42873070'],archived:['42873070']};applyArchive({...archive,edition:{...archive.edition,cover:mockCover}})");
 assert.equal(evaluate("selectCovers()[0]?.id"),"9000000001");
 click({page:"home"});
 assert.match(element("#feature").innerHTML,/New priority/);
+assert.match(element("#feature").innerHTML,/V. 53 · 2026/);
+click({turn:'-1'});
+assert.match(element("#feature").innerHTML,/Ur arkivet/);
+assert.match(element("#feature").innerHTML,/data-theme="filter"/);
+click({turn:'1'});
+assert.match(element("#feature").innerHTML,/1 \/ 3/);
+click({turn:'1'});
+assert.match(element("#feature").innerHTML,/data-theme="virus"/);
+assert.match(element("#feature").innerHTML,/2 \/ 3/);
+evaluate("applyArchive({...archive,edition:{cover:{...mockCover,ids:['<script>unsafe']}}})");
+assert(!element("#feature").innerHTML.includes('unsafe'));
+assert.equal(evaluate("coverEdition()"),null);
+evaluate("applyArchive({...archive,edition:{...bundle.archive.edition,cover:mockCover}})");
 click({page:"archive"});
 evaluate("applyArchive({...archive,blockedPmids:[...(archive.blockedPmids||[]),'43198583'],blockedDois:[...(archive.blockedDois||[]),bundle.picks.find(p=>p.id==='42873070').doi]})");
 assert(!evaluate("byId.has('43198583')||byId.has('42873070')"));
+assert.equal(evaluate("selectCovers().map(p=>p.id).join(',')"),'9000000001');
 assert(!evaluate("weekly&&['43198583','42873070'].includes(weekly.id)"));
 evaluate("applyArchive({...archive,blockedPmids:[],papers:[{...archive.papers[0],kind:'notice',id:'11111222',related:['43198583'],title:'<b>notice</b>'}]})");
 assert(!evaluate("byId.get('43198583')?.summary"));

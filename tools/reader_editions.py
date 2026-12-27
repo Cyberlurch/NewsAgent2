@@ -1,4 +1,4 @@
-"""Publish only reviewed short prompts and one weekly discussion in archive.json."""
+"""Publish the cover, short reading prompts and weekly discussion in archive.json."""
 from datetime import datetime
 import importlib.util
 import json
@@ -11,9 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('practice_review', ROOT / 'src/newsagent2/practice_review.py')
 practice = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(practice)
+cover_spec = importlib.util.spec_from_file_location("reader_covers", ROOT / "tools/reader_covers.py")
+covers = importlib.util.module_from_spec(cover_spec)
+cover_spec.loader.exec_module(covers)
 
 
-def edition(archive, picks, as_of):
+def edition(archive, picks, as_of, previous=None):
     blocked = set(archive.get("blockedPmids", []))
     dois = {d.lower() for d in archive.get("blockedDois", [])}
     for p in archive["papers"]:
@@ -50,20 +53,28 @@ def edition(archive, picks, as_of):
         if any(not isinstance(s, str) or not 1 <= len(s) <= 460 or re.search(r"[@<>\r\n]|https?://", s)
                for s in item.values()):
             raise ValueError("Unexpected editorial content")
-    return {"notes": notes, "club": club}
+    return {"notes": notes, "club": club, "cover": covers.cover_issue(archive, picks, as_of, previous)}
 
 
-def publish(path):
+def publish(path, prior=None):
     if path.name != "archive.json" or path.is_symlink() or 'state' in path.resolve().parts:
         raise ValueError
     archive = json.loads(path.read_text(encoding="utf-8"))
     picks = json.loads((ROOT / "web/cybermed/picks.json").read_text(encoding="utf-8"))
     today = datetime.now(ZoneInfo("Europe/Stockholm")).date()
-    archive["edition"] = edition(archive, picks, today)
+    previous = None
+    if prior is not None:
+        if prior.is_symlink() or prior.stat().st_size > 20_000_000:
+            raise ValueError("Invalid previous issue")
+        previous = json.loads(prior.read_bytes()).get("edition", {}).get("cover")
+    archive["edition"] = edition(archive, picks, today, previous)
+    cover = archive["edition"]["cover"]
+    print("Validated cover", cover["monday"], len(cover["ids"]), "articles,",
+          len(cover["history"]), "preceding issues")
     path.write_text(json.dumps(archive, ensure_ascii=False, allow_nan=False, separators=(",", ":"))+"\n", encoding="utf-8")
     print("Validated weekly discussion", archive["edition"]["club"].get("week", "none"),
           len(archive["edition"]["notes"]), "reading notes")
 
 
 if __name__ == "__main__":
-    publish(Path(sys.argv[1]))
+    publish(Path(sys.argv[1]), Path(sys.argv[2]) if len(sys.argv) > 2 else None)

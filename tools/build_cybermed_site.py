@@ -31,7 +31,8 @@ def build(destination):
     html = (WEB / "index.html").read_text(encoding="utf-8")
     for marker, value in {
         "/* STYLES */": (WEB / "style.css").read_text(encoding="utf-8"),
-        "/* APPLICATION */": (WEB / "app.js").read_text(encoding="utf-8"),
+        "/* APPLICATION */": (WEB / "app.js").read_text(encoding="utf-8").replace(
+            "/* COVER_ART */", (WEB / "cover-art.js").read_text(encoding="utf-8"), 1),
         "/* ARCHIVE */": json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
     }.items():
         if html.count(marker) != 1:
