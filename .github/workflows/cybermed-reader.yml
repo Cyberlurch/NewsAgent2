@@ -11,6 +11,7 @@ on:
     paths:
       - .github/workflows/cybermed-reader.yml
       - tools/export_cybermed.py
+      - tools/enrich_archive_links.py
       - state/cybermed_daily_digests.json
 
 permissions: {}
@@ -47,8 +48,11 @@ jobs:
           git fetch -q --no-tags --depth=1 "$REMOTE" refs/heads/main
           mkdir tools state
           git show FETCH_HEAD:tools/export_cybermed.py > tools/export_cybermed.py
+          git show FETCH_HEAD:tools/enrich_archive_links.py > tools/enrich_archive_links.py
           git show FETCH_HEAD:state/cybermed_daily_digests.json > state/cybermed_daily_digests.json
           python3 -I -B tools/export_cybermed.py --output "$RUNNER_TEMP/archive.json"
+          # Only article IDs from the public projection reach Europe PMC.
+          python3 -I -B tools/enrich_archive_links.py "$RUNNER_TEMP/archive.json"
           python3 -I -B - "$RUNNER_TEMP/archive.json" <<'PY'
           import json, re, sys
           from pathlib import Path
@@ -80,6 +84,8 @@ jobs:
                       or not re.fullmatch(r"(?:https://pmc\.ncbi\.nlm\.nih\.gov/articles/PMC[1-9][0-9]{0,10}/)?", row["free"])
                       or "@" in json.dumps(row)):
                   raise SystemExit("Non-public fields in reader export")
+          print("Validated reader index", len(obj["papers"]), "records,",
+                sum(bool(p["free"]) for p in obj["papers"]), "PMC links")
           PY
 
       - name: Append one file to the independent reader history

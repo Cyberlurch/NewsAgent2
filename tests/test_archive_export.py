@@ -154,6 +154,73 @@ class ArchiveExportTests(unittest.TestCase):
         }.items():
             self.assertEqual(set(archive.classify_areas(title)), expected, title)
 
+    def test_corrected_paper_routes_generic_notice_to_affected_teams(self):
+        source = item(11, title="Cystic fibrosis in young children", doi="10.1234/old")
+        updated = {**source, "doi": "10.1234/new"}
+        notice = item(12, title="Correction to Journal 2026, 12, 432",
+                      comments_corrections=[{"ref_type": "ErratumFor", "pmid": "11"}])
+        data = archive.build_archive(store(daily("2026-07-14", source, item(13, doi="10.1234/old")),
+                                           daily("2026-07-16", updated, notice)))
+        self.assertEqual(data["blockedDois"], ["10.1234/new", "10.1234/old"])
+        self.assertEqual(len(data["papers"]), 1)
+        alert = data["papers"][0]
+        self.assertEqual((alert["id"], alert["kind"], alert["related"]), ("12", "notice", ["11"]))
+        self.assertEqual(alert["areas"], ["resp", "paeds"])
+
+    def test_same_long_title_preserves_related_records_without_equating_other_articles(self):
+        title = ("Perioperative fluid balance in patients undergoing elective surgery: "
+                 "a pre-planned multicentre analysis of data from twelve hospitals.")
+        a = daily("2026-07-14", item(11, title=title, doi="10.1234/first"))
+        b = daily("2026-07-16", item(12, title=title.replace("pre-planned", "preplanned").upper(),
+                                      doi="10.1234/next"),
+                  item(13, title=title, journal="Different journal"),
+                  item(14, title=title, published_at="2025"), item(15, title="Reply to: " + title),
+                  item(16, title=title + " Part 2."), item(17, title=title, verified_pmc="PMC17"),
+                  item(18, title=title, curated_by=["EAST"]), item(19, title=title, top_pick=True,
+                      clinical_priority={"version": 1, "kind": "clinical"}))
+        data = archive.build_archive(store(b, a))
+        self.assertEqual(data, archive.build_archive(store(a, b)))
+        rows = {r["id"]: r for r in data["papers"]}
+        self.assertEqual(set(rows), {"11", "13", "14", "15", "16", "17", "18", "19"})
+        self.assertEqual(rows["11"]["related"], ["12"])
+        self.assertEqual(rows["11"]["doi"], "10.1234/first")
+        self.assertFalse(rows["11"]["top"] or rows["11"]["free"] or rows["11"].get("mentions"))
+        self.assertEqual(len(project(item(1, title="Sepsis"), item(2, title="Sepsis"))), 2)
+
+    def test_title_scope_matches_team_work_instead_of_incidental_words(self):
+        for title, expected in {
+            "Outcomes for organs from brain-dead donors": {"cns", "donation"},
+            "Respiratory therapy in a donor center ICU": {"resp", "donation", "general-icu"},
+            "Antifungal therapy for candidemia in critically ill adults": {"infection", "general-icu"},
+            "Pediatric sedation for magnetic resonance imaging": {"cns", "paeds", "nora"},
+            "Clinical simulation for labor and delivery": {"education", "obs"},
+            "Classification of videolaryngoscopy": {"resp"},
+            "Coding validity of malignant hyperthermia": {"documentation", "general-op"},
+            "Mean arterial pressure in cardiac surgery": {"circ", "general-op"},
+            "Circulating biomarkers associated with delirium": {"cns"},
+            "Days alive and out-of-hospital after colectomy": {"surgery"},
+            "Exercise training for asthma": {"resp"},
+            "Gynaecological laparoscopic surgery": {"obs", "general-op"},
+            "Ultrafiltration in the ICU": {"renal", "general-icu"},
+            "Community training initiative for CPR": {"education", "acute", "circ"},
+            "Communication with families in the ICU": {"ethics", "general-icu"},
+            "Cleft palate surgery": {"ent", "general-op"},
+        }.items():
+            self.assertEqual(set(archive.classify_areas(title)), expected, title)
+
+    def test_recommendations_and_trials_distinguished_from_commentary(self):
+        rows = project(
+            item(1, title="PROSPECT guideline for knee arthroplasty: updated systematic review",
+                 publication_types=["Systematic Review"]),
+            item(2, title="International evidence-based recommendations for lung ultrasound"),
+            item(3, title="Revisiting the ventilation randomized controlled trial"),
+            item(4, title="Ventilation in ARDS: a randomized crossover study"),
+            item(5, title="Survey of PROSPECT guideline for knee arthroplasty"),
+            item(6, title="Acute stroke: A Review."),
+        )
+        self.assertEqual([rows[str(i)]["kind"] for i in range(1, 7)],
+                         ["guideline", "guideline", "other", "rct", "other", "review"])
+
     def test_corrupt_store_does_not_replace_archive_or_source(self):
         with tempfile.TemporaryDirectory() as tmp:
             source, output = Path(tmp) / "daily.json", Path(tmp) / "archive.json"

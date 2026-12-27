@@ -10,7 +10,7 @@
     ],
     "title": "Oseltamivir for critically ill patients with influenza",
     "trial": "REMAP-CAP",
-    "summary": "In patients receiving organ support, 90-day mortality was 20% after five days of oseltamivir, 19% after ten days and 14% without antivirals. The trial found no survival benefit and a possible harm signal.",
+    "summary": "Among patients with influenza requiring organ support, 90-day mortality was 20% with five days of oseltamivir, 19% with ten days and 14% without antivirals. The Bayesian probabilities of higher mortality versus control were 98.0% and 98.2%, respectively.",
     "doi": "10.1016/S0140-6736(26)02249-X",
     "free": "https://www.sciencedirect.com/science/article/pii/S014067362602249X",
     "refs": [
@@ -20,15 +20,19 @@
       ],
       [
         "Critical Care Reviews",
-        "https://criticalcarereviews.com/latest-evidence/journal-watch"
+        "https://criticalcarereviews.com/sepsis/remap-cap-oseltamivir"
       ],
       [
-        "Lancet Editorial",
+        "The Lancet · Comment",
         "https://pubmed.ncbi.nlm.nih.gov/43198582/"
       ]
     ],
     "top": true,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "discuss": "Vilka av våra influensapatienter motsvarar dem som redan fick organstöd i studien? Hur ska vi tolka den tidiga stoppregeln?",
+    "cover": true,
+    "art": "influenza",
+    "question": "Does oseltamivir improve survival in severe influenza?"
   },
   {
     "id": "43202389",
@@ -45,7 +49,8 @@
     "free": "",
     "refs": [],
     "top": true,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "discuss": "Hur bedömer vi dyspné hos en vaken patient som har svårt att kommunicera under respiratorbehandling?"
   },
   {
     "id": "43191224",
@@ -60,9 +65,9 @@
     ],
     "title": "Extracorporeal membrane oxygenation for trauma patients",
     "trial": "ELSO / AAST",
-    "summary": "This consensus guideline addresses ECMO in trauma. The two parallel publications represent one guideline. The PubMed abstract does not detail the recommendations.",
+    "summary": "For adults with survivable trauma and severe ARDS despite optimal ventilation, the panel advises multidisciplinary assessment for venovenous ECMO as a bridge to recovery. Evidence is mostly observational.",
     "doi": "10.1097/TA.0000000000005245",
-    "free": "",
+    "free": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885727/",
     "refs": [
       [
         "Parallellpublikation",
@@ -70,7 +75,8 @@
       ]
     ],
     "top": true,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "discuss": "Vilka uppgifter behöver traumateamet ha till hands vid ett tidigt samtal med ECMO-centrum?"
   },
   {
     "id": "WHO-9789240127418",
@@ -90,7 +96,8 @@
     "free": "https://www.who.int/publications/i/item/9789240127418",
     "refs": [],
     "top": true,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "discuss": "Vilka delar av riktlinjen beror på vilka resurser som finns de första två dygnen?"
   },
   {
     "id": "43167983",
@@ -107,7 +114,8 @@
     "free": "",
     "refs": [],
     "top": true,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "discuss": "Vilka effekter på mortalitet är fortfarande förenliga med konfidensintervallet?"
   },
   {
     "id": "43132082",
@@ -131,7 +139,8 @@
       ]
     ],
     "top": true,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "discuss": "Hur påverkar det sammansatta utfallet tolkningen av effekten på långvarig smärta?"
   },
   {
     "id": "43001740",
@@ -150,7 +159,8 @@
     "free": "",
     "refs": [],
     "top": true,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "discuss": "Vilka skillnader i urval och tid till behandling kan ha påverkat överlevnaden?"
   },
   {
     "id": "43078115",
@@ -177,7 +187,8 @@
       ]
     ],
     "top": true,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "discuss": "Vilka kliniskt viktiga skillnader är fortfarande förenliga med konfidensintervallet?"
   },
   {
     "id": "43076208",
@@ -202,7 +213,8 @@
       ]
     ],
     "top": true,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "discuss": "Hur stor var skillnaden i faktisk vätsketillförsel mellan grupperna?"
   },
   {
     "id": "42956771",
@@ -220,7 +232,8 @@
     "free": "https://www.sciencedirect.com/science/article/pii/S0140673626019495",
     "refs": [],
     "top": true,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "discuss": "Hur påverkar det tidiga rekryteringsstoppet vår möjlighet att utesluta en relevant skillnad?"
   },
   {
     "id": "42873070",
@@ -232,7 +245,7 @@
     ],
     "title": "Intermittent or continuous renal replacement in acute kidney injury",
     "trial": "ICRAKI",
-    "summary": "Initial intermittent dialysis did not meet the noninferiority criterion for major adverse kidney events by day 90 (78.1% vs 71.6%). A mortality signal prompted early stopping.",
+    "summary": "Initial intermittent dialysis did not meet the noninferiority criterion versus CRRT for major adverse kidney events by day 90 (78.1% vs 71.6%, adjusted difference +6.28 percentage points, 95% CI −1.22 to +13.79). Higher mortality with intermittent dialysis prompted early stopping.",
     "doi": "10.1056/NEJMoa2608397",
     "free": "",
     "refs": [
@@ -243,10 +256,16 @@
       [
         "ACC",
         "https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2026/10/20/19/27/Intermittent-Hemodialysis"
+      ],
+      [
+        "Critical Care Reviews",
+        "https://criticalcarereviews.com/renal/icraki-trial"
       ]
     ],
     "top": true,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "discuss": "Hur ska vi väga gränsen för non-inferiority och det tidiga studieavbrottet när vi diskuterar initial dialysform?",
+    "also": "41535952"
   },
   {
     "id": "42872958",
@@ -269,7 +288,8 @@
       ]
     ],
     "top": true,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "discuss": "Vilka av våra sederade patienter motsvarar studiepopulationen?"
   },
   {
     "id": "43181837",
@@ -288,7 +308,8 @@
     "free": "https://link.springer.com/article/10.1186/s13063-026-09992-x",
     "refs": [],
     "top": true,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "discuss": "Hur skiljer vi i det lokala arbetet på samtycke till donation och samtycke till forskning?"
   },
   {
     "id": "42584898",
@@ -402,16 +423,19 @@
     "kind": "guideline",
     "areas": [
       "infection",
-      "circ"
+      "circ",
+      "access"
     ],
     "title": "Surviving Sepsis Campaign 2026 in adults",
     "trial": "SSC",
-    "summary": "The update includes 129 statements, 46 new, spanning prehospital care, inpatient treatment and follow-up after discharge.",
+    "summary": "In adults with septic shock, the panel suggests starting vasopressors through a peripheral line if waiting for central access would delay treatment. This conditional recommendation rests on very low-certainty evidence.",
     "doi": "10.1097/CCM.0000000000007075",
     "free": "https://survivingsepsis.org/guidelines-and-resources/surviving-sepsis-campaign-adult-guidelines",
     "refs": [],
     "top": true,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "discuss": "Vilka rekommendationer i vårt sepsis-PM behöver jämföras med uppdateringen?",
+    "also": "41869844"
   },
   {
     "id": "41869844",
@@ -425,12 +449,14 @@
     ],
     "title": "Surviving Sepsis Campaign 2026 in children",
     "trial": "SSC",
-    "summary": "The panel issued 61 statements, including five strong and 24 conditional recommendations. Only three recommendations had moderate- or high-certainty evidence.",
+    "summary": "The panel suggests crystalloids over albumin for initial resuscitation in pediatric sepsis (conditional, moderate certainty). It advises reassessment after each bolus and stopping boluses if shock resolves or signs of fluid overload appear.",
     "doi": "10.1097/PCC.0000000000003927",
     "free": "https://survivingsepsis.org/guidelines-and-resources/surviving-sepsis-campaign-pediatric-guidelines",
     "refs": [],
     "top": true,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "discuss": "Vilka delar av vårt barnsepsis-PM skiljer sig från vuxenrutinen och varför?",
+    "also": "41869847"
   },
   {
     "id": "41535952",
@@ -442,12 +468,14 @@
     ],
     "title": "Renal replacement therapy in intensive care",
     "trial": "",
-    "summary": "Clinical practice guidance on renal replacement therapy in critically ill adults. Read alongside the later ICRAKI trial on initial modality.",
+    "summary": "For hemodynamically unstable patients with acute kidney injury requiring dialysis, the panel suggests continuous or prolonged therapy to limit hypotension. Evidence certainty was very low. The guideline predates ICRAKI.",
     "doi": "10.1186/s13054-025-05817-6",
     "free": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12849416/",
     "refs": [],
     "top": true,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "discuss": "Hur påverkar ICRAKI vår tolkning av den tidigare riktlinjen för val av dialysform?",
+    "also": "42873070"
   },
   {
     "id": "42688616",

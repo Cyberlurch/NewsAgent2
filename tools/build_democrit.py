@@ -33,7 +33,7 @@ def public_page(page):
          "Democrit sammanställer medicinsk litteratur med NewsAgent. Sammanfattningar kan innehålla fel. Läs originalet innan du drar kliniska slutsatser."),
         (" Administrativa uppdrag och personnamn ingår inte.", ""),
         ("Läs in en ny arkivfil från NewsAgent vid behov. Sparade artiklar och ämnesval lagras lokalt, mottagarlistor endast i flikens minne.",
-         "Sidan hämtar bibliografiska uppgifter från GitHub när den öppnas. Sparade artiklar och ämnesval stannar i din webbläsare."),
+         "När sidan öppnas hämtar webbläsaren ett offentligt litteraturindex från GitHub. GitHub ser din IP-adress. Sökningar, sparade artiklar och ämnesval stannar i webbläsaren."),
         ("Arkiv till ${fmt(archive.asOf)}", "Arkiv till ${fmt(archive.asOf)}${syncStatus}"),
     ]:
         script = script.replace(old, new)

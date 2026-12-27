@@ -51,6 +51,21 @@ if(evaluate("byId.get('43198583')?.summary")){
  click({save:pmid});
  assert.match(results(),/Inga sparade/);
 }
+assert(evaluate("matchesQuery({title:'Acute kidney injury',areas:[]},'njursvikt')"));
+assert(evaluate("matchesQuery({title:'Continuous renal replacement therapy',areas:[]},'crrt')"));
+assert(!evaluate("matchesQuery({title:'Taking samples',areas:[]},'aki')"));
+assert(evaluate("matchesQuery({id:'12345678'},'https://pubmed.ncbi.nlm.nih.gov/12345678/')"));
+assert(evaluate("matchesQuery({id:'1',related:['12345678']},'pmid: 12345678')"));
+assert(evaluate("matchesQuery({doi:'10.1016/ab.cd'},'https://doi.org/10.1016/AB.CD')"));
+assert.equal(evaluate("paperURL({id:'12345678'})"),'https://democrit.org/cybermed/#paper/12345678');
+click({short:"club"});
+assert.match(results(),/Journal club/);
+click({short:"guideline"});
+assert(evaluate("tab==='guideline'"));
+await listener.change({target:{id:"freeOnly",checked:true,dataset:{}}});
+assert(evaluate("freeOnly&&tab==='guideline'"));
+click({short:"week"});
+assert(evaluate("!freeOnly&&weekOnly"));
 click({area:"renal"});
 assert.equal(element("#pageTitle").textContent,"Elimination / Dialys");
 click({page:"archive"});
@@ -92,6 +107,11 @@ if(!isPublic){
   click({act:"close"});
 }
 assert.throws(()=>evaluate("applyArchive({...archive,blockedPmids:'x'})"));
+evaluate("const tomorrow=new Date(Date.parse(allDates())+86400000).toISOString().slice(0,10);applyArchive({...archive,asOf:tomorrow,papers:[...archive.papers,{...archive.papers[0],id:'9000000001',kind:'rct',added:tomorrow,top:true,doi:'',title:'New priority'}]})");
+assert.equal(evaluate("selectCovers()[0]?.id"),"9000000001");
+click({page:"home"});
+assert.match(element("#feature").innerHTML,/New priority/);
+click({page:"archive"});
 evaluate("applyArchive({...archive,blockedPmids:[...(archive.blockedPmids||[]),'43198583'],blockedDois:[...(archive.blockedDois||[]),bundle.picks.find(p=>p.id==='42873070').doi]})");
 assert(!evaluate("byId.has('43198583')||byId.has('42873070')"));
 evaluate("applyArchive({...archive,blockedPmids:[],papers:[{...archive.papers[0],kind:'notice',id:'11111222',related:['43198583'],title:'<b>notice</b>'}]})");

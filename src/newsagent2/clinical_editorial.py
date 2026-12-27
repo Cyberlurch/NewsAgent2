@@ -9,7 +9,7 @@ import re
 
 from .paper_delivery import is_source_notice
 from .clinical_priority import guidance, priority_key
-from .pubmed_facts import build_pubmed_facts, evidence_input
+from .pubmed_facts import build_pubmed_facts, evidence_input, sections
 
 CONTEXT_FIELDS = ("clinical_context", "top_pick_decision", "stored_top_pick",
                   "clinical_summary", "pubmed_facts", "facts_version", "clinical_priority", "verified_pmc", "curated_by")
@@ -34,20 +34,34 @@ def context_for(item: dict) -> dict:
     hay = clinical_text(item)
     # Explicit setting takes precedence over incidental intervention mentions.
     setting = " ".join((title, facts.population, str(item.get("population_setting") or ""))).lower()
-    cc = (r"\bicus?\b|intensive care|critical care|critically ill|sepsis|septic|\bards\b|\becmo\b|"
-          r"resuscitat|vasopressor|cardiac arrest|\bcrrt\b|\bemergency\b|\btrauma\b|mechanical ventilat|"
+    cc = (r"\bicus?\b|intensive care|critical care|critically ill|\bsepsis\b|\bseptic\b|\bards\b|\becmo\b|"
+          r"resuscitat|vasopressor|cardiac arrest|\bcrrt\b|\bemergency\b(?! (?:department )?visits?)|\btrauma\b|mechanical ventilat|"
           r"respiratory failure|pre-?hospital|out-of-hospital|organ don(?:ation|or)|"
+          r"(?:cardiogenic|ha?emorrhagic|distributive|hypovola?emic) shock|"
           r"(?:renal|kidney) replacement therapy|extracorporeal membrane oxygenation|"
           r"patient[- –]ventilator|invasive ventilation|respiratory support|ventilator waveforms|"
-          r"central venous access|major bleeding")
-    ana = r"anaesth|anesth|perioper|postoper|neuraxial|epidural|nerve block|difficult airway|\bpain\b|analgesi"
+          r"central venous access|major bleeding|positive end[- ]expiratory pressure|"
+          r"extubation failure|tracheostomy decannulation|mechanically ventilated")
+    ana = (r"anaesth|anesth|(?:peri|intra|pre|post)[- ]?operativ|neuraxial|epidural|nerve block|"
+           r"difficult airway|\bpain\b|analgesi|procedural sedation|tracheal (?:intubation|extubation)|"
+           r"malignant hyperthermia|caesarean|cesarean|(?:cardiac|major|elective) (?:\w+ )?surgery")
+    # In a structured abstract, distinguish the study population from
+    # adverse events. The facts.population fallback can include results.
+    parsed = sections(str(item.get("abstract") or item.get("text") or ""))
+    design = " ".join(parsed.get(key, "") for key in ("population", "setting", "methods", "design")).strip()
+    scope = hay
+    if design and parsed.get("results"):
+        setting = " ".join((title, str(item.get("population_setting") or ""),
+                            parsed.get("population", ""), parsed.get("setting", "")))
+        scope = " ".join((design, parsed.get("objectives", ""), parsed.get("interventions", ""),
+                          parsed.get("conclusions", "")))
     if _hits(setting, cc):
         track = "Critical Care"
     elif _hits(setting, ana):
         track = "Anaesthesiology"
-    elif _hits(hay, cc):
+    elif _hits(scope, cc):
         track = "Critical Care"
-    elif _hits(hay, ana):
+    elif _hits(scope, ana):
         track = "Anaesthesiology"
     else:
         track = "unknown"
@@ -81,7 +95,15 @@ def context_for(item: dict) -> dict:
     basis = (source or "excerpt") if foamed and raw else facts.source_basis if raw else "unknown"
     primary_known = bool(facts.primary_results and facts.primary_endpoint)
     guideline = guidance(item)
-    recommendation_known = bool(guideline and facts.conclusions and _hits(facts.conclusions, r"recommend|suggest|conditional"))
+    # Society documents also use unstructured abstracts or a Results section
+    # for explicit recommendations. A count or promise of guidance is insufficient.
+    recommendation_text = facts.reported_results or (raw[:5000] if not parsed else "")
+    recommendation_known = bool(guideline and (
+        _hits(facts.conclusions, r"recommend|suggest|conditional")
+        or _hits(recommendation_text,
+                 r"\b(?:we|the panel|the task force) (?:conditionally |strongly )?(?:recommend|suggest) "
+                 r"(?!(?:that )?(?:more |further )?(?:studies|research))\w+|"
+                 r"\b(?:key )?recommendations? (?:supported|endorse[ds]?|suggests?) \w+")))
     coverage = "unknown" if not raw else "bounded_excerpt" if facts.input_omitted or foamed else "results_reported" if primary_known else "results_unknown"
     return {"version": 1, "track": track, "subcategory": sub, "population": population,
             "domain_basis": "source_content" if track != "unknown" else "unknown",

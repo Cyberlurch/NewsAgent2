@@ -17,13 +17,110 @@ const fmt=d=>!d?'Datum saknas':d.length===4?d:new Date(d+'T12:00:00Z').toLocaleD
 const link=(url,txt,cls='textlink')=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="${cls}">${txt}</a>`;
 const norm=v=>String(v).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
 function notify(msg){const o=$('#toast');o.textContent=msg;o.hidden=false;clearTimeout(timer);timer=setTimeout(()=>o.hidden=true,3200)}
+// Public links encode only published IDs. Keep profiles and queries local.
+const portalURL='https://democrit.org/cybermed/';
+const paperURL=p=>portalURL+'#paper/'+p.id;
+const allDates=()=>archive.asOf>bundle.updated?archive.asOf:bundle.updated;
+const age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;
+const inWeek=p=>age(allDates(),p.added)>=0&&age(allDates(),p.added)<7;
+const isGuide=p=>['guideline','consensus'].includes(p.kind);
+const discussed=p=>p.refs?.length>=2||new Set(p.mentions||[]).size>=2;
+let freeOnly=false,weekOnly=false,focusIndex=0,opened='';
+function resolveID(id){
+ return byId.get(id)||all.find(p=>p.related?.includes(id));
+}
+function openPaper(id,route=true){
+ let p=resolveID(id);
+ if(!p)return;
+ opened=p.id;
+ if(route&&location.protocol==='https:')history.replaceState(null,'','#paper/'+p.id);
+ article(p);
+}
+function clearPaper(){
+ if(opened&&location.protocol==='https:'&&location.hash.startsWith('#paper/'))history.replaceState(null,'',location.pathname);
+ opened='';
+}
+function followLink(){
+ const hash=location.hash||'';
+ const id=hash.match(/^#paper\/([1-9]\d{0,9}|WHO-\d+)$/)?.[1];
+ if(id){
+  if(resolveID(id))openPaper(id,false);
+  else if(/^[1-9]\d*$/.test(id)){
+   opened=id;
+   const blocked=archive.blockedPmids?.includes(id);
+   modal('<h2 id="modalTitle">'+(blocked?'Publikationsstatus ändrad':'Artikeln finns inte i aktuellt arkiv')+'</h2><p>Kontrollera status och eventuella rättelser hos PubMed.</p><br>'+link('https://pubmed.ncbi.nlm.nih.gov/'+id+'/','PubMed · '+id),'article');
+  }
+  return;
+ }
+ if(hash==='#guidelines'||hash==='#week'||hash==='#archive'||hash==='#club'){
+  visit('archive');weekOnly=hash==='#week';tab=hash==='#guidelines'?'guideline':hash==='#club'?'club':'';
+  render();
+ }
+}
+async function copyText(value,button){
+ try{await navigator.clipboard.writeText(value);notify('Kopierat')}
+ catch{
+  const area=document.createElement('textarea');
+  area.readOnly=true;area.value=value;area.className='field';
+  area.setAttribute('aria-label','Kopiera manuellt');
+  button.parentNode.after(area);area.select();
+ }
+}
+function selectCovers(){
+ const today=allDates();
+ const ordered=all.filter(p=>p.top&&p.kind!=='notice'&&p.added<=today)
+  .sort((a,b)=>Number(b.added>bundle.updated)-Number(a.added>bundle.updated)||
+    b.added.localeCompare(a.added)||Number(!!b.cover)-Number(!!a.cover)||
+    Number(discussed(b))-Number(discussed(a))||Number(isGuide(b))-Number(isGuide(a))||
+    b.date.localeCompare(a.date));
+ const fresh=ordered.filter(p=>age(today,p.added)<31);
+ return (fresh.length?fresh:ordered).slice(0,3);
+}
+// Match an entire identifier or an AND search of Swedish/English concepts.
+const concepts=[
+ ['njursvikt','njurskada','aki','acute kidney injury','kidney failure','renal failure'],
+ ['crrt','ckrt','cvvh','cvvhdf','continuous renal replacement','continuous kidney replacement','kontinuerlig dialys'],
+ ['hjartstopp','cardiac arrest','ohca','ihca'],['hlr','cpr','cardiopulmonary resuscitation'],
+ ['andningssvikt','respiratory failure'],['sepsis','septic shock','septisk chock'],
+ ['vatska','fluid','fluids','vatskebehandling'],['luftvag','airway'],
+ ['intubation','intubering','intubated'],['avvanjning','weaning','extubation'],
+ ['respirator','ventilator','ventilation','ventilated'],['blodning','bleeding','haemorrhage','hemorrhage'],
+ ['sedering','sedation'],['delirium','konfusion'],['smarta','pain'],['anestesi','anaesthesia','anesthesia'],
+ ['barn','children','child','paediatric','pediatric'],['chock','shock'],['nutrition','feeding'],
+ ['iva','icu','intensive care','critical care','intensivvard'],['antibiotika','antibiotics','antibiotic'],
+ ['transfusion','transfusions'],['dodsfall','mortalitet','mortality','death'],['riktlinjer','riktlinje','guideline','guidelines']
+];
+const aliases=new Map(concepts.flatMap(g=>g.map(term=>[term,g])));
+const plain=v=>norm(v).replace(/[^a-z0-9]+/g,' ').trim();
+const index=new WeakMap();
+function searchable(p){
+ if(!index.has(p)){
+  const full=[p.title,p.trial,p.journal,p.doi,p.id,p.summary,p.name,p.desc,kinds[p.kind],...(p.related||[]), ...p.areas.map(k=>names[k])].join(' ');
+  index.set(p,{raw:norm(full),words:' '+plain(full)+' '});
+ }
+ return index.get(p);
+}
+function matchesQuery(p,q){
+ const id=q.match(/^(?:https?:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/|pmid\s*:?\s*)?([1-9]\d{4,9})\/?(?:[?#].*)?$/i);
+ if(id)return p.id===id[1]||p.related?.includes(id[1]);
+ const doi=q.match(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi\s*:?\s*)?(10\.\d{4,9}\/\S+)$/i);
+ if(doi){
+  try{return norm(p.doi||'')===norm(decodeURIComponent(doi[1]))}catch{return false}
+ }
+ const {raw,words}=searchable(p);
+ return q.split(/\s+/).every(w=>{
+  const group=aliases.get(w);
+  if(!group)return raw.includes(w)||!!plain(w)&&words.includes(' '+plain(w)+' ');
+  return group.some(term=>words.includes(' '+term+' '));
+ });
+}
 function assemble(){
  const notices=archive.papers.filter(p=>p.kind==='notice');
  const blocked=new Set([...(archive.blockedPmids||[]),...notices.flatMap(p=>[p.id,...(p.related||[])])]);
  const withdrawnDOI=new Set([...(archive.blockedDois||[]),...notices.map(p=>p.doi?.toLowerCase()).filter(Boolean)]);
  const picks=bundle.picks.filter(p=>!blocked.has(p.id)&&!withdrawnDOI.has(p.doi.toLowerCase())).map(p=>{
   const original=archive.papers.find(r=>r.id===p.id);
-  return {...p,mentions:original?.mentions,added:original?.added||p.added,free:p.free||original?.free||''};
+  return {...p,mentions:original?.mentions,added:p.added>original?.added?p.added:(original?.added||p.added),related:original?.related,free:p.free||original?.free||''};
  });
  const ids=new Set(picks.map(p=>p.id)),dois=new Set(picks.map(p=>p.doi.toLowerCase()).filter(Boolean));
  all=[...picks,...archive.papers.filter(p=>p.kind==='notice'||(!blocked.has(p.id)&&!withdrawnDOI.has(p.doi.toLowerCase())&&!ids.has(p.id)&&!dois.has(p.doi.toLowerCase())&&!(p.id==='43191192'&&ids.has('43191224'))))];
@@ -42,7 +139,8 @@ function applyArchive(a){
  if(!Array.isArray(blockedPmids)||!Array.isArray(blockedDois)||
     blockedPmids.some(id=>typeof id!=='string'||!/^[1-9]\d{0,9}$/.test(id))||
     blockedDois.some(doi=>typeof doi!=='string'||!/^10\.\d{4,9}\/[-a-z0-9._;()/+:]{1,190}$/i.test(doi)))throw Error();
- archive={version:1,asOf:a.asOf,papers,blockedPmids,blockedDois:blockedDois.map(d=>d.toLowerCase())}; assemble();render();
+ archive={version:1,asOf:a.asOf,papers,blockedPmids,blockedDois:blockedDois.map(d=>d.toLowerCase())}; featureKey='';focusIndex=0;assemble();render();
+ if(opened&&$('#dialog').open){const current=resolveID(opened);if(current)openPaper(current.id,false);else{$('#dialog').close();clearPaper();notify('Publikationen har ändrats eller tagits bort.')}}
 }
 function bookmark(p,wide=false){
  const active=saved.has(p.id),label=active?'Sparad':'Spara';
@@ -63,42 +161,64 @@ function modal(markup,cls=''){
 }
 function article(p){
  if(!p)return;
+ const pair=byId.get(p.also);
  modal(`<h2 id="modalTitle" lang="en">${title(p)}</h2>${meta(p)}
  ${p.summary?`<h3>Bottom line</h3><p lang="en">${esc(p.summary)}</p>`:'<p>Arkivpost från Cybermed. Läs sammanfattningen och kontrollera aktuell publikationsstatus i PubMed.</p>'}
+ ${p.discuss?'<section class="discussion"><strong>Journal club</strong><p>'+esc(p.discuss)+'</p></section>':''}
  ${tags(p)}<div class="row">${p.free?freeLink(p):''} ${primary(p)}${!p.free&&p.kind!=='notice'&&/^\d+$/.test(p.id)?link('https://europepmc.org/article/MED/'+p.id,'Sök fulltext i Europe PMC'):''}${bookmark(p,true)}</div>
+ <div class="tools"><button class="textlink" data-copy="${p.id}">Kopiera länk</button><button class="textlink" data-cite="${p.id}">Kopiera referens</button>${p.discuss?'<button class="textlink" data-club="'+p.id+'">Kopiera diskussionsfråga</button>':''}</div>
+ ${pair?'<h3>Läs tillsammans med</h3><button data-read="'+pair.id+'" class="textlink" lang="en">'+title(pair)+' ↗</button>':''}
  ${p.refs?.length?`<h3>${p.id==='43191224'?'Samma riktlinje':'Också uppmärksammad av'}</h3><ul>${p.refs.map(([n,u])=>'<li>'+link(u,esc(n))+'</li>').join('')}</ul>`:''}
  ${p.mentions?.length?'<h3>Registrerad hos</h3>'+esc(p.mentions.join(' · ')):''}
- ${p.related?.length?`<h3>Berörda publikationer</h3>${p.related.map(id=>link('https://pubmed.ncbi.nlm.nih.gov/'+id+'/','PMID '+esc(id))).join(' · ')}`:''}
+ ${p.related?.length?`<h3>${p.kind==='notice'?'Berörda publikationer':'Samma titel i tidskriften'}</h3>${p.related.map(id=>link('https://pubmed.ncbi.nlm.nih.gov/'+id+'/','PMID '+esc(id))).join(' · ')}`:''}
  <div class="note">${p.id.startsWith('WHO')?'ISBN 9789240127418':'PMID '+p.id}${p.doi?' · DOI '+esc(p.doi):''}<br>${p.summary?(p.top?'Redaktionellt urval':'Ämnesfördjupning'):'Arkiverad'} ${fmt(p.summary?bundle.updated:p.added)}</div>`,'article');
 }
 function art(){
  // Decorative spherical engraving. Orthographic Fibonacci lattices, clipped to the masthead.
  function sphere(x,y,r,alpha,seed){
  let m=`<g opacity="${alpha}" transform="translate(${x} ${y}) scale(${r/100})"><circle r="106" fill="url(#glow)"/><circle r="95" fill="url(#core)" stroke="#6cdbcc" stroke-width=".6"/>`;
- for(let i=0;i<1950;i++){
- let z=i/1950,a=i*2.39996+seed,s=95*Math.sqrt(1-z*z),u=Math.sin(a)*s,v=Math.cos(a)*s;
+ for(let i=0;i<520;i++){
+ let z=i/520,a=i*2.39996+seed,s=95*Math.sqrt(1-z*z),u=Math.sin(a)*s,v=Math.cos(a)*s;
  m+=`<circle cx="${u.toFixed(1)}" cy="${v.toFixed(1)}" r="${(.53+Math.cos(i)*.27).toFixed(2)}" fill="#b9f1d8" opacity="${(.32+.45*z).toFixed(2)}"/>`;
  }
- for(let i=0;i<142;i++){
- let z=i/142,a=i*2.39996+seed,s=Math.sqrt(1-z*z),l=110+6*Math.cos(4*i);
+ for(let i=0;i<72;i++){
+ let z=i/72,a=i*2.39996+seed,s=Math.sqrt(1-z*z),l=110+6*Math.cos(4*i);
  m+=`<g transform="rotate(${a*57.2958})" stroke="#90dbc4" stroke-width="1.1" opacity="${.8-z*.43}"><path d="M${92*s} 0H${l*s}" /><g transform="translate(${l*s} 0)" fill="#b7e5c4" stroke-width=".65"><circle cy="2.3" r="1.9"/><circle cy="-2.3" r="1.9"/><circle cx="2.9" r="1.9"/></g></g>`;
  }
  return m+'</g>';
  }
  return `<svg class="illustration" viewBox="0 0 420 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="core" cx=".35" cy=".27" r=".74"><stop stop-color="#4ab7a2"/><stop offset=".5" stop-color="#137677"/><stop offset=".86" stop-color="#075058"/><stop offset="1" stop-color="#032d37"/></radialGradient><radialGradient id="glow"><stop offset=".7" stop-color="#6ac9c1" stop-opacity=".47"/><stop offset="1" stop-color="#86e4be" stop-opacity="0"/></radialGradient><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#8bd3cb" opacity=".32"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"/><g stroke="#6ed4c2" opacity=".3" fill="none" stroke-width=".7"><circle cx="236" cy="171" r="175"/><circle cx="236" cy="171" r="186"/><circle cx="236" cy="171" r="155" stroke-dasharray="2 5"/></g>${sphere(393,15,56,.48,.5)}${sphere(92,317,46,.7,1)}${sphere(236,171,122,1,1.8)}</svg>`;
 }
-let engraving='';
-function feature(p){
- if(!engraving)engraving=art();
- return `<article class="hero">${engraving}<div class="heroBody"><div class="overline">${icon('star')} I fokus <span class="dot"></span> ${esc(p.trial||kinds[p.kind])}</div>
- <h2 lang="en">${esc(p.title)}</h2><p lang="en">${esc(p.summary)}</p><div class="meta">${esc(p.journal)} · ${fmt(p.date)} · ${kinds[p.kind]}</div>
- <div class="row"><button class="link" data-read="${p.id}">Läs mer</button>${bookmark(p,true)}${p.free?link(p.free,icon('open')+' Fri fulltext','bare'):''}</div></div></article>`;
+// A lighter print-style illustration for non-influenza covers.
+function waves(){
+ let lines='';
+ for(let i=0;i<42;i++){
+  const y=30+i*7;
+  lines+=`<path d="M0 ${y} C95 ${y-155} 165 ${y+95} 213 ${y-24} S320 ${315-i*6} 470 ${110+i*3}" opacity="${.22+.3*Math.sin(i/15)}"/>`;
+ }
+ return `<svg class="illustration" viewBox="0 0 420 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#9ef7d8" stroke-width="1.25">${lines}</g></svg>`;
 }
-
+let engraving='',featureKey='';
+function feature(p,covers){
+ if(p.art==='influenza'&&!engraving)engraving=art();
+ const pos=covers.indexOf(p);
+ const tip=age(allDates(),p.added)>=31?'Ur arkivet':'I fokus';
+ return `<article class="hero">${p.art==='influenza'?engraving:waves()}<div class="heroBody">
+ <div class="overline">${icon('star')} ${tip} <span class="dot"></span> ${esc(p.trial||kinds[p.kind])}</div>
+ <h2 lang="en">${esc(p.question||p.title)}</h2>${p.summary?'<p lang="en">'+esc(p.summary)+'</p>':''}
+ <div class="meta">${esc(p.journal)} · ${fmt(p.date)}${p.trial?' · '+kinds[p.kind]:''}</div>
+ <div class="row"><button class="link" data-read="${p.id}">${p.discuss?'Journal club':'Läs mer'} →</button>${bookmark(p,true)}${p.free?link(p.free,icon('open')+(['41869847','41869844'].includes(p.id)?' Rekommendationer':' Fri fulltext'),'bare'):link(sid(p),'PubMed ↗','bare')}</div></div>
+ ${covers.length>1?`<div class="coverNav"><button aria-label="Föregående utvalda artikel" data-turn="-1">←</button><span aria-live="polite">${pos+1} / ${covers.length}</span><button aria-label="Nästa utvalda artikel" data-turn="1">→</button></div>`:''}</article>`;
+}
+function quickLinks(){
+ const actions=[['week','Senaste veckan',inWeek],['guideline','Alla riktlinjer',isGuide],['club','Journal club',p=>p.discuss]];
+ if(profile.size)actions.unshift(['mine','Mitt urval',p=>p.areas.some(k=>profile.has(k))]);
+ return '<div class="shortcuts">'+actions.map(([key,label,fn])=>`<button data-short="${key}"><span>${label} <small>${all.filter(fn).length}</small></span><span aria-hidden="true">↗</span></button>`).join('')+'</div>';
+}
 function rail(){
  const nav=Object.entries(pages).filter(([k])=>['home','archive','sources'].includes(k)).map(([k,v])=>`<button data-page="${k}" class="${page===k?'active':''}">${v}</button>`).join('');
  $('#nav').innerHTML=nav;$('#mobnav').innerHTML=nav;
- $('#saves').innerHTML=icon('bookmark')+`<span>${saved.size||''}</span>`;
+ $('#saves').innerHTML=icon('bookmark')+`<span>${[...saved].filter(id=>byId.has(id)).length||''}</span>`;
  $('#saves').classList.toggle('active',page==='saved');$('#profile').innerHTML=icon('profile')+'Mitt urval';
  /* offline */$('#subscribe').innerHTML=icon('mail')+'Nyhetsbrev';/* end offline */$('#searchIcon').innerHTML=icon('search');$('#hamburger').innerHTML=icon('menu');
  const pool=page==='sources'?bundle.sources:page==='saved'?all.filter(p=>saved.has(p.id)):all;
@@ -109,19 +229,22 @@ function rail(){
 function match(p){
  if(area&&!p.areas.includes(area)||onlyMine&&!p.areas.some(k=>profile.has(k)))return false;
  let q=norm($('#query').value.trim());if(!q)return true;
- const words=norm([p.title,p.trial,p.journal,p.doi,p.id,p.summary,p.name,p.desc,...p.areas.map(k=>names[k])].join(' '));
- return q.split(/\s+/).every(w=>words.includes(w));
+ return matchesQuery(p,q);
 }
 function render(){
  rail();
- const query=$('#query').value.trim(),today=archive.asOf>bundle.updated?archive.asOf:bundle.updated;
+ const query=$('#query').value.trim(),today=allDates();
  const spotlight=page==='home'&&!area&&!query&&!onlyMine;
  $('#query').placeholder=page==='sources'?'Sök källa eller område':'Sök artikel, tidskrift, PMID eller DOI';
 /* offline */ $('#searchBox').hidden=page==='mail';
-/* end offline */ $('#eyebrow').textContent=/* offline */page==='mail'?'OPIVA · HSH':/* end offline */(page==='sources'?'Källförteckning':('Uppdaterad '+fmt(today)));
- $('#pageTitle').textContent=/* offline */page==='mail'?pages.mail:/* end offline */onlyMine?'Mitt urval':area?names[area]:page==='home'?'Klinisk översikt':pages[page];
- let hero=spotlight&&!tab&&byId.get('43198583')?.summary&&today===bundle.updated?byId.get('43198583'):null;
- $('#feature').innerHTML=hero?feature(hero):'';
+/* end offline */ $('#eyebrow').textContent=/* offline */page==='mail'?'OPIVA · HSH':/* end offline */(page==='sources'?'Källförteckning':(page==='home'&&!query?'Kliniskt urval · '+fmt(today):'Arkiv t.o.m. '+fmt(archive.asOf)));
+ $('#pageTitle').textContent=/* offline */page==='mail'?pages.mail:/* end offline */onlyMine?'Mitt urval':area?names[area]:page==='home'&&!query?'Klinisk översikt':query?'Sökresultat':pages[page];
+ const covers=spotlight&&!tab&&!freeOnly?selectCovers():[];
+ const hero=covers.length?covers[focusIndex%covers.length]:null;
+ const marker=(hero?.id||'-')+':'+(hero&&saved.has(hero.id))+':'+profile.size;
+ if(spotlight&&!tab&&!freeOnly){
+  if(marker!==featureKey){$('#feature').innerHTML=(hero?feature(hero,covers):'')+quickLinks();featureKey=marker}
+ }else if(featureKey){$('#feature').innerHTML='';featureKey=''}
  $('#footer').innerHTML=`<div>Cybermed · Democrit &nbsp; / &nbsp; Urval från ${fmt(bundle.updated)} · Arkiv till ${fmt(archive.asOf)}</div>
  <button class="textlink" data-act="method">Så görs urvalet</button><button class="textlink" data-act="import">Läs in arkivfil</button><input type="file" id="file" accept=".json,application/json" hidden>`;
 /* offline */ if(page==='mail')return mail();
@@ -131,17 +254,21 @@ function render(){
  }
  let pool=all.filter(p=>(page!=='saved'||saved.has(p.id))&&match(p));
  if(spotlight&&tab!=='discussed')pool=pool.filter(p=>p.top);
- if(tab)pool=pool.filter(p=>tab==='discussed'?(p.refs?.length>=2||new Set(p.mentions||[]).size>=2):tab==='free'?p.free:tab==='top'?p.top:tab==='guideline'?['guideline','consensus'].includes(p.kind):p.kind===tab);
+ if(freeOnly)pool=pool.filter(p=>p.free);
+ if(weekOnly)pool=pool.filter(inWeek);
+ if(tab)pool=pool.filter(p=>tab==='discussed'?discussed(p):tab==='club'?p.discuss:tab==='top'?p.top:tab==='guideline'?isGuide(p):p.kind===tab);
  const key=p=>order==='added'||p.date?.length!==10||p.date>today?p.added:p.date;
  pool.sort((a,b)=>order==='journal'?a.journal.localeCompare(b.journal):key(b).localeCompare(key(a))||Number(b.top)-Number(a.top));
- let tabs={'':'Alla',...(!spotlight?{top:'Top picks'}:{}),guideline:'Riktlinjer',rct:'RCT',review:'Översikter',discussed:'Omdiskuterat',free:'Fri tillgång',...(!spotlight?{notice:'Notiser'}:{})};
- let head=spotlight?'Top picks':page==='saved'?'Sparade artiklar':'Publikationer';
+ let tabs={'':'Alla',...(!spotlight?{top:'Top picks'}:{}),guideline:'Riktlinjer',rct:'RCT',review:'Översikter',discussed:'Omdiskuterat',...(!spotlight?{club:'Journal club',notice:'Notiser'}:{})};
+ let head=tab==='discussed'?'Omdiskuterat':tab==='club'?'Journal club':spotlight?'Top picks':page==='saved'?'Sparade artiklar':'Publikationer';
  let rows=pool.filter(p=>p!==hero);
  $('#content').innerHTML=`<div class="hd"><h2>${head} <span class="sub" aria-live="polite">${pool.length} träffar</span></h2>
  <label class="select"><select aria-label="Sortering" id="sort">${Object.entries({recent:'Senast publicerat',added:'Senast tillagt',journal:'Tidskrift A–Ö'}).map(([v,t])=>`<option value="${v}" ${order===v?'selected':''}>${t}</option>`).join('')}</select>${icon('down')}</label></div>
  <div class="tabs">${Object.entries(tabs).map(([v,t])=>`<button class="tab ${v===tab?'active':''}" aria-pressed="${v===tab}" data-tab="${v}">${t}</button>`).join('')}</div>
+ <div class="toggles"><label><input type="checkbox" id="freeOnly" ${freeOnly?'checked':''}> Fri tillgång</label>${spotlight?'':'<label><input type="checkbox" id="weekOnly" '+(weekOnly?'checked':'')+'> Tillagt senaste 7 dagarna</label>'}</div>
+ ${weekOnly?'<p class="filterNote">Tillagt under sju dagar t.o.m. '+fmt(today)+'. Publiceringsdatum kan vara äldre.</p>':''}
  ${tab==='discussed'?'<p class="note">Minst två olika redaktioner eller organisationer har länkat till samma arbete. Antalet omnämnanden säger inget om evidensstyrkan.</p><br>':''}
- ${rows.length?rows.slice(0,limit).map(entry).join(''):empty()}
+ ${rows.length?rows.slice(0,limit).map(entry).join(''):hero?'':empty()}
  ${rows.length>limit?`<button class="more link" data-act="more">Visa fler (${rows.length-limit} kvar)</button>`:spotlight?'<button class="more link" data-page="archive">Visa hela litteraturarkivet</button>':''}`;
 }
 function empty(){return `<div class="box empty"><h2>${page==='saved'&&!saved.size?'Inga sparade artiklar än':'Inga träffar'}</h2><p>${page==='saved'&&!saved.size?'Använd bokmärket vid en artikel för att hitta den här.':'Prova ett annat sökord eller välj ett bredare område.'}</p><button class="link" data-page="archive">Visa hela arkivet</button></div>`}
@@ -178,7 +305,7 @@ function preview(r){
 function config(input){
  modal(`<h2 id="modalTitle">${input?'Läs in lista':'Mottagarlista'}</h2><p>Privat konfiguration för ämnesurval. Klistra aldrig in SMTP-uppgifter eller API-nycklar. Listan försvinner när du stänger fliken.</p><form id="config"><textarea class="field" rows="9" spellcheck="false" aria-label="JSON" autocomplete="off" ${input?'required':'readonly'}>${input?'':esc(JSON.stringify({version:1,recipients},null,2))}</textarea><p id="err" role="alert"></p><button class="btn" type="submit">${input?'Läs in som pausade':'Markera text'}</button></form>`);
 }
-/* end offline */function visit(dest){page=dest;area='';onlyMine=false;tab='';limit=16;$('#query').value='';if($('#dialog').open)$('#dialog').close();document.body.classList.remove('menu');render();window.scrollTo(0,0)}
+/* end offline */function visit(dest){clearPaper();weekOnly=false;freeOnly=false;focusIndex=0;page=dest;area='';onlyMine=false;tab='';limit=16;$('#query').value='';if($('#dialog').open)$('#dialog').close();document.body.classList.remove('menu');render();window.scrollTo(0,0)}
 document.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target,data=new FormData(f),ks=data.getAll('area');
  if(f.id==='personal'){
@@ -207,12 +334,27 @@ document.addEventListener('submit',e=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,[data-act],[data-page]');if(!b)return;
  const d=b.dataset,k=d.act,dialog=$('#dialog');
+ if(d.turn){
+  const n=selectCovers().length;
+  if(n){focusIndex=(focusIndex+Number(d.turn)+n)%n;render()}
+  return;
+ }
+ if(d.short){
+  visit('archive');weekOnly=d.short==='week';onlyMine=d.short==='mine';
+  tab=weekOnly||onlyMine?'':d.short;render();return;
+ }
+ if(d.copy||d.cite||d.club){
+  const paper=byId.get(d.copy||d.cite||d.club);
+  if(!paper)return;
+  const cite=[paper.trial,paper.title,paper.journal,paper.date,paper.doi?'https://doi.org/'+paper.doi:sid(paper)].filter(Boolean).join(' · ');
+  copyText(d.copy?paperURL(paper):d.club?paper.discuss+'\n'+cite+'\n'+paperURL(paper):cite,b);return;
+ }
  if(d.page){e.preventDefault();visit(d.page);return}
  if(d.area!==undefined||k==='mine'){
   let prev=page;visit(['sources','saved'].includes(prev)?prev:'archive');area=d.area||'';onlyMine=k==='mine';render();return;
  }
  if(d.tab!==undefined){tab=d.tab;limit=16;render();return}
- if(d.read){article(byId.get(d.read));return}
+ if(d.read){openPaper(d.read);return}
  if(d.save){
   let id=d.save;if(saved.has(id))saved.delete(id);else saved.add(id);
   let ok=persist('saved',saved);render();if(dialog.open)article(byId.get(id));
@@ -226,7 +368,7 @@ document.addEventListener('click',e=>{
  if(k==='config'||k==='loadconfig')config(k==='loadconfig');
 /* end offline */ if(k==='profile')selectProfile();
  if(k==='reset')$$('#personal input').forEach(el=>el.checked=false);
- if(k==='close')dialog.close();
+ if(k==='close'){clearPaper();dialog.close()}
  if(k==='more'){limit+=24;render()}
  if(k==='method')modal(`<h2 id="modalTitle">Så görs urvalet</h2>
  <p>Cybermed är ett litteratururval från NewsAgent, Democrit. Webbplatsen är fristående från Region Halland.</p>
@@ -239,6 +381,7 @@ document.addEventListener('click',e=>{
 $('#query').addEventListener('input',()=>{limit=16;tab='';render()});
 document.addEventListener('change',async e=>{
  const t=e.target;
+ if(t.id==='weekOnly'||t.id==='freeOnly'){if(t.id==='weekOnly')weekOnly=t.checked;else freeOnly=t.checked;limit=16;render()}
  if(t.id==='sort'){order=t.value;render()}
 /* offline */ if(t.dataset.enable!==undefined){recipients[Number(t.dataset.enable)].enabled=t.checked;mail()}
  if(t.id==='file'&&t.files.length){
@@ -247,7 +390,9 @@ document.addEventListener('change',async e=>{
  }/* end offline */
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('menu')});
-assemble();render();
+assemble();render();followLink();
+$('#dialog').addEventListener('close',()=>{if(!$('#dialog').open)clearPaper()});
+window.addEventListener?.('hashchange',followLink);
 /* offline */
 // Only the public metadata file beside this document can refresh the snapshot.
 if(location.protocol==='https:'||location.protocol==='http:'){

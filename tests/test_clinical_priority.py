@@ -150,3 +150,69 @@ def test_consensus_statement_and_annual_resuscitation_update():
                         "Summary from Education, Implementation, and Teams")
     assert priority.guidance(annual)
     assert not priority.guidance(dict(annual, title="Implementation of clinical practice guidelines in the ICU"))
+
+
+def test_named_blocks_and_proof_of_concept_do_not_displace_clinical_trials():
+    rows = [paper("1", "Erector spinae plane blocks after cardiac surgery", "240"),
+            paper("2", "Postoperative analgesia with an interscalene block", "210"),
+            paper("3", "Intraoperative ventilation: a proof-of-concept trial", "192"),
+            paper("4", "Perioperative neuromuscular blockade reversal"),
+            paper("5", "Regional anesthesia and mortality after surgery")]
+    synthesis = dict(rows[0], pmid="6", id="6", publication_types=["Systematic Review"])
+    result = select(*rows, synthesis)
+    labels = {p["pmid"]: p["clinical_priority"]["kind"] for p in result.overview_items}
+    assert labels == {"1": "regional", "2": "regional", "3": "small",
+                      "4": "major_trial", "5": "major_trial", "6": "regional"}
+    assert all(not p["top_pick"] and not p["cybermed_deep_dive"]
+               for p in result.overview_items if p["pmid"] in {"1", "2", "3", "6"})
+
+
+def test_irrelevant_respiratory_studies_do_not_inherit_icu_from_adverse_events():
+    study = paper("1", "Interventions in stable pulmonary sarcoidosis",
+                  journal="The Lancet. Respiratory medicine")
+    text = ("Methods: We randomized 800 outpatients in a multicentre trial. "
+            "The primary outcome was mean dose at week 48.\n"
+            "Results: Three patients had respiratory failure. Emergency department visits "
+            "were unchanged. Mortality was low.")
+    study.update(text=text, abstract=text)
+    assert not select(study).overview_items
+    assert not select(dict(study, journal="Chest", title="Eastern Cooperative Oncology Group "
+                           "trial of ventilatory responses in lung cancer")).overview_items
+    good = dict(study, title="Randomized trial in ICU patients with respiratory failure")
+    chosen = select(good).overview_items[0]
+    assert chosen["clinical_priority"]["domain"] == "icu"
+    assert chosen["clinical_priority"]["kind"] == "trial"
+
+
+def test_representation_of_cardiogenic_shock_and_perioperative_trials():
+    from newsagent2.clinical_editorial import context_for
+    assert context_for({"title": "Insulin therapy in cardiogenic shock"})["track"] == "Critical Care"
+    assert context_for({"title": "Hemodynamic therapy during major abdominal surgery",
+                        "abstract": "Results: Cardiac arrest was rare."})["track"] == "Anaesthesiology"
+    assert context_for({"title": "Prevention of extubation failure"})["track"] == "Critical Care"
+    assert priority.sample_hint("331 patients screened. 268 participants were randomly assigned.") == 268
+
+
+def test_unstructured_consensus_requires_actual_recommendations_for_a_star():
+    text = ("The panel endorsed 34 consensus statements. Key recommendations supported "
+            "structured family communication and measures to reduce delirium in intensive care.")
+    row = dict(guideline(), publication_types=["Journal Article"], abstract=text, text=text,
+               title="Consensus statement on family participation in intensive care")
+    selected = select(row).overview_items[0]
+    assert selected["clinical_priority"]["kind"] == "guidance"
+    assert selected["clinical_context"]["result_basis"] == "recommendation_reported"
+    assert selected["top_pick"]
+    text = "The expert panel endorsed 34 consensus statements for care in the ICU."
+    assert not select(dict(row, text=text, abstract=text)).overview_items[0]["top_pick"]
+    text = "We recommend structured assessments before surgery."
+    assert priority.guidance(dict(row, publication_types=["Systematic Review"], abstract=text))
+    assert not priority.guidance(dict(row, publication_types=["Systematic Review"],
+                                      title="Adherence to a consensus statement in the ICU", abstract=text))
+
+
+def test_meta_research_is_separate_from_clinical_synthesis():
+    rec = dict(paper("1", "Discordant evidence in sepsis: a meta-research study"),
+               publication_types=["Journal Article", "Meta-Analysis"])
+    record = select(rec).overview_items[0]
+    assert record["clinical_priority"]["kind"] == "secondary"
+    assert not record["top_pick"] and not record["cybermed_deep_dive"]

@@ -42,7 +42,7 @@ separately in [history-coverage.md](history-coverage.md) and
 
 ## Reader labels
 
-- The compact reader line is `⭐ Top pick · Evidence A · Relevance 5/5 ·
+- The internal Markdown rating line is `⭐ Top pick · Evidence A · Relevance 5/5 ·
   Practice impact 5/5 · Confidence High`, using actual available scores and
   labels. A star appears only for a selected priority; missing values are omitted.
   A–E remains an **article design heuristic, not GRADE**. Source type and trial design do not establish risk of bias,
@@ -67,6 +67,15 @@ separately in [history-coverage.md](history-coverage.md) and
 - FOAMed `Source quality` reflects editorial source configuration, not a formal
   evidence grade. Known primary references remain linked; repetitive missing-
   reference notices are omitted. Learning summaries and source floors remain.
+
+The inbox view moves complete featured papers ahead of ordinary articles
+when this can be done without losing any references. Publication updates
+come first. Heuristic scores stay in the Markdown. The email retains warnings
+about limited source information, linked originals and numerical results in
+Deep Dives. Identical finding lines for the same source need appear only once.
+Daily deep dives are capped at three and the normal paper intake is unchanged.
+Both the HTML and text parts use the same presentation. No new model call,
+recipient workflow, backfill, or newsletter cadence is required.
 
 The existing canonical PubMed facts and shared overview/deep-dive core remain
 authoritative. These labels do not replace that guard or add a second clinical

@@ -6,20 +6,27 @@ from collections import Counter
 
 from .curated_sources import independent_mentions
 from .paper_delivery import is_source_notice
+from .pubmed_facts import build_pubmed_facts
 
 _COMMENT = {"news", "letter", "comment", "editorial", "commentary", "published erratum"}
 _GUIDELINE = {"practice guideline", "guideline", "consensus development conference",
               "consensus development conference, nih", "consensus statement"}
-_REGIONAL = re.compile(r"\b(?:regional ana?esthe\w*|nerve blocks?|neuraxial|epidural|spinal ana?esthe\w*|"
-                       r"plexus block|fascial plane block|adductor canal|fascia iliaca)\b", re.I)
+_REGIONAL = re.compile(
+    r"\b(?:regional ana?esthe\w*|neuraxial|epidural|spinal (?:or general )?ana?esthe\w*|"
+    r"adductor canal|fascia iliaca|perineural (?:catheters?|dexmedetomidine)|"
+    r"(?:nerve(?: group)?|plexus|plane|interscalene|infraclavicular|paravertebral|quadratus lumborum|"
+    r"locoregional|femoral triangle|ipack|penile|ankle|peng|tap)[- ](?:blocks?|blockade))\b", re.I)
 _SECONDARY = re.compile(r"\b(?:(?:secondary|post[- ]?hoc|subgroup|exploratory|ancillary|"
-                        r"randomi[sz]ation[- ]anchored) analys(?:is|es)|target[- ]trial emulation)\b", re.I)
+                        r"randomi[sz]ation[- ]anchored) analys(?:is|es)|target[- ]trial emulation|"
+                        r"meta[- ]research study|methodolog(?:ic|ical) survey|sub[- ]study)\b", re.I)
 _COMMENT_TITLE = re.compile(r"\b(?:editorial|commentary|letter to the editor|reply to|comment on|"
                             r"correspondence|erratum|corrigendum|correction to|retraction of)\b", re.I)
 _CLINICAL_ENDPOINT = re.compile(
     r"\b(?:mortalit\w*|survival|deaths?|died|delirium|complications?|intubat\w*|organ support|"
     r"ventilator[- ]free|kidney replacement|renal replacement|days (?:at home|alive)|"
-    r"functional (?:status|outcome)|quality of life|disability|major bleeding|cardiac arrest|chronic post[- ]?surgical pain|acute kidney injury)\b", re.I)
+    r"functional (?:status|outcome)|quality of life|disability|major bleeding|cardiac arrest|"
+    r"chronic post[- ]?(?:surgical|thoracotomy) pain|acute kidney injury|aki|"
+    r"ventilator[- ]associated pneumonia|vap|hypotension|surgical site infection)\b", re.I)
 _LEVEL = {"guidance": 4, "major_trial": 3, "synthesis": 2, "trial": 2,
           "clinical": 1, "other": 0, "regional": -1, "secondary": -1, "small": -2, "comment": -3}
 
@@ -38,19 +45,25 @@ def guidance(item: dict) -> bool:
         return False
     if types & _GUIDELINE:
         return True
-    if types & {"observational study", "randomized controlled trial", "systematic review",
-                "meta-analysis", "clinical trial", "clinical trial protocol"}:
+    if types & {"observational study", "randomized controlled trial", "clinical trial", "clinical trial protocol"}:
         return False
     if re.search(r"\b(?:adherence|compliance|survey|audit|impact|implement(?:ing|ation of|ation study)|appraisal|comparison|"
                  r"review|evaluation|evaluating|uptake|protocol|draft|concordance|knowledge)\b", title, re.I):
         return False
+    # A guideline can also be indexed as a synthesis. Require an explicit
+    # document name and evidence that this panel issued the recommendations.
+    abstract = str(item.get("abstract") or item.get("text") or "")[:6000]
+    if types & {"systematic review", "meta-analysis"}:
+        return bool(re.search(r"\b(?:consensus statement|clinical practice guideline)\b", title, re.I)
+                    and re.search(r"\b(?:we|(?:the|our) (?:panel|task force|group)) "
+                                  r"(?:recommend|suggest|endorse|issued|developed|agreed)\b", abstract, re.I))
     # Some society publications enter PubMed before their final article type.
     return bool(re.search(r"\b(?:clinical practice guidelines?|international guidelines?|"
-                          r"guidelines? (?:for|on|from)|practice advisory|clinical recommendations|"
+                          r"guidelines? (?:for|on|from)|practice advisory|(?:clinical|evidence-based) recommendations|"
                           r"consensus (?:statement|recommendations?|guidelines?|on science with treatment recommendations))\b",
                           title, re.I)
                 and re.search(r"\b(?:recommend\w*|suggest\w*|consensus|task force|guideline panel)\b",
-                              str(item.get("abstract") or item.get("text") or "")[:6000], re.I))
+                              abstract, re.I))
 
 
 def secondary_analysis(item: dict) -> bool:
@@ -94,7 +107,7 @@ def sample_hint(hay: str) -> int:
     noun = r"(?:patients|participants|adults|children|neonates|infants|subjects|people)"
     for pattern in (
         r"\b(?:randomi[sz]ed|enrolled|recruited|included|assigned|a total of)\s+" + count + r"\s+" + noun + r"\b",
-        count + r"\s+(?:" + noun + r"\s+)?were (?:randomi[sz]ed|enrolled|included|assigned)\b",
+        count + r"\s+(?:" + noun + r"\s+)?were (?:randomi[sz]ed|enrolled|included|(?:randomly )?assigned)\b",
         count + r"\s+" + noun + r"\b",
         r"\b(?:total\s+)?n\s*[=:]\s*" + count + r"(?=[\s;)\]]|$)",
     ):
@@ -118,8 +131,14 @@ def classify(item: dict, hay: str) -> dict:
     basis = item.get("evidence_strength_label_basis")
     n = sample_hint(hay)
     randomized = primary_trial(item)
-    multicentre = "multicenter study" in types or re.search(r"\bmulti[- ]?cent(?:er|re)\b", hay, re.I)
-    endpoints = "\n".join(line for line in hay.splitlines() if " / background:" not in line)
+    study = "\n".join(line for line in hay.splitlines() if not re.search(
+        r" / (?:background|conclusions|limitations|objectives):", line, re.I))
+    multicentre = "multicenter study" in types or re.search(r"\bmulti[- ]?cent(?:er|re)\b", study, re.I)
+    # Incidental adverse events and secondary endpoints do not make a trial
+    # of a surrogate marker a major clinical trial. Keep unknowns reviewable.
+    endpoint = build_pubmed_facts(item).primary_endpoint if randomized else ""
+    endpoints = re.split(r"\bsecondary\b", endpoint, flags=re.I)[0] or study
+    regional = _REGIONAL.search(title) and domain != "icu"
     if types & _COMMENT or _COMMENT_TITLE.search(title) or is_source_notice(item):
         kind = "comment"
     elif domain == "other" or item.get("evidence_strength_label") not in {"A", "B", "C"}:
@@ -130,13 +149,13 @@ def classify(item: dict, hay: str) -> dict:
         kind = "secondary"
     elif (types & {"meta-analysis", "systematic review"}
           or re.search(r"\b(?:systematic review|meta[- ]analysis)\b", title, re.I)):
-        kind = "synthesis"
-    elif re.search(r"\b(?:pilot|feasibility)\b", title, re.I) or 0 < n < 100:
+        kind = "regional" if regional else "synthesis"
+    elif re.search(r"\b(?:pilot|feasibility|proof[- ]of[- ]concept)\b", title, re.I) or 0 < n < 100:
         kind = "small"
     elif (randomized and basis == "randomized_trial_clinical" and (n >= 500 or multicentre)
           and _CLINICAL_ENDPOINT.search(endpoints)):
         kind = "major_trial"
-    elif _REGIONAL.search(title) and domain != "icu":
+    elif regional:
         kind = "regional"
     elif randomized and basis == "randomized_trial_clinical":
         kind = "trial"
