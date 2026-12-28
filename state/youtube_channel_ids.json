@@ -1,3 +1,323 @@
 {
-  "channels": {}
+  "channels": {},
+  "bindings": {
+    "7b156338bccb76bfcd547de90069ce0b58982ea6338a9ad13705934bd8ef01c8": {
+      "status": "configured",
+      "channel_id": "UCcesfcLDnvSTapfGjEMw7lw",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@3of7Project"
+    },
+    "276a71862db411342cc5f7fd8a07ea204439c6e82c0ece90aed9be05946ef698": {
+      "status": "configured",
+      "channel_id": "UCGy7SkBjcIAgTiwkXEtPnYg",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@AndreiJikh"
+    },
+    "da8b02540e4a894e5aa25c092dda0c17fbf351f79bb50b1c32e99b6629ce270b": {
+      "status": "configured",
+      "channel_id": "UCm_217GXTPdeiDL6dv86Wzw",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@AusGlaubenLeben"
+    },
+    "15bebaf4e710ba23730eb9e4afb7d08ddcad729787f622886d20d74ee08d526e": {
+      "status": "configured",
+      "channel_id": "UCzYeIGJe3t288BLRL-KlQQQ",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@BeardedBibleBros"
+    },
+    "12b55100863bdd4978aab5fc9f8c3f2fa1fd0e2639c8afd87fe1d237d3605479": {
+      "status": "configured",
+      "channel_id": "UC4YOBmzRey4X3lLCjhw3UaQ",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@BlackScoutSurvival"
+    },
+    "e3c32aac8d751fd08d19a7a5961e038b425999ac8ab9f3abacd6ac02c690b2be": {
+      "status": "configured",
+      "channel_id": "UCCBw4Zr7ASXnGqAZohUl0Kg",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@Blakwoodz"
+    },
+    "d541a05afc0f90337776b0dc74621746bc69aef343979b05192883d38aeba2fb": {
+      "status": "configured",
+      "channel_id": "UCG6KtMc5WYB-ppxwpaX5CFw",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@Blocktrainer"
+    },
+    "837905d3ebc3cbcdad578b8777ed341b66e2d12a7ae23adccdb48a108f0ce5d9": {
+      "status": "configured",
+      "channel_id": "UCYI_ychRnL7sJrG6PUSBpQA",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@CBNnewsonline"
+    },
+    "686aa035453ce75acff4f0fd617c1cccbd440d2dd29638c2b08176e7889c20b3": {
+      "status": "configured",
+      "channel_id": "UCgvFsn6bRKqND1cW3HpzDrA",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@COMPACTTV"
+    },
+    "4461b34e2e512085c45953995b4b0e9ab0732bf28b3394b09f9270e4d474e428": {
+      "status": "configured",
+      "channel_id": "UCfgtuaUadGgOA-91geQ8Qog",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@CanadianPrepper"
+    },
+    "d7844b808e50697ae050d788e4cee0fa55e2fe1a0d850a43d5a4c6182144c597": {
+      "status": "configured",
+      "channel_id": "UCedYGs_lqq1uNet0u7qlSyQ",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@CrossExamined"
+    },
+    "e27185ff1d60d9c7ffe3dee698034cceec5496e074b26ca0aad451c181c743eb": {
+      "status": "configured",
+      "channel_id": "UCNxMqTW2y6uZm3lbFsT_cwA",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@DLMChristianLifestyle"
+    },
+    "634f25ea82cabf0f3c04a3cd6ac266bfe9edd83a7df9675b9eda871325f2ee0e": {
+      "status": "configured",
+      "channel_id": "UC07qAfGd_Tqu8xRG6yPtw3A",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@DLMChristianPerspective"
+    },
+    "21a5276951fd8719a7efa1174a5302416638b2e56e437f2753dd797a80946c6b": {
+      "status": "configured",
+      "channel_id": "UCVK6dN-9kLDnQhYBFuES09A",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@DTBM"
+    },
+    "4155bb581ed8ac5a05843735fd327696d7c565bdb15f7dc785757843c3a0e89e": {
+      "status": "configured",
+      "channel_id": "UC0A9YrHgD5hZ2JXQrxRPHsw",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@Daily_Dose_Of_Wisdom"
+    },
+    "6343ebd8bdf9e725ca6589380dc5e824bab8788b5ac86ddb34e42580b294c935": {
+      "status": "configured",
+      "channel_id": "UCVSMxiK-0TSIOv1c3uRlZiQ",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@Darius_official"
+    },
+    "32034b9296cc6eefbf176f3eb5ef8cf839a45bab107f331cb7caa15e231143ed": {
+      "status": "configured",
+      "channel_id": "UCote8RH_wwSLza2Qb0GAQJw",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@DoomDebates"
+    },
+    "c78cf2aa273742eccd9668a506faa35ce9eed8006807e92dcdf3fb1d0de7c092": {
+      "status": "configured",
+      "channel_id": "UColdwL6T062LNo65OHngXAQ",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@DrJamesTour"
+    },
+    "cd1bd5f458022f69279654af7913b9a78f2b062c4458b546d9a905f8751b838e": {
+      "status": "configured",
+      "channel_id": "UCBlXSyoT2PCHp-oMvPIEN6w",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@EndTimesProductions"
+    },
+    "6c53326d4800f8bfebcb6bd830b76b11e9aec6bec60f835c209861d6a3a9ad43": {
+      "status": "configured",
+      "channel_id": "UCOKsAZ0DrWEZRxzLeHEcMFQ",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@end_time_headlines"
+    },
+    "4ca6dc0fc95eb14ca78d63ab5248c5eb450075f7fc570c7cbff15a1494e05bfe": {
+      "status": "configured",
+      "channel_id": "UCaICID7P7gdRoVeeXbj-s7w",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@ErnstWolffOffiziell"
+    },
+    "a62adfe1fe11d0349123a88da73e5f70b2e1318bc70da56ea2a5e9516137b14f": {
+      "status": "configured",
+      "channel_id": "UCuxgEyMeaks7HS5gAw6Tt7w",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@IsraelEnglishNews"
+    },
+    "01940c3fe1efa3d3efd62b152894b7240494cdc6c671fdcb8b8c987320473fcd": {
+      "status": "configured",
+      "channel_id": "UC7DjcEEX7zUSvS3IWWX_nmw",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@IsraelNationalTV"
+    },
+    "a4cf54ec9c00f5ca5b1a7becf7038362c4ad9ee681578ceb89e0960f8269053f": {
+      "status": "configured",
+      "channel_id": "UClLwRqY9R-HGnZQk4YP_ChQ",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@IsraelwithAline"
+    },
+    "68736a4c93a34aa5535f5a233d94d8ef9276a05529198d5f0e321490969d2e14": {
+      "status": "configured",
+      "channel_id": "UC-OeniT-zinZ3Ci1E_fSnqg",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@KapChatfield"
+    },
+    "d8ff16927483135eeb294aa06cc80bb3ad3e0f82129f3c5f1e409cfd9093c298": {
+      "status": "configured",
+      "channel_id": "UCXXoX3D69mN75vF89jvW9bg",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@LIONMediaNews"
+    },
+    "3a3a7fc3127f7e8440c6473c109ea41f101ddffbe26947a37e151fcd182706c8": {
+      "status": "configured",
+      "channel_id": "UCSiFC1DCXr3p1YDzyu9rogA",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@MarcFriedrich7"
+    },
+    "fbe20b7ef9298af558e7c066d7ca4321ed2f6e160780997e98ef5cb1f15aadbc": {
+      "status": "configured",
+      "channel_id": "UC11aHtNnc5bEPLI4jf6mnYg",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@PredictiveHistory"
+    },
+    "df04cabb73c0a5d938d823c828c79d4ba11d094e70831b791a3c9376540103fb": {
+      "status": "configured",
+      "channel_id": "UCoJhK5kMc4LjBKdiYrDtzlA",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@RedactedNews"
+    },
+    "c531a880aca2471ca64386ac718a5d376b0c4900f9e6cab59e686eb32c39b6d6": {
+      "status": "configured",
+      "channel_id": "UC92Oxzg1gRXf7awoRX3GG8g",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@Riks"
+    },
+    "b07ba68c7fd207af331f57fe865244e2785af8fc8304be00d536146181adb841": {
+      "status": "configured",
+      "channel_id": "UCLYllfXf1xqDBnoKPxTfXkw",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@RogerLiebiLIVE"
+    },
+    "d0a6f5e8c43bda87812e33c15ca993f870bdcbd83322b0570f5aac86d930938a": {
+      "status": "configured",
+      "channel_id": "UC5MqIXHH2qUG_HVJjCp2esg",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@SlingandStoneVideos"
+    },
+    "d73315010bf659392411d4c274c2032ba5b1b0423ae24b9ff87235c68f4e996d": {
+      "status": "configured",
+      "channel_id": "UC5frlpaGffnstYde6ZrTHJA",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@SwebbTV2"
+    },
+    "e5d010f06bacb6842b92508eb548ada7fcab250a5fdd8a0aa529b3c3993ff058": {
+      "status": "configured",
+      "channel_id": "UCfdEq_CptKBVb8AwAw-tgzA",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@THEALPHAPATHYT"
+    },
+    "364e004369fd5c93bbd4ff60a044133937173d6ac43991cd45e2012da0d8e127": {
+      "status": "configured",
+      "channel_id": "UCZdQpi66gvQfgOEPi9hvzHg",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@ThePoplarReport"
+    },
+    "06e797b2a8024a20346a711d7e3a390ad157978b3b007b20fd634227bb915214": {
+      "status": "configured",
+      "channel_id": "UC2Bm4qXVUx9Md-hmHz3WuXw",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@VanessaWingårdh"
+    },
+    "a22b861861496dcf28d6fdceda35505211d8453e34f6cd53154ae28e0ae1fd51": {
+      "status": "configured",
+      "channel_id": "UCiTJladOHCMkKndVBsn23VQ",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@Vermietertagebuch"
+    },
+    "a67492585a491a99548638bedc80e224b5648d2d67f4a1d3f9bf2033d6146eaa": {
+      "status": "configured",
+      "channel_id": "UCJX2EazMKUqBQV048px2aoA",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@WesHuff"
+    },
+    "3581b50d1e36c7cf1fc535de6866ed0eed2919ecaa38171dd3219ea6341aa161": {
+      "status": "configured",
+      "channel_id": "UCdlxWNzGGPKzQLMXkkyZkUQ",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@WretchedNetwork"
+    },
+    "ffe25a1da70a58e45563bb651ad8eb52d9351a5b36b9539909ca669299bc9bbc": {
+      "status": "configured",
+      "channel_id": "UCeqKIgPQfNInOswGRWt48kQ",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@ZDFheute"
+    },
+    "15e7f3e826d9d9aa709bc0c0ed826f9a914acb398732f94304b6af7230505e78": {
+      "status": "configured",
+      "channel_id": "UCa3C7WpFobavsDJdkKUtodw",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@beholdisrael"
+    },
+    "3cf95b473661e6bbe465afb8161d4222d7df959d25eedc15faa63950b4ebec00": {
+      "status": "configured",
+      "channel_id": "UCDRIjKy6eZOvKtOELtTdeUA",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@breakingpoints"
+    },
+    "3f6cb649bc3c686b543d3f1d59652c41b1762def195c8a1ebd3a9caa09f0f27e": {
+      "status": "configured",
+      "channel_id": "UCyJIplxoOlrOrVKjADOXGrg",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@endzeit-kanal"
+    },
+    "bf793cc9d2c63e838d1343bc2b0798bcd19fc2414550d2ad2a82aeabe5f59890": {
+      "status": "configured",
+      "channel_id": "UCpvUBpx1ZeFYipmAuz-2PVg",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@frihetsnytt2745"
+    },
+    "748174c344dec79dcba8ef40bd65b265f91290a76332f734b3a46c9dd74fa604": {
+      "status": "configured",
+      "channel_id": "UCpvcCH5mNbA-rlZxXTP6GRA",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@jamiewalden756"
+    },
+    "41c88ac8aa2d5bfe9601b8be7c21381c8c9e842334a6e81cfddea2fb22d39be4": {
+      "status": "configured",
+      "channel_id": "UCDkEYb-TXJVWLvOokshtlsw",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@judgingfreedom"
+    },
+    "4105db26a9d7e3c67fa16421529c8c9ac93c88c0b0e6bc11202614cddaed83ba": {
+      "status": "configured",
+      "channel_id": "UCO54vlI90U-ke5uRyYB2b4g",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@klartextwinkler"
+    },
+    "a334f468a7573a6465b146df0182aee44e1cd868a5a5aa02abc3be3b84e41bea": {
+      "status": "configured",
+      "channel_id": "UCM5gP5bRLmc7ysiLbXA2R3A",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@krissyrieger"
+    },
+    "da0aa73d72bfe54982e933ee74f09ed4e1a0faa1b910251a0583ca4df352f2b4": {
+      "status": "configured",
+      "channel_id": "UC8p6aqja2so3hfQCwaiutow",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@offthekirb"
+    },
+    "1dbb5c4f3fd06a976c5b13703a9221b30032d2d96a61992b3e8934114e32d1f7": {
+      "status": "configured",
+      "channel_id": "UCOJSWmN_GEez96BakAV7QGA",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@preppernewsflash"
+    },
+    "986fe6053a2a349e9059ec22a79bf14a9c1c00f21e2024c1cf7db59b7dbf5cb7": {
+      "status": "configured",
+      "channel_id": "UCoAw0n5OyITkmejSCMfmnWg",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@russianmediamonitor"
+    },
+    "28fdbdb3a6cb3d3f2e60a8de8b332e3b6f968def1bc2015c2bc9c16982ca0d18": {
+      "status": "configured",
+      "channel_id": "UCq41VZObmC59nLaI8IrO8OA",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@sdwebbtv"
+    },
+    "31b9f5d60497899b706c7b582deb260fcfe973447e0bcb9932c2b8947e5b1eb7": {
+      "status": "configured",
+      "channel_id": "UC5NOEUbkLheQcaaRldYW5GA",
+      "evidence": "operator_id",
+      "source_url": "https://www.youtube.com/@tagesschau"
+    }
+  }
 }
