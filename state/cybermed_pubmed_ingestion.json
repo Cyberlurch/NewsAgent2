@@ -5,57 +5,88 @@
       "name": "PubMed: Acta Anaesthesiologica Scandinavica",
       "term": "\"Acta Anaesthesiol Scand\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-05",
+      "next_date": "2026-12-12",
       "recent_done": {
-        "2026-12-03": [],
-        "2026-12-04": []
+        "2026-12-11": [
+          "43157944"
+        ]
       },
       "active": null,
-      "processing_receipts": {}
+      "processing_receipts": {
+        "2026-12-11": [
+          {
+            "generated": [],
+            "screened_out": [
+              "43157944"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-08"
+          }
+        ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 16,
+        "stalled_runs": 0
+      }
     },
     "5cd6b66a381ac5f16d19a785f0239ebd54ae41dbdb6e343ccebaaeb3125e4111": {
       "name": "PubMed: American Journal of Respiratory and Critical Care Medicine",
       "term": "\"Am J Respir Crit Care Med\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-01",
+      "next_date": "2026-12-04",
       "recent_done": {
-        "2026-11-29": [],
-        "2026-11-30": [
+        "2026-12-03": [
           "43108801",
           "43108802",
           "43108807",
           "43108813",
-          "43108815"
+          "43108815",
+          "43116575",
+          "43119896",
+          "43122927",
+          "43122929",
+          "43127687",
+          "43127689"
         ]
       },
       "active": null,
       "processing_receipts": {
-        "2026-11-30": [
+        "2026-12-03": [
           {
             "generated": [],
             "screened_out": [
-              "43108801",
-              "43108802",
-              "43108807",
-              "43108813",
-              "43108815"
+              "43116575",
+              "43119896",
+              "43122927",
+              "43122929",
+              "43127687",
+              "43127689"
             ],
             "deduplicated": [],
             "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-23:2026-12-23:production",
-            "content_version": "9cd4540f63891b3aee88a32c946a2c2a019c16b18b1e59c4e0d4c8d742eb12f0"
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-11-30"
           }
         ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 24,
+        "stalled_runs": 0
       }
     },
     "8267d22d6a47aad28e6d3492319f0045588f3eebda437522e7c4825aec483b51": {
       "name": "PubMed: Anaesthesia",
       "term": "\"Anaesthesia\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-07",
+      "next_date": "2026-12-10",
       "recent_done": {
-        "2026-12-05": [],
-        "2026-12-06": [
+        "2026-12-09": [
           "43144702",
           "43144841"
         ]
@@ -190,391 +221,627 @@
           "edition_ids": []
         }
       },
-      "processing_receipts": {
-        "2026-12-06": [
-          {
-            "generated": [
-              "43144841"
-            ],
-            "screened_out": [
-              "43144702"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-23:2026-12-23:production",
-            "content_version": "9cd4540f63891b3aee88a32c946a2c2a019c16b18b1e59c4e0d4c8d742eb12f0"
-          }
-        ]
+      "processing_receipts": {},
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 18,
+        "stalled_runs": 0
       }
     },
     "413f046488dea9bb4b0a5de2f336b64f466abfec5b36dc0550f13a67d7ec3733": {
       "name": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
       "term": "\"Anaesth Crit Care Pain Med\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-01",
+      "next_date": "2026-12-04",
       "recent_done": {
-        "2026-11-29": [],
-        "2026-11-30": []
+        "2026-12-03": []
       },
       "active": null,
-      "processing_receipts": {}
+      "processing_receipts": {},
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 24,
+        "stalled_runs": 0
+      }
     },
     "9aedd6c8e3e0aef256c52816edb68a0b41c68c9c02af7d0dbd7201980d33b611": {
       "name": "PubMed: Anesthesia & Analgesia",
       "term": "\"Anesth Analg\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-01",
+      "next_date": "2026-12-08",
       "recent_done": {
-        "2026-11-29": [],
-        "2026-11-30": [
-          "43109942",
-          "43112164",
-          "43112167"
+        "2026-12-07": [
+          "43147745"
         ]
       },
       "active": null,
       "processing_receipts": {
-        "2026-11-30": [
+        "2026-12-07": [
           {
-            "generated": [
-              "43112164",
-              "43112167"
-            ],
+            "generated": [],
             "screened_out": [
-              "43109942"
+              "43147745"
             ],
             "deduplicated": [],
             "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-23:2026-12-23:production",
-            "content_version": "9cd4540f63891b3aee88a32c946a2c2a019c16b18b1e59c4e0d4c8d742eb12f0"
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-04"
           }
         ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 20,
+        "stalled_runs": 0
       }
     },
     "1572ed857278bc7b008481e2c26d8d0e70d7d8d4e823eff7d56e490746ca216d": {
       "name": "PubMed: Anesthesiology",
       "term": "\"Anesthesiology\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-28",
+      "next_date": "2026-12-05",
       "recent_done": {
-        "2026-11-26": [],
-        "2026-11-27": []
+        "2026-12-04": []
       },
       "active": null,
-      "processing_receipts": {}
+      "processing_receipts": {},
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 23,
+        "stalled_runs": 0
+      }
     },
     "5ac7677c22ed3e9788fdd67c4554d51f53ef74fdae918336b468cb035b539c19": {
       "name": "PubMed: Annals of Emergency Medicine",
       "term": "\"Ann Emerg Med\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-13",
+      "next_date": "2026-12-20",
       "recent_done": {
-        "2026-12-11": [],
-        "2026-12-12": []
+        "2026-12-19": [
+          "43206004",
+          "43206005",
+          "43206006",
+          "43206007",
+          "43206008",
+          "43206009",
+          "43206010",
+          "43206011",
+          "43206013",
+          "43206014",
+          "43206015",
+          "43206016",
+          "43206017",
+          "43206018",
+          "43206019",
+          "43206020"
+        ]
       },
       "active": null,
-      "processing_receipts": {}
+      "processing_receipts": {
+        "2026-12-19": [
+          {
+            "generated": [
+              "43206019"
+            ],
+            "screened_out": [
+              "43206004",
+              "43206005",
+              "43206006",
+              "43206007",
+              "43206008",
+              "43206009",
+              "43206010",
+              "43206011",
+              "43206013",
+              "43206014",
+              "43206015",
+              "43206016",
+              "43206017",
+              "43206018",
+              "43206020"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-16"
+          }
+        ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 8,
+        "stalled_runs": 0
+      }
     },
     "b32fd1d34ca7cfd71ed9e3bd64b897aba2af3db5dffd8d856c26eb12dd8703d2": {
       "name": "PubMed: Annals of Intensive Care",
       "term": "\"Ann Intensive Care\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-06",
+      "next_date": "2026-12-09",
       "recent_done": {
-        "2026-12-04": [],
-        "2026-12-05": [
-          "43141192"
+        "2026-12-08": [
+          "43141192",
+          "43143695",
+          "43143698",
+          "43143760",
+          "43144046"
         ]
       },
       "active": null,
       "processing_receipts": {
-        "2026-12-05": [
+        "2026-12-08": [
           {
             "generated": [
-              "43141192"
+              "43143698",
+              "43143760"
             ],
-            "screened_out": [],
+            "screened_out": [
+              "43143695",
+              "43144046"
+            ],
             "deduplicated": [],
             "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-23:2026-12-23:production",
-            "content_version": "9cd4540f63891b3aee88a32c946a2c2a019c16b18b1e59c4e0d4c8d742eb12f0"
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-05"
           }
         ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 19,
+        "stalled_runs": 0
       }
     },
     "579599d54d6132e25df0fee43d1e1acd570548e2a423f1b5b9f809cb87feda69": {
       "name": "PubMed: British Journal of Anaesthesia",
       "term": "\"Br J Anaesth\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-26",
+      "next_date": "2026-11-29",
       "recent_done": {
-        "2026-11-24": [],
-        "2026-11-25": []
+        "2026-11-28": [
+          "43098773",
+          "43098774",
+          "43098775",
+          "43098776",
+          "43098777",
+          "43098778",
+          "43098779",
+          "43103914",
+          "43103915"
+        ]
       },
       "active": null,
-      "processing_receipts": {}
+      "processing_receipts": {
+        "2026-11-28": [
+          {
+            "generated": [
+              "43098774"
+            ],
+            "screened_out": [
+              "43098773",
+              "43098775",
+              "43098776",
+              "43098777",
+              "43098778",
+              "43098779",
+              "43103914",
+              "43103915"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-11-25"
+          }
+        ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 29,
+        "stalled_runs": 0
+      }
     },
     "bb8891554d29601c1d5d13a7fb6c31d5f8582a1e13c2c13396102b9f4f40c7de": {
       "name": "PubMed: CHEST",
       "term": "\"Chest\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-05",
+      "next_date": "2026-12-08",
       "recent_done": {
-        "2026-12-03": [],
-        "2026-12-04": [
+        "2026-12-07": [
           "43139267",
           "43139268",
           "43139269",
           "43139270",
           "43139271",
-          "43139272"
+          "43139272",
+          "43143173",
+          "43143174",
+          "43148844"
         ]
       },
       "active": null,
       "processing_receipts": {
-        "2026-12-04": [
+        "2026-12-07": [
           {
-            "generated": [
-              "43139267",
-              "43139269",
-              "43139270"
-            ],
+            "generated": [],
             "screened_out": [
-              "43139268",
-              "43139271",
-              "43139272"
+              "43143173",
+              "43143174",
+              "43148844"
             ],
             "deduplicated": [],
             "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-23:2026-12-23:production",
-            "content_version": "9cd4540f63891b3aee88a32c946a2c2a019c16b18b1e59c4e0d4c8d742eb12f0"
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-04"
           }
         ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 20,
+        "stalled_runs": 0
       }
     },
     "7baaee44d7e78de18d4161348bd60cef5580e311698a76f48c5c9b838aae1086": {
       "name": "PubMed: Critical Care",
       "term": "\"Crit Care\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-11-28",
+      "next_date": "2026-12-05",
       "recent_done": {
-        "2026-11-26": [
-          "43087025"
-        ],
-        "2026-11-27": [
-          "43099665",
-          "43099714",
-          "43099731"
+        "2026-12-04": [
+          "43114556",
+          "43120325",
+          "43120607",
+          "43127489",
+          "43127502",
+          "43127616",
+          "43127628",
+          "43127637",
+          "43127638",
+          "43133389",
+          "43133526",
+          "43133534",
+          "43133556",
+          "43140169"
         ]
       },
       "active": null,
       "processing_receipts": {
-        "2026-11-26": [
+        "2026-12-04": [
           {
-            "generated": [],
-            "screened_out": [
-              "43087025"
+            "generated": [
+              "43120607",
+              "43127638",
+              "43133389"
             ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-22:2026-12-22:production",
-            "content_version": "93d294e5b2de5ff2b87fb523872c2a9634b70d1f5037651eaf87ddf54cbbcd38"
-          }
-        ],
-        "2026-11-27": [
-          {
-            "generated": [],
             "screened_out": [
-              "43099665",
-              "43099714",
-              "43099731"
+              "43114556",
+              "43120325",
+              "43127489",
+              "43127616",
+              "43127628",
+              "43127637",
+              "43133526",
+              "43133534",
+              "43133556",
+              "43140169"
             ],
-            "deduplicated": [],
+            "deduplicated": [
+              "43127502"
+            ],
             "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-23:2026-12-23:production",
-            "content_version": "9cd4540f63891b3aee88a32c946a2c2a019c16b18b1e59c4e0d4c8d742eb12f0"
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-01"
           }
         ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 23,
+        "stalled_runs": 0
+      },
+      "review": {
+        "43120611:68cfe63645b979d92719d045592d565ff6b34377fda68964c9c0894543f9693d": {
+          "status": "review_required",
+          "day": "2026-12-01",
+          "source_version": "68cfe63645b979d92719d045592d565ff6b34377fda68964c9c0894543f9693d",
+          "record": {
+            "id": "43120611",
+            "title": "Artificial intelligence-assisted point-of-care ultrasound training in novice learners: a systematic review and quality appraisal of controlled trials.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43120611/",
+            "published_at": "2026-09-11T12:00:00+00:00",
+            "journal": "Critical care (London, England)",
+            "journal_iso_abbrev": "Crit Care",
+            "journal_medline_ta": "Crit Care",
+            "doi": "10.1186/s13054-026-06296-z",
+            "pmcid": "PMC13825693",
+            "pii": "",
+            "publication_types": [
+              "Systematic Review",
+              "Journal Article"
+            ],
+            "comments_corrections": [],
+            "mesh_headings": [
+              "Humans",
+              "Ultrasonography",
+              "Point-of-Care Systems",
+              "Artificial Intelligence",
+              "Clinical Competence"
+            ],
+            "keywords": [
+              "Artificial intelligence",
+              "Medical education",
+              "Point-of-care ultrasound",
+              "Skill acquisition",
+              "Systematic review"
+            ],
+            "abstract_sections": [
+              {
+                "label": "PURPOSE",
+                "text": "Point-of-care ultrasound (POCUS) is an essential skill for modern medical practice. Its operator-dependent nature presents two structurally distinct training challenges: the high burden of supervised hands-on practice required to achieve competency, and a critical shortage of credentialed POCUS instructors. Artificial intelligence (AI) has emerged as a potential solution to both barriers, but its impact on the novice learning curve has not been systematically evaluated."
+              },
+              {
+                "label": "METHODS",
+                "text": "A systematic search of PubMed, Embase, and the Cochrane Central Register of Controlled Trials (CENTRAL), supplemented by ClinicalTrials.gov and the WHO International Clinical Trials Registry Platform (ICTRP), was conducted for studies published between 1 January 2020 and 20 May 2026. The review was prospectively registered in PROSPERO (CRD42025267700) prior to data extraction. Risk of bias was assessed using RoB 2 and ROBINS-I; certainty of evidence was graded using the GRADE framework."
+              },
+              {
+                "label": "RESULTS",
+                "text": "From 6,871 identified records, 28 full-text articles were assessed for eligibility and six studies (4 randomised controlled trials (RCTs), 2 non-randomised studies; N = 293 participants) met inclusion criteria. In the single low-risk-of-bias trial, a non-inferiority RCT restricted to focused cardiac ultrasound, AI-assisted training met the pre-specified 5-point RACE margin (AI 13.39 [SD 2.79] vs. Traditional 15.77 [SD 1.89]; mean difference [Traditional - AI] 2.38 points; upper limit of the one-sided 95% CI 3.60; p < 0.001), with the traditional group numerically higher at every time point. A second RCT, in which AI was withdrawn before assessment, reported faster apical 4-chamber acquisition (57 s vs. 85 s; p = 0.01) and higher image quality (modified RACE 4.5 vs. 2; p < 0.01). Benefit concentrated in the technically demanding apical views. In the non-inferiority trial, significantly fewer AI-trained participants produced images adequate to permit interpretation of left and right ventricular function, pericardial effusion and volume status (50.0% vs. 81.8%, p = 0.026) despite non-inferior acquisition scores. One trial assessed interpretation, using idealised images rather than par…"
+              },
+              {
+                "label": "CONCLUSIONS",
+                "text": "AI-assisted training matches or improves upon conventional instruction for cardiac image acquisition by novices, with benefit concentrated in technically demanding views. The evidence is confined to cardiac applications assessed on healthy or standardised subjects. Learners' interpretation of their own images, clinical decision-making and cost-effectiveness remain unevidenced, and trials differ in whether AI remained available at assessment, and therefore estimate different constructs. Until higher-certainty evidence is available, AI-assisted training should be regarded as a complement to, rather than a replacement for, expert-supervised instruction within competency-based POCUS curricula."
+              },
+              {
+                "label": "PROSPERO",
+                "text": "CRD42025267700 (registered prior to data extraction; no protocol amendments, confirmed by comparison of the final manuscript with the PROSPERO registration record)."
+              }
+            ],
+            "evidence_tags": [
+              "clinical_trial",
+              "systematic_review",
+              "ai_prediction_model",
+              "intensive_care"
+            ],
+            "text": "Journal: Critical care (London, England)\nPMID: 43120611\nDOI: 10.1186/s13054-026-06296-z\nPublished: 2026-09-11\n\nArtificial intelligence-assisted point-of-care ultrasound training in novice learners: a systematic review and quality appraisal of controlled trials.\n\nPURPOSE: Point-of-care ultrasound (POCUS) is an essential skill for modern medical practice. Its operator-dependent nature presents two structurally distinct training challenges: the high burden of supervised hands-on practice required to achieve competency, and a critical shortage of credentialed POCUS instructors. Artificial intelligence (AI) has emerged as a potential solution to both barriers, but its impact on the novice learning curve has not been systematically evaluated.\nMETHODS: A systematic search of PubMed, Embase, and the Cochrane Central Register of Controlled Trials (CENTRAL), supplemented by ClinicalTrials.gov and the WHO International Clinical Trials Registry Platform (ICTRP), was conducted for studies published between 1 January 2020 and 20 May 2026. The review was prospectively registered in PROSPERO (CRD42025267700) prior to data extraction. Risk of bias was assessed using RoB 2 and ROBINS-I; certainty of evidence was graded using the GRADE framework.\nRESULTS: From 6,871 identified records, 28 full-text articles were assessed for eligibility and six studies (4 randomised controlled trials (RCTs), 2 non-randomised studies; N = 293 participants) met inclusion criteria. In the single low-risk-of-bias trial, a non-inferiority RCT restricted to focused cardiac ultrasound, AI-assisted training met the pre-specified 5-point RACE margin (AI 13.39 [SD 2.79] vs. Traditional 15.77 [SD 1.89]; mean difference [Traditional - AI] 2.38 points; upper limit of the one-sided 95% CI 3.60; p < 0.001), with the traditional group numerically higher at every time point. A second RCT, in which AI was withdrawn before assessment, reported faster apical 4-chamber acquisition (57 s vs. 85 s; p = 0.01) and higher image quality (modified RACE 4.5 vs. 2; p < 0.01). Benefit concentrated in the technically demanding apical views. In the non-inferiority trial, significantly fewer AI-trained participants produced images adequate to permit interpretation of left and right ventricular function, pericardial effusion and volume status (50.0% vs. 81.8%, p = 0.026) despite non-inferior acquisition scores. One trial assessed interpretation, using idealised images rather than participants' own scans; none assessed clinical decision-making. A high-risk-of-bias RCT (Aronovitz 2024) reported AI superiority, but this finding is substantially confounded by 40% post-allocation exclusions and is presented as exploratory only. Skill retention at three months was comparable between groups. No study reported cost-effectiveness data, and no study adequately assessed clinical decision-making competency. GRADE certainty was low for overall skill acquisition and very low for diagnostic consistency.\nCONCLUSIONS: AI-assisted training matches or improves upon conventional instruction for cardiac image acquisition by novices, with benefit concentrated in technically demanding views. The evidence is confined to cardiac applications assessed on healthy or standardised subjects. Learners' interpretation of their own images, clinical decision-making and cost-effectiveness remain unevidenced, and trials differ in whether AI remained available at assessment, and therefore estimate different constructs. Until higher-certainty evidence is available, AI-assisted training should be regarded as a complement to, rather than a replacement for, expert-supervised instruction within competency-based POCUS curricula.\nPROSPERO: CRD42025267700 (registered prior to data extraction; no protocol amendments, confirmed by comparison of the final manuscript with the PROSPERO registration record).",
+            "abstract": "PURPOSE: Point-of-care ultrasound (POCUS) is an essential skill for modern medical practice. Its operator-dependent nature presents two structurally distinct training challenges: the high burden of supervised hands-on practice required to achieve competency, and a critical shortage of credentialed POCUS instructors. Artificial intelligence (AI) has emerged as a potential solution to both barriers, but its impact on the novice learning curve has not been systematically evaluated.\nMETHODS: A systematic search of PubMed, Embase, and the Cochrane Central Register of Controlled Trials (CENTRAL), supplemented by ClinicalTrials.gov and the WHO International Clinical Trials Registry Platform (ICTRP), was conducted for studies published between 1 January 2020 and 20 May 2026. The review was prospectively registered in PROSPERO (CRD42025267700) prior to data extraction. Risk of bias was assessed using RoB 2 and ROBINS-I; certainty of evidence was graded using the GRADE framework.\nRESULTS: From 6,871 identified records, 28 full-text articles were assessed for eligibility and six studies (4 randomised controlled trials (RCTs), 2 non-randomised studies; N = 293 participants) met inclusion criteria. In the single low-risk-of-bias trial, a non-inferiority RCT restricted to focused cardiac ultrasound, AI-assisted training met the pre-specified 5-point RACE margin (AI 13.39 [SD 2.79] vs. Traditional 15.77 [SD 1.89]; mean difference [Traditional - AI] 2.38 points; upper limit of the one-sided 95% CI 3.60; p < 0.001), with the traditional group numerically higher at every time point. A second RCT, in which AI was withdrawn before assessment, reported faster apical 4-chamber acquisition (57 s vs. 85 s; p = 0.01) and higher image quality (modified RACE 4.5 vs. 2; p < 0.01). Benefit concentrated in the technically demanding apical views. In the non-inferiority trial, significantly fewer AI-trained participants produced images adequate to permit interpretation of left and right ventricular function, pericardial effusion and volume status (50.0% vs. 81.8%, p = 0.026) despite non-inferior acquisition scores. One trial assessed interpretation, using idealised images rather than participants' own scans; none assessed clinical decision-making. A high-risk-of-bias RCT (Aronovitz 2024) reported AI superiority, but this finding is substantially confounded by 40% post-allocation exclusions and is presented as exploratory only. Skill retention at three months was comparable between groups. No study reported cost-effectiveness data, and no study adequately assessed clinical decision-making competency. GRADE certainty was low for overall skill acquisition and very low for diagnostic consistency.\nCONCLUSIONS: AI-assisted training matches or improves upon conventional instruction for cardiac image acquisition by novices, with benefit concentrated in technically demanding views. The evidence is confined to cardiac applications assessed on healthy or standardised subjects. Learners' interpretation of their own images, clinical decision-making and cost-effectiveness remain unevidenced, and trials differ in whether AI remained available at assessment, and therefore estimate different constructs. Until higher-certainty evidence is available, AI-assisted training should be regarded as a complement to, rather than a replacement for, expert-supervised instruction within competency-based POCUS curricula.\nPROSPERO: CRD42025267700 (registered prior to data extraction; no protocol amendments, confirmed by comparison of the final manuscript with the PROSPERO registration record).",
+            "query_provenance": [
+              "7baaee44d7e78de18d4161348bd60cef5580e311698a76f48c5c9b838aae1086"
+            ],
+            "ingestion_window": "2026-12-01/2026-12-04",
+            "newly_ingested": true,
+            "older_publication": true
+          },
+          "category": "source_change_requires_review",
+          "edition_ids": [
+            "cybermed:daily:2026-12-10:2026-12-10:production"
+          ]
+        }
       }
     },
     "9c42f40de0e20d493de125013af1e8d39d864c87dcb6e10480b4d43e356f9ac4": {
       "name": "PubMed: Critical Care Medicine",
       "term": "\"Crit Care Med\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-06",
+      "next_date": "2026-12-09",
       "recent_done": {
-        "2026-12-04": [],
-        "2026-12-05": []
+        "2026-12-08": [
+          "43153538",
+          "43153539",
+          "43153541"
+        ]
       },
       "active": null,
-      "processing_receipts": {}
+      "processing_receipts": {
+        "2026-12-08": [
+          {
+            "generated": [
+              "43153539",
+              "43153541"
+            ],
+            "screened_out": [
+              "43153538"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-05"
+          }
+        ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 19,
+        "stalled_runs": 0
+      }
     },
     "fc07d5a8224a34bd22703741d1adb1ead71929a070188ba88735ae8355ca27ae": {
       "name": "PubMed: European Journal of Anaesthesiology",
       "term": "\"Eur J Anaesthesiol\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-09",
+      "next_date": "2026-12-16",
       "recent_done": {
-        "2026-12-07": [],
-        "2026-12-08": []
+        "2026-12-15": [
+          "43186023"
+        ]
       },
       "active": null,
-      "processing_receipts": {}
+      "processing_receipts": {
+        "2026-12-15": [
+          {
+            "generated": [
+              "43186023"
+            ],
+            "screened_out": [],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-12"
+          }
+        ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 12,
+        "stalled_runs": 0
+      }
     },
     "163e536493125c976ecd7f31ef072a52cd24456f058093cd06812ff225d9acbc": {
       "name": "PubMed: Intensive Care Medicine",
       "term": "\"Intensive Care Med\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-03",
+      "next_date": "2026-12-06",
       "recent_done": {
-        "2026-12-01": [
-          "43117363",
-          "43117364",
-          "43117365"
-        ],
-        "2026-12-02": [
+        "2026-12-05": [
           "43123326",
           "43123327",
           "43123328"
         ]
       },
       "active": null,
-      "processing_receipts": {
-        "2026-12-01": [
-          {
-            "generated": [],
-            "screened_out": [
-              "43117363",
-              "43117364",
-              "43117365"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-10:2026-12-10:production",
-            "content_version": "7a551b09b20e450f4b0128de6494558ffa6fccb8e163cd696851024111efad1c"
-          }
-        ],
-        "2026-12-02": [
-          {
-            "generated": [],
-            "screened_out": [
-              "43123326",
-              "43123327",
-              "43123328"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-11:2026-12-11:production",
-            "content_version": "0fc196c3fc361a11480640cbde90c6462ac5cfa6b259af7d08f159e55d6df09b"
-          }
-        ]
+      "processing_receipts": {},
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 22,
+        "stalled_runs": 0
       }
     },
     "ea55ebdceb3419563a8390cdeca05cdd703b0b1f639995dd723b1181e7e86114": {
       "name": "PubMed: JAMA (intensiv/akut Filter)",
       "term": "\"JAMA\"[jour] AND (ICU[tiab] OR \"intensive care\"[tiab] OR \"critical care\"[tiab] OR sepsis[tiab] OR shock[tiab] OR ventilat*[tiab] OR perioperat*[tiab] OR anesthe*[tiab] OR anaesthe*[tiab] OR emergency[tiab] OR resuscitat*[tiab] OR \"cardiac arrest\"[tiab])",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-08",
+      "next_date": "2026-12-11",
       "recent_done": {
-        "2026-12-06": [],
-        "2026-12-07": []
+        "2026-12-10": [
+          "43158682"
+        ]
       },
       "active": null,
-      "processing_receipts": {}
+      "processing_receipts": {
+        "2026-12-10": [
+          {
+            "generated": [],
+            "screened_out": [
+              "43158682"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-07"
+          }
+        ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 17,
+        "stalled_runs": 0
+      }
     },
     "ac87042f1c58b5e731715f5291e9ba151e65c8c665713129fe8351f4e8a2fdb4": {
       "name": "PubMed: Journal of Intensive Care",
       "term": "\"J Intensive Care\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-09",
+      "next_date": "2026-12-12",
       "recent_done": {
-        "2026-12-07": [],
-        "2026-12-08": []
+        "2026-12-11": [
+          "43155842",
+          "43155847"
+        ]
       },
       "active": null,
-      "processing_receipts": {}
+      "processing_receipts": {
+        "2026-12-11": [
+          {
+            "generated": [],
+            "screened_out": [
+              "43155842",
+              "43155847"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-08"
+          }
+        ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 16,
+        "stalled_runs": 0
+      }
     },
     "4fb200dc27c1b9d0cff34254ef058eb1d8d061aa0894b7848c066a29835fb7d4": {
       "name": "PubMed: KI in Anästhesie/ICU (breit)",
       "term": "(\"artificial intelligence\"[tiab] OR \"machine learning\"[tiab] OR \"deep learning\"[tiab]) AND (\"Br J Anaesth\"[jour] OR \"Anesth Analg\"[jour] OR \"Intensive Care Med\"[jour] OR \"Crit Care\"[jour] OR \"Resuscitation\"[jour])",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-08",
+      "next_date": "2026-12-11",
       "recent_done": {
-        "2026-12-06": [],
-        "2026-12-07": [
-          "43147239"
+        "2026-12-10": [
+          "43147239",
+          "43154950",
+          "43154952",
+          "43161117"
         ]
       },
       "active": null,
       "processing_receipts": {
-        "2026-12-07": [
+        "2026-12-10": [
           {
             "generated": [],
             "screened_out": [
-              "43147239"
+              "43154950",
+              "43154952",
+              "43161117"
             ],
             "deduplicated": [],
             "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-16:2026-12-16:production",
-            "content_version": "bfc9104caa8838e768b7dd523dc9e10f63d018c3fbd41a38a27c5f93f6baf41d"
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-07"
           }
         ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 17,
+        "stalled_runs": 0
       }
     },
     "bbf625aeb080e199e03e726e5edf976467f94c9d7d77cdf4105116a36767f9f4": {
       "name": "PubMed: Nature (medizin/biomed breit)",
       "term": "\"Nature\"[jour] AND (clinical[tiab] OR trial[tiab] OR cohort[tiab] OR ICU[tiab] OR anesthesia[tiab])",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-10",
+      "next_date": "2026-12-13",
       "recent_done": {
-        "2026-12-08": [
-          "43154588",
-          "43155156"
-        ],
-        "2026-12-09": [
+        "2026-12-12": [
           "43161372",
           "43161480"
         ]
       },
       "active": null,
-      "processing_receipts": {
-        "2026-12-08": [
-          {
-            "generated": [],
-            "screened_out": [
-              "43154588",
-              "43155156"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-16:2026-12-16:production",
-            "content_version": "bfc9104caa8838e768b7dd523dc9e10f63d018c3fbd41a38a27c5f93f6baf41d"
-          }
-        ],
-        "2026-12-09": [
-          {
-            "generated": [
-              "43161480"
-            ],
-            "screened_out": [
-              "43161372"
-            ],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-17:2026-12-17:production",
-            "content_version": "294b3dae0107111be35560333edbef1dbcff637a6731ee8814a86a1ed35f154e"
-          }
-        ]
+      "processing_receipts": {},
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 15,
+        "stalled_runs": 0
       }
     },
     "f7ff5392a6a9689f5fab79d06f6c881cb2ae892544c58ebafb9a2d644a90d7a8": {
       "name": "PubMed: New England Journal of Medicine (medizin breit)",
       "term": "\"N Engl J Med\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-15",
+      "next_date": "2026-12-18",
       "recent_done": {
-        "2026-12-13": [],
-        "2026-12-14": [
+        "2026-12-17": [
           "43183158",
           "43183159",
           "43183165",
@@ -583,86 +850,187 @@
           "43183190",
           "43183191",
           "43183195",
-          "43183201"
+          "43183201",
+          "43190627",
+          "43190629",
+          "43190641",
+          "43198042",
+          "43198043",
+          "43198044",
+          "43198045",
+          "43198046",
+          "43198047",
+          "43198048",
+          "43198049",
+          "43198050",
+          "43198051",
+          "43198052",
+          "43198053",
+          "43198054",
+          "43198055",
+          "43198056",
+          "43198057",
+          "43198058",
+          "43198059",
+          "43198060"
         ]
       },
       "active": null,
       "processing_receipts": {
-        "2026-12-14": [
+        "2026-12-17": [
           {
-            "generated": [],
+            "generated": [
+              "43190641"
+            ],
             "screened_out": [
-              "43183158",
-              "43183159",
-              "43183165",
-              "43183173",
-              "43183183",
-              "43183190",
-              "43183191",
-              "43183195",
-              "43183201"
+              "43190627",
+              "43190629",
+              "43198042",
+              "43198043",
+              "43198044",
+              "43198045",
+              "43198046",
+              "43198047",
+              "43198048",
+              "43198049",
+              "43198050",
+              "43198051",
+              "43198052",
+              "43198053",
+              "43198054",
+              "43198055",
+              "43198056",
+              "43198057",
+              "43198058",
+              "43198059",
+              "43198060"
             ],
             "deduplicated": [],
             "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-18:2026-12-18:production",
-            "content_version": "d5a75dadeaba6305d87acac83c0a70c7ffc1be27e801f85aab19c21db003b0fc"
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-14"
           }
         ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 10,
+        "stalled_runs": 0
       }
     },
     "8bbfed9a9eacfa41930de5b27fc673788d383675854e1284b71584aa6dfc161e": {
       "name": "PubMed: Pain",
       "term": "\"Pain\"[jour] AND (postoperat*[tiab] OR perioperat*[tiab] OR regional[tiab] OR neuraxial[tiab] OR block[tiab] OR anesthesia[tiab] OR anaesthesia[tiab] OR ICU[tiab] OR \"intensive care\"[tiab] OR critical[tiab] OR emergency[tiab])",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-19",
+      "next_date": "2026-12-22",
       "recent_done": {
-        "2026-12-17": [],
-        "2026-12-18": [
+        "2026-12-21": [
           "43211016",
-          "43211021"
+          "43211021",
+          "43222245"
         ]
       },
       "active": null,
       "processing_receipts": {
-        "2026-12-18": [
+        "2026-12-21": [
           {
-            "generated": [
-              "43211021"
-            ],
+            "generated": [],
             "screened_out": [
-              "43211016"
+              "43222245"
             ],
             "deduplicated": [],
             "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-21:2026-12-21:production",
-            "content_version": "c3982cc66fa8779bf2339f7e83e1862ef6eb443b280d6bf4ec891e2d0f60d2f7"
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-18"
           }
         ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 6,
+        "stalled_runs": 0
       }
     },
     "386954c482b01983685f2d493c93b4f829d2046fb8b0f85a8372bca4f9977ec5": {
       "name": "PubMed: Regional Anesthesia & Pain Medicine",
       "term": "\"Reg Anesth Pain Med\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-07",
+      "next_date": "2026-12-10",
       "recent_done": {
-        "2026-12-05": [],
-        "2026-12-06": []
+        "2026-12-09": [
+          "43149236",
+          "43149237",
+          "43161028",
+          "43161029"
+        ]
       },
       "active": null,
-      "processing_receipts": {}
+      "processing_receipts": {
+        "2026-12-09": [
+          {
+            "generated": [
+              "43161029"
+            ],
+            "screened_out": [
+              "43149236",
+              "43149237",
+              "43161028"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-06"
+          }
+        ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 18,
+        "stalled_runs": 0
+      }
     },
     "574d3d3ef568450921a8df76065f44bc81c0788388557f7413b69a50474c9a6c": {
       "name": "PubMed: Resuscitation",
       "term": "\"Resuscitation\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-13",
+      "next_date": "2026-12-16",
       "recent_done": {
-        "2026-12-11": [],
-        "2026-12-12": []
+        "2026-12-15": [
+          "43186844",
+          "43186845",
+          "43186846",
+          "43192621",
+          "43192622",
+          "43192623",
+          "43192624"
+        ]
       },
       "active": null,
-      "processing_receipts": {},
+      "processing_receipts": {
+        "2026-12-15": [
+          {
+            "generated": [
+              "43192622",
+              "43192624"
+            ],
+            "screened_out": [
+              "43186844",
+              "43186845",
+              "43186846",
+              "43192621",
+              "43192623"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-12"
+          }
+        ]
+      },
       "review": {
         "43044726:de51752f8f5986c9c5aa67f08556571d67e250f31cbac4c99f8c14d6a5ff8b4a": {
           "status": "review_required",
@@ -794,102 +1162,186 @@
             "cybermed:daily:2026-11-26:2026-11-26:production"
           ]
         }
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 12,
+        "stalled_runs": 0
       }
     },
     "ecfd4995460bc49c432dce3ea29296494e4c87c0e72d79f9e8eb1c205ae64201": {
       "name": "PubMed: Science (medizin/biomed breit)",
       "term": "\"Science\"[jour] AND (clinical[tiab] OR trial[tiab] OR cohort[tiab] OR ICU[tiab] OR anesthesia[tiab])",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-20",
+      "next_date": "2026-12-27",
       "recent_done": {
-        "2026-12-18": [],
-        "2026-12-19": []
+        "2026-12-26": [
+          "43239884",
+          "43239892"
+        ]
       },
       "active": null,
-      "processing_receipts": {}
+      "processing_receipts": {
+        "2026-12-26": [
+          {
+            "generated": [],
+            "screened_out": [
+              "43239884",
+              "43239892"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-23"
+          }
+        ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 1,
+        "stalled_runs": 0
+      }
     },
     "c290705f749456017b791b57d028eef73bc446939504452f651fe52e27a9b1d0": {
       "name": "PubMed: The BMJ (intensiv/akut Filter)",
       "term": "\"BMJ\"[jour] AND (ICU[tiab] OR \"intensive care\"[tiab] OR \"critical care\"[tiab] OR sepsis[tiab] OR shock[tiab] OR ventilat*[tiab] OR perioperat*[tiab] OR anesthe*[tiab] OR anaesthe*[tiab] OR emergency[tiab] OR resuscitat*[tiab] OR \"cardiac arrest\"[tiab])",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-16",
+      "next_date": "2026-12-19",
       "recent_done": {
-        "2026-12-14": [
-          "43187193"
-        ],
-        "2026-12-15": [
+        "2026-12-18": [
           "43193160"
         ]
       },
       "active": null,
-      "processing_receipts": {
-        "2026-12-14": [
-          {
-            "generated": [
-              "43187193"
-            ],
-            "screened_out": [],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-22:2026-12-22:production",
-            "content_version": "93d294e5b2de5ff2b87fb523872c2a9634b70d1f5037651eaf87ddf54cbbcd38"
-          }
-        ],
-        "2026-12-15": [
-          {
-            "generated": [
-              "43193160"
-            ],
-            "screened_out": [],
-            "deduplicated": [],
-            "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-23:2026-12-23:production",
-            "content_version": "9cd4540f63891b3aee88a32c946a2c2a019c16b18b1e59c4e0d4c8d742eb12f0"
-          }
-        ]
+      "processing_receipts": {},
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 9,
+        "stalled_runs": 0
       }
     },
     "99e53fa79e822b1de7672b3c184e5bed8ae01388880ac308a4e5f45be7b65d2a": {
       "name": "PubMed: The Lancet (intensiv/akut Filter)",
       "term": "\"Lancet\"[jour] AND (ICU[tiab] OR \"intensive care\"[tiab] OR \"critical care\"[tiab] OR sepsis[tiab] OR shock[tiab] OR ventilat*[tiab] OR perioperat*[tiab] OR anesthe*[tiab] OR anaesthe*[tiab] OR emergency[tiab] OR resuscitat*[tiab] OR \"cardiac arrest\"[tiab])",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-22",
+      "next_date": "2026-12-28",
       "recent_done": {
-        "2026-12-20": [],
-        "2026-12-21": []
+        "2026-12-27": []
       },
       "active": null,
-      "processing_receipts": {}
+      "processing_receipts": {},
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 0,
+        "stalled_runs": 0
+      }
     },
     "b31026bce0c952c6f95c665c9e5b69a1ad0815b1b93fa4cd8f24bb765bf81cb1": {
       "name": "PubMed: The Lancet Respiratory Medicine",
       "term": "\"Lancet Respir Med\"[jour]",
       "initial_start": "2026-10-13",
-      "next_date": "2026-12-09",
+      "next_date": "2026-12-12",
       "recent_done": {
-        "2026-12-07": [],
-        "2026-12-08": [
-          "43154164"
+        "2026-12-11": [
+          "43154164",
+          "43172228",
+          "43172229"
         ]
       },
       "active": null,
       "processing_receipts": {
-        "2026-12-08": [
+        "2026-12-11": [
+          {
+            "generated": [],
+            "screened_out": [
+              "43172228",
+              "43172229"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-08"
+          }
+        ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 16,
+        "stalled_runs": 0
+      }
+    },
+    "17ffe839b5a4aaecc26d48d9e97bcfbdfac2a655cac256d27c07b0b8e369a099": {
+      "name": "PubMed: Clinical guidance across journals",
+      "term": "(Guideline[pt] OR \"Practice Guideline\"[pt] OR guideline*[ti] OR consensus[ti] OR \"practice advisory\"[ti] OR \"clinical recommendations\"[ti]) AND (\"critical care\"[tiab] OR \"intensive care\"[tiab] OR \"critically ill\"[tiab] OR ICU[tiab] OR sepsis[tiab] OR \"septic shock\"[tiab] OR ARDS[tiab] OR \"mechanical ventilation\"[tiab] OR \"patient-ventilator\"[tiab] OR ECMO[tiab] OR \"extracorporeal membrane oxygenation\"[tiab] OR \"cardiac arrest\"[tiab] OR resuscitation[tiab] OR \"renal replacement therapy\"[tiab] OR \"organ donation\"[tiab] OR \"difficult airway\"[tiab] OR \"vascular access\"[ti] OR \"major bleeding\"[ti] OR prehospital[ti] OR anaesthe*[ti] OR anesthe*[ti] OR perioperative[ti] OR ESICM[tiab] OR SCCM[tiab] OR ESAIC[tiab] OR SSAI[tiab])",
+      "initial_start": "2026-12-25",
+      "next_date": "2026-12-28",
+      "recent_done": {
+        "2026-12-27": [
+          "43242404",
+          "43243304"
+        ]
+      },
+      "active": null,
+      "processing_receipts": {
+        "2026-12-27": [
+          {
+            "generated": [],
+            "screened_out": [
+              "43242404",
+              "43243304"
+            ],
+            "deduplicated": [],
+            "delivery_claim": false,
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-26"
+          }
+        ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 0,
+        "stalled_runs": 0
+      }
+    },
+    "5ae11aa8cf967bcddc424128688c07fa94e9ed076e010530d7ca7d87ad75341b": {
+      "name": "PubMed: Major trials and evidence reviews",
+      "term": "((\"year in review\"[ti] OR \"year in\"[ti] OR \"annual update\"[ti] OR \"Cochrane Database Syst Rev\"[jour]) OR ((randomized[tiab] OR randomised[tiab] OR \"Randomized Controlled Trial\"[pt]) AND (multicent*[tiab] OR pragmatic[tiab] OR \"platform trial\"[tiab] OR \"Multicenter Study\"[pt]) AND (mortality[tiab] OR survival[tiab] OR \"organ support\"[tiab] OR \"days alive\"[tiab] OR \"ventilator-free\"[tiab] OR \"major complications\"[tiab] OR disability[tiab]))) AND (\"critical care\"[tiab] OR \"intensive care\"[tiab] OR \"critically ill\"[tiab] OR ICU[tiab] OR sepsis[tiab] OR \"septic shock\"[tiab] OR ARDS[tiab] OR \"mechanical ventilation\"[tiab] OR \"patient-ventilator\"[tiab] OR ECMO[tiab] OR \"extracorporeal membrane oxygenation\"[tiab] OR \"cardiac arrest\"[tiab] OR resuscitation[tiab] OR \"renal replacement therapy\"[tiab] OR \"organ donation\"[tiab] OR \"difficult airway\"[tiab] OR \"vascular access\"[ti] OR \"major bleeding\"[ti] OR prehospital[ti] OR anaesthe*[ti] OR anesthe*[ti] OR perioperative[ti] OR ESICM[tiab] OR SCCM[tiab] OR ESAIC[tiab] OR SSAI[tiab]) NOT (\"Clinical Trial Protocol\"[pt] OR \"study protocol\"[ti])",
+      "initial_start": "2026-12-25",
+      "next_date": "2026-12-28",
+      "recent_done": {
+        "2026-12-27": [
+          "43243312",
+          "43243317"
+        ]
+      },
+      "active": null,
+      "processing_receipts": {
+        "2026-12-27": [
           {
             "generated": [
-              "43154164"
+              "43243312",
+              "43243317"
             ],
             "screened_out": [],
             "deduplicated": [],
             "delivery_claim": false,
-            "edition_id": "cybermed:daily:2026-12-23:2026-12-23:production",
-            "content_version": "9cd4540f63891b3aee88a32c946a2c2a019c16b18b1e59c4e0d4c8d742eb12f0"
+            "edition_id": "cybermed:daily:2026-12-28:2026-12-28:production",
+            "content_version": "3d51ce8e58d374ea87cb5da36ab8260c5380928c74cd4d0adf5b0181a51b4fa2",
+            "window_start": "2026-12-26"
           }
         ]
+      },
+      "recovery": {
+        "observed_on": "2026-12-28",
+        "lag_days": 0,
+        "stalled_runs": 0
       }
     }
   },
-  "rotation": 48,
+  "rotation": 49,
   "recovered": [
     "6aa1780b814a66715c4cd8c33b08a025a4ddfeda551f5bbf9d79d0b7956bb79e",
     "8473045c7df858ba0b4b1c5cbf124b6f9957d8cd42df24f3d851e0c4a27e2d7d"

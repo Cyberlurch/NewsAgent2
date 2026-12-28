@@ -4,17 +4,17 @@
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=UTF-8",
       "feed_parse_result": "entries",
-      "newest_entry_datetime": "2026-12-11T21:34:23+00:00",
+      "newest_entry_datetime": "2026-12-25T20:50:53+00:00",
       "freshness": "unknown",
-      "median_final_text_length": 0,
-      "article_fetch_attempted": 0,
-      "article_fetch_success": 0,
+      "median_final_text_length": 695,
+      "article_fetch_attempted": 1,
+      "article_fetch_success": 1,
       "article_fetch_failed": 0,
       "homepage_content_type": "text/html; charset=utf-8"
     },
@@ -28,8 +28,8 @@
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=UTF-8",
@@ -50,10 +50,10 @@
       "last_seen_utc": "2026-10-13T11:01:57+00:00"
     },
     "CanadiEM": {
-      "consecutive_failures": 30,
-      "disabled_until_utc": "2026-12-24T05:57:11+00:00",
+      "consecutive_failures": 31,
+      "disabled_until_utc": "2027-01-04T05:55:54+00:00",
       "last_health": "blocked_403",
-      "last_seen_utc": "2026-12-17T05:57:11+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 403,
       "homepage_status_code": 403,
       "feed_content_type": "text/html; charset=UTF-8",
@@ -70,8 +70,8 @@
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=UTF-8",
@@ -88,17 +88,17 @@
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=UTF-8",
       "feed_parse_result": "entries",
       "newest_entry_datetime": "2026-12-22T10:53:30+00:00",
       "freshness": "unknown",
-      "median_final_text_length": 1156,
-      "article_fetch_attempted": 1,
-      "article_fetch_success": 1,
+      "median_final_text_length": 0,
+      "article_fetch_attempted": 0,
+      "article_fetch_success": 0,
       "article_fetch_failed": 0,
       "homepage_content_type": "text/html"
     },
@@ -121,11 +121,11 @@
       "article_fetch_failed": 0
     },
     "Deranged Physiology": {
-      "consecutive_failures": 14,
+      "consecutive_failures": 15,
       "disabled_until_utc": "",
       "last_health": "other",
       "last_ok_utc": "2026-12-03T05:56:10+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": null,
       "homepage_status_code": null,
       "feed_content_type": null,
@@ -142,8 +142,8 @@
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=UTF-8",
@@ -159,15 +159,15 @@
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=UTF-8",
       "feed_parse_result": "entries",
-      "newest_entry_datetime": "2026-12-22T17:16:00+00:00",
+      "newest_entry_datetime": "2026-12-24T22:39:23+00:00",
       "freshness": "unknown",
-      "median_final_text_length": 1212,
+      "median_final_text_length": 0,
       "article_fetch_attempted": 0,
       "article_fetch_success": 0,
       "article_fetch_failed": 0
@@ -176,17 +176,17 @@
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=UTF-8",
       "feed_parse_result": "entries",
-      "newest_entry_datetime": "2026-12-23T01:17:52+00:00",
+      "newest_entry_datetime": "2026-12-24T19:28:31+00:00",
       "freshness": "unknown",
-      "median_final_text_length": 13054,
-      "article_fetch_attempted": 1,
-      "article_fetch_success": 1,
+      "median_final_text_length": 0,
+      "article_fetch_attempted": 0,
+      "article_fetch_success": 0,
       "article_fetch_failed": 0,
       "homepage_content_type": "text/html"
     },
@@ -194,8 +194,8 @@
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=UTF-8",
@@ -211,8 +211,8 @@
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=UTF-8",
@@ -236,16 +236,16 @@
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "health_epoch": "2026-08-article-a-day-v1",
-      "last_health": "no_dated_entries",
-      "last_ok_utc": "2026-12-22T05:56:15+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_health": "ok_html",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": null,
       "homepage_status_code": 200,
       "homepage_content_type": "text/html; charset=UTF-8",
       "feed_parse_result": "not_attempted",
-      "newest_entry_datetime": null,
+      "newest_entry_datetime": "2026-12-25T00:00:00+00:00",
       "freshness": "unknown",
-      "median_final_text_length": 0,
+      "median_final_text_length": 260,
       "article_fetch_attempted": 0,
       "article_fetch_success": 0,
       "article_fetch_failed": 0
@@ -254,35 +254,35 @@
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=UTF-8",
       "homepage_content_type": "text/html; charset=UTF-8",
       "feed_parse_result": "entries",
-      "newest_entry_datetime": "2026-12-23T03:26:41+00:00",
+      "newest_entry_datetime": "2026-12-25T04:04:46+00:00",
       "freshness": "unknown",
-      "median_final_text_length": 5925,
-      "article_fetch_attempted": 2,
-      "article_fetch_success": 2,
+      "median_final_text_length": 0,
+      "article_fetch_attempted": 0,
+      "article_fetch_success": 0,
       "article_fetch_failed": 0
     },
     "NYSORA": {
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=UTF-8",
       "feed_parse_result": "entries",
-      "newest_entry_datetime": "2026-12-22T15:52:21+00:00",
+      "newest_entry_datetime": "2026-12-23T12:44:14+00:00",
       "freshness": "unknown",
-      "median_final_text_length": 10157,
-      "article_fetch_attempted": 2,
-      "article_fetch_success": 2,
+      "median_final_text_length": 0,
+      "article_fetch_attempted": 0,
+      "article_fetch_success": 0,
       "article_fetch_failed": 0
     },
     "OpenAnesthesia": {
@@ -296,25 +296,25 @@
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/xml; charset=utf-8",
       "feed_parse_result": "entries",
-      "newest_entry_datetime": "2026-12-22T12:01:53+00:00",
+      "newest_entry_datetime": "2026-12-24T12:02:28+00:00",
       "freshness": "unknown",
-      "median_final_text_length": 4132,
-      "article_fetch_attempted": 1,
-      "article_fetch_success": 1,
+      "median_final_text_length": 0,
+      "article_fetch_attempted": 0,
+      "article_fetch_success": 0,
       "article_fetch_failed": 0
     },
     "REBEL EM": {
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=UTF-8",
@@ -343,17 +343,17 @@
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=UTF-8",
       "feed_parse_result": "entries",
-      "newest_entry_datetime": "2026-12-22T20:25:52+00:00",
+      "newest_entry_datetime": "2026-12-23T10:25:12+00:00",
       "freshness": "unknown",
-      "median_final_text_length": 10169,
-      "article_fetch_attempted": 1,
-      "article_fetch_success": 1,
+      "median_final_text_length": 0,
+      "article_fetch_attempted": 0,
+      "article_fetch_success": 0,
       "article_fetch_failed": 0
     },
     "Taming the SRU": {
@@ -361,8 +361,8 @@
       "disabled_until_utc": "",
       "health_epoch": "2026-08-squarespace-rss-v1",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=UTF-8",
@@ -378,15 +378,15 @@
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "text/xml;charset=UTF-8",
       "feed_parse_result": "entries",
       "newest_entry_datetime": "2026-12-22T08:20:42+00:00",
       "freshness": "unknown",
-      "median_final_text_length": 11305,
+      "median_final_text_length": 0,
       "article_fetch_attempted": 0,
       "article_fetch_success": 0,
       "article_fetch_failed": 0,
@@ -396,8 +396,8 @@
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=UTF-8",
@@ -413,8 +413,8 @@
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=utf-8",
@@ -445,17 +445,17 @@
       "homepage_content_type": "text/html; charset=UTF-8"
     },
     "WFSA Anaesthesia Tutorial of the Week": {
-      "consecutive_failures": 46,
+      "consecutive_failures": 0,
       "disabled_until_utc": "",
-      "last_health": "parse_failed",
-      "last_ok_utc": "2026-10-13T11:01:57+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_health": "ok_rss",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
-      "homepage_status_code": 200,
+      "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=UTF-8",
       "homepage_content_type": "text/html; charset=UTF-8",
-      "feed_parse_result": "parse_failed",
-      "newest_entry_datetime": null,
+      "feed_parse_result": "entries",
+      "newest_entry_datetime": "2026-12-17T14:51:14+00:00",
       "freshness": "unknown",
       "median_final_text_length": 0,
       "article_fetch_attempted": 0,
@@ -466,8 +466,8 @@
       "consecutive_failures": 0,
       "disabled_until_utc": "",
       "last_health": "ok_rss",
-      "last_ok_utc": "2026-12-23T05:56:07+00:00",
-      "last_seen_utc": "2026-12-23T05:56:07+00:00",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00",
       "feed_status_code": 200,
       "homepage_status_code": null,
       "feed_content_type": "application/rss+xml; charset=UTF-8",
@@ -478,11 +478,62 @@
       "article_fetch_attempted": 0,
       "article_fetch_success": 0,
       "article_fetch_failed": 0
+    },
+    "The Praxis Project": {
+      "disabled_until_utc": "",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "feed_status_code": 200,
+      "homepage_status_code": null,
+      "feed_content_type": "application/rss+xml; charset=UTF-8",
+      "feed_parse_result": "entries",
+      "newest_entry_datetime": "2026-12-25T16:23:08+00:00",
+      "freshness": "current",
+      "median_final_text_length": 9301,
+      "article_fetch_attempted": 0,
+      "article_fetch_success": 0,
+      "article_fetch_failed": 0,
+      "consecutive_failures": 0,
+      "last_health": "ok_rss",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00"
+    },
+    "ESICM": {
+      "disabled_until_utc": "",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "feed_status_code": 200,
+      "homepage_status_code": null,
+      "feed_content_type": "application/rss+xml; charset=UTF-8",
+      "feed_parse_result": "entries",
+      "newest_entry_datetime": "2026-12-22T10:00:00+00:00",
+      "freshness": "current",
+      "median_final_text_length": 0,
+      "article_fetch_attempted": 0,
+      "article_fetch_success": 0,
+      "article_fetch_failed": 0,
+      "consecutive_failures": 0,
+      "last_health": "ok_rss",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00"
+    },
+    "The Skeptics Guide to Emergency Medicine": {
+      "disabled_until_utc": "",
+      "last_ok_utc": "2026-12-28T05:55:54+00:00",
+      "feed_status_code": 200,
+      "homepage_status_code": null,
+      "feed_content_type": "application/rss+xml; charset=UTF-8",
+      "feed_parse_result": "entries",
+      "newest_entry_datetime": "2026-12-26T18:10:33+00:00",
+      "freshness": "current",
+      "median_final_text_length": 551,
+      "article_fetch_attempted": 0,
+      "article_fetch_success": 0,
+      "article_fetch_failed": 0,
+      "consecutive_failures": 0,
+      "last_health": "ok_rss",
+      "last_seen_utc": "2026-12-28T05:55:54+00:00"
     }
   },
   "last_successful_daily_run_utc": "2026-12-28T05:53:59+00:00",
   "last_successful_daily_run_utc_by_report": {
-    "cybermed": "2026-12-23T05:57:18+00:00"
+    "cybermed": "2026-12-28T05:57:07+00:00"
   },
   "reports": {
     "cyberlurch": {
@@ -2239,6 +2290,24 @@
             "title": "The ABCs of Critical Appraisal: Part 2",
             "channel": "The Anaesthesia Collective",
             "url": "https://www.anaesthesiacollective.com/the-abcs-of-critical-appraisal-part-2/"
+          },
+          "https://praxis-project.com/2026/12/25/physiology-in-practice-anaesthesia-issue-3/": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Physiology in Practice: Anaesthesia | December 25, 2026",
+            "channel": "The Praxis Project",
+            "url": "https://praxis-project.com/2026/12/25/physiology-in-practice-anaesthesia-issue-3/"
+          },
+          "https://praxis-project.com/2026/12/25/acute-care-physiology-issue-5/": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Praxis Acute Care Physiology: Issue 5",
+            "channel": "The Praxis Project",
+            "url": "https://praxis-project.com/2026/12/25/acute-care-physiology-issue-5/"
+          },
+          "https://thesgem.com/2026/12/sgem529-do-you-hear-what-i-hear-reliability-of-the-physical-exam-for-pediatric-pneumonia/": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "SGEM#529: Do You Hear What I Hear? Reliability of the Physical Exam for Pediatric Pneumonia",
+            "channel": "The Skeptics Guide to Emergency Medicine",
+            "url": "https://thesgem.com/2026/12/sgem529-do-you-hear-what-i-hear-reliability-of-the-physical-exam-for-pediatric-pneumonia/"
           }
         }
       },
@@ -4577,12 +4646,766 @@
             "url": "https://pubmed.ncbi.nlm.nih.gov/43193160/",
             "screened_at_utc": "2026-12-23T05:57:18+00:00",
             "sent_overview_at_utc": "2026-12-23T05:57:18+00:00"
+          },
+          "43198060": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Weekly Survodutide Treatment of Adults with Obesity. Reply.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198060/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198059": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Weekly Survodutide Treatment of Adults with Obesity.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198059/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198058": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Weekly Survodutide Treatment of Adults with Obesity.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198058/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198057": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Blinatumomab in Pediatric Acute Lymphoblastic Leukemia. Reply.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198057/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198056": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Blinatumomab in Pediatric Acute Lymphoblastic Leukemia.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198056/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198055": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Blinatumomab in Pediatric Acute Lymphoblastic Leukemia.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198055/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198054": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Finerenone in Persons with Chronic Kidney Disease without Diabetes. Reply.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198054/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198053": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Finerenone in Persons with Chronic Kidney Disease without Diabetes.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198053/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198052": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Finerenone in Persons with Chronic Kidney Disease without Diabetes.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198052/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198051": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Finerenone in Persons with Chronic Kidney Disease without Diabetes.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198051/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198050": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Hepatopathic Brain Arteriovenous Malformations.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198050/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198049": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Five-Year Results of a Randomized Trial of Vaccines for Zaire Ebola Virus Disease.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198049/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198048": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Interpreting Aficamten in Nonobstructive Hypertrophic Cardiomyopathy - Should the \"P\" in P Value Stand for \"Patient\"?",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198048/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198047": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Personal Neoantigens and Cancer.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198047/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198046": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Case 36-2026: A 70-Year-Old Man with Hypertension and Acute Kidney Injury.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198046/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198045": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Phyllodes Tumor of the Breast.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198045/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198044": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Skin Findings in Classic Ehlers-Danlos Syndrome.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198044/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198043": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Polyendocrine Metabolic Ovarian Syndrome.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198043/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43198042": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Sevabertinib and Acquired Resistance in HER2-Mutant Non-Small-Cell Lung Cancer.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198042/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43190641": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Bitopertin for Erythropoietic Protoporphyria and X-Linked Protoporphyria.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43190641/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_overview_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43190629": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Elranatamab for Relapsed or Refractory Multiple Myeloma after Anti-CD38 Therapy.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43190629/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43190627": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Leukemia-Restricted FOLR1 CAR T Cells for Acute Myeloid Leukemia.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43190627/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43243304": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Guideline concordance of large language models in critical care: a multirater evaluation of retrieval-augmented generation versus standard generative artificial intelligence.",
+            "channel": "PubMed: Clinical guidance across journals",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43243304/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43242404": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Defining Low-Resource Settings in Sepsis Guidelines.",
+            "channel": "PubMed: Clinical guidance across journals",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43242404/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43243317": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Temporal changes in demographics, characteristics and treatments for patients enrolled in the Canadian treatments for COVID-19 trial: a retrospective analysis of a multicentre, randomised controlled trial.",
+            "channel": "PubMed: Major trials and evidence reviews",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43243317/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_overview_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_deep_dive_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43243312": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Evaluation of the efficacy and safety of extracorporeal carbon dioxide removal using PrismaLung+ in critically ill patients in China: a protocol of prospective randomised controlled clinical trial (SPARE study).",
+            "channel": "PubMed: Major trials and evidence reviews",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43243312/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_overview_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43103915": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Effects of fentanyl on diaphragm muscle force in patients undergoing knee arthroplasty: quantifying regression to the mean in diaphragm shear wave elastography. Comment on Br J Anaesth 2026; 137: 858-67.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43103915/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43103914": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Inflammasome-caspase-1 activation is associated with infections in systemic inflammatory response syndrome after cardiac surgery: a prospective translational study.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43103914/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43098779": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "From population targets to personalised titration: translating within-patient electroencephalographic responses into clinical practice.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098779/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43098778": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Postoperative hypotension in patients recovering from noncardiac surgery: from detection to clinically meaningful interpretation. Response to Br J Anaesth 2026; 137: 1846-7.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098778/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43098777": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Impact of high versus low fraction of inspired oxygen for anaesthetic washout and extubation on postoperative pulmonary atelectasis formation and oxygenation: sequential randomisation and inappropriate pooling of oxygen concentrations. Comment on Br J Anaesth 2026; 137: 591-600.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098777/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43098776": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Closed-loop systems for automated hypnotic drug delivery during general anaesthesia: control performance and clinical outcomes. Response to Br J Anaesth 2026; 137: 1851-2.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098776/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43098775": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Impact of high versus low fraction of inspired oxygen for anaesthetic washout and extubation on postoperative pulmonary atelectasis formation and oxygenation: importance of cumulative perioperative oxygen exposure. Comment on Br J Anaesth 2026; 137: 591-600.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098775/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43098774": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Prognostic value of early renal recovery after cardiac surgery-associated acute kidney injury: a retrospective cohort study.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098774/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_overview_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43098773": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "The Difficult Airway Society 2025 guidelines for management of unanticipated difficult tracheal intubation in adults and decommissioning the difficult airway trolley.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43098773/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43140169": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Non-invasive estimation of respiratory effort: a comment on the MIME framework.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43140169/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43133534": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Capillary refill time and perfusion index in sepsis: contrasting associations with mortality.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43133534/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43133526": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Response to: \"Deconstructing cardiovascular heterogeneity in septic shock: V0-LV invariance, vasopressin mismatch, and RVR circularity\".",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43133526/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43127637": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Interpreting left ventricular longitudinal function in critically ill patients.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43127637/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43127489": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Reply to: a need for bedside surrogates of ventriculoarterial coupling in critical care - can MAPSE be of help?",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43127489/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43127638": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "A supervised, biologically informed Innate Immunity Score reflecting immune activation shows prognostic value and potential for treatment stratification in sepsis.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43127638/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_overview_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_deep_dive_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43127628": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "A need for bedside surrogates of ventriculoarterial coupling in critical care - can MAPSE be of help?",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43127628/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43133556": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Time-limited trials are not an ethical compromise for physiologically futile CPR.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43133556/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43133389": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Dynamic EtCO₂/PETCO₂ changes for predicting fluid responsiveness during preload challenge in mechanically ventilated adults: a systematic review and meta-analysis.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43133389/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_overview_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_deep_dive_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43127616": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "GDF15 as a biomarker of metabolic dysfunction and mortality in sepsis and ARDS: a cohort study.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43127616/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43120607": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Physiology-informed management of peripheral VA ECMO in adults with cardiogenic shock: a narrative review and four-domain framework for integrated bedside assessment.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43120607/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_overview_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43120325": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Factors influencing emergency medical services response to trauma during mass casualty incidents: a scoping review.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43120325/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43114556": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Optimising tazobactam dosing in critically ill adult patients without renal replacement therapy: a population pharmacokinetic analysis of individual patient data pooled from multiple clinical studies.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43114556/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43119896": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Defining the added value of inhaled amikacin in Mycobacterium avium complex pulmonary disease.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43119896/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43127689": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "A Tale of Two Associations: Distinguishing Lung Dysfunction Subtypes after Primary Graft Dysfunction.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43127689/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43127687": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Digital CBT-I for Comorbid Insomnia and Sleep Apnea: Sleeping Better, Breathing Better?",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43127687/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43122929": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Objective Assessment of Sleep-Disordered Breathing Prevalence in People Experiencing Homelessness.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43122929/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43122927": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "A crystal-clear view of mucus?",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43122927/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43116575": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Analysis of asthma outcomes across the lifespan uncovers link between airway type 2 inflammation and tissue-resident lymphocytes in older patients.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43116575/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43147745": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Serratus Posterior Superior Intercostal Plane Block versus Intercostal Nerve Block for Postoperative Analgesia After Uniportal Video-Assisted Thoracoscopic Surgery: A Double-Blinded Randomized Trial.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43147745/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43157944": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Exploring Barriers to Video Laryngoscope Recording of Tracheal Intubations in Everyday Clinical Practice: A Survey Study.",
+            "channel": "PubMed: Acta Anaesthesiologica Scandinavica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43157944/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43148844": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Toxic Airborne Exposure in the Modern Warfighter: Contemporary Review for the Treatment Team.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43148844/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43143174": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Incidental Pulmonary Nodule Lung Cancer Risk Prediction: A Large Cohort Analysis from Two Veterans Affairs Health Care Systems.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43143174/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43143173": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Approaching AMA Discharges with a Collaborative Discharge Organizational Focus to Increase Opportunities for Shared Decision-Making.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43143173/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43143695": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Sepsis bundles: a call for caution in times of physiology-driven personalized care.",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43143695/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43144046": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "A four-gene blood transcriptomic panel for immune-status tracking and outcome risk in sepsis.",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43144046/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43143698": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Patient-ventilator asynchrony burden, phenotypes, and clinical outcomes in critically ill adults: a systematic review and meta-analysis.",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43143698/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_overview_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43143760": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Hospital-acquired bloodstream infections in critically ill patients with solid organ transplants: An ancillary study from the EUROBACT-2 database.",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43143760/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_overview_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43153538": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "From Visiting Hours to Partnership: Family Presence and ICU Delirium.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43153538/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43153541": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Identification of Patients at Risk for Sepsis-Related Coagulopathy: A Secondary Analysis of a Multicenter Observational Study.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43153541/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_overview_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43153539": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Assessing the Diagnostic Accuracy of the Stanford Proxy Test for Delirium in a Cardiovascular ICU Population.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43153539/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_overview_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43161029": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Local anesthetic delivered as patient-titratable boluses versus a continuous infusion via perineural popliteal-sciatic catheters after ambulatory foot and ankle surgery: a randomized controlled trial.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43161029/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_overview_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43161028": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Midline sensory coverage after external oblique intercostal block: beyond anatomical findings.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43161028/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43149237": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "High-intensity focused ultrasound ablation with the Neurolyser XR device of medial branch nerves for the treatment of lumbar zygapophyseal joint pain: a randomized, double-blinded, sham-controlled study.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43149237/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43149236": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Rare case of a ventral dural tear following epidural analgesia: alternative mechanisms beyond puncture in an adolescent male with a possible connective tissue disorder.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43149236/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43158682": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Umbilical Cord Milking vs Early Cord Clamping in Nonvigorous Late Preterm and Term Infants: The CORDMILK Randomized Clinical Trial.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43158682/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43161117": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "A practical framework for in-house artificial intelligence rostering in anaesthesia and intensive care.",
+            "channel": "PubMed: KI in Anästhesie/ICU (breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43161117/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43154952": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Responsible use of large language models in manuscript authorship, peer review, and editorial processes. Response to Br J Anaesth 2026; 137: 1600-1.",
+            "channel": "PubMed: KI in Anästhesie/ICU (breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154952/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43154950": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Somatic and psychological predictors of chronic postsurgical pain in cancer patients: ordinal feature validation in chronic postsurgical pain research. Comment on Br J Anaesth 2026; 136: 1330-40.",
+            "channel": "PubMed: KI in Anästhesie/ICU (breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154950/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43172229": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Edward James Moran Campbell and the Venturi mask.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43172229/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43172228": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "When evidence struggles to capture what matters.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43172228/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43186023": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Programmed intermittent epidural bolus for labour analgesia: Finding the optimal combination of intermittent bolus volume and time interval in nulliparous women using randomised pragmatic sequential optimisation.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43186023/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_overview_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43155847": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Breath stacking during extracorporeal membrane oxygenation for acute respiratory distress syndrome: a physiological intervention study.",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43155847/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43155842": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Lung-brain-heart axis in post-cardiac arrest syndrome: autonomic dysfunction as a central driver of multi-organ injury.",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43155842/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43192624": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Withdrawal of life-sustaining therapy as a mediator of illness severity and mortality after cardiac arrest.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43192624/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_overview_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43192623": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Cardiac Arrest and Acute Circulatory Collapse in Patients Supported With Durable Left Ventricular Assist Devices: Insights From the FDA MAUDE Database.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43192623/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43192622": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Infectious complications after cardiac arrest - an observational study of pathogens and antimicrobial treatment.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43192622/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_overview_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43192621": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Start of resuscitation before arrival of the emergency medical services (EMS) system determines survival after out-of-hospital cardiac arrest (OHCA): Cohort analysis of bystander and first responder CPR from the German Resuscitation Registry.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43192621/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43186846": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "How global is global hypoxic-ischemic brain injury?",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43186846/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43186845": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Gastric distension after cardiac arrest: Marker, mediator, or bystander?",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43186845/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43186844": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Prognostic and physiological interpretation of EtCO2 during i-gel ventilation remains uncertain.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43186844/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43206020": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Commentary.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43206020/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43206018": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Two Clocks for Emergency Department Time and Mortality.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43206018/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43206017": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "[Not Available].",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43206017/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43206016": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Confounding in Emergency Department Length of Stay and Mortality.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43206016/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43206015": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "[Not Available].",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43206015/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43206014": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Tranexamic Acid Timing in Major Trauma: Between Hypothesis Generation and Guideline Revision.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43206014/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43206013": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Interpreting Social Vulnerability and Out-of-Hospital Neurologic Emergency Identification.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43206013/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43206011": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Tomorrow Is August.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43206011/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43206010": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "A Young Man With Dyspnea.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43206010/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43206009": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "An Uncommon Cause of Radicular Back Pain.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43206009/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43206008": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "A Man Awoken by Chest Pain.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43206008/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43206007": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "A Rare Cause of Acute Hip Pain.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43206007/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43206006": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Young Infant With Vomiting.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43206006/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43206005": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Man With Dilated Pupil.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43206005/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43206004": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "A Woman With Fever and Left Upper Quadrant Pain.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43206004/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43222245": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Diagnosis of chronic pain among older women and men in the United States from 2008 to 2018: a retrospective cohort study of Medicare beneficiaries.",
+            "channel": "PubMed: Pain",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43222245/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43239892": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "U.S. firm aims to fix sickle cell gene inside patients.",
+            "channel": "PubMed: Science (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43239892/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43239884": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Abandonment of safe medical advice by large language models under patient resistance.",
+            "channel": "PubMed: Science (medizin/biomed breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43239884/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00"
+          },
+          "43206019": {
+            "processed_at_utc": "2026-12-28T05:57:07+00:00",
+            "title": "Corrigendum to The PICHFORK (Pain In CHildren Fentanyl OR Ketamine) Trial: A Randomized Controlled Trial Comparing Intranasal Ketamine and Fentanyl for the Relief of Moderate to Severe Pain in Children With Limb Injuries: Annals of Emergency Medicine 65 (2015) 248-254.e1.",
+            "channel": "PubMed: Annals of Emergency Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43206019/",
+            "screened_at_utc": "2026-12-28T05:57:07+00:00",
+            "sent_overview_at_utc": "2026-12-28T05:57:07+00:00"
           }
         }
       }
     }
   },
-  "updated_at_utc": "2026-12-28T05:54:05+00:00",
+  "updated_at_utc": "2026-12-28T05:57:15+00:00",
   "version": 1,
   "cyberlurch_candidates": {
     "version": 1,
