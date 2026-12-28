@@ -192,8 +192,11 @@ def _source_finding(item: dict, *, language: str = "en") -> str:
 def _study_context(item: dict, facts, language: str) -> str:
     population = _population(facts, item)
     design = str(facts.design or "")
+    nonrandom = re.search(r"\b(?:non[\s‐‑–-]*|not\s+)randomi[sz]", design, re.I)
     kind = ("meta-analysis" if re.search(r"meta[- ]analysis", design + " " + str(item.get("title") or ""), re.I) else
             "systematic review" if re.search(r"systematic review", design + " " + str(item.get("title") or ""), re.I) else
+            "observational study" if nonrandom and facts.observational else
+            "non-randomized study" if nonrandom else
             "noninferiority trial" if re.search(r"noninferior", design, re.I) else
             "randomized trial" if re.search(r"randomi[sz]|\bRCT\b", design, re.I) else
             "observational study" if facts.observational else "study")

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import imaplib
+import json
 import os
 import re
 import ssl
@@ -57,26 +58,38 @@ def failures(raw: bytes):
         yield str(mids[0]), match[1].casefold()
 
 
-def _reports(user, password, since):
+def _reports(user, password, since, stats=None):
     """Bound the read to recent MIME reports in the sender's INBOX on IONOS DE."""
+    stats = {} if stats is None else stats
+    stats.update(attempted=1, complete=0, fetched=0, fetch_errors=0)
     deadline = time.monotonic() + 10
     with imaplib.IMAP4_SSL("imap.ionos.de", 993, ssl_context=ssl.create_default_context(), timeout=4) as box:
         box.login(user, password)
         if box.select("INBOX", readonly=True)[0] != "OK":
             return
+        stats["readonly"] = 1
         status, data = box.uid("SEARCH", None, "SINCE", since.strftime("%d-%b-%Y"),
                                "HEADER", "Content-Type", '"multipart/report"')
-        if status != "OK" or not data or not data[0]:
+        if status != "OK" or not data or not isinstance(data[0], bytes):
             return
-        for uid in reversed(data[0].split()[-20:]):
+        uids = data[0].split()
+        stats.update(search_ok=1, candidates=len(uids), capped=max(0, len(uids) - 20))
+        for uid in reversed(uids[-20:]):
             if time.monotonic() >= deadline:
+                stats["timeout"] = 1
                 return
             status, records = box.uid("FETCH", uid, f"(BODY.PEEK[]<0.{MAX_BYTES}>)")
             if status != "OK":
+                stats["fetch_errors"] += 1
                 continue
+            before = stats["fetched"]
             for part in records or ():
                 if isinstance(part, tuple) and len(part) == 2 and isinstance(part[1], bytes):
+                    stats["fetched"] += 1
                     yield part[1]
+            if stats["fetched"] == before:
+                stats["fetch_errors"] += 1
+        stats["complete"] = int(not stats["capped"] and not stats["fetch_errors"])
 
 
 def held_ids(coordinator, refs, key_id, *, now=None):
@@ -98,21 +111,39 @@ def held_ids(coordinator, refs, key_id, *, now=None):
             eligible[row["message_id"]] = set(row["accepted"])
     user = os.getenv("SMTP_USER", "")
     sender = os.getenv("EMAIL_FROM") or user
+    stats = dict(attempted=0, readonly=0, search_ok=0, complete=0, direct_holds=len(held),
+                 eligible_editions=len(eligible), parse_errors=0, matched_pairs=0, dsn_holds=0)
     if (not eligible or (os.getenv("SMTP_HOST") or "").lower() != "smtp.ionos.de"
             or not user or "@" not in user or parseaddr(sender)[1].casefold() != user.casefold()
             or os.getenv("BOUNCE_IMAP_ENABLED", "1") != "1"):
+        stats["skipped"] = "configuration" if eligible else "no_history"
+        _audit(stats)
         return held
     seen = defaultdict(set)
     addresses = {address.casefold(): ref for address, ref in refs.items()}
     try:
-        for raw in _reports(user, os.environ["SMTP_PASS"], now - WINDOW):
+        for raw in _reports(user, os.environ["SMTP_PASS"], now - WINDOW, stats):
             try:
                 for mid, address in failures(raw):
                     ref = addresses.get(address)
                     if ref and ref in eligible.get(mid, ()):
                         seen[ref].add(mid)
             except Exception:
+                stats["parse_errors"] += 1
                 continue  # One malformed report must not affect other receipts.
     except Exception:
-        pass  # Mailbox unavailable. Re-check at the next new edition.
-    return held | {ref for ref, editions in seen.items() if len(editions) >= 2}
+        stats.update(error=1, complete=0)
+    if stats["parse_errors"]:
+        stats["complete"] = 0
+    pauses = {ref for ref, editions in seen.items() if len(editions) >= 2}
+    stats.update(matched_pairs=sum(map(len, seen.values())), dsn_holds=len(pauses))
+    _audit(stats)
+    return held | pauses
+
+
+def _audit(stats):
+    # Fixed internal counters only. A logging outage must never block SMTP.
+    try:
+        print("[recipient-health] " + json.dumps(stats, sort_keys=True), flush=True)
+    except OSError:
+        pass

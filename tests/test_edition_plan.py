@@ -415,3 +415,12 @@ def test_ambiguous_native_event_cli_writes_auditable_empty_plan(monkeypatch, tmp
     assert plan['reason'] == 'ambiguous_native_schedule_no_op'
     assert plan['entries'] == [] and 'skip=true' in output.read_text().splitlines()
     assert 'modes=' in output.read_text().splitlines()
+
+
+@pytest.mark.parametrize("key", ["cybermed", "cyberlurch"])
+def test_calendar_dispatch_timing_tracks_primary_timer(key):
+    plan = ep.make_plan(key, created_at="2026-12-28T05:50:07Z",
+                        job_started_at="2026-12-28T05:54:20Z", trigger="workflow_dispatch",
+                        request="scheduled", mode="real", logical_date="2026-12-28")
+    assert ep.validate_plan(plan)
+    assert plan["expected_slot"] == "2026-12-28T06:50:00+01:00"
