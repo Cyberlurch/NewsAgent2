@@ -90,7 +90,9 @@ def test_two_distinct_bound_dsns_and_expiry(smtp, monkeypatch, capsys):
     c = Coordinator("cybermed", "daily", period_dates=("2026-10-16",)*2)
     assert not health.held_ids(c, {"two@private.test": latest.suppressed[0]}, latest.recipient_key_id,
                                now=datetime.now(timezone.utc) + timedelta(days=15))
-    assert "private" not in capsys.readouterr().out
+    output = capsys.readouterr().out
+    assert "private" not in output and first.message_id not in output and latest.suppressed[0] not in output
+    assert '"matched_pairs": 2' in output and '"dsn_holds": 1' in output
     journal = json.loads((root / "journal.json").read_text())
     row = journal["editions"][latest.edition_id]
     for bad in [row["accepted"], ["raw@private.test"], "wrong_type"]:
@@ -134,7 +136,9 @@ def test_read_only_and_bounded(monkeypatch):
             assert cmd == "FETCH" and args[1] == "(BODY.PEEK[]<0.65536>)"
             return "OK", [(b"metadata", args[0]), b")"]
     monkeypatch.setattr(health.imaplib, "IMAP4_SSL", Inbox)
-    results = list(health._reports("sender", "mock", datetime.now(timezone.utc)))
+    stats = {}
+    results = list(health._reports("sender", "mock", datetime.now(timezone.utc), stats))
+    assert stats["capped"] == 4 and stats["fetched"] == 20 and not stats["complete"]
     assert results == [str(i).encode() for i in range(24, 4, -1)]
 
 
@@ -177,3 +181,26 @@ def test_receipt_repair_cannot_extend_direct_hold(smtp):
     row = c.journal["editions"][receipt.edition_id]
     row["hard_bounce_at_utc"] = (datetime.now(timezone.utc) - timedelta(days=15)).isoformat()
     assert not health.held_ids(c, {"two@private.test": receipt.rejected[0]}, receipt.recipient_key_id)
+
+
+@pytest.mark.parametrize("status,expected", [("OK", 1), ("NO", 0)])
+def test_empty_search_distinguished_from_unavailable(smtp, monkeypatch, capsys, status, expected):
+    class Empty:
+        def __init__(self, *args, **kwargs): pass
+        def __enter__(self): return self
+        def __exit__(self, *args): pass
+        def login(self, *args): pass
+        def select(self, box, readonly): return ("OK" if readonly else "NO", [])
+        def uid(self, command, *args):
+            assert command == "SEARCH"
+            return status, [b""]
+
+    monkeypatch.setattr(health.imaplib, "IMAP4_SSL", Empty)
+    monkeypatch.setenv("SMTP_HOST", "smtp.ionos.de")
+    send(12)
+    send(13)
+    rows = [json.loads(line.split(" ", 1)[1]) for line in capsys.readouterr().out.splitlines()
+            if line.startswith("[recipient-health] ")]
+    assert rows[-1]["attempted"] == rows[-1]["readonly"] == 1
+    assert rows[-1]["search_ok"] == rows[-1]["complete"] == expected
+    assert rows[-1]["matched_pairs"] == 0

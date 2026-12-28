@@ -110,6 +110,9 @@ def make_plan(key, *, created_at, job_started_at, trigger, request='scheduled', 
     calendar_dispatch = trigger == 'workflow_dispatch' and request == 'scheduled'
     if calendar_dispatch and (not logical_date or day != created.astimezone(STO).date() or month_override or year_override):
         raise ValueError('edition_calendar_dispatch_requires_current_date')
+    if calendar_dispatch:
+        # Primary local timer. Keep the content reference and native cron slots separate.
+        slot = datetime.combine(day, time(6, 50), STO)
     modes = planned_modes(key,day) if request=='scheduled' else list(CADENCES) if request=='all' else [request]
     entries = [] if ambiguous_native else [entry_for(key,cadence,day,'schedule' if calendar_dispatch else trigger,mode,month_override,year_override) for cadence in modes]
     plan = dict(schema_version=1, report_key=key, trigger=trigger, mode=mode, workflow_run_id=str(run_id),

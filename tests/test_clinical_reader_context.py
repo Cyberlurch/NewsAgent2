@@ -215,3 +215,15 @@ def test_stale_or_wrong_paper_reader_metadata_is_not_trusted(change):
     if change == "version": item["clinical_summary"]["facts_version"] = "0" * 64
     if change == "error": item["clinical_summary"]["text"] = "Provider error: insufficient_quota. Contact support."
     assert not verified_reader_summary(item)
+
+
+@pytest.mark.parametrize("design,kind", [
+    ("Prospective, non-randomized, triple-blind observational study.", "observational study"),
+    ("Nonrandomised study", "non-randomized study"),
+    ("Randomized trial", "randomized trial"),
+])
+def test_design_negation_is_preserved_in_reader_context(design, kind):
+    from newsagent2.pubmed_presentation import _study_context
+    facts = SimpleNamespace(design=design, observational="observational" in design,
+                            intervention_comparator="", population="", evidence="")
+    assert _study_context({"title": "Diagnostic accuracy in adults"}, facts, "en").startswith("The " + kind + " addressed")
