@@ -33,6 +33,23 @@ def test_review_targets_override_the_calendar(monkeypatch):
         "Cybermed Year in Review · 2024")
 
 
+@pytest.mark.parametrize("cadence,title,subject", [
+    ("daily", "Cybermed Report", "Cybermed Daily · 29 Dec 2026"),
+    ("weekly", "Cybermed Weekly Report", "Cybermed Weekly · 28–30 Dec 2026"),
+])
+def test_inbox_opens_with_saved_issue_date_and_first_paper(cadence, title, subject):
+    md = f"# {title}\n\n*2027-01-04 10:15*\n\n"
+    if cadence == "weekly":
+        md += ("Period: 2026-12-28 to 2026-12-30.\n"
+               "This period: 1 paper, 0 FOAMed articles and 0 top picks (⭐).\n\n")
+    md += "## Papers\n\n**[Trial](https://example.test/a)**\n\n**BOTTOM LINE:** Benefit remains uncertain."
+    html = emailer._render_email_html(md, report_key="cybermed", cadence=cadence, subject=subject)
+    plain = emailer._plain_email(html)
+    assert plain.startswith(subject + "\n") and "Benefit remains uncertain." in plain
+    for view in (html, plain):
+        assert not any(term in view for term in ("Period:", "This period:", "2027-01-04", "10:15"))
+
+
 def test_yearly_queue_matches_its_saved_issue(monkeypatch, tmp_path):
     from newsagent2 import main
 

@@ -564,7 +564,7 @@ def _scorecard(soup, tag, text):
     tag.replace_with(table)
 
 
-def _style_cybermed_html(html: str, *, cadence: str = "") -> str:
+def _style_cybermed_html(html: str, *, cadence: str = "", subject: str = "") -> str:
     """Give Cybermed explicit spacing without relying on mail-client defaults.
 
     Styles are inline because many email clients discard document stylesheets.
@@ -572,7 +572,7 @@ def _style_cybermed_html(html: str, *, cadence: str = "") -> str:
     No external fonts, images or stylesheets are requested.
     """
     soup = BeautifulSoup(html, "html.parser")
-    brief(soup, cadence=cadence)
+    brief(soup, cadence=cadence, subject=subject)
     styles = {
         "h1": "font-size:28px;line-height:1.25;margin:0 0 12px;font-weight:700;",
         "h2": "font-size:22px;line-height:1.3;color:#075b5a;margin:26px 0 14px;padding-bottom:8px;border-bottom:2px solid #a6d9d3;",
@@ -652,14 +652,14 @@ def _style_cybermed_html(html: str, *, cadence: str = "") -> str:
     return str(wrapper)
 
 
-def _render_email_html(md_body: str, *, report_key: str, cadence: str) -> str:
+def _render_email_html(md_body: str, *, report_key: str, cadence: str, subject: str = "") -> str:
     """Use the same deterministic presentation for sending and offline previews."""
     report_key, cadence = report_key.lower(), cadence.lower()
     clean, _, _ = _extract_run_metadata_for_email(md_body)
     html = _reader_html(_safe_markdown_to_html(clean, preserve_line_breaks=report_key == "cybermed",
                                                 allow_raw_fallback=report_key != "cybermed"))
     if report_key == "cybermed":
-        return _style_cybermed_html(html, cadence=cadence)
+        return _style_cybermed_html(html, cadence=cadence, subject=subject)
     if report_key == "cyberlurch":
         return _style_cyberlurch_longform_html(html)
     return html
@@ -790,7 +790,7 @@ def send_markdown(subject: str, md_body: str, *, coordinator: Coordinator | None
         coordinator.generated(md_without_metadata, finalization)
         raise DeliveryError(coordinator.failure("smtp_configuration_missing", generated=True))
     try:
-        html = _render_email_html(md_without_metadata, report_key=report_key, cadence=report_mode)
+        html = _render_email_html(md_without_metadata, report_key=report_key, cadence=report_mode, subject=subject)
         if managed and (set(stop_links) != set(to_list) or not html.endswith("</td></tr></table>")):
             raise ValueError("invalid_personal_delivery")
         plain = _plain_email(html)

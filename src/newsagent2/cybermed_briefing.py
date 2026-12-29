@@ -285,15 +285,37 @@ def _review_focus(soup, rows, annual):
         line.insert_after(box)
 
 
-def _trim_review_intro(soup, annual):
-    # The audit copy includes counts, coverage and generation time. The
-    # period is already in the masthead. Retain any actual editorial prose.
-    for p in soup.find_all("p"):
-        if not p.a and re.fullmatch(
-                r"\d{4}-\d\d-\d\d \d\d:\d\d|(?:Period: [\d-]+ to [\d-]+\. )?"
-                r"This period: \d+ papers?, \d+ FOAMed articles? and \d+ top picks? \(⭐\)\."
-                r"|Period: [\d-]+ to [\d-]+\.", _text(p)):
+def _edition_intro(soup, cadence, subject):
+    """Keep the saved issue date instead of the time the mail was generated."""
+    heading = soup.h1
+    if not heading:
+        return
+    dated = cadence in {"monthly", "yearly"}
+    if (cadence in {"daily", "weekly"} and heading.string
+            and _text(heading) in {"Cybermed", "Cybermed Report", "The Cybermed Report",
+                                   "Cybermed Daily", "Cybermed Weekly Report"}
+            and re.fullmatch(rf"Cybermed {cadence.title()} · [0-9A-Za-z –]+\d{{4}}", subject)):
+        heading.string = subject
+        dated = True
+    for p in heading.find_next_siblings():
+        if p.name in {"h2", "hr"}:
+            break
+        if p.name != "p" or p.a:
+            continue
+        if re.fullmatch(r"\d{4}-\d\d-\d\d \d\d:\d\d(?: Uhr)?", _text(p)):
             p.decompose()
+            continue
+        intro = re.fullmatch(
+            r"(?P<period>Period: [\d-]+ to [\d-]+\.)? ?"
+            r"(?:This period: \d+ papers?, \d+ FOAMed articles? and \d+ top picks? \(⭐\)\.)?", _text(p))
+        if intro and intro.group():
+            if not dated and intro["period"]:
+                p.string = intro["period"]
+            else:
+                p.decompose()
+
+
+def _trim_review_intro(soup, annual):
     # When a saved summary opens by quoting the linked title verbatim,
     # keep the actual conclusion. No broad similarity or numeric matching.
     for title in soup.select("p > strong > a[href]"):
@@ -317,7 +339,8 @@ def _trim_review_intro(soup, annual):
         heading.decompose()
 
 
-def brief(soup: BeautifulSoup, *, cadence=""):
+def brief(soup: BeautifulSoup, *, cadence="", subject=""):
+    _edition_intro(soup, cadence, subject)
     annual = cadence == "yearly" and _heading(soup, "Top papers of the year") is not None
     review = annual or cadence == "monthly"
     papers = _heading(soup, "Top papers of the year" if annual else "Papers")
