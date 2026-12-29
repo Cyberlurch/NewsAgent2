@@ -7,6 +7,7 @@ import os
 import re
 
 MANAGE = "https://democrit.org/cybermed/#manage"
+STOP = "https://democrit.org/cybermed/#avsluta/"
 CADENCES = ("daily", "weekly", "monthly")
 SOURCE = "cybermed_subscriptions"
 _LIMIT = 1024 * 1024
@@ -73,18 +74,34 @@ def _post(action, fields):
         raise RuntimeError("cybermed_subscription_service_unavailable") from None
 
 
-def audience(cadence):
+def audience(cadence, *, stop_links: dict[str, str] | None = None):
+    """Only delivery requests personal links. Bind them before any holds or filtering."""
     if cadence not in (*CADENCES, "yearly", "topics"):
         raise ValueError("unknown_cadence")
-    data = _post("audience", {"cadence": cadence})
     field = "recipients" if cadence == "topics" else "emails"
-    if set(data) != {"ok", field} or not isinstance(data[field], list):
+    options = {"with_unsubscribe": True} if stop_links is not None else {}
+    data = _post("audience", {"cadence": cadence, **options})
+    keys = {"ok", field}
+    if stop_links is not None:
+        keys.add("unsubscribe")
+    if set(data) != keys or not isinstance(data[field], list):
         raise RuntimeError("invalid_subscription_response")
+    rows = data[field]
+    if cadence == "topics" and not all(isinstance(row, dict) for row in rows):
+        raise RuntimeError("invalid_subscription_response")
+    addresses = [mailbox(row.get("email") if cadence == "topics" else row) for row in rows]
+    if stop_links is not None:
+        tokens = data["unsubscribe"]
+        if (not isinstance(tokens, list) or len(tokens) != len(addresses)
+                or not all(isinstance(t, str) and re.fullmatch(r"[a-f0-9]{64}", t) for t in tokens)
+                or len(set(tokens)) != len(tokens) or len(set(addresses)) != len(addresses)):
+            raise RuntimeError("invalid_subscription_response")
+        stop_links.update({addr: STOP + t for addr, t in zip(addresses, tokens, strict=True)})
     if cadence == "topics":
         # Strict profile schema, active flag, topic validation and duplicate
         # rejection are shared with the existing isolated team sender.
-        return json.dumps({"version": 2, "recipients": data[field]})
-    return list(dict.fromkeys(mailbox(value) for value in data[field]))
+        return json.dumps({"version": 2, "recipients": rows})
+    return list(dict.fromkeys(addresses))
 
 
 def _check_import_counts(profiles):

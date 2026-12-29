@@ -100,10 +100,11 @@ def subscriptions(raw):
     return active
 
 
-def _profiles(mode):
+def _profiles(mode, *, stop_links=None):
     if mode == "real":
         from newsagent2.subscriptions import audience, managed
-        return subscriptions(audience("topics") if managed() else os.getenv("TEAM_SUBSCRIPTIONS_JSON", ""))
+        return subscriptions(audience("topics", stop_links=stop_links) if managed()
+                             else os.getenv("TEAM_SUBSCRIPTIONS_JSON", ""))
     from newsagent2.emailer import _delivery_recipients
     recipients, source = _delivery_recipients("cybermed", "daily", "test")
     if len(recipients) != 1 or source != "test_config":
@@ -235,22 +236,27 @@ def _markdown(rows, archive, topics, cadence, start, end):
             md.append("**For discussion**  " + _literal(club["discussion"]))
     if len(normal) > len(shown):
         md.append(f"{len(normal) - len(shown)} more matches in [the archive]({PORTAL}#archive).")
-    md.append(f"[Manage subscription or unsubscribe]({MANAGE})")
     return "\n\n".join(md)
 
 
-def _message(address, sender, opaque, body, cadence, day):
+def _message(address, sender, opaque, body, cadence, day, *, stop_link=None):
     from newsagent2 import emailer
     assert_no_generation_error_text(body, boundary="team_email")
+    if not stop_link:
+        body += f"\n\n[Manage subscription or unsubscribe]({MANAGE})"
     rendered = emailer._render_email_html(body, report_key="cybermed", cadence=cadence)
-    msg = EmailMessage(policy=SMTP)
+    plain = emailer._plain_email(rendered)
+    if stop_link:
+        plain, rendered = emailer._subscription_footer(plain, rendered, stop_link)
+    # Keep the complete HTTPS List-Unsubscribe URI on one ASCII header line.
+    msg = EmailMessage(policy=SMTP.clone(max_line_length=160))
     msg["From"], msg["To"] = sender, address
     msg["Message-ID"] = f"<{opaque}@newsagent2.invalid>"
     msg["Date"] = format_datetime(datetime.now(ZoneInfo("Europe/Stockholm")))
-    msg["List-Unsubscribe"] = f"<{MANAGE}>"
+    msg["List-Unsubscribe"] = f"<{stop_link or MANAGE}>"
     prefix = "[TEST] " if cadence == "sample" else ""
     msg["Subject"] = f"{prefix}Cybermed · Team edition · {cadence.title()} · {day}"
-    msg.set_content(emailer._plain_email(rendered))
+    msg.set_content(plain)
     msg.add_alternative(rendered, subtype="html")
     return msg.as_bytes()
 
@@ -301,7 +307,8 @@ def _run(mode, claim):
         counts["disabled"] = 1
         return counts
     day = _today()
-    due = [(addr, freq, topics, span) for addr, freq, topics in _profiles(mode)
+    stop_links = {}
+    due = [(addr, freq, topics, span) for addr, freq, topics in _profiles(mode, stop_links=stop_links)
            if (span := period(day, freq))]
     if not due:
         return counts
@@ -325,7 +332,7 @@ def _run(mode, claim):
         identity = f"team:{address}:{cadence}:{start}:{end}" if mode == "real" else f"team-test:{run}:{address}"
         opaque = _mac(key, identity)
         body = _markdown(rows, archive, topics, cadence, start, end)
-        payload = _message(address, sender, opaque, body, cadence, end)
+        payload = _message(address, sender, opaque, body, cadence, end, stop_link=stop_links.get(address))
         accepted = _send(claim, opaque, sender, address, payload)
         counts["accepted" if accepted else "already_claimed"] += 1
     return counts

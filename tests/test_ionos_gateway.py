@@ -61,15 +61,22 @@ def check_cli(tmp_path):
     # Exercise the complete HTTP entry point with synthetic requests from stdin.
     worker = host / "cybermed-service.php"
     script = worker.read_text(encoding="utf-8").replace("if (PHP_SAPI==='cli') return;", "")
-    worker.write_text(script.replace("php://input", "php://stdin"), encoding="utf-8")
+    worker.write_text(script.replace("php://input", "php://stdin")
+                      .replace("return mail(", "return test_mail("), encoding="utf-8")
     gateway.write_text(code, encoding="utf-8")
 
-    def request(action, status, key=None, **data):
+    def request(action, status, key=None, *, method="POST", origin=None, **data):
         server = dict(DOCUMENT_ROOT=str(root), HTTPS="on", HTTP_HOST="democrit.org",
-                      REQUEST_METHOD="POST", CONTENT_TYPE="application/json", REMOTE_ADDR="192.0.2.1")
+                      REQUEST_METHOD=method, CONTENT_TYPE="application/json", REMOTE_ADDR="192.0.2.1")
         if key:
             server["HTTP_X_CYBERMED_KEY"] = key
+        if origin:
+            server["HTTP_ORIGIN"] = origin
         setup = """$_SERVER=json_decode(getenv('SERVER_FIXTURE'),true);
+            function test_mail($to,$subject,$body,$headers) {
+                file_put_contents('outbox.txt',$body);
+                return true;
+            }
             register_shutdown_function(function(){fwrite(STDERR,(string)(http_response_code() ?: 200));});
             require 'democrit/cybermed/subscriptions.php';"""
         result = subprocess.run([php, "-d", "disable_functions=mail", "-r", setup], cwd=host,
@@ -91,6 +98,29 @@ def check_cli(tmp_path):
         assert request("audience", 403, key, cadence="weekly") == denied
     assert request("audience", 200, READ, cadence="weekly") == dict(ok=True, emails=[row["email"]])
     assert request("audience", 200, READ, cadence="daily") == dict(ok=True, emails=[])
+    for key in (None, IMPORT):
+        assert request("audience", 403, key, cadence="weekly", with_unsubscribe=True) == denied
+    result = request("audience", 200, READ, cadence="weekly", with_unsubscribe=True)
+    token, = result["unsubscribe"]
+    assert re.fullmatch("[a-f0-9]{64}", token)
+    assert request("audience", 200, READ, cadence="daily", with_unsubscribe=True) == dict(
+        ok=True, emails=[], unsubscribe=[])
+    website = "https://democrit.org"
+    assert request("request_stop", 200, origin=website, email="missing@example.test") == {"ok": True}
+    outbox = host / "outbox.txt"
+    assert not outbox.exists()
+    assert request("request_stop", 200, origin=website, email=row["email"]) == {"ok": True}
+    message = outbox.read_text(encoding="utf-8")
+    assert "https://democrit.org/cybermed/#avsluta/" + token in message
+    assert message.count("https://") == 1 and row["email"] not in message and "#manage" not in message
+    assert request("unsubscribe", 403, method="GET", origin=website, token=token) == denied
+    assert request("unsubscribe", 400, origin="https://example.test", token=token)["ok"] is False
+    assert request("unsubscribe", 400, READ, token=token)["ok"] is False
+    assert request("open", 403, origin=website, token=token) == denied
+    assert request("audience", 200, READ, cadence="weekly", with_unsubscribe=True) == result
+    assert request("unsubscribe", 200, origin=website, token=token) == {"ok": True}
+    assert request("unsubscribe", 403, origin=website, token=token) == denied
+    assert request("audience", 200, READ, cadence="weekly") == dict(ok=True, emails=[])
     assert row["email"].encode() not in (host / "cybermed-private/profiles.sqlite").read_bytes()
     assert [p for p in root.rglob("*") if p.is_file()] == [gateway]
 

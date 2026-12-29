@@ -211,3 +211,20 @@ footer .textlink{display:inline-block;padding-block:.28rem}
  .hero .row .bare{font-size:.87rem;padding:.45rem .22rem}
  .hero .row .link{padding:.62rem .72rem}
 }
+.top [data-act="avsluta"],.subLinks button{min-height:44px;text-decoration:underline;text-underline-offset:.2em}
+.subLinks{display:flex;flex-wrap:wrap;column-gap:1.2rem;margin-top:.35rem}
+.subLinks+form .subLabel{margin-top:.65rem}
+@media(max-width:640px){
+ .top .actions{gap:.7rem}
+ .top .actions button{font-size:.875rem}
+}
+@media(max-width:440px){
+ .top .brand svg{display:none}
+ .top .btn{padding-inline:.6rem}
+}
+@media(max-width:370px){
+ .top{padding-inline:.35rem .65rem;gap:.12rem}
+ .top .actions{gap:.5rem}
+ .top .actions button{font-size:.8125rem}
+ .top .btn{padding-inline:.48rem}
+}

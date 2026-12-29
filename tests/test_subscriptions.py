@@ -1,11 +1,12 @@
 """Simulated HTTPS, SMTP and migration. No real addresses or network."""
-from email import message_from_string
+from email import message_from_bytes, message_from_string, policy
 from email.message import Message
 import json
 import os
 from pathlib import Path
 from unittest.mock import Mock
 
+import smtplib
 import pytest
 import yaml
 
@@ -33,7 +34,8 @@ def configured(monkeypatch, tmp_path):
     reply.status = 200
     reply.headers = Message()
     reply.headers["Content-Type"] = "application/json; charset=utf-8"
-    reply.read.return_value = b'{"ok":true,"emails":["One@example.test","one@example.test","two@example.test"]}'
+    reply.read.return_value = json.dumps({"ok": True, "emails": ["One@example.test","two@example.test"],
+                                          "unsubscribe": ["c"*64, "d"*64]}).encode()
     monkeypatch.setattr(sub.http.client, "HTTPSConnection", fake)
     return fake, conn, reply
 
@@ -53,15 +55,29 @@ def test_dynamic_delivery_and_static_isolation(configured, monkeypatch, capsys):
     method, path, body, headers = conn.request.call_args.args
     assert (method, path) == ("POST", "/cybermed/subscriptions.php")
     assert headers["X-Cybermed-Key"] == "a"*64
-    assert json.loads(body) == {"action":"audience", "cadence":"daily"}
-    _, recipients, text = smtp.return_value.sendmail.call_args.args
-    msg = message_from_string(text)
-    assert recipients == ["one@example.test","two@example.test"]
-    assert msg["To"] == "out@example.test"
-    assert msg["List-Unsubscribe"] == "<"+sub.MANAGE+">"
-    assert all(sub.MANAGE in part.get_payload(decode=True).decode() for part in msg.walk() if not part.is_multipart())
+    assert json.loads(body) == {"action":"audience", "cadence":"daily", "with_unsubscribe":True}
+    calls = smtp.return_value.sendmail.call_args_list
+    assert len(calls) == 2 and smtp.call_count == 1
+    ids = set()
+    for call, recipient, symbol, other in zip(calls, ["one@example.test", "two@example.test"], "cd", "dc"):
+        _, recipients, text = call.args
+        msg = message_from_string(text, policy=policy.default)
+        assert recipients == [recipient] and msg["To"] == recipient
+        assert msg["Cc"] is msg["Bcc"] is None
+        ids.add(msg["Message-ID"])
+        personal = sub.STOP + symbol*64
+        assert str(msg["List-Unsubscribe"]).strip() == "<"+personal+">"
+        parts = list(msg.iter_parts())
+        assert len(parts) == 2
+        for part in parts:
+            body = part.get_content()
+            assert body.count(personal) == 1 and sub.MANAGE in body
+            assert "Avprenumerera" in body and other*64 not in body and "@example.test" not in body
+            assert body.index("Clinical result.") < body.index(sub.MANAGE) < body.index(personal)
+    assert len(ids) == 2
     output = capsys.readouterr().out + path_for("DELIVERY_JOURNAL_PATH").read_text()
-    assert "@example.test" not in output and "a"*64 not in output
+    output += "".join(p.read_text() for p in Path(os.environ["REPORT_DIR"]).rglob("*.json"))
+    assert "@example.test" not in output and all(s*64 not in output for s in "acd")
     monkeypatch.delenv("CYBERMED_AUDIENCE_KEY")
     with pytest.raises(RuntimeError):
         emailer._delivery_recipients("cybermed","daily","real")
@@ -101,6 +117,8 @@ def test_empty_platform_audience_skips_no_receipt_or_replay(configured, monkeypa
     monkeypatch.setattr(main, "_main", generate)
     main.main()
     smtp.assert_not_called()
+    reply.read.return_value = b'{"ok":true,"emails":[],"unsubscribe":[]}'
+    assert sub.audience("weekly", stop_links={}) == []
     row = next(iter(delivery.load_journal(path_for("DELIVERY_JOURNAL_PATH"))["editions"].values()))
     assert delivery.clinical_skip(row) and row["category"] == "no_active_subscribers" and not row["recovery"]
     assert delivery.clinical_skip(dict(row, category="empty_report_policy"))
@@ -268,3 +286,84 @@ def test_import_http_errors_are_fixed_labels(migration, status, category):
         sub._post("import", {"profiles": []})
     assert sub._failure_category(err.value) == category
     reply.read.assert_not_called()
+
+
+@pytest.mark.parametrize("tokens", [None, [], ["c"*64], ["c"*64]*2, ["c"*64, "x"*64],
+                                     ["c"*64, 42], ["c"*64, "d"*64+"\n"]])
+def test_malformed_stop_links_fail_before_smtp(configured, monkeypatch, tokens):
+    _, _, reply = configured
+    data = {"ok": True, "emails": ["a@example.test", "b@example.test"]}
+    if tokens is not None:
+        data["unsubscribe"] = tokens
+    reply.read.return_value = json.dumps(data).encode()
+    smtp = Mock()
+    monkeypatch.setattr(emailer.smtplib, "SMTP", smtp)
+    with pytest.raises(RuntimeError, match="invalid_subscription_response"):
+        emailer.send_markdown("Cybermed", "Clinical report")
+    smtp.assert_not_called()
+
+
+def test_personal_delivery_retries_only_verified_rejection(configured, monkeypatch):
+    _, _, reply = configured
+    addresses = ["one@example.test", "two@example.test", "three@example.test"]
+    reply.read.return_value = json.dumps({"ok": True, "emails": addresses,
+                                          "unsubscribe": [v*64 for v in "cde"]}).encode()
+    smtp = Mock()
+    send = smtp.return_value.sendmail
+    send.side_effect = [{}, smtplib.SMTPRecipientsRefused({addresses[1]: (550,b"5.1.1 rejected")}), {}, {}]
+    monkeypatch.setattr(emailer.smtplib, "SMTP", smtp)
+    with pytest.raises(delivery.DeliveryError) as err:
+        emailer.send_markdown("Cybermed", "Clinical report")
+    result = err.value.result
+    assert result.status == "partially_accepted" and len(result.accepted) == 2
+    assert len(result.rejected) == 1 and result.rejected == result.hard_bounces
+    assert not result.unknown
+    result = emailer.send_markdown("Cybermed", "Clinical report", retry_rejected=True)
+    assert result.status == "accepted_by_smtp" and len(result.accepted) == 3
+    assert [c.args[1] for c in send.call_args_list] == [[a] for a in addresses+[addresses[1]]]
+    original, retried = [message_from_string(send.call_args_list[i].args[2], policy=policy.default)
+                         for i in (1, 3)]
+    assert original["Message-ID"] == retried["Message-ID"]
+    assert sub.STOP+"d"*64 in retried["List-Unsubscribe"]
+
+
+@pytest.mark.parametrize("error", [TimeoutError(), {"stranger@example.test": (550,b"rejected")}, None])
+def test_uncertain_individual_delivery_preserves_prior_acceptance(configured, monkeypatch, error):
+    smtp = Mock()
+    send = smtp.return_value.sendmail
+    send.side_effect = [{}, error]
+    monkeypatch.setattr(emailer.smtplib, "SMTP", smtp)
+    for retry in (False, True):
+        with pytest.raises(delivery.DeliveryError) as err:
+            emailer.send_markdown("Cybermed", "Clinical report", retry_rejected=retry)
+        result = err.value.result
+        assert result.status == "outcome_unknown" and len(result.accepted) == len(result.unknown) == 1
+        assert not result.rejected
+    assert send.call_count == 2
+
+
+def test_personalised_team_message_uses_only_own_stop_link(configured, monkeypatch):
+    from datetime import date
+    from tools import cybermed_teams as teams
+    _, conn, reply = configured
+    monkeypatch.setenv("GITHUB_REF", "refs/heads/main")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    rows = [{"email": who+"@example.test", "areas":["renal"], "cadence":cadence,
+             "confirmed":True, "enabled":True} for who, cadence in (("one","monthly"), ("two","weekly"))]
+    reply.read.return_value = json.dumps({"ok":True,"recipients":rows,"unsubscribe":["c"*64,"d"*64]}).encode()
+    monkeypatch.setattr(teams, "_today", lambda:date(2026,12,25))
+    monkeypatch.setattr(teams, "_held", lambda *_:set())
+    monkeypatch.setattr(teams, "_library", lambda:({}, []))
+    monkeypatch.setattr(teams, "select", lambda *_:[{}])
+    monkeypatch.setattr(teams, "_markdown", lambda *_:"Clinical report")
+    send = Mock(return_value=True)
+    monkeypatch.setattr(teams, "_send", send)
+    assert teams.run("real", lambda _: True)["accepted"] == 1
+    assert json.loads(conn.request.call_args.args[2]) == {"action":"audience","cadence":"topics","with_unsubscribe":True}
+    msg = message_from_bytes(send.call_args.args[-1], policy=policy.default)
+    assert msg["To"] == "two@example.test"
+    assert str(msg["List-Unsubscribe"]).strip() == "<"+sub.STOP+"d"*64+">"
+    for part in msg.iter_parts():
+        body = part.get_content()
+        assert "Avprenumerera" in body and sub.STOP+"d"*64 in body and "c"*64 not in body
+        assert body.count(sub.MANAGE) == 1
