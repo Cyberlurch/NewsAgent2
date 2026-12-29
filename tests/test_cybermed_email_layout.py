@@ -163,7 +163,7 @@ def test_actual_mime_has_styled_html_plaintext_and_unchanged_receipt_identity(mo
 
 
 @pytest.mark.parametrize("key,title,accent", [
-    ("cybermed", "Cybermed Weekly Report", "#00776f"),
+    ("cybermed", "Cybermed Weekly Report", "#115f79"),
     ("cyberlurch", "The Cyberlurch Report — Weekly", "#f4be5e"),
 ])
 def test_wordmark_is_self_contained_and_only_cybermed_suppresses_coverage(key, title, accent):
