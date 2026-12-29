@@ -49,9 +49,16 @@ After a claim with uncertain delivery, check SMTP before any resend.
    markers in a separate deployment copy of web/cybermed/subscriptions.php
    with the SHA-256 digests of the respective hex strings (no newline).
    Set __EDITOR__ to the verified editorial mailbox for this domain.
-   Keep raw keys out of Git, web assets and logs. Upload the prepared
-   subscriptions.php under /cybermed/. Check the HTTPS endpoint using the
-   read credential in X-Cybermed-Key with JSON action check.
+   Keep raw keys out of Git, web assets and logs. Run
+   `python tools/ionos/build.py /private/configured.php /private/package`
+   outside any served directory. Install private/cybermed-service.php in
+   the parent of the document root. Only public/subscriptions.php goes
+   into /cybermed/ alongside index.html. It contains no mailbox, keys or
+   digests. The public entry point checks the PHP version and location.
+   Run `python tests/test_ionos_gateway.py` for the isolated integration test.
+   Check the HTTPS endpoint using the read credential in X-Cybermed-Key
+   with JSON action check. Confirm mail support and verify anonymous
+   requests cannot list or import profiles before cutover.
 3. For initial setup only, supply CYBERMED_IMPORT_KEY as an Actions secret.
    To check the expected size before transfer, also supply a temporary
    CYBERMED_IMPORT_COUNTS secret, a JSON object with integer fields daily,

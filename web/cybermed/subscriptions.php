@@ -308,12 +308,7 @@ function adminCookie(string $value): void {
         'path'=>'/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']),'unavailable');
 }
 if (PHP_SAPI==='cli') return;
-ini_set('display_errors','0');
-header('Content-Type: application/json; charset=utf-8');
-header('Cache-Control: private, no-store');
-header('X-Content-Type-Options: nosniff');
-header('X-Robots-Tag: noindex');
-header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'");
+if (!defined('CYBERMED_SITE_ROOT')) { http_response_code(403); exit; }
 try {
     $max=isset($_SERVER['HTTP_X_CYBERMED_KEY'])?524288:4096;
     $raw=file_get_contents('php://input',false,null,0,$max+1);
@@ -323,7 +318,7 @@ try {
     serviceAuth($input['action'],$_SERVER);
     // Never create a database below this site's document root.
     $root=realpath($_SERVER['DOCUMENT_ROOT']??'');
-    ensure($root!==false && $root===dirname(__DIR__),'unavailable');
+    ensure($root!==false && $root===CYBERMED_SITE_ROOT && dirname($root)===__DIR__,'unavailable');
     $db=database(dirname($root).'/cybermed-private',in_array($input['action'],['check','import'],true));
     $response=executeRequest($db,$input,$_SERVER['REMOTE_ADDR']??'',$_COOKIE[COOKIE_NAME]??null,'sendLink','adminCookie');
     echo json_encode($response,JSON_THROW_ON_ERROR);
