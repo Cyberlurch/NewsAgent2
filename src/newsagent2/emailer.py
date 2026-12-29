@@ -232,6 +232,9 @@ def _get_recipients_union(report_key: str) -> Tuple[List[str], str]:
 def _plain_email(html: str) -> str:
     """Preserve source links, lists and clinical comparisons in the text part."""
     soup = BeautifulSoup(html, "html.parser")
+    # A stacked date in HTML reads as one issue line in text-only clients.
+    for stamp in soup.select("h1 span.issue-date"):
+        stamp.insert_before(" · ")
     # Reconstitute one line per scorecard before processing nested layout tables.
     # Reader input cannot set classes or custom attributes.
     for table in soup.select("table.rating"):
@@ -401,8 +404,10 @@ def cybermed_subject(base: str, cadence: str, *, today: date | None = None, targ
 
 def _cybermed_heading(title: str, cadence: str) -> str:
     """Read the issue's own title, never the current clock, when rendering stored mail."""
-    if cadence == "daily" and title in {"The Cybermed Report", "Cybermed Report"}:
-        return "Cybermed Daily"
+    if title in {"Cybermed", "The Cybermed Report", "Cybermed Report"}:
+        edition = {"daily": "Daily", "weekly": "Weekly", "monthly": "Monthly", "yearly": "Year in Review"}
+        if cadence in edition:
+            return f"Cybermed {edition[cadence]}"
     if cadence == "monthly" and (match := re.fullmatch(
             r"Cybermed Monthly Report [–—-] (\d{4})-(0[1-9]|1[0-2])", title)):
         return f"Cybermed Monthly · {_MONTHS[int(match[2]) - 1]} {match[1]}"
@@ -411,20 +416,23 @@ def _cybermed_heading(title: str, cadence: str) -> str:
     return title
 
 
+# Background, title and accent. Evidence and Top Pick colours are independent.
+_CYBERMED_HEADERS = {
+    "daily":   ("#e6f4f2", "#073e46", "#00776f"),
+    "weekly":  ("#e1eff8", "#103b51", "#115f79"),
+    "monthly": ("#0b3944", "#f7fffd", "#89ded0"),
+    "yearly":  ("#132839", "#fffaf0", "#efc477"),
+}
+
+
 def _masthead(soup: BeautifulSoup, *, medical: bool, cadence: str = "") -> None:
     """Style the existing title with an image-free mark and edition line."""
     heading = soup.find("h1")
     if not heading:
         return
-    background, ink, accent = (
-        ("#e6f4f2", "#073e46", "#00776f") if medical else ("#18273c", "#fffaf0", "#f4be5e")
-    )
+    background, ink, accent = (_CYBERMED_HEADERS.get(cadence, _CYBERMED_HEADERS["daily"])
+                               if medical else ("#18273c", "#fffaf0", "#f4be5e"))
     special = medical and cadence in {"monthly", "yearly"}
-    if special:
-        background, ink, accent = (
-            ("#0b3944", "#f7fffd", "#89ded0") if cadence == "monthly"
-            else ("#132839", "#fffaf0", "#efc477")
-        )
     font = "Arial,Helvetica,sans-serif" if medical else "Georgia,Times,serif"
     heading["style"] = f"font:700 29px/1.16 {font};letter-spacing:-0.7px;margin:0;color:{ink};"
     if heading.string:
@@ -442,13 +450,15 @@ def _masthead(soup: BeautifulSoup, *, medical: bool, cadence: str = "") -> None:
                 # together on small screens and legible in the plain MIME part.
                 heading["style"] = f"font:700 16px/1.3 Arial,sans-serif;margin:0;color:{accent};"
                 edition["style"] = f"display:block;font:700 24px/1.2 Georgia,serif;margin-top:4px;color:{ink};"
-                name, separator, issue = str(edition.string).partition(" · ")
-                if separator:
-                    edition.string = name + separator
-                    stamp = soup.new_tag("span", style=(
-                        f"font:700 14px/1.4 Arial,sans-serif;white-space:nowrap;color:{accent};"))
-                    stamp.string = issue
-                    edition.append(stamp)
+            name, _, issue = str(edition.string).partition(" · ")
+            if issue and (special or (medical and cadence == "weekly" and len(issue) > 14)):
+                # Keep the date together even when the week crosses a year.
+                edition.string = name
+                stamp = soup.new_tag("span", attrs={"class": "issue-date", "style": (
+                    "display:block;margin-top:4px;letter-spacing:0.3px;text-transform:none;"
+                    f"font:700 14px/1.4 Arial,sans-serif;color:{accent};")})
+                stamp.string = issue
+                edition.append(stamp)
             heading.append(edition)
     notice = heading.find_previous_sibling()
     date = heading.find_next_sibling("p")
@@ -608,8 +618,10 @@ def _style_cybermed_html(html: str, *, cadence: str = "", subject: str = "") -> 
                                 f"color:{ink};background:{shade};border-left:4px solid {rule};")
                 tag.strong["style"] = f"font:700 18px/1.4 Georgia,serif;color:{ink};"
             elif "journal-club" in tag.get("class", []):
-                tag["style"] = "font-size:16px;line-height:1.55;margin:10px 0 22px;padding:14px 16px;background:#e6f4f2;border-left:4px solid #00776f;color:#103e43;"
-                tag.strong["style"] = "font:700 19px/1.35 Georgia,serif;color:#073e46;"
+                panel, title, accent = _CYBERMED_HEADERS["weekly"]
+                tag["style"] = ("font-size:16px;line-height:1.55;margin:10px 0 22px;padding:14px 16px;"
+                                f"background:{panel};border-left:4px solid {accent};color:{title};")
+                tag.strong["style"] = f"font:700 19px/1.35 Georgia,serif;color:{title};"
             elif "practice" in tag.get("class", []):
                 tag["style"] = "font-size:15px;line-height:1.5;margin:0 0 18px;color:#29474a;"
                 tag.strong["style"] = "color:#00665e;"
