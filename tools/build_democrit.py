@@ -50,7 +50,7 @@ if(location.protocol==='https:' && typeof AbortSignal.timeout==='function'){
 """.replace("FEED_URL", FEED)
     head = page[:start].replace(
         '<button class="bare" data-page="mail" id="subscribe"></button><span>Democrit · NewsAgent</span>',
-        '<a class="textlink" href="/medicin.html">← Democrit AB</a>',
+        '<a class="textlink" href="/">← Democrit AB</a>',
     ).replace(
         '<meta name="robots" content="noindex,nofollow">',
         '<link rel="icon" href="/assets/atom.png">\n<meta name="description" '
