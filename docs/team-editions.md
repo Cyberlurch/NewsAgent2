@@ -8,7 +8,14 @@ active when the mailbox owner opens the link and confirms on the page.
 An existing address receives a management link instead. No message goes
 to the newsletter audience as a result of changing a preference.
 
-[Hantera eller avsluta](https://democrit.org/cybermed/#manage) sends a
+[Avsluta](https://democrit.org/cybermed/#avsluta) sends a personal stop link to
+the registered mailbox. Each managed issue already includes this link at
+the bottom, in both HTML and plain text. Open it and choose **Ja, avsluta**
+to end all Cybermed deliveries. Loading the URL alone changes nothing.
+The link grants no access to the profile. A preference change or a new
+signup invalidates old links. **Prenumerera igen** starts a fresh signup.
+
+[Ändra prenumeration](https://democrit.org/cybermed/#manage) sends a
 15-minute link. Changes require the latest revision. Saving or stopping
 invalidates other pending links for the same address. Stopping deletes the
 active profile. A new signup needs fresh confirmation. The reading profile
@@ -29,6 +36,15 @@ Friday. Monthly covers the previous calendar month. The topic workflow
 uses Stockholm dates of addition. It skips empty issues. Delivery holds
 and pre-SMTP claims still apply. The test route never fetches a real list.
 After a claim with uncertain delivery, check SMTP before any resend.
+
+For managed delivery, deploy the private PHP worker and reader before
+updating the sender. The authenticated audience lookup only includes
+opaque stop tokens when requested by the sender. Keep them out of reports,
+receipts, preview files, analytics and logs. A missing or malformed link
+set stops submission. The sender delivers one message per mailbox, with
+a shared edition receipt and a separate SMTP Message-ID for each copy.
+The HTTPS List-Unsubscribe link opens the confirmation screen. We do not
+advertise a direct one-click POST endpoint.
 
 ## Deployment and migration
 

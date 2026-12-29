@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll
 // Email links use URL fragments only. Clear them before rendering or requesting the archive.
 function subscriptionLink(){
  const hash=location.hash||'';
- if(!/^#(?:confirm|manage|admin)\//.test(hash))return '';
+ if(!/^#(?:confirm|manage|admin|avsluta)\//.test(hash))return '';
  history.replaceState(null,'',location.pathname);
  return hash;
 }
@@ -73,13 +73,13 @@ function openPaper(id,route=true){
  article(p);
 }
 function clearPaper(){
- if(location.protocol==='https:'&&(['#team','#admin','#manage'].includes(location.hash)||(opened&&location.hash.startsWith('#paper/'))))history.replaceState(null,'',location.pathname);
+ if(location.protocol==='https:'&&(['#team','#admin','#manage','#avsluta'].includes(location.hash)||(opened&&location.hash.startsWith('#paper/'))))history.replaceState(null,'',location.pathname);
  opened='';
 }
 function followLink(){
  const hash=initialLink||subscriptionLink()||location.hash||'';
  initialLink='';
- if(/^#(?:confirm|manage|admin)(?:\/|$)/.test(hash))return subscriptionRoute(hash);
+ if(/^#(?:confirm|manage|admin|avsluta)(?:\/|$)/.test(hash))return subscriptionRoute(hash);
  if(subView){$('#dialog').close();clearSubscription()}
  const id=hash.match(/^#paper\/([1-9]\d{0,9}|WHO-\d+)$/)?.[1];
  if(id){
@@ -294,6 +294,7 @@ async function subRequest(action,values,onSuccess){
  const code=result?.error;
  if(code==='expired'){
   if(action.startsWith('admin_'))return adminLogin();
+  if(action==='unsubscribe')return stopDialog(true);
   return subScreen('Länken gäller inte längre','<p>Beställ en ny länk för att se dina val eller börja om med en ny prenumeration.</p><div class="toolbar"><button class="btn" data-act="manage">Hantera prenumeration</button><button class="textlink" data-act="team">Prenumerera</button></div>');
  }
  subError(Object.hasOwn(subErrors,code)?subErrors[code]:subErrors.unavailable);
@@ -305,6 +306,24 @@ function subPrivacy(){
 function teamDialog(choices=profile){
  if(location.protocol!=='https:')return subMessage('Prenumerera på Cybermed',link(portalURL+'#team','Öppna prenumerationen på democrit.org ↗'));
  editSubscription({email:'',full:['weekly'],areas:[...choices],cadence:'weekly'},'request');
+}
+function stopDialog(expired=false){
+ if(location.protocol!=='https:')return subMessage('Avsluta prenumeration',link(portalURL+'#avsluta','Avsluta på democrit.org ↗'));
+ subScreen(expired?'Länken gäller inte längre':'Avsluta prenumeration',`<p>${expired?'Om du fortfarande får brev kan du begära en ny länk här.':'Ange din e-postadress så skickar vi en personlig länk för att avsluta alla utskick från Cybermed.'}</p>
+ <form id="subscription">${emailField}
+ <div class="toolbar"><button class="btn">Skicka avslutningslänk</button>
+ <button class="textlink" type="button" data-act="team">Prenumerera igen</button></div></form>`,
+ {},data=>subRequest('request_stop',{email:data.get('email').trim()},()=>subScreen('Kontrollera din inkorg',
+ '<p>Om du prenumererar får du ett mejl. Öppna länken och välj <strong>Ja, avsluta</strong>.</p><div class="toolbar"><button class="btn" data-act="close">Stäng</button><button class="textlink" data-act="team">Prenumerera igen</button></div>')));
+}
+function stopped(){
+ subScreen('Prenumerationen är avslutad','<p>Du får inga fler utskick från Cybermed.</p><div class="toolbar"><button class="btn" data-act="team">Prenumerera igen</button><button class="textlink" data-act="close">Stäng</button></div>');
+}
+function confirmMailStop(token){
+ // Link previews and scanners may open the URL. Only a deliberate confirmation can unsubscribe.
+ subScreen('Avsluta alla utskick från Cybermed?',`<p>Det gäller både hela Cybermed och dina ämnesbrev. Du kan prenumerera igen när du vill.</p>
+ <div class="toolbar">${subButton('stopNow','Ja, avsluta','btn danger')}<button class="textlink" data-act="close">Avbryt</button></div>`,
+ {stopNow:()=>subRequest('unsubscribe',{token},stopped)});
 }
 function manageDialog(){
  if(location.protocol!=='https:')return subMessage('Hantera prenumeration',link(portalURL+'#manage','Öppna på democrit.org ↗'));
@@ -336,7 +355,7 @@ function editSubscription(row,action,token=''){
  <div class="toolbar subControls"><button class="btn">${fresh?'Skicka bekräftelselänk':'Spara'}</button>
  ${existing?subButton('stop','Avsluta alla utskick','textlink danger'):''}
  ${admin?subButton('back','Tillbaka'):''}</div></form>`;
- subScreen(title,(fresh?'<p>Cybermed kommer på engelska. <button class="textlink" data-act="manage">Ändra eller avsluta en prenumeration</button></p>':'')+form,
+ subScreen(title,(fresh?'<p>Cybermed kommer på engelska.</p><div class="subLinks"><button class="textlink" data-act="manage">Ändra prenumeration</button><button class="textlink" data-act="avsluta">Avsluta prenumeration</button></div>':'')+form,
  {back:adminAccess,stop:()=>confirmStop(row,admin,token)},data=>{
   const selected=data.get('edition'),topics=selected!=='full',regular=selected!=='topics';
   const config={full:regular?data.getAll('full'):[],areas:topics?data.getAll('area'):[],cadence:topics?data.get('pace'):'weekly'};
@@ -358,14 +377,17 @@ function confirmStop(row,admin,token){
  subScreen('Avsluta alla utskick?',`<p>Alla prenumerationer på Cybermed för <strong class="subAddress">${esc(row.email)}</strong> avslutas direkt.</p>
  <div class="toolbar">${subButton('stopNow','Ja, avsluta','btn danger')}${subButton('back','Avbryt')}</div>`,
  {back:()=>editSubscription(row,admin?'admin_save':'save',token),
-  stopNow:()=>subRequest(admin?'admin_stop':'stop',values,()=>admin?adminAccess('Prenumerationen är avslutad.'):subMessage('Prenumerationen är avslutad','Du får inga fler utskick från Cybermed.'))});
+  stopNow:()=>subRequest(admin?'admin_stop':'stop',values,()=>admin?adminAccess('Prenumerationen är avslutad.'):stopped())});
 }
 function subscriptionRoute(hash){
  if(hash==='#manage')return manageDialog();
  if(hash==='#admin')return adminAccess();
- const match=hash.match(/^#(manage|confirm|admin)\/([a-f0-9]{64})$/);
+ if(hash==='#avsluta')return stopDialog();
+ const match=hash.match(/^#(manage|confirm|admin|avsluta)\/([a-f0-9]{64})$/);
+ if(!match&&hash.startsWith('#avsluta/'))return stopDialog(true);
  if(!match||location.protocol!=='https:')return subMessage('Länken är ogiltig','Öppna hela länken från mejlet.');
  const [,purpose,token]=match;
+ if(purpose==='avsluta')return confirmMailStop(token);
  if(purpose==='manage'){
   subScreen('Din prenumeration','<p>Hämtar dina val …</p>');
   return subRequest('open',{token},data=>editSubscription({...data.profile,revision:data.revision},'save',token));
@@ -538,7 +560,7 @@ function render(){
   if(marker!==featureKey){$('#feature').innerHTML=(hero?feature(hero,covers):'')+'<button class="textlink latest" data-short="week">Senaste veckan →</button>';featureKey=marker}
  }else if(featureKey||$('#feature').innerHTML){$('#feature').innerHTML='';featureKey=''}
  $('#footer').innerHTML=`<div>Cybermed · Arkiv till ${fmt(archive.asOf)}</div>
- <button class="textlink" data-act="manage">Hantera eller avsluta prenumeration</button><button class="textlink" data-page="sources">Källor</button><button class="textlink" data-act="method">Så görs urvalet</button><button class="textlink" data-act="admin">Admin</button><button class="textlink" data-act="import">Läs in arkivfil</button><input type="file" id="file" accept=".json,application/json" hidden>`;
+ <button class="textlink" data-act="manage">Ändra prenumeration</button><button class="textlink" data-act="avsluta">Avsluta prenumeration</button><button class="textlink" data-page="sources">Källor</button><button class="textlink" data-act="method">Så görs urvalet</button><button class="textlink" data-act="admin">Admin</button><button class="textlink" data-act="import">Läs in arkivfil</button><input type="file" id="file" accept=".json,application/json" hidden>`;
  if(spotlight)return overview(hero);
 /* offline */ if(page==='mail')return mail();
 /* end offline */ if(page==='sources'){
@@ -671,6 +693,7 @@ document.addEventListener('click',e=>{
  if(d.agenda&&weekly?.id===d.agenda){copyText(agenda(),b);return}
  if(k==='team'){const f=$('#personal');teamDialog(f&&dialog.open?new Set(new FormData(f).getAll('area')):profile);return}
  if(k==='manage')return manageDialog();
+ if(k==='avsluta')return stopDialog();
  if(k==='admin')return adminAccess();
  if(d.sub)return subscriptionClick(d.sub);
  if(d.turn){

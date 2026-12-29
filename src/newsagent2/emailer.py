@@ -593,7 +593,7 @@ def _render_email_html(md_body: str, *, report_key: str, cadence: str) -> str:
     return html
 
 
-def _delivery_recipients(report_key: str, report_mode: str, mode: str):
+def _delivery_recipients(report_key: str, report_mode: str, mode: str, *, stop_links=None):
     if mode == "test":
         try:
             config = json.loads(os.getenv("TEST_RECIPIENTS_CONFIG_JSON") or "null")
@@ -606,7 +606,7 @@ def _delivery_recipients(report_key: str, report_mode: str, mode: str):
             to_list = _resolve_recipients_from_mapping(config, report_key, report_mode)
         recipients_source = "test_config"
     elif mode == "real" and report_key == "cybermed" and subscriptions.managed():
-        return subscriptions.audience(report_mode), subscriptions.SOURCE
+        return subscriptions.audience(report_mode, stop_links=stop_links), subscriptions.SOURCE
     else:
         to_list, recipients_source = (_get_recipients_union(report_key) if report_mode == "yearly"
                                       else _get_recipients(report_key, report_mode))
@@ -621,6 +621,68 @@ def current_audience_refs(report_key: str, cadence: str) -> set[str]:
     if not recipients and source != subscriptions.SOURCE:
         raise RuntimeError("smtp_recipient_configuration_missing")
     return {hmac.new(key.encode(), recipient.strip().casefold().encode(), hashlib.sha256).hexdigest() for recipient in recipients}
+
+
+def _subscription_footer(plain: str, html: str, stop_link: str) -> tuple[str, str]:
+    """Append trusted controls only after rendering, never to the saved report."""
+    end = "</td></tr></table>"
+    if not html.endswith(end):
+        raise ValueError("missing_cybermed_wrapper")
+    footer = (
+        '<p style="border-top:1px solid #c8dedd;margin:28px 0 0;padding:16px 0 0;'
+        'font:15px/1.6 Arial,sans-serif;text-align:center">'
+        f'<a style="color:#075b5a;text-decoration:underline" href="{subscriptions.MANAGE}">Manage subscription</a><br>'
+        f'<a style="display:inline-block;padding:10px 0;color:#093e48;text-decoration:underline;'
+        f'font-weight:bold" href="{stop_link}">Avprenumerera · Unsubscribe</a></p>'
+    )
+    plain += f"\nManage subscription: {subscriptions.MANAGE}\nAvprenumerera · Unsubscribe: {stop_link}\n"
+    return plain, html[:-len(end)] + footer + end
+
+
+def _private_message(subject, sender, address, edition_id, plain, html, stop_link):
+    # A stable per-mailbox SMTP ID avoids coalescing distinct messages. The
+    # journal tracks the edition; neither ID contains the unsubscribe token.
+    key = os.environ["DELIVERY_RECIPIENT_HMAC_KEY"].encode()
+    identity = hmac.new(key, f"cybermed-mail:{edition_id}:{address}".encode(), hashlib.sha256).hexdigest()
+    text, rendered = _subscription_footer(plain, html, stop_link)
+    msg = MIMEMultipart("alternative")
+    msg["Subject"], msg["From"], msg["To"] = subject, sender, address
+    msg["Message-ID"] = f"<{identity}@newsagent2.invalid>"
+    msg["List-Unsubscribe"] = f"<{stop_link}>"
+    msg.attach(MIMEText(text, "plain", "utf-8"))
+    msg.attach(MIMEText(rendered, "html", "utf-8"))
+    return msg.as_string()
+
+
+def _deliver_private(smtp, sender, recipients, render, inflight, outcome):
+    """One envelope per reader, one TLS session and a cumulative delivery receipt."""
+    accepted, rejected, refusals = [], [], {}
+    inflight()
+    for index, address in enumerate(recipients):
+        try:
+            refused = smtp.sendmail(sender, [address], render(address))
+        except smtplib.SMTPRecipientsRefused as exc:
+            refused = exc.recipients
+            if not refused:
+                return outcome("outcome_unknown", accepted, rejected, "ambiguous_recipient_rejection", refusals)
+        except smtplib.SMTPResponseException:
+            # DATA or sender was refused, not evidence of an invalid mailbox.
+            refused = {address: None}
+        except Exception:
+            return outcome("outcome_unknown", accepted, rejected, "smtp_completion_unknown", refusals)
+        if not isinstance(refused, dict) or (refused and set(refused) != {address}):
+            return outcome("outcome_unknown", accepted, rejected, "invalid_smtp_response", refusals)
+        if refused:
+            rejected.append(address)
+            refusals.update(refused)
+        else:
+            accepted.append(address)
+        if index + 1 < len(recipients):
+            # Persist known results before the next DATA, with all outstanding
+            # recipients still uncertain. A crash must never cause a blind replay.
+            outcome("outcome_unknown", accepted, rejected, "smtp_in_flight", refusals)
+    status = "accepted_by_smtp" if not rejected else ("partially_accepted" if accepted else "failed")
+    outcome(status, accepted, rejected, "recipient_rejection" if rejected else "", refusals)
 
 
 def send_markdown(subject: str, md_body: str, *, coordinator: Coordinator | None = None,
@@ -646,7 +708,8 @@ def send_markdown(subject: str, md_body: str, *, coordinator: Coordinator | None
         port = int(os.getenv("SMTP_PORT") or "587")
     except ValueError:
         port = 0
-    to_list, recipients_source = _delivery_recipients(report_key, report_mode, mode)
+    stop_links = {}
+    to_list, recipients_source = _delivery_recipients(report_key, report_mode, mode, stop_links=stop_links)
     to_list = _dedupe_preserve(to_list)
     managed = recipients_source == subscriptions.SOURCE
     if managed and not to_list:
@@ -656,13 +719,8 @@ def send_markdown(subject: str, md_body: str, *, coordinator: Coordinator | None
         raise DeliveryError(coordinator.failure("smtp_configuration_missing", generated=True))
     try:
         html = _render_email_html(md_without_metadata, report_key=report_key, cadence=report_mode)
-        if managed:
-            # Add the fixed URL to both MIME parts, never a mailbox or a token.
-            soup = BeautifulSoup(html, "html.parser")
-            link = soup.new_tag("a", href=subscriptions.MANAGE, style="font:14px Arial,sans-serif;color:#075b5a;")
-            link.string = "Manage subscription or unsubscribe"
-            soup.find("td").append(link)
-            html = str(soup)
+        if managed and (set(stop_links) != set(to_list) or not html.endswith("</td></tr></table>")):
+            raise ValueError("invalid_personal_delivery")
         plain = _plain_email(html)
     except Exception as exc:
         # Never pass unchecked raw markup to the HTML part on renderer errors.
@@ -677,7 +735,10 @@ def send_markdown(subject: str, md_body: str, *, coordinator: Coordinator | None
     # including during the transition from legacy recipient configuration.
     disclose_recipients = (report_key != "cybermed" and not managed
                            and (os.getenv("EMAIL_DISCLOSE_RECIPIENTS") or "").strip() == "1")
-    if len(to_list) <= 1:
+    if managed:
+        header_to_value = None
+        header_to_mode = "individual"
+    elif len(to_list) <= 1:
         header_to_value = ", ".join(to_list)
         header_to_mode = "single"
     elif disclose_recipients:
@@ -689,28 +750,27 @@ def send_markdown(subject: str, md_body: str, *, coordinator: Coordinator | None
 
     print(f"[email] header_to_mode={header_to_mode}")
 
-    msg = MIMEMultipart("mixed")
-    msg["Subject"] = subject
-    msg["From"] = from_addr
-    msg["To"] = header_to_value
-    if managed:
-        msg["List-Unsubscribe"] = f"<{subscriptions.MANAGE}>"
-
-    alternative = MIMEMultipart("alternative")
-    alternative.attach(MIMEText(plain, "plain", "utf-8"))
-    alternative.attach(MIMEText(html, "html", "utf-8"))
-    msg.attach(alternative)
-
     def transport(message_id, recipients, inflight, outcome):
-        msg["Message-ID"] = message_id
-        if disclose_recipients:
-            msg.replace_header("To", ", ".join(recipients))
+        if not managed:
+            msg = MIMEMultipart("mixed")
+            msg["Subject"], msg["From"] = subject, from_addr
+            msg["To"] = ", ".join(recipients) if disclose_recipients else header_to_value
+            msg["Message-ID"] = message_id
+            alternative = MIMEMultipart("alternative")
+            alternative.attach(MIMEText(plain, "plain", "utf-8"))
+            alternative.attach(MIMEText(html, "html", "utf-8"))
+            msg.attach(alternative)
         smtp = None
         data_started = False
         try:
             smtp = smtplib.SMTP(host, port, timeout=60)
             smtp.starttls(context=ssl.create_default_context())
             smtp.login(user, pw)
+            if managed:
+                data_started = True
+                def render(address):
+                    return _private_message(subject, from_addr, address, message_id, plain, html, stop_links[address])
+                return _deliver_private(smtp, from_addr, recipients, render, inflight, outcome)
             inflight()
             data_started = True
             refused = smtp.sendmail(from_addr, recipients, msg.as_string())
@@ -731,6 +791,10 @@ def send_markdown(subject: str, md_body: str, *, coordinator: Coordinator | None
         except smtplib.SMTPResponseException:
             outcome("failed", [], recipients, "smtp_explicit_rejection")
         except Exception:
+            if managed and data_started:
+                # The per-reader loop records transport errors itself. Never
+                # overwrite a saved partial receipt if persisting progress fails.
+                raise
             outcome("outcome_unknown" if data_started else "failed", [], [] if data_started else recipients,
                     "smtp_completion_unknown" if data_started else "smtp_connection_failed")
         finally:

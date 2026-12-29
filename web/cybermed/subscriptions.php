@@ -161,11 +161,33 @@ function updateProfile(Registry $db,string $email,mixed $revision,?array $new,st
         query($db,'DELETE FROM profiles WHERE mail_id=?',[$mailId]);
     }
     query($db,"DELETE FROM tickets WHERE mail_id=? AND purpose IN ('manage','confirm')",[$mailId]);
+    // Allow an immediate change of mind. Keep all hourly mail and IP limits.
+    if (!$new || $source==='confirmed') {
+        query($db,'DELETE FROM throttle WHERE id=?',[$db->lookup('throttle:delay:mail:'.$email)]);
+    }
+}
+// A stop link grants no access to the profile or its mailbox. Changing any
+// preference or rejoining creates a fresh revision and revokes older links.
+function stopToken(Registry $db,string $mailId,string $revision): string {
+    return $db->lookup("cybermed/unsubscribe/v1:$mailId:$revision");
+}
+function unsubscribe(Registry $db,mixed $token): void {
+    ensure(is_string($token) && preg_match('/\A[a-f0-9]{64}\z/',$token)===1,'expired');
+    // At most 500 entries. No extra token table, cleartext identifier or
+    // per-issue writes. Only decrypt the matching profile, under the write lock.
+    $match=null;
+    foreach ($db->query('SELECT * FROM profiles') as $row) {
+        if (hash_equals(stopToken($db,$row['mail_id'],$row['revision']),$token)) $match=$row;
+    }
+    ensure($match!==null,'expired');
+    $profile=decodedProfile($db,$match);
+    updateProfile($db,$profile['email'],$match['revision'],null,'self');
 }
 function sendLink(string $email,string $purpose,string $token,array $settings): bool {
     $title=match($purpose) {
         'admin'=>'Logga in i Cybermed',
         'manage'=>'Hantera din prenumeration',
+        'avsluta'=>'Avsluta din prenumeration',
         'confirm'=>'Bekräfta din prenumeration',
     };
     $message="Cybermed · Democrit AB\n\n".$title."\n\n";
@@ -173,6 +195,9 @@ function sendLink(string $email,string $purpose,string $token,array $settings): 
         if ($settings['full']) $message.="Hela Cybermed · ".implode(', ',array_map(fn($v)=>CADENCES[$v],$settings['full']))."\n";
         if ($settings['areas']) $message.="Ämnesbrev · ".CADENCES[$settings['cadence']]."\n".implode(', ',array_map(fn($v)=>AREAS[$v],$settings['areas']))."\n";
         $message.="\nÖppna länken och bekräfta ditt val. Länken gäller i 24 timmar.\n";
+    } elseif ($purpose==='avsluta') {
+        $message.="Öppna din personliga länk och välj ”Ja, avsluta” för att stoppa alla utskick från Cybermed.\n";
+        $message.="Du kan när som helst prenumerera igen.\n";
     } else {
         $message.="Länken är personlig och gäller i 15 minuter.\n";
     }
@@ -217,7 +242,8 @@ function dispatch(Registry $db,array $data,string $ip,?string $cookie,callable $
     if ($action==='audience') {
         $cadence=$data['cadence']??'';
         ensure(is_string($cadence) && (isset(CADENCES[$cadence]) || in_array($cadence,['yearly','topics'],true)));
-        $recipients=$emails=[];
+        $withStop=($data['with_unsubscribe']??false)===true;
+        $recipients=$emails=$unsubscribe=[];
         foreach ($db->query('SELECT * FROM profiles') as $row) {
             $p=decodedProfile($db,$row);
             unset($p['revision']);
@@ -226,11 +252,20 @@ function dispatch(Registry $db,array $data,string $ip,?string $cookie,callable $
                 $recipients[]=$p+['confirmed'=>true,'enabled'=>true];
             } elseif ($p['full'] && ($cadence==='yearly' || in_array($cadence,$p['full'],true))) {
                 $emails[]=$p['email'];
+            } else {
+                continue;
             }
+            if ($withStop) $unsubscribe[]=stopToken($db,$row['mail_id'],$row['revision']);
         }
-        return $cadence==='topics' ? compact('recipients') : compact('emails');
+        $result=$cadence==='topics' ? compact('recipients') : compact('emails');
+        if ($withStop) $result['unsubscribe']=$unsubscribe;
+        return $result;
     }
-    if (in_array($action,['admin_request','request','manage'],true)) {
+    if ($action==='unsubscribe') {
+        unsubscribe($db,$data['token']??null);
+        return [];
+    }
+    if (in_array($action,['admin_request','request','manage','request_stop'],true)) {
         $admin=$action==='admin_request';
         $email=$admin ? EDITOR : address($data['email']??null);
         $prefs=$action==='request'?profile($data,$email):[];
@@ -239,6 +274,13 @@ function dispatch(Registry $db,array $data,string $ip,?string $cookie,callable $
         throttle($db,'delay:'.($admin?'admin:':'mail:').$email,1,45);
         throttle($db,'site',200,3600);
         $existing=currentProfile($db,$email);
+        if ($action==='request_stop') {
+            if ($existing) {
+                $token=stopToken($db,$db->lookup('email:'.$email),$existing['revision']);
+                ensure($mail($email,'avsluta',$token,[]),'unavailable');
+            }
+            return [];
+        }
         if ($action==='manage' && !$existing) return [];
         $purpose=$admin?'admin':($existing?'manage':'confirm');
         $payload=$purpose==='confirm'?$prefs:[];
