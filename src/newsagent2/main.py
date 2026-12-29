@@ -1,7 +1,7 @@
 from __future__ import annotations
 from .youtube_source import (Identity, cached_identity, cache_identity, cache_valid, listing_valid, note_listing, basis, stored_basis, basis_label, TRANSCRIPTS, digest_valid, apply_basis)
 from .paper_delivery import apply_publication_status, is_source_notice
-from .clinical_editorial import is_study_plan, CONTEXT_FIELDS, attach_context, finalize_favorite, ensure_paper_picks, limitation_value
+from .clinical_editorial import CONTEXT_FIELDS, attach_context, finalize_favorite, ensure_paper_picks, limitation_value
 
 import argparse
 import json
@@ -19,7 +19,6 @@ from zoneinfo import ZoneInfo
 from dotenv import load_dotenv
 
 from .collector_foamed import collect_foamed_items
-from .clinical_priority import balanced_order, priority_key
 from .curated_sources import annotate_sources, complete_top_links, verified_pmc
 from .collectors_youtube import fetch_transcript, fetch_captions_text, list_recent_videos, get_yt_dlp_version
 from .collectors_youtube_rss import list_recent_videos_rss
@@ -64,6 +63,16 @@ from .cybermed_digest_store import (
     summarize_cybermed_weekly_digest_inputs,
     aggregate_cybermed_digest_inputs,
     dedupe_weekly_digest_items,
+    dedupe_key as cybermed_dedupe_key,
+    _match_keys as _cybermed_deep_dive_match_keys,
+    _cybermed_is_substantive_deep_dive_markdown,
+    _cybermed_stored_deep_dive_structured_field_count,
+    _cybermed_stored_deep_dive_has_structured_content,
+    _cybermed_build_deep_dive_lookup,
+    _cybermed_lookup_stored_deep_dive,
+    deep_dive_quality,
+    CYBERMED_STORED_DEEP_DIVE_STRUCTURED_FIELDS,
+    CYBERMED_STORED_DEEP_DIVE_MARKDOWN_FIELDS,
     upsert_cybermed_weekly_digest,
     normalized_title as cybermed_normalized_title,
 )
@@ -139,101 +148,8 @@ CYBERLURCH_WEEKLY_TOP_LINKS_MAX = 20
 CYBERLURCH_MONTHLY_REPRESENTATIVE_LINKS_PER_TOPIC = 3
 CYBERLURCH_YEARLY_REPRESENTATIVE_LINKS_PER_THEME = 3
 WEEKLY_MAX_DEEP_DIVES = 5
-
-
-CYBERMED_STORED_DEEP_DIVE_STRUCTURED_FIELDS = (
-    "study_type",
-    "population_setting",
-    "intervention_or_exposure",
-    "comparator",
-    "primary_endpoint",
-    "key_results",
-    "primary_result_direction",
-    "primary_result_significance",
-    "key_secondary_results",
-    "clinical_interpretation",
-    "limitations",
-)
-CYBERMED_STORED_DEEP_DIVE_MARKDOWN_FIELDS = ("deep_dive_markdown", "stored_deep_dive_markdown")
-
-
-def _cybermed_deep_dive_match_keys(item: Dict[str, Any]) -> List[Tuple[str, str]]:
-    keys: List[Tuple[str, str]] = []
-    for field in ("item_id", "id", "pmid", "doi", "url"):
-        value = str((item or {}).get(field) or "").strip().lower()
-        if value:
-            keys.append((field, value))
-    title = cybermed_normalized_title(str((item or {}).get("title") or ""))
-    if title:
-        keys.append(("title", title))
-    return keys
-
-
-def _cybermed_is_substantive_deep_dive_markdown(text: str) -> bool:
-    compact = str(text or "").strip()
-    if not compact:
-        return False
-    body = re.sub(r"(?im)^\s*(?:[-*]\s*)?(?:\*\*)?BOTTOM LINE(?:\*\*)?:.*$", "", compact).strip()
-    if not body:
-        return False
-    substantive_headings = (
-        "study type",
-        "population/setting",
-        "population",
-        "intervention/exposure",
-        "primary endpoint",
-        "primary endpoints",
-        "key results",
-        "limitations",
-    )
-    body_lower = body.lower()
-    if any(heading in body_lower for heading in substantive_headings):
-        return True
-    return len(body.split()) >= 20
-
-
-def _cybermed_stored_deep_dive_structured_field_count(record: Dict[str, Any]) -> int:
-    count = 0
-    for field in CYBERMED_STORED_DEEP_DIVE_STRUCTURED_FIELDS:
-        value = (record or {}).get(field)
-        if isinstance(value, list):
-            has_value = any(str(v).strip() for v in value)
-        elif isinstance(value, dict):
-            has_value = any(str(v).strip() for v in value.values())
-        else:
-            has_value = bool(str(value or "").strip())
-        if has_value:
-            count += 1
-    return count
-
-
-def _cybermed_stored_deep_dive_has_structured_content(record: Dict[str, Any]) -> bool:
-    for field in CYBERMED_STORED_DEEP_DIVE_MARKDOWN_FIELDS:
-        if _cybermed_is_substantive_deep_dive_markdown(str((record or {}).get(field) or "")):
-            return True
-    return _cybermed_stored_deep_dive_structured_field_count(record or {}) >= 2
-
-
-def _cybermed_build_deep_dive_lookup(records: List[Dict[str, Any]]) -> Tuple[Dict[Tuple[str, str], Dict[str, Any]], Counter[str]]:
-    lookup: Dict[Tuple[str, str], Dict[str, Any]] = {}
-    key_counts: Counter[str] = Counter()
-    for record in records:
-        if not isinstance(record, dict):
-            continue
-        for key in _cybermed_deep_dive_match_keys(record):
-            if key not in lookup:
-                lookup[key] = record
-                key_counts[key[0]] += 1
-    return lookup, key_counts
-
-
-def _cybermed_lookup_stored_deep_dive(item: Dict[str, Any], lookup: Dict[Tuple[str, str], Dict[str, Any]]) -> Tuple[Optional[Dict[str, Any]], str]:
-    for key in _cybermed_deep_dive_match_keys(item):
-        record = lookup.get(key)
-        if record is not None:
-            return record, key[0]
-    return None, ""
 MONTHLY_MAX_DEEP_DIVES = 2
+
 
 def classify_direct_digest_error(exc: Exception) -> str:
     msg = str(exc).lower()
@@ -610,9 +526,28 @@ def _sanitize_cybermed_foamed_item(item: Dict[str, Any]) -> Dict[str, Any]:
 
 def _sanitize_cybermed_monthly_rollup_item(item: Dict[str, Any]) -> Dict[str, Any]:
     source_type = str(item.get("source_type") or item.get("source") or "").strip().lower()
+    # Preserve the selected paper's evidence, never the source text or arbitrary
+    # diagnostic keys from an upstream Weekly record.
+    saved = item.get("cybermed_stored_deep_dive") or {}
+    structured = {key: item.get(key) or saved.get(key) for key in CYBERMED_STORED_DEEP_DIVE_STRUCTURED_FIELDS
+                  if item.get(key) or saved.get(key)}
+    structured, _ = sanitize_cybermed_payload(structured)
+    detail = {}
+    if (source_type == "pubmed" and item.get("cybermed_deep_dive") and not is_source_notice(item)
+            and item.get("cybermed_stored_deep_dive_has_structured_content") is not False):
+        detail = {k: saved.get(k) or item.get(k) for k in (
+            *CYBERMED_STORED_DEEP_DIVE_STRUCTURED_FIELDS, *CYBERMED_STORED_DEEP_DIVE_MARKDOWN_FIELDS
+        ) if saved.get(k) or item.get(k)}
+        detail, _ = sanitize_cybermed_payload(detail)
+        if not _cybermed_stored_deep_dive_has_structured_content(detail):
+            detail = {}
     return {
-        "limitations": limitation_value(item.get("limitations")),
-        "population_setting": str(item.get("population_setting") or ""),
+        **structured,
+        **({"cybermed_stored_deep_dive": detail, "cybermed_deep_dive": True} if detail else {}),
+        "limitations": limitation_value(structured.get("limitations")),
+        "population_setting": str(structured.get("population_setting") or ""),
+        "source_daily_run_dates": sorted(set(item.get("source_daily_run_dates") or [])),
+        "published_at": str(item.get("published_at") or item.get("date") or "").strip(),
         **{key: item[key] for key in CONTEXT_FIELDS if key in item},
         **{k: item[k] for k in ("source_role", "primary_references", "published_precision", "legacy_listing_id", "legacy_listing_ids") if k in item},
         **{k: item[k] for k in ("paper_delivery", "paper_update", "comments_corrections", "text_confidence_label",
@@ -1980,7 +1915,8 @@ def _run_yearly_report(
     report_subject = report_title
     if _is_cybermed(report_key, os.getenv("REPORT_PROFILE", "")):
         report_title = f"The Cybermed Year in Review — {target_year}"
-        report_subject = report_title
+        from .emailer import cybermed_subject
+        report_subject = cybermed_subject(base_report_subject, "yearly", target_year=target_year)
     elif "cybermed" in base_report_title.lower():
         report_title = f"The Cybermed Year in Review — {target_year}"
         report_subject = report_title
@@ -2008,7 +1944,7 @@ def _run_yearly_report(
     else:
         entries, prepared_diags = prepare_yearly_rollups(raw_entries, target_year)
         prepared_diags['coverage_complete'] = prepared_diags['calendar_presence_complete'] and not prepared_diags['duplicate_monthly_rollups_suppressed_total']
-    from .history_coverage import yearly_coverage, load_inputs, preview_note
+    from .history_coverage import yearly_coverage, load_inputs, month_bounds, preview_note
     history_daily, history_weekly, _ = load_inputs(report_key)
     history_year = yearly_coverage(report_key, target_year, raw_entries, weekly_rows=history_weekly,
         daily_rows=history_daily, as_of=_edition_now().isoformat())
@@ -2018,6 +1954,9 @@ def _run_yearly_report(
     if production_delivery:
         require_closed(f'{target_year}-12-31', now_sto.date().isoformat(), 'yearly')
         require_year_closed(history_year)
+        if is_cybermed_yearly:
+            from .edition_plan import automatic_calendar, require_cybermed_december
+            require_cybermed_december(raw_entries, target_year, weekly_rows=history_weekly, daily_rows=history_daily)
         require_review_sources(history_year, available=len(entries), category=report_key+'_yearly_history_coverage')
     if is_cybermed_yearly:
         prepared_diags['coverage_complete'] = history_year['final_year_ready']
@@ -2155,14 +2094,9 @@ def _run_yearly_report(
             "cyberlurch_yearly_rollups_state_mutated": False,
         })
     yearly_daily_digests: List[Dict[str, Any]] = []
-    all_dates = sorted([
-        str(entry.get("month")) + "-01"
-        for entry in entries
-        if str(entry.get("month") or "")
-    ])
     cybermed_yearly_diags["cybermed_yearly_daily_digests_loaded_total"] = 0
-    cybermed_yearly_diags["cybermed_yearly_coverage_start"] = all_dates[0] if all_dates else ""
-    cybermed_yearly_diags["cybermed_yearly_coverage_end"] = all_dates[-1] if all_dates else ""
+    cybermed_yearly_diags["cybermed_yearly_coverage_start"] = month_bounds(found_months[0])[0] if found_months else ""
+    cybermed_yearly_diags["cybermed_yearly_coverage_end"] = month_bounds(found_months[-1])[1] if found_months else ""
     cybermed_yearly_diags["cybermed_yearly_coverage_incomplete"] = not coverage_complete
     if not entries and event_name == "schedule" and is_cybermed_yearly:
         print(f"[email] Scheduled yearly run found no rollups for {target_year} -> skipping email.")
@@ -2214,6 +2148,9 @@ def _run_yearly_report(
 
     email_mode = (os.getenv("EMAIL_MODE", "") or "").strip().lower()
     production_delivery = event_name == "schedule" or email_mode == "real"
+    if (production_delivery and is_cybermed_yearly and automatic_calendar()
+            and cybermed_yearly_diags.get("cybermed_yearly_featured_total") == 0):
+        raise RuntimeError("cybermed_yearly_no_supported_findings")
     if production_delivery and not entries:
         print(f"[yearly] target_year={target_year} found_months={found_months} missing_months={missing_months} coverage incomplete; delivery blocked")
         raise RuntimeError(
@@ -2434,6 +2371,10 @@ def _main() -> None:
     else:
         report_title = base_report_title
         report_subject = base_report_subject
+
+    if report_key.lower() == "cybermed" and report_mode in {"daily", "weekly", "monthly"}:
+        from .emailer import cybermed_subject
+        report_subject = cybermed_subject(base_report_subject, report_mode, today=_edition_now().date())
 
     state = load_state(state_path)
     state = _apply_prune_state_compat(state, retention_days=retention_days)
@@ -2930,7 +2871,7 @@ def _main() -> None:
             daily, cybermed_monthly_coverage = prepare_cybermed_monthly_source_digests(store, month_key)
             from .history_coverage import monthly_coverage
             from .aggregate_policy import require_review_sources
-            from .edition_plan import planned_entry
+            from .edition_plan import planned_entry, require_december_closing_week
             planned = planned_entry(report_key, report_mode)
             history_month = monthly_coverage({'month': month_key,
                 'source_weekly_digest_ids': [r['digest_id'] for r in daily],
@@ -2943,6 +2884,7 @@ def _main() -> None:
                 require_review_period(report_key, 'monthly', cybermed_expected_period_end, _edition_now().date().isoformat())
                 if cybermed_monthly_coverage['unsafe_boundary_items']:
                     raise RuntimeError('cybermed_monthly_unsafe_boundary_sources')
+                require_december_closing_week(month_key, history_month)
                 require_review_sources(history_month, available=len(daily), category='cybermed_monthly_history_coverage')
 
         else:
@@ -2963,7 +2905,10 @@ def _main() -> None:
         week_top = []
         for d in daily:
             items_d = d.get("items") or {}
-            week_pubmed.extend(items_d.get("pubmed") or [])
+            papers = items_d.get("pubmed") or []
+            if cybermed_monthly_digest_only:
+                papers = [dict(row, _review_period=d.get("period_start")) for row in papers]
+            week_pubmed.extend(papers)
             week_foamed.extend(items_d.get("foamed") or [])
             week_deep.extend(d.get("deep_dives") or [])
             week_top.extend(d.get("top_picks") or [])
@@ -2985,6 +2930,7 @@ def _main() -> None:
             else MONTHLY_MAX_DEEP_DIVES
         )
         shared_weekly_aggregate = None
+        modern_month = False
         if cybermed_weekly_digest_only:
             shared_weekly_aggregate = aggregate_cybermed_digest_inputs(
                 daily,
@@ -2995,17 +2941,11 @@ def _main() -> None:
             pubmed_sorted = shared_weekly_aggregate["pubmed"]
             foamed_sorted = shared_weekly_aggregate["foamed"]
         else:
-            pubmed_sorted = balanced_order(sorted([it for it in deduped if str(it.get("source_type") or it.get("source") or "").strip().lower() == "pubmed"
-                                    and not is_source_notice(it) and not is_study_plan(it)], key=lambda x: (
-            priority_key(x),
-            1 if bool(x.get("top_pick")) else 0,
-            1 if bool(x.get("deep_dive_candidate")) else 0,
-            {"a": 5, "b": 4, "c": 3, "d": 2, "e": 1}.get(str(x.get("evidence_strength_label") or "").strip().lower(), 0),
-            int(x.get("practice_change_potential_1_5") or 0),
-            int(x.get("clinical_relevance_1_5") or 0),
-            {"high": 3, "moderate": 2, "low": 1}.get(str(x.get("text_confidence_label") or "").strip().lower(), 0),
-            str(x.get("published_at") or ""),
-            ), reverse=True))[:aggregate_pubmed_cap]
+            from .period_review import has_finding, rank_review_papers, review_commentary
+            pool = [row for row in deduped if str(row.get("source_type") or row.get("source") or "").lower() == "pubmed"]
+            pubmed_sorted = rank_review_papers(pool, per_period=2)[:aggregate_pubmed_cap]
+            for row in pubmed_sorted:
+                row.pop("_review_period", None)
             pubmed_sorted.extend(it for it in deduped if is_source_notice(it))
             foamed_sorted = sorted([it for it in deduped if str(it.get("source_type") or it.get("source") or "").strip().lower() == "foamed"], key=lambda x: (
             1 if bool(x.get("top_pick")) else 0,
@@ -3016,23 +2956,26 @@ def _main() -> None:
             str(x.get("published_at") or ""),
             ), reverse=True)
             from .foamed_sources import balanced_foamed
-            foamed_sorted = balanced_foamed(foamed_sorted, aggregate_foamed_cap)
-        weekly_top_picks_cap = 5
+            # Prefer commentary linked to a selected original across the whole
+            # month, before a recency cap can discard it. Reproduce the historical
+            # selection for legacy releases without editorial context.
+            modern_month = any(row.get("clinical_context") for row in pubmed_sorted)
+            foamed_sorted = (review_commentary(foamed_sorted, pubmed_sorted) if modern_month
+                             else balanced_foamed(foamed_sorted, aggregate_foamed_cap))
+        weekly_top_picks_cap = 3 if modern_month else 5
         loaded_top_picks_total = int(summary["top_picks_loaded_total"] or 0)
         selected_top_picks = (
             [row for row in pubmed_sorted if row.get("top_pick") is True]
             if shared_weekly_aggregate is not None
-            else sorted(
-                [it for it in pubmed_sorted if it.get("top_pick") is True and not is_source_notice(it)],
-                key=lambda x: (priority_key(x), str(x.get("published_at") or "")),
-                reverse=True,
-            )[:weekly_top_picks_cap]
+            else [it for it in pubmed_sorted if it.get("top_pick") is True
+                  and not is_source_notice(it) and (not modern_month or has_finding(it))][:weekly_top_picks_cap]
         )
         deep_dive_lookup, deep_dive_lookup_key_counts = _cybermed_build_deep_dive_lookup(week_deep)
         selected_deep_dives = (shared_weekly_aggregate["deep_dive_items"] if shared_weekly_aggregate is not None else sorted(
             [it for it in pubmed_sorted if not is_source_notice(it)
              and (it.get("deep_dive_candidate") is True or _cybermed_lookup_stored_deep_dive(it, deep_dive_lookup)[0] is not None)],
-            key=lambda x: (priority_key(x), str(x.get("published_at") or "")),
+            # Preserve the month-wide ordering among equally usable records.
+            key=lambda x: deep_dive_quality(_cybermed_lookup_stored_deep_dive(x, deep_dive_lookup)[0]),
             reverse=True,
         )[:aggregate_deep_dive_cap])
         selected_deep_dive_ids = {
@@ -3040,7 +2983,7 @@ def _main() -> None:
             for d in selected_deep_dives
             if str(d.get("item_id") or d.get("id") or d.get("pmid") or "").strip()
         }
-        selected_deep_dive_keys = {key for d in selected_deep_dives for key in _cybermed_deep_dive_match_keys(d)}
+        selected_deep_dive_keys = {cybermed_dedupe_key(d) for d in selected_deep_dives}
         selected_deep_dive_mapping_misses = 0
         selected_deep_dive_mapping_keys_used: Counter[str] = Counter()
         selected_deep_dive_real_content_total = 0
@@ -3073,8 +3016,10 @@ def _main() -> None:
         for row in items:
             if str(row.get("source_type") or row.get("source") or "").strip().lower() != "pubmed":
                 continue
-            is_selected_deep_dive = bool(row.get("cybermed_deep_dive")) or any(key in selected_deep_dive_keys for key in _cybermed_deep_dive_match_keys(row))
-            if not is_selected_deep_dive:
+            # A Weekly selection does not confer another slot in the Monthly.
+            if is_source_notice(row) or cybermed_dedupe_key(row) not in selected_deep_dive_keys:
+                row.pop("cybermed_deep_dive", None)
+                row.pop("cybermed_stored_deep_dive_has_structured_content", None)
                 continue
             row["cybermed_deep_dive"] = True
             stored_deep_dive, matched_key = _cybermed_lookup_stored_deep_dive(row, deep_dive_lookup)
@@ -6321,7 +6266,7 @@ def _main() -> None:
                     "cybermed_foamed_items_total": len([
                         row for row in cybermed_monthly_items if row.get("source_type") == "foamed"
                     ]),
-                    "cybermed_deep_dives_total": len(detail_items),
+                    "cybermed_deep_dives_total": sum(bool(r.get("cybermed_deep_dive")) for r in cybermed_monthly_items),
                 }
             from .history_coverage import result as coverage_result
             if extra_fields is None:

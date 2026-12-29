@@ -1,8 +1,8 @@
 from __future__ import annotations
-from .foamed_sources import commentary_identity
-from .clinical_editorial import is_study_plan, limitation_value, reference_line
-from .clinical_priority import balanced_order, priority_key
-from .paper_delivery import apply_publication_status, is_source_notice, notice_markdown
+from .cybermed_digest_store import dedupe_weekly_digest_items
+from .clinical_editorial import favorite_eligible, limitation_value, reference_line
+from .period_review import has_finding, rank_review_papers, review_commentary, review_results
+from .paper_delivery import is_source_notice, notice_markdown
 from .pubmed_presentation import commentary_brief, reader_bottom_line, reader_rating_line, reader_deep_dive
 
 import json
@@ -707,7 +707,9 @@ def render_yearly_markdown(
                 legacy_loaded += len(source_items)
             for item in source_items:
                 if isinstance(item, dict):
-                    monthly_items.append(dict(item))
+                    month = str(entry.get("month") or "")
+                    quarter = (int(month[5:]) - 1) // 3 if re.fullmatch(r"\d{4}-(?:0[1-9]|1[012])", month) else 4
+                    monthly_items.append(dict(item, _review_period=quarter))
 
         def _number(value: Any) -> float | None:
             try:
@@ -715,43 +717,14 @@ def render_yearly_markdown(
             except (TypeError, ValueError):
                 return None
 
-        def _bottom_line(value: Any) -> str:
-            text = str(value or "").strip()
-            prefix = re.compile(r"^\s*(?:\*\*)?bottom\s+line\s*:\s*(?:\*\*)?\s*", re.I)
-            while prefix.match(text):
-                text = prefix.sub("", text, count=1).strip()
-            return text
-
-        def _identity(it: Dict[str, Any]) -> tuple[str, str]:
-            if key := commentary_identity(it):
-                return key
-            for field in ("pmid", "doi", "url"):
-                value = str(it.get(field) or "").strip().lower()
-                if value:
-                    return field, value.removeprefix("https://doi.org/") if field == "doi" else value.rstrip("/")
-            title = re.sub(r"[^a-z0-9]+", " ", str(it.get("title") or "").lower()).strip()
-            return "title", title
-
-        def _richness(it: Dict[str, Any]) -> tuple[int, int, int]:
+        def _richness(it):
             scores = sum(_number(it.get(k)) is not None for k in (
-                "evidence_strength_1_5", "practice_relevance_1_5", "practice_change_potential_1_5"
-            ))
-            return scores, bool(_bottom_line(it.get("bottom_line"))), len([v for v in it.values() if v not in (None, "", [], {})])
+                "evidence_strength_1_5", "clinical_relevance_1_5", "practice_relevance_1_5",
+                "practice_change_potential_1_5"))
+            return (has_finding(it), bool(it.get("pubmed_facts")), scores,
+                    sum(v not in (None, "", [], {}) for v in it.values()))
 
-        deduped: Dict[tuple[str, str], Dict[str, Any]] = {}
-        duplicates = 0
-        for item in apply_publication_status(monthly_items):
-            key = _identity(item)
-            # An empty title cannot safely identify unrelated records.
-            if key == ("title", ""):
-                key = ("anonymous", str(len(deduped)))
-            if key in deduped:
-                duplicates += 1
-                if _richness(item) > _richness(deduped[key]):
-                    deduped[key] = item
-            else:
-                deduped[key] = item
-        all_items = list(deduped.values())
+        all_items, duplicates, _ = dedupe_weekly_digest_items(monthly_items, winner_score=_richness)
         coverage = diagnostics if diagnostics is not None else {}
         coverage.update({
             "cybermed_yearly_rich_months_total": rich_months,
@@ -764,13 +737,6 @@ def render_yearly_markdown(
             "rich_items_loaded_total": rich_loaded,
             "legacy_items_loaded_total": legacy_loaded,
         })
-        def _score(it: dict):
-            evidence = (_number(it.get("evidence_strength_1_5")) or
-                        {"A": 5, "B": 4, "C": 3, "D": 2, "E": 1}.get(it.get("evidence_strength_label"), 0))
-            relevance = _number(it.get("clinical_relevance_1_5")) or _number(it.get("practice_relevance_1_5")) or 0
-            return (bool(it.get("bottom_line")), priority_key(it), _number(it.get("practice_change_potential_1_5")) or 0,
-                    evidence, relevance, bool(it.get("top_pick")))
-
         def article_link(it: dict) -> str:
             title = _md_escape_label(str(it.get("title") or "Untitled").strip())
             url = str(it.get("url") or "").strip()
@@ -784,13 +750,16 @@ def render_yearly_markdown(
             return link + (f" — *{_md_escape_label(name)}*" if name else "")
 
         notices = [it for it in all_items if is_source_notice(it)]
-        foamed = [it for it in all_items if str(it.get("source_type") or it.get("source") or "").lower() in {"foamed", "commentary"}]
-        foamed.sort(key=lambda it: (bool(it.get("bottom_line")), _number(it.get("clinical_usefulness_1_5")) or 0,
-                                    _number(it.get("practice_relevance_1_5")) or 0), reverse=True)
-        ranked = sorted((it for it in all_items if it not in foamed and not is_source_notice(it) and not is_study_plan(it)),
-                        key=_score, reverse=True)
-        ranked = (balanced_order([it for it in ranked if it.get("bottom_line")])
-                  + balanced_order([it for it in ranked if not it.get("bottom_line")]))
+        foamed = [it for it in all_items if not is_source_notice(it) and (
+            str(it.get("source_type") or it.get("source") or "").lower() in {"foamed", "commentary"}
+            or it.get("source_role") == "commentary")]
+        ranked = rank_review_papers([it for it in all_items if it not in foamed], per_period=3)
+        # Link-only records remain discoverable. They never occupy a lead slot.
+        featured = [row for row in ranked if has_finding(row)][:10]
+        coverage["cybermed_yearly_featured_total"] = len(featured)
+        coverage["cybermed_yearly_featured_quarters"] = [
+            sum(row["_review_period"] == q for row in featured) for q in range(4)]
+        coverage["cybermed_yearly_eligible_papers_total"] = len(ranked)
         md = [f"# Cybermed Year in Review – {year}", ""]
         if not coverage.get("cybermed_yearly_coverage_complete"):
             months = ", ".join(datetime.strptime(entry["month"], "%Y-%m").strftime("%B")
@@ -799,17 +768,24 @@ def render_yearly_markdown(
                 md.extend([f"*Months included: {months}.*", ""])
         if notices:
             md.extend([notice_markdown(notices), ""])
-        if ranked:
+        if featured:
             md.extend(["## Top papers of the year", ""])
-        for it in ranked[:10]:
-            md.extend([f"**{article_link(it)}**", ""])
-            ratings = reader_rating_line(it)
-            if ratings:
-                md.extend([("⭐ Top pick · " if it.get("top_pick") else "") + ratings, ""])
-            if it.get("bottom_line") or it.get("pubmed_facts"):
+        quarters = ("January–March", "April–June", "July–September", "October–December", "")
+        for q, label in enumerate(quarters):
+            group = [it for it in featured if it["_review_period"] == q]
+            if group and label:
+                md.extend([f"### {label}", ""])
+            for it in group:
+                md.extend([f"**{article_link(it)}**", ""])
+                ratings = reader_rating_line(it)
+                if ratings:
+                    star = it.get("top_pick") and favorite_eligible(it)[0]
+                    md.extend([("⭐ Top pick · " if star else "") + ratings, ""])
                 md.extend([f"**BOTTOM LINE:** {reader_bottom_line(it, language=report_language)}", ""])
         detailed = []
-        for it in ranked[:10]:
+        extra_details = [it for it in ranked if it not in featured and not has_finding(it)
+                         and (it.get("key_results") or it.get("limitations"))]
+        for it in featured + extra_details:
             # Monthly records retain the canonical facts additively. Reuse
             # their details without regenerating or changing stored history.
             detail = dict(it)
@@ -820,11 +796,12 @@ def render_yearly_markdown(
                         ("limitations", "limitations")):
                     if not detail.get(target) and isinstance(facts.get(source), str):
                         detail[target] = facts[source]
+                detail["key_results"] = review_results(detail, facts)
             if detail.get("key_results") or detail.get("limitations"):
                 detailed.append(detail)
         if detailed:
             md.extend(["", "## Deep Dives", ""])
-            for it in detailed:
+            for it in detailed[:3]:
                 md.extend([f"### {article_link(it)}", ""])
                 rows = [f"- {label}: {it[key]}" for label, key in (
                     ("Study type", "study_type"), ("Population/setting", "population_setting"),
@@ -833,7 +810,8 @@ def render_yearly_markdown(
                 if limits:
                     rows.append("- Limitations: " + ("; ".join(limits) if isinstance(limits, list) else limits))
                 md.extend([reader_deep_dive(it, "\n".join(rows), language=report_language), ""])
-        additional = ranked[10:18]
+        detail_links = {article_link(it) for it in detailed[:3]}
+        additional = [it for it in ranked if it not in featured and article_link(it) not in detail_links][:8]
         if additional:
             md.extend(["## Further reading", "", *[f"- {article_link(it)}" for it in additional], ""])
         theme_counts: Dict[str, int] = {}
@@ -846,10 +824,10 @@ def render_yearly_markdown(
             md.extend(["## Clinical themes of the year", ""])
             for theme, count in sorted(theme_counts.items(), key=lambda row: (-row[1], row[0].lower()))[:6]:
                 md.append(f"- {theme} ({count})")
+        foamed = review_commentary(foamed, featured)
         if foamed:
             md.extend(["", "## FOAMed & commentary", ""])
-            from .foamed_sources import balanced_foamed
-            for it in balanced_foamed(foamed, 5):
+            for it in foamed:
                 md.extend([f"**{article_link(it)}**", ""])
                 if it.get("bottom_line"):
                     md.extend([commentary_brief(it["bottom_line"]), ""])

@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -9,10 +10,25 @@ from _isolation import Policy, IsolationViolation
 from newsagent2.run_context import PATHS, path_for
 
 
+def test_relative_removal_checks_the_open_directory(tmp_path):
+    root = tmp_path / "sandbox"
+    policy = Policy(root, tmp_path / "audit.log")
+    for folder in (root / "scratch", root / "state"):
+        folder.mkdir(parents=True)
+        fd = os.open(folder, os.O_RDONLY)
+        try:
+            if folder.name == "state":
+                with pytest.raises(IsolationViolation, match="production_path_mutation"):
+                    policy.audit("os.remove", ("marker", fd))
+            else:
+                policy.audit("os.remove", ("marker", fd))
+        finally:
+            os.close(fd)
+
+
 def test_every_registered_path_and_report_is_temporarily_injected(tmp_path):
     for name in PATHS:
         assert path_for(name).is_relative_to(tmp_path)
-    import os
     assert Path(os.environ['REPORT_DIR']).is_relative_to(tmp_path)
     assert os.getenv('OPENAI_API_KEY') is None and os.getenv('SMTP_PASS') is None
 
@@ -45,7 +61,6 @@ def test_protected_write_fails_before_bytes_change_and_snapshot_detects_new_file
     root=tmp_path/'production'; (root/'state').mkdir(parents=True)
     path=root/'state/store.json'; path.write_bytes(b'{"legacy":1}')
     policy=Policy(root,tmp_path/'audit.log'); before=policy.snapshot()
-    import os
     with pytest.raises(IsolationViolation): policy.audit('open',(str(path),'w',os.O_WRONLY|os.O_TRUNC))
     assert path.read_bytes()==b'{"legacy":1}' and policy.snapshot()==before
     (root/'state/new.json').write_text('{}')  # Simulates an unexpected external writer.

@@ -9,6 +9,7 @@ import smtplib
 import ssl
 import hashlib
 import hmac
+from datetime import date
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
@@ -21,7 +22,7 @@ from markdown import markdown
 
 from .cybermed_quality import assert_no_generation_error_text
 from .cybermed_briefing import brief
-from .delivery import Coordinator, DeliveryResult, DeliveryError
+from .delivery import Coordinator, DeliveryResult, DeliveryError, period
 from .run_context import email_mode, send_enabled
 from .store_io import StoreError
 from . import subscriptions
@@ -368,7 +369,49 @@ def _safe_markdown_to_html(md_body: str, *, preserve_line_breaks: bool = False, 
     return f"<pre>{escaped}</pre>"
 
 
-def _masthead(soup: BeautifulSoup, *, medical: bool) -> None:
+_MONTHS = "January February March April May June July August September October November December".split()
+
+
+def cybermed_subject(base: str, cadence: str, *, today: date | None = None, target_year: int | None = None) -> str:
+    """Use the delivery period, including manual overrides, even on a delayed run."""
+    if base.casefold() not in {"cybermed", "cybermed report", "the cybermed report"}:
+        return base
+    if cadence == "yearly" and target_year is not None:
+        return f"Cybermed Year in Review · {target_year}"
+    first, last = period(cadence, today=today, report_key="cybermed")
+    start = date.fromisoformat(first)
+    if cadence == "yearly":
+        return f"Cybermed Year in Review · {start.year}"
+    if cadence == "monthly":
+        return f"Cybermed Monthly · {_MONTHS[start.month - 1]} {start.year}"
+    if cadence == "weekly":
+        # A holiday can close the week before the nominal Friday.
+        last = os.getenv("CYBERMED_WEEKLY_COVERAGE_END") or last
+    end = date.fromisoformat(last)
+    label = f"{end.day} {_MONTHS[end.month - 1][:3]} {end.year}"
+    if start < end:
+        left = str(start.day)
+        if (start.year, start.month) != (end.year, end.month):
+            left += " " + _MONTHS[start.month - 1][:3]
+        if start.year != end.year:
+            left += f" {start.year}"
+        label = f"{left}–{label}"
+    return f"Cybermed {cadence.title()} · {label}"
+
+
+def _cybermed_heading(title: str, cadence: str) -> str:
+    """Read the issue's own title, never the current clock, when rendering stored mail."""
+    if cadence == "daily" and title in {"The Cybermed Report", "Cybermed Report"}:
+        return "Cybermed Daily"
+    if cadence == "monthly" and (match := re.fullmatch(
+            r"Cybermed Monthly Report [–—-] (\d{4})-(0[1-9]|1[0-2])", title)):
+        return f"Cybermed Monthly · {_MONTHS[int(match[2]) - 1]} {match[1]}"
+    if cadence == "yearly" and (match := re.fullmatch(r"Cybermed Year in Review [–—-] (\d{4})", title)):
+        return f"Cybermed Year in Review · {match[1]}"
+    return title
+
+
+def _masthead(soup: BeautifulSoup, *, medical: bool, cadence: str = "") -> None:
     """Style the existing title with an image-free mark and edition line."""
     heading = soup.find("h1")
     if not heading:
@@ -376,10 +419,16 @@ def _masthead(soup: BeautifulSoup, *, medical: bool) -> None:
     background, ink, accent = (
         ("#e6f4f2", "#073e46", "#00776f") if medical else ("#18273c", "#fffaf0", "#f4be5e")
     )
+    special = medical and cadence in {"monthly", "yearly"}
+    if special:
+        background, ink, accent = (
+            ("#0b3944", "#f7fffd", "#89ded0") if cadence == "monthly"
+            else ("#132839", "#fffaf0", "#efc477")
+        )
     font = "Arial,Helvetica,sans-serif" if medical else "Georgia,Times,serif"
     heading["style"] = f"font:700 29px/1.16 {font};letter-spacing:-0.7px;margin:0;color:{ink};"
     if heading.string:
-        title = str(heading.string)
+        title = _cybermed_heading(str(heading.string), cadence) if medical else str(heading.string)
         prefix = "Cybermed" if medical else "The Cyberlurch Report"
         if title.startswith(prefix) and title[len(prefix):].strip():
             heading.clear()
@@ -388,6 +437,18 @@ def _masthead(soup: BeautifulSoup, *, medical: bool) -> None:
                 f"display:block;font:700 13px/1.4 Arial,sans-serif;letter-spacing:1.2px;color:{accent};"
                 "text-transform:uppercase;margin-top:5px;"))
             edition.string = title[len(prefix):].strip()
+            if special:
+                # The review title takes priority over the wordmark. Keep dates
+                # together on small screens and legible in the plain MIME part.
+                heading["style"] = f"font:700 16px/1.3 Arial,sans-serif;margin:0;color:{accent};"
+                edition["style"] = f"display:block;font:700 24px/1.2 Georgia,serif;margin-top:4px;color:{ink};"
+                name, separator, issue = str(edition.string).partition(" · ")
+                if separator:
+                    edition.string = name + separator
+                    stamp = soup.new_tag("span", style=(
+                        f"font:700 14px/1.4 Arial,sans-serif;white-space:nowrap;color:{accent};"))
+                    stamp.string = issue
+                    edition.append(stamp)
             heading.append(edition)
     notice = heading.find_previous_sibling()
     date = heading.find_next_sibling("p")
@@ -503,7 +564,7 @@ def _scorecard(soup, tag, text):
     tag.replace_with(table)
 
 
-def _style_cybermed_html(html: str, *, cadence: str = "") -> str:
+def _style_cybermed_html(html: str, *, cadence: str = "", subject: str = "") -> str:
     """Give Cybermed explicit spacing without relying on mail-client defaults.
 
     Styles are inline because many email clients discard document stylesheets.
@@ -511,7 +572,7 @@ def _style_cybermed_html(html: str, *, cadence: str = "") -> str:
     No external fonts, images or stylesheets are requested.
     """
     soup = BeautifulSoup(html, "html.parser")
-    brief(soup, cadence=cadence)
+    brief(soup, cadence=cadence, subject=subject)
     styles = {
         "h1": "font-size:28px;line-height:1.25;margin:0 0 12px;font-weight:700;",
         "h2": "font-size:22px;line-height:1.3;color:#075b5a;margin:26px 0 14px;padding-bottom:8px;border-bottom:2px solid #a6d9d3;",
@@ -532,12 +593,21 @@ def _style_cybermed_html(html: str, *, cadence: str = "") -> str:
         "pre": "white-space:pre-wrap;overflow-wrap:break-word;word-wrap:break-word;font-size:14px;line-height:1.6;margin:0 0 16px;",
         "code": "font-family:Consolas,monospace;font-size:14px;",
     }
+    if cadence in {"monthly", "yearly"}:
+        ink, rule = ("#0b3944", "#58ac9d") if cadence == "monthly" else ("#132839", "#d5a656")
+        styles["h2"] = (f"font:700 23px/1.3 Georgia,serif;color:{ink};margin:26px 0 14px;"
+                        f"padding-bottom:8px;border-bottom:2px solid {rule};")
     # Children first so a generic link style cannot overwrite a paper title.
     for tag in reversed(soup.find_all(list(styles))):
         tag["style"] = styles[tag.name]
         if tag.name == "p":
             text = tag.get_text(strip=True)
-            if "journal-club" in tag.get("class", []):
+            if "review-question" in tag.get("class", []):
+                shade = "#fff6e3" if cadence == "yearly" else "#e6f4f2"
+                tag["style"] = (f"font:16px/1.5 Arial,sans-serif;margin:12px 0 22px;padding:13px 15px;"
+                                f"color:{ink};background:{shade};border-left:4px solid {rule};")
+                tag.strong["style"] = f"font:700 18px/1.4 Georgia,serif;color:{ink};"
+            elif "journal-club" in tag.get("class", []):
                 tag["style"] = "font-size:16px;line-height:1.55;margin:10px 0 22px;padding:14px 16px;background:#e6f4f2;border-left:4px solid #00776f;color:#103e43;"
                 tag.strong["style"] = "font:700 19px/1.35 Georgia,serif;color:#073e46;"
             elif "practice" in tag.get("class", []):
@@ -558,10 +628,12 @@ def _style_cybermed_html(html: str, *, cadence: str = "") -> str:
                 tag["style"] = "font-size:16px;line-height:1.55;margin:6px 0 18px;padding:0 0 0 12px;border-left:3px solid #8ccdc0;"
                 if tag.strong:
                     tag.strong["style"] = "font-size:12px;letter-spacing:.5px;color:#00665e;"
+        if cadence == "yearly" and tag.name == "h3" and not tag.a:
+            tag["style"] = "font:700 18px/1.4 Arial,sans-serif;margin:24px 0 12px;color:#785016;letter-spacing:0.4px;"
         if tag.name == "h2" and tag.get_text(strip=True) == "Top Picks":
             tag["style"] = "margin:22px 0 14px;padding:12px 16px;font:700 22px/1.3 Georgia,serif;color:#fff;background:#083a43;border-left:5px solid #e8ba67;"
 
-    _masthead(soup, medical=True)
+    _masthead(soup, medical=True, cadence=cadence)
     # A presentation table works without flex/grid or a retained <head> block.
     wrapper = soup.new_tag("table", attrs={
         "role": "presentation", "width": "100%", "align": "center",
@@ -580,14 +652,14 @@ def _style_cybermed_html(html: str, *, cadence: str = "") -> str:
     return str(wrapper)
 
 
-def _render_email_html(md_body: str, *, report_key: str, cadence: str) -> str:
+def _render_email_html(md_body: str, *, report_key: str, cadence: str, subject: str = "") -> str:
     """Use the same deterministic presentation for sending and offline previews."""
     report_key, cadence = report_key.lower(), cadence.lower()
     clean, _, _ = _extract_run_metadata_for_email(md_body)
     html = _reader_html(_safe_markdown_to_html(clean, preserve_line_breaks=report_key == "cybermed",
                                                 allow_raw_fallback=report_key != "cybermed"))
     if report_key == "cybermed":
-        return _style_cybermed_html(html, cadence=cadence)
+        return _style_cybermed_html(html, cadence=cadence, subject=subject)
     if report_key == "cyberlurch":
         return _style_cyberlurch_longform_html(html)
     return html
@@ -718,7 +790,7 @@ def send_markdown(subject: str, md_body: str, *, coordinator: Coordinator | None
         coordinator.generated(md_without_metadata, finalization)
         raise DeliveryError(coordinator.failure("smtp_configuration_missing", generated=True))
     try:
-        html = _render_email_html(md_without_metadata, report_key=report_key, cadence=report_mode)
+        html = _render_email_html(md_without_metadata, report_key=report_key, cadence=report_mode, subject=subject)
         if managed and (set(stop_links) != set(to_list) or not html.endswith("</td></tr></table>")):
             raise ValueError("invalid_personal_delivery")
         plain = _plain_email(html)
