@@ -79,6 +79,21 @@ def audience(cadence):
     return list(dict.fromkeys(mailbox(value) for value in data[field]))
 
 
+def _check_import_counts(profiles):
+    """Keep expected counts out of public dispatch inputs and runner logs."""
+    verify = os.getenv("CYBERMED_VERIFY_COUNTS", "false")
+    if verify == "false":
+        return
+    if verify != "true":
+        raise ValueError("invalid_verification_option")
+    expected = json.loads(os.getenv("CYBERMED_IMPORT_COUNTS", ""), object_pairs_hook=unique)
+    actual = {c: sum(c in row["full"] for row in profiles.values()) for c in CADENCES}
+    actual["total"] = len(profiles)
+    if (not isinstance(expected, dict) or any(type(n) is not int for n in expected.values())
+            or expected != actual):
+        raise ValueError("invalid_import_counts")
+
+
 def import_once():
     """Only callable in the dedicated manual import workflow, never during delivery."""
     if (os.getenv("GITHUB_REPOSITORY") != "Cyberlurch/NewsAgent2" or
@@ -88,7 +103,6 @@ def import_once():
             os.getenv("EMAIL_MODE") != "none" or os.getenv("SEND_EMAIL") != "0" or
             managed() or os.getenv("TEST_RECIPIENTS_CONFIG_JSON")):
         raise RuntimeError("invalid_subscription_import_scope")
-    from .emailer import _get_recipients
     from tools.cybermed_teams import subscriptions
 
     profiles = {}
@@ -97,25 +111,26 @@ def import_once():
         address = mailbox(address)
         return profiles.setdefault(address, {"email": address, "full": [], "areas": [], "cadence": "weekly"})
 
-    # No generic file/EMAIL_TO fallback is imported. A malformed secret must
-    # abort the entire transfer before the server marks the import completed.
-    sources = {"RECIPIENTS_CONFIG_JSON", "RECIPIENTS_JSON_CYBERMED",
-               *("RECIPIENTS_JSON_CYBERMED_" + cadence.upper() for cadence in CADENCES)}
-    for name in sources:
-        if os.getenv(name) and not isinstance(json.loads(os.environ[name], object_pairs_hook=unique), (dict, list)):
-            raise ValueError("invalid_legacy_config")
+    # One explicit list per cadence, even if empty. Reject ambiguous shapes
+    # rather than silently dropping a list or applying a delivery fallback.
+    config = json.loads(os.getenv("RECIPIENTS_CONFIG_JSON", ""), object_pairs_hook=unique)
+    if (not isinstance(config, dict) or set(config) - {"cybermed", "cyberlurch"}
+            or not isinstance(config.get("cybermed"), dict)
+            or set(config["cybermed"]) != set(CADENCES)):
+        raise ValueError("invalid_legacy_config")
     for cadence in CADENCES:
-        emails, source = _get_recipients("cybermed", cadence)
-        if emails and source not in {"env:" + name for name in sources}:
-            raise ValueError("unexpected_import_source")
+        emails = config["cybermed"][cadence]
+        if not isinstance(emails, list):
+            raise ValueError("invalid_legacy_list")
         for address in emails:
             full = profile(address)["full"]
             if cadence not in full:
                 full.append(cadence)
     for address, cadence, areas in subscriptions(os.getenv("TEAM_SUBSCRIPTIONS_JSON", "")):
         profile(address).update(areas=sorted(areas), cadence=cadence)
-    if not profiles:
-        raise RuntimeError("empty_subscription_import")
+    if not 1 <= len(profiles) <= 500:
+        raise RuntimeError("invalid_subscription_import_size")
+    _check_import_counts(profiles)
     result = _post("import", {"profiles": list(profiles.values())})
     if (set(result) != {"ok", "imported", "skipped"} or
             any(type(n) is not int or n < 0 for n in (result["imported"], result["skipped"])) or
@@ -126,7 +141,7 @@ def import_once():
 
 if __name__ == "__main__":
     try:
-        imported, skipped = import_once()
-        print(f"Cybermed: {imported} imported, {skipped} existing preferences preserved. No email sent.")
+        import_once()
+        print("Cybermed import verified. No email sent.")
     except Exception:
         raise SystemExit("Cybermed import did not complete verification. Check server status before retrying.") from None

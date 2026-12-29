@@ -220,6 +220,17 @@ def _reader_view(soup):
             "Partiell översikt baserad på ", "Coverage preview:",
         )):
             quote.decompose()
+    # A missing-data template is not a study limitation. Do not remove substantive
+    # caveats or an attached reference just because the wording overlaps.
+    for field in soup.find_all(["li", "p"]):
+        if field.a or field.find(["ul", "ol"]) or not re.fullmatch(
+                r"(?:Limitations|Key results|Study type|Primary endpoint|Population/setting): "
+                r"Not explicitly reported in the supplied evidence\.", _text(field)):
+            continue
+        parent = field.parent
+        field.decompose()
+        if parent.name in ("ul", "ol") and not parent.li:
+            parent.decompose()
     for tag in soup.find_all("p"):
         if _placeholder(tag) or (tag.em and _text(tag).startswith(("Source update:", "Months included:"))):
             tag.decompose()

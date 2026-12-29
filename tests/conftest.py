@@ -16,7 +16,8 @@ def private_environment_name(name):
     return (name.startswith(("SMTP_", "EMAIL_", "RECIPIENTS_", "TEST_RECIPIENTS_", "OPENAI_", "GITHUB_"))
             or name.endswith(("_TOKEN", "_API_KEY", "_SECRET", "_PASSWORD"))
             or name in {"NCBI_EMAIL", "UNPAYWALL_EMAIL", "DELIVERY_RECIPIENT_HMAC_KEY",
-                        "CYBERMED_AUDIENCE_KEY", "CYBERMED_IMPORT_KEY", "CYBERMED_MANAGED", "TEAM_SUBSCRIPTIONS_JSON"})
+                        "CYBERMED_AUDIENCE_KEY", "CYBERMED_IMPORT_KEY", "CYBERMED_IMPORT_COUNTS",
+                        "CYBERMED_VERIFY_COUNTS", "CYBERMED_MANAGED", "TEAM_SUBSCRIPTIONS_JSON"})
 
 
 def clean_environment():

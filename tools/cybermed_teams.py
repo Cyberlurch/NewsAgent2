@@ -20,7 +20,9 @@ import ssl
 from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
+from newsagent2.clinical_editorial import ensure_paper_picks
 from newsagent2.clinical_reader import verified_reader_summary
+from newsagent2.paper_delivery import apply_publication_status
 from newsagent2.pubmed_presentation import reader_rating_line
 from newsagent2.cybermed_quality import assert_no_generation_error_text
 from newsagent2.delivery import load_journal
@@ -111,14 +113,18 @@ def _profiles(mode):
 
 def _library():
     store = json.loads(path_for("CYBERMED_DAILY_DIGEST_STATE_PATH").read_text(encoding="utf-8"))
-    archive = export.build_archive(store)
     # Legacy bottom lines can be stale. Use only a summary that passes the
     # same source, identity and evidence checks as the standard publication.
     originals = {}
     for _, rows in sorted(export._production_rows(store), key=lambda x: x[0]):
+        # A stored digest may predate the final Daily ranking pass. Use the same
+        # criteria on the in-memory edition before filtering by topic. A topic
+        # with no qualifying selection must not acquire its own arbitrary star.
+        ensure_paper_picks(apply_publication_status(rows), "daily")
         for row in rows:
             if row.get("source_type") == "pubmed":
                 originals[str(row.get("pmid"))] = row
+    archive = export.build_archive(store)
     for p in archive["papers"]:
         raw = originals.get(p["id"], {})
         if (p["kind"] != "notice" and raw

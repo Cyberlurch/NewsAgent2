@@ -111,6 +111,12 @@ python tools/build_democrit.py --output out/democrit/cybermed
 node tools/check_cybermed_site.mjs out/democrit/cybermed/index.html --public
 ```
 
+Översikt shows the weekly cover and up to three other recent top picks.
+Arkiv combines free text search with a single expandable panel for topic,
+publication type and sorting. Mitt urval opens the reader's saved filters.
+Journal club opens this week's discussion. Källor, subscription management
+and the private editor are in the footer.
+
 The public HTML contains no subscriber data. It requests a public bibliography
 from GitHub on HTTPS. A network failure leaves the dated embedded version
 available. Subscription and administrative forms use a separate same-origin

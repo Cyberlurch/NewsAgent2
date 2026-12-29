@@ -46,55 +46,121 @@ function query(PDO $db,string $sql,array $args=[]): PDOStatement {
     $q->execute($args);
     return $q;
 }
-function database(string $directory): PDO {
-    umask(0077);
-    if (!is_dir($directory)) ensure(mkdir($directory,0700) || is_dir($directory),'unavailable');
-    ensure(!is_link($directory),'unavailable');
-    $guard=$directory.'/.htaccess';
+// Bind each ciphertext to its row and use an independent key for lookups.
+// SQLite never receives the cleartext profile, pending request or address.
+final class Registry extends PDO {
+    private readonly string $encryptionKey;
+    private readonly string $lookupKey;
+    public function __construct(string $file,string $master) {
+        $this->encryptionKey=hash_hkdf('sha256',$master,32,'cybermed/profiles/v1');
+        $this->lookupKey=hash_hkdf('sha256',$master,32,'cybermed/index/v1');
+        parent::__construct('sqlite:'.$file,null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
+    }
+    public function lookup(string $context): string {
+        return hash_hmac('sha256',$context,$this->lookupKey);
+    }
+    public function seal(array $data,string $context): string {
+        $iv=random_bytes(12);
+        $cipher=openssl_encrypt(json_encode($data,JSON_THROW_ON_ERROR),'aes-256-gcm',
+            $this->encryptionKey,OPENSSL_RAW_DATA,$iv,$tag,$context,16);
+        ensure($cipher!==false && strlen($tag)===16,'unavailable');
+        return base64_encode($iv.$tag.$cipher);
+    }
+    public function unseal(string $encoded,string $context): array {
+        $blob=base64_decode($encoded,true);
+        ensure($blob!==false && strlen($blob)>28,'unavailable');
+        $plain=openssl_decrypt(substr($blob,28),'aes-256-gcm',$this->encryptionKey,OPENSSL_RAW_DATA,
+            substr($blob,0,12),substr($blob,12,16),$context);
+        ensure($plain!==false,'unavailable');
+        return json_decode($plain,true,16,JSON_THROW_ON_ERROR);
+    }
+}
+function privateDirectory(string $path,bool $initialize): void {
+    if (!is_dir($path)) ensure($initialize && mkdir($path,0700),'unavailable');
+    ensure(!is_link($path) && (fileperms($path)&0077)===0,'unavailable');
+    $guard=$path.'/.htaccess';
+    ensure(!is_link($guard),'unavailable');
     if (!is_file($guard)) ensure(file_put_contents($guard,"Require all denied\n",LOCK_EX)!==false,'unavailable');
-    $db=new PDO('sqlite:'.$directory.'/profiles.sqlite',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
-    $db->exec('PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON;
-        CREATE TABLE IF NOT EXISTS profiles(email TEXT PRIMARY KEY, preferences TEXT, revision TEXT, changed INTEGER, source TEXT);
-        CREATE TABLE IF NOT EXISTS tickets(id TEXT PRIMARY KEY, purpose TEXT, email TEXT, payload TEXT, expires INTEGER);
-        CREATE TABLE IF NOT EXISTS throttle(id TEXT PRIMARY KEY, count INTEGER, expires INTEGER);
-        CREATE TABLE IF NOT EXISTS settings(id TEXT PRIMARY KEY, value TEXT);');
-    query($db,"INSERT OR IGNORE INTO settings VALUES ('salt',?)",[bin2hex(random_bytes(32))]);
+}
+function database(string $directory,bool $initialize=false): Registry {
+    umask(0077);
+    ensure(function_exists('openssl_encrypt') && in_array('aes-256-gcm',openssl_get_cipher_methods(),true),'unavailable');
+    $keys=$directory.'-keys';
+    $file=$directory.'/profiles.sqlite';
+    $keyFile=$keys.'/subscriptions.key';
+    $new=!file_exists($file);
+    ensure((!$new || $initialize) && !is_link($file) && !is_link($keyFile),'unavailable');
+    privateDirectory($directory,$new);
+    privateDirectory($keys,$new);
+    // Initial setup is allowed only on an authenticated check or import.
+    // Never regenerate the master key for an existing database.
+    if (!is_file($keyFile)) {
+        ensure($new,'unavailable');
+        $stream=fopen($keyFile,'xb');
+        ensure($stream!==false,'unavailable');
+        try { ensure(fwrite($stream,random_bytes(32))===32,'unavailable'); }
+        finally { fclose($stream); }
+    }
+    ensure((fileperms($keyFile)&0077)===0,'unavailable');
+    $key=file_get_contents($keyFile);
+    ensure(is_string($key) && strlen($key)===32,'unavailable');
+    $db=new Registry($file,$key);
+    $db->exec('PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON; PRAGMA temp_store=MEMORY;');
+    $check=$db->lookup('cybermed/storage/v1');
+    if ($new) {
+        $db->beginTransaction();
+        $db->exec('CREATE TABLE profiles(mail_id TEXT PRIMARY KEY, preferences TEXT, revision TEXT, changed INTEGER, source TEXT);
+            CREATE TABLE tickets(id TEXT PRIMARY KEY, purpose TEXT, mail_id TEXT, payload TEXT, expires INTEGER);
+            CREATE TABLE throttle(id TEXT PRIMARY KEY, count INTEGER, expires INTEGER);
+            CREATE TABLE settings(id TEXT PRIMARY KEY, value TEXT);');
+        query($db,"INSERT INTO settings VALUES ('key_check',?)",[$check]);
+        $db->commit();
+    }
+    ensure(hash_equals($check,(string)query($db,"SELECT value FROM settings WHERE id='key_check'")->fetchColumn()),'unavailable');
     return $db;
 }
-function throttle(PDO $db,string $scope,int $limit,int $window): void {
-    $salt=query($db,"SELECT value FROM settings WHERE id='salt'")->fetchColumn();
-    $id=hash_hmac('sha256',$scope,$salt);
+function throttle(Registry $db,string $scope,int $limit,int $window): void {
+    $id=$db->lookup('throttle:'.$scope);
     query($db,'INSERT INTO throttle VALUES (?,1,?) ON CONFLICT(id) DO UPDATE SET count=count+1',[$id,time()+$window]);
     ensure((int)query($db,'SELECT count FROM throttle WHERE id=?',[$id])->fetchColumn()<=$limit,'rate');
 }
-function ticket(PDO $db,string $purpose,string $email,int $ttl,array $payload=[]): string {
+function ticket(Registry $db,string $purpose,string $email,int $ttl,array $payload=[]): string {
     $token=bin2hex(random_bytes(32));
-    query($db,'INSERT INTO tickets VALUES (?,?,?,?,?)',
-          [hash('sha256',$token),$purpose,$email,json_encode($payload,JSON_THROW_ON_ERROR),time()+$ttl]);
+    $id=hash('sha256',$token);
+    $mailId=$db->lookup('email:'.$email);
+    $expires=time()+$ttl;
+    $sealed=$db->seal(compact('email','payload'),"ticket:$id:$purpose:$mailId:$expires");
+    query($db,'INSERT INTO tickets VALUES (?,?,?,?,?)',[$id,$purpose,$mailId,$sealed,$expires]);
     return $token;
 }
-function resolve(PDO $db,mixed $token,string $purpose): array {
+function resolve(Registry $db,mixed $token,string $purpose): array {
     ensure(is_string($token) && preg_match('/\A[a-f0-9]{64}\z/',$token)===1,'expired');
+    $id=hash('sha256',$token);
     $row=query($db,'SELECT * FROM tickets WHERE id=? AND purpose=? AND expires>?',
-        [hash('sha256',$token),$purpose,time()])->fetch(PDO::FETCH_ASSOC);
+        [$id,$purpose,time()])->fetch(PDO::FETCH_ASSOC);
     ensure((bool)$row,'expired');
-    return $row;
+    return ['id'=>$id]+$db->unseal($row['payload'],"ticket:$id:$purpose:{$row['mail_id']}:{$row['expires']}");
 }
-function currentProfile(PDO $db,string $email): ?array {
-    $row=query($db,'SELECT preferences,revision FROM profiles WHERE email=?',[$email])->fetch(PDO::FETCH_ASSOC);
-    return $row ? json_decode($row['preferences'],true,16,JSON_THROW_ON_ERROR)+['revision'=>$row['revision']] : null;
+function decodedProfile(Registry $db,array $row): array {
+    return $db->unseal($row['preferences'],"profile:{$row['mail_id']}:{$row['revision']}")+['revision'=>$row['revision']];
 }
-function updateProfile(PDO $db,string $email,mixed $revision,?array $new,string $source): void {
+function currentProfile(Registry $db,string $email): ?array {
+    $row=query($db,'SELECT * FROM profiles WHERE mail_id=?',[$db->lookup('email:'.$email)])->fetch(PDO::FETCH_ASSOC);
+    return $row ? decodedProfile($db,$row) : null;
+}
+function updateProfile(Registry $db,string $email,mixed $revision,?array $new,string $source): void {
     $old=currentProfile($db,$email);
     ensure(($old['revision']??'')===$revision && ($new || $old),'conflict');
+    $mailId=$db->lookup('email:'.$email);
     if ($new) {
         if (!$old) ensure((int)query($db,'SELECT count(*) FROM profiles')->fetchColumn()<500,'unavailable');
-        query($db,'INSERT OR REPLACE INTO profiles VALUES (?,?,?,?,?)',
-            [$email,json_encode($new,JSON_THROW_ON_ERROR),bin2hex(random_bytes(16)),time(),$source]);
+        $revision=bin2hex(random_bytes(16));
+        $sealed=$db->seal($new,"profile:$mailId:$revision");
+        query($db,'INSERT OR REPLACE INTO profiles VALUES (?,?,?,?,?)',[$mailId,$sealed,$revision,time(),$source]);
     } else {
-        query($db,'DELETE FROM profiles WHERE email=?',[$email]);
+        query($db,'DELETE FROM profiles WHERE mail_id=?',[$mailId]);
     }
-    query($db,"DELETE FROM tickets WHERE email=? AND purpose IN ('manage','confirm')",[$email]);
+    query($db,"DELETE FROM tickets WHERE mail_id=? AND purpose IN ('manage','confirm')",[$mailId]);
 }
 function sendLink(string $email,string $purpose,string $token,array $settings): bool {
     $title=match($purpose) {
@@ -127,7 +193,7 @@ function serviceAuth(string $action, array $server): void {
         ensure(($server['HTTP_ORIGIN']??'')==='https://'.$server['HTTP_HOST']);
     }
 }
-function dispatch(PDO $db,array $data,string $ip,?string $cookie,callable $mail,callable $session): array {
+function dispatch(Registry $db,array $data,string $ip,?string $cookie,callable $mail,callable $session): array {
     $action=$data['action']??'';
     $ready=(bool)query($db,"SELECT value FROM settings WHERE id='imported'")->fetchColumn();
     if ($action==='check') return ['ready'=>$ready, 'mail'=>function_exists('mail')];
@@ -152,8 +218,9 @@ function dispatch(PDO $db,array $data,string $ip,?string $cookie,callable $mail,
         $cadence=$data['cadence']??'';
         ensure(is_string($cadence) && (isset(CADENCES[$cadence]) || in_array($cadence,['yearly','topics'],true)));
         $recipients=$emails=[];
-        foreach ($db->query('SELECT preferences FROM profiles ORDER BY email') as $row) {
-            $p=json_decode($row['preferences'],true,16,JSON_THROW_ON_ERROR);
+        foreach ($db->query('SELECT * FROM profiles') as $row) {
+            $p=decodedProfile($db,$row);
+            unset($p['revision']);
             if ($cadence==='topics' && $p['areas']) {
                 unset($p['full']);
                 $recipients[]=$p+['confirmed'=>true,'enabled'=>true];
@@ -194,9 +261,10 @@ function dispatch(PDO $db,array $data,string $ip,?string $cookie,callable $mail,
         }
         if ($action==='admin_list') {
             $profiles=[];
-            foreach ($db->query('SELECT preferences,revision FROM profiles ORDER BY email') as $row) {
-                $profiles[]=json_decode($row['preferences'],true,16,JSON_THROW_ON_ERROR)+['revision'=>$row['revision']];
+            foreach ($db->query('SELECT * FROM profiles') as $row) {
+                $profiles[]=decodedProfile($db,$row);
             }
+            usort($profiles,fn($a,$b)=>strcmp($a['email'],$b['email']));
             return compact('profiles');
         }
         ensure(in_array($action,['admin_save','admin_stop'],true));
@@ -206,7 +274,7 @@ function dispatch(PDO $db,array $data,string $ip,?string $cookie,callable $mail,
     }
     if ($action==='confirm') {
         $auth=resolve($db,$data['token']??null,'confirm');
-        updateProfile($db,$auth['email'],'',json_decode($auth['payload'],true,16,JSON_THROW_ON_ERROR),'confirmed');
+        updateProfile($db,$auth['email'],'',$auth['payload'],'confirmed');
         return [];
     }
     ensure(in_array($action,['open','save','stop'],true));
@@ -222,7 +290,7 @@ function dispatch(PDO $db,array $data,string $ip,?string $cookie,callable $mail,
     updateProfile($db,$email,$data['revision']??null,$action==='stop'?null:profile($data,$email),'self');
     return [];
 }
-function executeRequest(PDO $db,array $data,string $ip,?string $cookie,callable $mail,callable $session): array {
+function executeRequest(Registry $db,array $data,string $ip,?string $cookie,callable $mail,callable $session): array {
     $db->exec('BEGIN IMMEDIATE');
     try {
         query($db,'DELETE FROM tickets WHERE expires<=?',[time()]);
@@ -256,7 +324,7 @@ try {
     // Never create a database below this site's document root.
     $root=realpath($_SERVER['DOCUMENT_ROOT']??'');
     ensure($root!==false && $root===dirname(__DIR__),'unavailable');
-    $db=database(dirname($root).'/cybermed-private');
+    $db=database(dirname($root).'/cybermed-private',in_array($input['action'],['check','import'],true));
     $response=executeRequest($db,$input,$_SERVER['REMOTE_ADDR']??'',$_COOKIE[COOKIE_NAME]??null,'sendLink','adminCookie');
     echo json_encode($response,JSON_THROW_ON_ERROR);
 } catch (Rejected $e) {

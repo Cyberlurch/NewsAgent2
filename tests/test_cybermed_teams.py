@@ -65,6 +65,27 @@ class TeamSelection(unittest.TestCase):
             with self.assertRaises(ValueError):
                 teams.subscriptions(bad)
 
+    def test_topic_edition_preserves_the_final_daily_pick_when_it_qualifies(self):
+        item = dict(source_type="pubmed", pmid="12345678", item_id="12345678", top_pick=False,
+                    title="Blood pressure targets in critical care", journal="A journal",
+                    evidence_strength_label="A", clinical_relevance_1_5=5, practice_change_potential_1_5=4,
+                    clinical_priority=dict(version=1, domain="icu", kind="synthesis"),
+                    clinical_context=dict(version=1, domain_basis="source_content", result_basis="primary_reported"))
+        weaker = dict(item, pmid="23456789", item_id="23456789", practice_change_potential_1_5=1)
+        day = dict(report_key="cybermed", cadence="daily", qa_replay=False, backfill_mode=False,
+                   email_mode="real", run_date="2026-12-29", digest_id="cybermed_daily_2026-12-29",
+                   items={"pubmed": [item, weaker]})
+        with patch.object(teams, "path_for") as path:
+            path.return_value.read_text.return_value = json.dumps({"schema_version": 1, "digests": [day]})
+            library, _ = teams._library()
+            path.return_value.write_text.assert_not_called()
+        self.assertEqual([p["id"] for p in library["papers"] if p["top"]], ["12345678"])
+        span = (date(2026, 12, 29),) * 2
+        selected = teams.select(library, [], {"circ"}, *span)
+        md = teams._markdown(selected, library, {"circ"}, "daily", *span)
+        self.assertEqual(md.count("⭐ Top pick"), 1)
+        self.assertEqual(md.count("## Top Picks"), 1)
+
     def test_notice_suppression_union_and_period(self):
         data = archive(paper(), paper("2", doi="10.1/test"), paper("3", areas=["circ"]),
                        paper("4", kind="notice", related=["10101010"], top=False),
@@ -120,6 +141,11 @@ class TeamSelection(unittest.TestCase):
                 self.assertNotIn("mailto:", body)
                 self.assertIn("https://democrit.org/cybermed/#manage", body)
                 self.assertIn("Evidence B · Relevance 4/5 · Practice impact 3/5", body)
+                if part.get_content_type() == "text/html":
+                    from bs4 import BeautifulSoup
+                    cards = BeautifulSoup(body, "html.parser").select("table.rating table")
+                    self.assertEqual(len(cards), 2)
+                    self.assertEqual([bar.td["width"] for bar in cards], ["80%", "60%"])
                 self.assertIn("pubmed.ncbi.nlm.nih.gov/10101010/", body)
                 self.assertNotIn('href="https://invalid.example', body)
                 self.assertNotIn("one@example.test", body)

@@ -32,9 +32,16 @@ After a claim with uncertain delivery, check SMTP before any resend.
 
 ## Deployment and migration
 
-1. Use PHP 8.1+ with PDO SQLite, HTTPS, mail enabled for the editorial
+1. Use PHP 8.1+ with OpenSSL, PDO SQLite, HTTPS, mail enabled for the editorial
    domain and a writable private folder next to the Democrit document
    root. The database is in cybermed-private outside the website.
+   Profiles and pending actions are encrypted using AES-256-GCM. Lookup
+   indexes use a separately derived HMAC key. The first authenticated check
+   or import creates a server-generated key in cybermed-private-keys,
+   also outside the web root. Keep both directories private to the PHP user.
+   Store encrypted backups of the key separately from database backups.
+   Losing the key makes stored profiles unreadable. A missing or mismatched
+   key must stop processing. Never regenerate it for an existing database.
    Test with `php tests/subscriptions_test.php`. This uses a temporary
    database and fake mail transport only.
 2. Generate independent random 32-byte import and read credentials encoded
@@ -46,11 +53,14 @@ After a claim with uncertain delivery, check SMTP before any resend.
    subscriptions.php under /cybermed/. Check the HTTPS endpoint using the
    read credential in X-Cybermed-Key with JSON action check.
 3. For initial setup only, supply CYBERMED_IMPORT_KEY as an Actions secret.
-   Run the dedicated Cybermed one-time subscriber import on main. It reads
+   To check the expected size before transfer, also supply a temporary
+   CYBERMED_IMPORT_COUNTS secret, a JSON object with integer fields daily,
+   weekly, monthly and total (distinct profiles). Set verify_counts to true
+   on the dedicated one-time subscriber import on main. It reads
    only the Cybermed section of production recipient configuration and
    confirmed topic profiles. It has no SMTP credentials. The server commits
    the import and its permanent completion marker in one transaction.
-   A repeat is rejected. Remove the import credential after success.
+   A repeat is rejected. Remove both temporary secrets after success.
 4. Verify the per-cadence audience counts privately. Set the separate
    CYBERMED_AUDIENCE_KEY secret, then set CYBERMED_MANAGED to 1 as a
    repository variable. An outage or missing key now blocks delivery.

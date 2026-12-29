@@ -144,3 +144,34 @@ def test_selected_papers_get_a_real_top_pick_if_initial_score_pass_found_none(ca
     assert plain.index("Top Picks") < plain.index("A critical care review") < plain.index("A smaller study")
     assert "Evidence A · Relevance 5/5 · Practice impact 4/5" in plain
     assert not lead["top_pick"] and not other["top_pick"]
+
+
+def test_email_bars_show_real_numeric_scores_with_text_in_both_parts():
+    md = _MD.replace("- No new FOAMed posts in the report window.",
+                     "Source quality Core · Usefulness 1/5 · Practice relevance 2/5")
+    html = _render_email_html(md, report_key="cybermed", cadence="weekly")
+    soup = BeautifulSoup(html, "html.parser")
+    cards = soup.select("table.rating")
+    assert len(cards) == 3 and cards[0]["bgcolor"] != cards[1]["bgcolor"]
+    assert not soup.find_all(["img", "progress", "meter", "svg", "canvas"])
+    plain = _plain_email(html)
+    for card, labels, widths in (
+        (cards[0], ["⭐ Top pick", "Evidence A", "Relevance 5/5", "Practice impact 5/5"],
+         [["100%"], ["100%"]]),
+        (cards[1], ["Evidence B", "Relevance 4/5", "Practice impact 3/5"],
+         [["80%", "20%"], ["60%", "40%"]]),
+        (cards[2], ["Source quality Core", "Usefulness 1/5", "Practice relevance 2/5"],
+         [["20%", "80%"], ["40%", "60%"]]),
+    ):
+        assert [c.get_text(strip=True) for c in card.select("td.metric")] == labels
+        assert plain.count(" · ".join(labels)) == 1
+        assert [[p["width"] for p in bar.select("td")] for bar in card.select("table")] == widths
+        assert all(p["bgcolor"] and int(p["height"]) >= 5 for bar in card.select("table") for p in bar.select("td"))
+        assert all(bar["role"] == "presentation" for bar in card.select("table"))
+
+
+def test_missing_scores_do_not_manufacture_a_bar():
+    md = "Evidence C · Confidence Low\n\nRelevance 8/5\n\n⭐ Top pick"
+    html = _render_email_html(md, report_key="cybermed", cadence="daily")
+    assert not BeautifulSoup(html, "html.parser").select("table.rating")
+    assert "Evidence C" in _plain_email(html) and "Confidence Low" not in _plain_email(html)

@@ -124,17 +124,24 @@ def test_managed_team_not_legacy(configured, monkeypatch):
             GITHUB_EVENT_NAME="workflow_dispatch", REQUEST="test", GITHUB_RUN_ATTEMPT="1", CYBERMED_AUDIENCE_KEY="x"))
 
 
-def test_migration_merged_confirmed_cybermed_only(configured, monkeypatch, capsys):
-    _, conn, reply = configured
+@pytest.fixture
+def migration(configured, monkeypatch):
     for name in ("CYBERMED_MANAGED","CYBERMED_AUDIENCE_KEY","TEST_RECIPIENTS_CONFIG_JSON"):
         monkeypatch.delenv(name)
     for k,v in dict(GITHUB_REPOSITORY="Cyberlurch/NewsAgent2", GITHUB_REF="refs/heads/main",
                     GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_RUN_ATTEMPT="1",
                     EMAIL_MODE="none", SEND_EMAIL="0", CYBERMED_IMPORT_KEY="b"*64).items():
         monkeypatch.setenv(k,v)
+    return configured
+
+
+def test_migration_merged_confirmed_cybermed_only(migration, monkeypatch, capsys):
+    _, conn, reply = migration
+    monkeypatch.setenv("CYBERMED_VERIFY_COUNTS", "true")
+    monkeypatch.setenv("CYBERMED_IMPORT_COUNTS", json.dumps(dict(daily=1, weekly=1, monthly=1, total=3)))
     monkeypatch.setenv("RECIPIENTS_CONFIG_JSON",json.dumps({
-        "cybermed":{"daily":["One@example.test","one@example.test"],"weekly":["two@example.test"]},
-        "cybermed_monthly":["one@example.test"], "cyberlurch":["other@example.test"]}))
+        "cybermed":{"daily":["One@example.test","one@example.test"],"weekly":["two@example.test"],
+                    "monthly":["one@example.test"]}, "cyberlurch":["other@example.test"]}))
     row = {"email":"ONE@example.test","areas":["renal","resp"],"cadence":"monthly","confirmed":True,"enabled":True}
     monkeypatch.setenv("TEAM_SUBSCRIPTIONS_JSON",json.dumps({"version":2,"recipients":[
         row,dict(row,email="three@example.test"),dict(row,email="four@example.test",confirmed=False)]}))
@@ -161,28 +168,71 @@ def test_no_mail_or_outputs_for_migration_workflow():
     yaml_text = Path(".github/workflows/cybermed-subscription-import.yml").read_text()
     data = yaml.load(yaml_text, Loader=yaml.BaseLoader)
     assert list(data["on"]) == ["workflow_dispatch"]
+    inputs = data["on"]["workflow_dispatch"]["inputs"]
+    assert set(inputs) == {"verify_counts"} and inputs["verify_counts"]["type"] == "boolean"
+    assert "inputs.verify_counts && secrets.CYBERMED_IMPORT_COUNTS" in yaml_text
+    assert "RECIPIENTS_JSON_CYBERMED" not in yaml_text
     assert data["permissions"] == {"contents":"read"}
     assert "refs/heads/main" in yaml_text and "github.run_attempt == 1" in yaml_text
     assert not any(t in yaml_text for t in ("SMTP_","upload-artifact","TEST_RECIPIENTS","CYBERMED_AUDIENCE_KEY"))
 
 
-def test_migration_realistic_distribution_no_cross_report_members(configured, monkeypatch):
-    _, conn, reply = configured
-    for name in ("CYBERMED_MANAGED","CYBERMED_AUDIENCE_KEY","TEST_RECIPIENTS_CONFIG_JSON"):
-        monkeypatch.delenv(name)
-    for k,v in dict(GITHUB_REPOSITORY="Cyberlurch/NewsAgent2", GITHUB_REF="refs/heads/main",
-                    GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_RUN_ATTEMPT="1",
-                    EMAIL_MODE="none", SEND_EMAIL="0", CYBERMED_IMPORT_KEY="b"*64).items():
-        monkeypatch.setenv(k,v)
-    weekly = [f"member{i}@example.test" for i in range(20)]
+def test_migration_requires_explicit_lists_and_validates_every_address(migration, monkeypatch, capsys):
+    fake, _, _ = migration
+    rows = ["demo@example.test"]
+    config = dict(daily=rows, weekly=[], monthly=[])
+    monkeypatch.setenv("RECIPIENTS_JSON_CYBERMED_DAILY", json.dumps(rows))
+    monkeypatch.setenv("EMAIL_TO", rows[0])
+    for data in (
+        None, rows, {"default": rows}, {"cyberlurch": config}, {"cybermed": rows},
+        {"cybermed": {"daily": rows}}, {"cybermed": dict(config, all=rows)},
+        {"cybermed": config, "cybermed_weekly": rows}, {"cybermed": config, "all": rows},
+        {"cybermed": dict(config, weekly=rows[0])}, {"cybermed": dict(config, monthly=None)},
+        *({"cybermed": dict(config, weekly=[rows[0], invalid])}
+          for invalid in ("", "bad", None, True, 9, {}, rows, rows[0]+"\n")),
+    ):
+        monkeypatch.setenv("RECIPIENTS_CONFIG_JSON", json.dumps(data))
+        with pytest.raises(ValueError):
+            sub.import_once()
+    monkeypatch.setenv("RECIPIENTS_CONFIG_JSON", '{"cybermed":{"daily":[],"daily":[],"weekly":[],"monthly":[]}}')
+    with pytest.raises(ValueError, match="duplicate_key"):
+        sub.import_once()
+    fake.assert_not_called()
+    assert not capsys.readouterr().out
+
+
+def test_migration_private_counts_verified_before_first_post(migration, monkeypatch, capsys):
+    fake, conn, reply = migration
+    rows = ["demo@example.test", "DEMO@example.test"]
+    monkeypatch.setenv("RECIPIENTS_CONFIG_JSON", json.dumps({
+        "cybermed": dict(daily=rows, weekly=[], monthly=rows)}))
+    monkeypatch.setenv("CYBERMED_VERIFY_COUNTS", "true")
+    expected = dict(daily=1, weekly=0, monthly=1, total=1)
+    for invalid in ("", "{}", "[]", json.dumps(dict(expected, daily=True)),
+                    json.dumps(dict(expected, total="1")), json.dumps(dict(expected, weekly=0.0)),
+                    *(json.dumps(dict(expected, **{key: 2})) for key in expected)):
+        monkeypatch.setenv("CYBERMED_IMPORT_COUNTS", invalid)
+        with pytest.raises(ValueError):
+            sub.import_once()
+    fake.assert_not_called()
+    monkeypatch.setenv("CYBERMED_IMPORT_COUNTS", json.dumps(expected))
+    reply.read.return_value = b'{"ok":true,"imported":1,"skipped":0}'
+    assert sub.import_once() == (1, 0)
+    assert json.loads(conn.request.call_args.args[2])["profiles"][0]["full"] == ["daily", "monthly"]
+    assert not capsys.readouterr().out
+
+
+def test_migration_distribution_no_cross_report_members(migration, monkeypatch):
+    _, conn, reply = migration
+    weekly = [f"member{i}@example.test" for i in range(7)]
     monkeypatch.setenv("RECIPIENTS_CONFIG_JSON",json.dumps({
         "cybermed":{"daily":[weekly[0].upper()],"weekly":weekly,"monthly":[weekly[0]]},
         "cyberlurch":{"daily":["wrong@example.test"],"weekly":["wrong@example.test"]}}))
-    reply.read.return_value = b'{"ok":true,"imported":20,"skipped":0}'
-    assert sub.import_once() == (20, 0)
+    reply.read.return_value = b'{"ok":true,"imported":7,"skipped":0}'
+    assert sub.import_once() == (len(weekly), 0)
     rows = json.loads(conn.request.call_args.args[2])["profiles"]
     assert {row["email"] for row in rows} == set(weekly)
-    assert [sum(c in r["full"] for r in rows) for c in sub.CADENCES] == [1,20,1]
+    assert [sum(c in r["full"] for r in rows) for c in sub.CADENCES] == [1,len(weekly),1]
     assert all(not row["areas"] for row in rows)
 
 

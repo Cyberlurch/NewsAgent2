@@ -231,6 +231,12 @@ def _get_recipients_union(report_key: str) -> Tuple[List[str], str]:
 def _plain_email(html: str) -> str:
     """Preserve source links, lists and clinical comparisons in the text part."""
     soup = BeautifulSoup(html, "html.parser")
+    # Reconstitute one line per scorecard before processing nested layout tables.
+    # Reader input cannot set classes or custom attributes.
+    for table in soup.select("table.rating"):
+        line = soup.new_tag("p")
+        line.string = " · ".join(cell.get_text(strip=True) for cell in table.select("td.metric"))
+        table.replace_with(line)
     for link in soup.find_all("a", href=True):
         if link.get_text(strip=True) != link["href"]:
             link.append(" (" + link["href"] + ")")
@@ -454,6 +460,49 @@ def _style_cyberlurch_longform_html(html: str) -> str:
 _style_cyberlurch_monthly_html = _style_cyberlurch_longform_html
 
 
+def _scorecard(soup, tag, text):
+    """Render validated scores with email-safe cells. Keep evidence as a letter, not a score."""
+    labels = text.split(" · ")
+    star = labels[0] == "⭐ Top pick"
+    if len(labels) > 4 or not any(v.endswith("/5") for v in labels):
+        return
+    bar, track, tint, ink = (("#a77409", "#e7d6a8", "#fff4d8", "#624407") if star
+                             else ("#00796f", "#c2dedb", "#e7f4f2", "#104744"))
+    base = {"role": "presentation", "width": "100%", "cellpadding": "0", "cellspacing": "0"}
+    table = soup.new_tag("table", attrs={**base, "class": "rating", "bgcolor": tint, "title": text,
+        "style": f"background:{tint};border-left:4px solid {bar};margin:8px 0;table-layout:fixed;border-collapse:collapse;"})
+    if star:
+        row = soup.new_tag("tr")
+        cell = soup.new_tag("td", attrs={"class": "metric", "colspan": str(len(labels) - 1),
+            "style": f"padding:6px 8px 0;font:700 13px Arial,sans-serif;color:{ink};"})
+        cell.string = labels.pop(0)
+        row.append(cell)
+        table.append(row)
+    row = soup.new_tag("tr")
+    table.append(row)
+    for label in labels:
+        cell = soup.new_tag("td", attrs={"class": "metric", "valign": "bottom",
+            "style": f"padding:7px 6px;font:700 13px/1.35 Arial,sans-serif;color:{ink};"})
+        row.append(cell)
+        cell.string = label
+        if not label.endswith("/5"):
+            cell["valign"] = "middle"
+            continue
+        # The numeric rating grammar is restricted to integers 1–5 in _ratings.
+        score = int(label[-3])
+        meter = soup.new_tag("table", attrs={**base, "aria-hidden": "true", "style": "margin-top:5px;"})
+        cells = soup.new_tag("tr")
+        for size, color in ((score, bar), (5 - score, track)):
+            if size:
+                part = soup.new_tag("td", attrs={"width": f"{size * 20}%", "bgcolor": color,
+                    "height": "6", "style": "font-size:0;line-height:0;"})
+                part.string = "\xa0"  # Avoid collapsing empty cells in mail clients.
+                cells.append(part)
+        meter.append(cells)
+        cell.append(meter)
+    tag.replace_with(table)
+
+
 def _style_cybermed_html(html: str, *, cadence: str = "") -> str:
     """Give Cybermed explicit spacing without relying on mail-client defaults.
 
@@ -500,6 +549,7 @@ def _style_cybermed_html(html: str, *, cadence: str = "") -> str:
                 palette = ("#fff4d8;color:#624407;border-left:4px solid #d59d2d;" if text.startswith("⭐")
                            else "#e7f4f2;color:#104744;border-left:4px solid #299280;")
                 tag["style"] = "font:700 14px/1.6 Arial,sans-serif;margin:8px 0;padding:6px 10px;background:" + palette
+                _scorecard(soup, tag, text)
             elif tag.find("strong", recursive=False) and tag.find("a"):
                 tag["style"] = "font-size:18px;line-height:1.4;margin:12px 0 6px;color:#466167;"
                 if tag.strong.a:
@@ -623,7 +673,10 @@ def send_markdown(subject: str, md_body: str, *, coordinator: Coordinator | None
         plain = md_without_metadata
         html = f"<pre>{html_module.escape(plain)}</pre>"
 
-    disclose_recipients = not managed and (os.getenv("EMAIL_DISCLOSE_RECIPIENTS") or "").strip() == "1"
+    # Cybermed never puts a group distribution list in a visible header,
+    # including during the transition from legacy recipient configuration.
+    disclose_recipients = (report_key != "cybermed" and not managed
+                           and (os.getenv("EMAIL_DISCLOSE_RECIPIENTS") or "").strip() == "1")
     if len(to_list) <= 1:
         header_to_value = ", ".join(to_list)
         header_to_mode = "single"
