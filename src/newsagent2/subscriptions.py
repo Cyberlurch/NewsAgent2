@@ -36,20 +36,26 @@ def unique(pairs):
 
 def _post(action, fields):
     """One bounded HTTPS POST. No redirect, retry, URL parameters, or body logging."""
+    stage = "credential"
     try:
         if action not in ("import", "audience"):
             raise ValueError
         key = os.environ["CYBERMED_IMPORT_KEY" if action == "import" else "CYBERMED_AUDIENCE_KEY"]
         if not re.fullmatch("[a-f0-9]{64}", key):
             raise ValueError
+        stage = "payload"
         body = json.dumps({**fields, "action": action}, separators=(",", ":")).encode()
         if len(body) > _LIMIT:
             raise ValueError
+        stage = "https"
         connection = http.client.HTTPSConnection("democrit.org", timeout=15)
         try:
             connection.request("POST", "/cybermed/subscriptions.php", body,
-                               {"Content-Type": "application/json", "X-Cybermed-Key": key})
+                               {"Content-Type": "application/json", "X-Cybermed-Key": key,
+                                "User-Agent": "NewsAgent2/Cybermed", "Accept": "application/json"})
             response = connection.getresponse()
+            stage = {400: "request", 403: "authorization", 409: "already_imported",
+                     429: "throttle", 503: "storage", 200: "response"}.get(response.status, "http")
             if response.status != 200 or response.headers.get_content_type() != "application/json":
                 raise ValueError
             raw = response.read(_LIMIT + 1)
@@ -62,6 +68,8 @@ def _post(action, fields):
         finally:
             connection.close()
     except Exception:
+        if action == "import":
+            raise RuntimeError("import_" + stage) from None
         raise RuntimeError("cybermed_subscription_service_unavailable") from None
 
 
@@ -139,9 +147,29 @@ def import_once():
     return result["imported"], result["skipped"]
 
 
+def _failure_category(exc):
+    # Public workflow output must never interpolate an exception or response.
+    if isinstance(exc, json.JSONDecodeError):
+        return "configuration_json"
+    if isinstance(exc, ImportError):
+        return "dependencies"
+    for label in (
+        "invalid_subscription_import_scope", "invalid_legacy_config", "invalid_legacy_list",
+        "invalid_address", "duplicate_key", "invalid_subscription_import_size",
+        "invalid_verification_option", "invalid_import_counts", "invalid_team_configuration",
+        "invalid_profile", "import_credential", "import_payload", "import_https", "import_http",
+        "import_request", "import_authorization", "import_already_imported", "import_throttle",
+        "import_storage", "import_response", "invalid_import_response",
+    ):
+        if exc.args == (label,):
+            return label
+    return "internal"
+
+
 if __name__ == "__main__":
     try:
         import_once()
         print("Cybermed import verified. No email sent.")
-    except Exception:
-        raise SystemExit("Cybermed import did not complete verification. Check server status before retrying.") from None
+    except Exception as exc:
+        category = _failure_category(exc)
+        raise SystemExit(f"Cybermed import stopped ({category}). Check server status before retrying.") from None

@@ -247,3 +247,24 @@ def test_lost_configuration_never_restores_a_static_list(configured, monkeypatch
     with pytest.raises(RuntimeError, match="subscription_service_unavailable"):
         cybermed_teams._profiles("real")
     conn.request.assert_not_called()
+
+
+def test_import_failure_categories_never_expose_input():
+    assert sub._failure_category(RuntimeError("invalid_import_counts")) == "invalid_import_counts"
+    assert sub._failure_category(ValueError("unknown@example.test")) == "internal"
+    assert sub._failure_category(Exception("import_https", "sensitive")) == "internal"
+    assert sub._failure_category(json.JSONDecodeError("sensitive", "private", 0)) == "configuration_json"
+
+
+@pytest.mark.parametrize("status,category", [
+    (400, "import_request"), (403, "import_authorization"), (409, "import_already_imported"),
+    (429, "import_throttle"), (503, "import_storage"), (302, "import_http"),
+])
+def test_import_http_errors_are_fixed_labels(migration, status, category):
+    _, _, reply = migration
+    reply.status = status
+    reply.read.return_value = b"private@example.test"
+    with pytest.raises(RuntimeError) as err:
+        sub._post("import", {"profiles": []})
+    assert sub._failure_category(err.value) == category
+    reply.read.assert_not_called()
