@@ -107,14 +107,10 @@ def test_actual_reporter_bottom_line_and_detail_list_stay_separate(monkeypatch):
     assert styled.find("strong", string="Study type:").find_parent("li")
 
 
-def test_conversion_failure_keeps_escaped_readable_multiline_fallback():
+def test_conversion_failure_never_exposes_internal_audit_copy():
     with patch.object(emailer, "markdown", side_effect=ValueError("private details")):
-        html = emailer._render_email_html("<unsafe>\nSecond line & detail", report_key="cybermed", cadence="daily")
-    soup = dom(html)
-    assert soup.pre.get_text() == "<unsafe>\nSecond line & detail"
-    assert "white-space:pre-wrap" in soup.pre["style"]
-    assert not soup.find("unsafe")
-    assert "private details" not in html
+        with pytest.raises(ValueError, match="^email_markdown_rendering_failed$"):
+            emailer._render_email_html("## PubMed source updates\n\nInternal notice", report_key="cybermed", cadence="daily")
 
 
 @pytest.mark.parametrize("cadence", ["daily", "weekly", "monthly", "yearly"])
@@ -170,13 +166,16 @@ def test_actual_mime_has_styled_html_plaintext_and_unchanged_receipt_identity(mo
     ("cybermed", "Cybermed Weekly Report", "#00776f"),
     ("cyberlurch", "The Cyberlurch Report — Weekly", "#f4be5e"),
 ])
-def test_wordmark_is_self_contained_and_keeps_source_and_coverage(key, title, accent):
+def test_wordmark_is_self_contained_and_only_cybermed_suppresses_coverage(key, title, accent):
     md = f"> Partial review: based on the available editions.\n\n# {title}\n\n*2026-12-25 06:00*\n\n[Source](https://example.org/a)"
     html = emailer._render_email_html(md, report_key=key, cadence="weekly")
     soup = dom(html)
     assert accent in html and soup.find("table", attrs={"aria-hidden": "true"})
     assert not soup.find_all(["img", "style", "script", "link", "svg"])
     plain = emailer._plain_email(html)
-    assert plain.count(title) == 1 and plain.count("Partial review") == 1
-    assert plain.index(title) < plain.index("Partial review") < plain.index("Source")
+    assert plain.count(title) == 1 and plain.index(title) < plain.index("Source")
+    if key == "cybermed":
+        assert "Partial review" not in plain
+    else:
+        assert plain.index(title) < plain.index("Partial review") < plain.index("Source")
     assert plain.count("https://example.org/a") == 1

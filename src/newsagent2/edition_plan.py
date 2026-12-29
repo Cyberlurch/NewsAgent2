@@ -345,11 +345,12 @@ def main():
         # Already finalized scheduled editions need no model/SMTP retry. Journal
         # read is strict, and sending still rechecks under the writer lock.
         if (trigger=='schedule' or plan.get('calendar_dispatch')) and plan['mode']=='real' and plan['reason']!='ambiguous_native_schedule_no_op':
-            from .delivery import load_journal
+            from .delivery import clinical_skip, load_journal
             journal=load_journal(path_for('DELIVERY_JOURNAL_PATH'))
             completed=[e for e in plan['entries'] if
-                journal['editions'].get(e['edition_id'],{}).get('status')=='accepted_by_smtp' and
-                journal['editions'][e['edition_id']].get('state_persisted')]
+                clinical_skip(journal['editions'].get(e['edition_id'], {})) or
+                (journal['editions'].get(e['edition_id'],{}).get('status')=='accepted_by_smtp' and
+                 journal['editions'][e['edition_id']].get('state_persisted'))]
             plan['already_finalized_editions']=[e['edition_id'] for e in completed]
             plan['entries']=[e for e in plan['entries'] if e not in completed]
             # The finite pre-journal archive remains unknown, never successful.

@@ -12,7 +12,7 @@ from test_cybermed_reader_presentation import paper
 DETAIL = """- Study type: Randomized comparison.
 - Key results: Mortality was not significantly different, P=.37. CONCLUSIONS AND RELEVANCE: Routine adoption is not supported by these findings.
 1. Limitations:
-2. Not explicitly reported in the supplied evidence.
+2. Attrition was high.
 - Source basis: abstract
 """
 
@@ -32,7 +32,7 @@ def test_bold_fields_inline_limitation_and_separate_conclusion_are_idempotent():
     assert "P=.37" in result.get_text() and "Routine adoption" not in result.get_text()
     assert "Routine adoption is not supported" in conclusion.get_text() and result is not conclusion
     limitation = soup.find("strong", string="Limitations:").find_parent("li")
-    assert "Not explicitly reported in the supplied evidence." in limitation.get_text()
+    assert "Attrition was high." in limitation.get_text()
     assert not soup.find("ol") and not limitation.find(["ol", "ul"])
     assert "Source basis" not in soup.get_text() and "abstract" not in soup.get_text()
 
@@ -102,3 +102,14 @@ def test_favorites_have_no_one_star_cap_or_percentage_quota(monkeypatch):
         item["practice_change_potential_1_5"] = 1
     md = reporter.to_markdown(items, "", {}, report_title="Cybermed Daily", report_language="en", report_mode="daily")
     assert "⭐ Top pick" not in md
+
+
+def test_omit_only_stock_missing_limitations_in_the_delivered_email():
+    missing = "Not explicitly reported in the supplied evidence."
+    detail = DETAIL.replace("Attrition was high.", missing)
+    html = str(dom(format_reader_detail(detail)))
+    for body in (html, emailer._plain_email(html)):
+        assert "Limitations:" not in body and missing not in body
+        assert "Mortality was not significantly different" in body
+    genuine = f"- **Limitations:** {missing} Only four events occurred."
+    assert "Only four events occurred." in dom(genuine).get_text()

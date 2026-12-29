@@ -1,7 +1,7 @@
 """Actual main/generation/render/journal/finalization paths, no external calls.
 
-Daily includes the legitimate empty-report route; saved-source rollups contain
-substance. Existing collector and medical-facts tests cover source ingestion.
+Cybermed needs substantive material to send. Existing collector and
+medical-facts tests cover source ingestion and empty editions.
 """
 import json
 import os
@@ -54,6 +54,13 @@ def seed(monkeypatch, key, cadence):
     monkeypatch.setattr(main, 'load_channels_config', lambda *a: ([], {}, {}))
     monkeypatch.setattr(main, 'load_foamed_sources_config', lambda *a: [])
     monkeypatch.setattr(main, 'collect_foamed_items', lambda *a, **k: ([], {}))
+    if key == "cybermed" and cadence == "daily":
+        from newsagent2 import selector_medical
+        fresh = dict(item, id="fixture-new", text=item["bottom_line"], published_at=main.datetime.now(main.timezone.utc))
+        monkeypatch.setattr(main, "load_foamed_sources_config", lambda *a: [{"name": "Fixture commentary"}])
+        monkeypatch.setattr(main, "collect_foamed_items", lambda *a, **k: ([fresh], {}))
+        monkeypatch.setattr(selector_medical, "select_cybermed_foamed_items", lambda *a, **k: None)
+        monkeypatch.setattr(main, "summarize_foamed_bottom_line", lambda *a, **k: fresh["bottom_line"])
     monkeypatch.setattr(main, 'summarize', lambda *a, **k: '## Executive Summary\n\nPersisted developments and their concrete consequences.')
     monkeypatch.setattr(main, 'summarize_item_detail', lambda *a, **k: 'Saved source detail.')
     def annual(system, user):

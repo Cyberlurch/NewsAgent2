@@ -18,7 +18,8 @@ def mode_for(env):
     if event == "schedule" and not env.get("REQUEST") and not env.get("TEST_RECIPIENTS_CONFIG_JSON"):
         return "real"
     if (event == "workflow_dispatch" and env.get("REQUEST") in ("check", "test")
-            and not env.get("TEAM_SUBSCRIPTIONS_JSON") and not env.get("GH_TOKEN")):
+            and not env.get("TEAM_SUBSCRIPTIONS_JSON") and not env.get("CYBERMED_AUDIENCE_KEY")
+            and not env.get("GH_TOKEN")):
         return env["REQUEST"]
     raise ValueError("ambiguous dispatch")
 
@@ -92,7 +93,8 @@ def main(check):
         return
     if mode == "check" or mode != os.getenv("EMAIL_MODE"):
         raise ValueError
-    if os.getenv("SEND_EMAIL") != "1" or (mode == "real" and not os.getenv("TEAM_SUBSCRIPTIONS_JSON")):
+    from newsagent2.subscriptions import managed
+    if os.getenv("SEND_EMAIL") != "1" or (mode == "real" and not managed() and not os.getenv("TEAM_SUBSCRIPTIONS_JSON")):
         print("No active team configuration or delivery paused.")
         return
     result = run(mode, Claims(mode))

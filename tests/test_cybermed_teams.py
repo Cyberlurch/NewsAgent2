@@ -65,6 +65,27 @@ class TeamSelection(unittest.TestCase):
             with self.assertRaises(ValueError):
                 teams.subscriptions(bad)
 
+    def test_topic_edition_preserves_the_final_daily_pick_when_it_qualifies(self):
+        item = dict(source_type="pubmed", pmid="12345678", item_id="12345678", top_pick=False,
+                    title="Blood pressure targets in critical care", journal="A journal",
+                    evidence_strength_label="A", clinical_relevance_1_5=5, practice_change_potential_1_5=4,
+                    clinical_priority=dict(version=1, domain="icu", kind="synthesis"),
+                    clinical_context=dict(version=1, domain_basis="source_content", result_basis="primary_reported"))
+        weaker = dict(item, pmid="23456789", item_id="23456789", practice_change_potential_1_5=1)
+        day = dict(report_key="cybermed", cadence="daily", qa_replay=False, backfill_mode=False,
+                   email_mode="real", run_date="2026-12-29", digest_id="cybermed_daily_2026-12-29",
+                   items={"pubmed": [item, weaker]})
+        with patch.object(teams, "path_for") as path:
+            path.return_value.read_text.return_value = json.dumps({"schema_version": 1, "digests": [day]})
+            library, _ = teams._library()
+            path.return_value.write_text.assert_not_called()
+        self.assertEqual([p["id"] for p in library["papers"] if p["top"]], ["12345678"])
+        span = (date(2026, 12, 29),) * 2
+        selected = teams.select(library, [], {"circ"}, *span)
+        md = teams._markdown(selected, library, {"circ"}, "daily", *span)
+        self.assertEqual(md.count("⭐ Top pick"), 1)
+        self.assertEqual(md.count("## Top Picks"), 1)
+
     def test_notice_suppression_union_and_period(self):
         data = archive(paper(), paper("2", doi="10.1/test"), paper("3", areas=["circ"]),
                        paper("4", kind="notice", related=["10101010"], top=False),
@@ -72,9 +93,11 @@ class TeamSelection(unittest.TestCase):
         data["blockedDois"] = ["10.1/changed"]
         picked = teams.select(data, [paper(doi="10.1/other"), paper("7", doi="10.1/changed")],
                               {"resp", "renal"}, date(2026, 12, 19), date(2026, 12, 25))
-        self.assertEqual([p["id"] for p in picked], ["4", "2"])
+        self.assertEqual([p["id"] for p in picked], ["2"])
+        self.assertFalse(teams.select(archive(*data["papers"][:1], data["papers"][3]), [], {"resp"},
+                                      date(2026, 12, 19), date(2026, 12, 25)))
 
-    def test_club_alongside_guidance_no_dropped_publication_alerts(self):
+    def test_club_alongside_guidance_without_publication_alerts(self):
         study = paper("42873070", title="Intermittent or continuous renal replacement in acute kidney injury",
                       summary="Illustrative reader text.")
         rows = [paper("5", kind="notice", top=False), study]
@@ -83,7 +106,9 @@ class TeamSelection(unittest.TestCase):
         self.assertIn("pubmed.ncbi.nlm.nih.gov/41535952/", md)
         self.assertEqual(md.count("Illustrative reader text."), 1)
         self.assertEqual(md.count("Journal club of the week"), 1)
-        self.assertLess(md.index("Publication updates"), md.index("Journal club of the week"))
+        self.assertNotIn("Publication updates", md)
+        self.assertNotIn("pubmed.ncbi.nlm.nih.gov/5/", md)
+        self.assertIn("⭐ Top pick", md)
         self.assertNotIn("## Selected papers", md)
         md = teams._markdown(rows, {**archive(*rows), "blockedPmids": ["41535952"]},
                              {"renal"}, "weekly", date(2026, 12, 19), date(2026, 12, 25))
@@ -107,20 +132,28 @@ class TeamSelection(unittest.TestCase):
             self.assertIsNone(msg["Bcc"])
             self.assertEqual(msg["Message-ID"], f"<{events[0]}@newsagent2.invalid>")
             self.assertTrue(msg["Subject"].startswith("[TEST]"))
-            self.assertIn("mailto:", msg["List-Unsubscribe"])
+            self.assertEqual(msg["List-Unsubscribe"], "<https://democrit.org/cybermed/#manage>")
             self.assertFalse(list(msg.iter_attachments()))
             for part in msg.iter_parts():
                 body = part.get_content()
                 self.assertIn("Practice changing?", body)
                 self.assertIn("Journal club of the week", body)
-                self.assertIn("mailto:", body)
+                self.assertNotIn("mailto:", body)
+                self.assertIn("https://democrit.org/cybermed/#manage", body)
+                self.assertIn("Evidence B · Relevance 4/5 · Practice impact 3/5", body)
+                if part.get_content_type() == "text/html":
+                    from bs4 import BeautifulSoup
+                    cards = BeautifulSoup(body, "html.parser").select("table.rating table")
+                    self.assertEqual(len(cards), 2)
+                    self.assertEqual([bar.td["width"] for bar in cards], ["80%", "60%"])
                 self.assertIn("pubmed.ncbi.nlm.nih.gov/10101010/", body)
                 self.assertNotIn('href="https://invalid.example', body)
                 self.assertNotIn("one@example.test", body)
             events.append("accepted")
             return {}
 
-        row = paper(title="Study [source](https://invalid.example/bad) <i>study</i>")
+        row = paper(title="Study [source](https://invalid.example/bad) <i>study</i>",
+                    ratings="Evidence B · Relevance 4/5 · Practice impact 3/5")
         with patch.dict(os.environ, env(TEAM_SUBSCRIPTIONS_JSON="invalid")), \
                 patch.object(teams, "_today", return_value=date(2026, 12, 27)), \
                 patch.object(teams, "_library", return_value=(archive(row), [])), \

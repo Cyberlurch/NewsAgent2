@@ -51,6 +51,8 @@ jobs:
           PYTHONPATH: src
           REQUEST: ${{ inputs.action }}
           EMAIL_MODE: ${{ github.event_name == 'schedule' && 'real' || 'test' }}
+          CYBERMED_AUDIENCE_KEY: ${{ github.repository == 'Cyberlurch/NewsAgent2' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && secrets.CYBERMED_AUDIENCE_KEY || '' }}
+          CYBERMED_MANAGED: ${{ github.event_name == 'schedule' && vars.CYBERMED_MANAGED || '' }}
           SEND_EMAIL: ${{ github.event_name == 'workflow_dispatch' && '1' || vars.SEND_EMAIL || '1' }}
           TEAM_SUBSCRIPTIONS_JSON: ${{ github.event_name == 'schedule' && secrets.TEAM_SUBSCRIPTIONS_JSON || '' }}
           TEST_RECIPIENTS_CONFIG_JSON: ${{ github.event_name == 'workflow_dispatch' && inputs.action == 'test' && secrets.TEST_RECIPIENTS_CONFIG_JSON || '' }}

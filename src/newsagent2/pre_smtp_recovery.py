@@ -71,13 +71,17 @@ def checkpoint(coordinator, subject: str, body: str, intents: dict, candidates: 
     clean, _, _ = _extract_run_metadata_for_email(body)
     if not clean.strip() or (markers_required and not intents) or (not markers_required and intents):
         raise RuntimeError("recovery_readiness_incomplete")
+    audience = sorted(current_audience_refs(coordinator.report_key, coordinator.cadence))
+    if not audience:
+        # Only an explicitly empty managed list can reach this branch.
+        return False
     result = coordinator.generated(clean, intents)
     if result.status != "generated" or result.smtp_phase != "not_handed_off":
         raise RuntimeError("recovery_readiness_requires_fresh_generation")
     manifest = [{"file": candidate["artifact"].name, "sha256": hashlib.sha256(candidate["artifact"].read_bytes()).hexdigest()}
                 for _, candidate in sorted(candidates.items(), key=lambda item: str(item[0]))]
     proof = {"version": 1, "edition_id": result.edition_id, "subject": subject, "subject_hash": digest(subject),
-        "audience": sorted(current_audience_refs(result.report_key, result.cadence)),
+        "audience": audience,
         "recipient_key_id": hmac.new(_key(), b"newsagent2-key-id", hashlib.sha256).hexdigest(),
         "finalization_hash": digest(intents), "finalization_policy": "markers" if markers_required else "no_markers",
         "content_version": result.content_version, "message_id": result.message_id,
@@ -89,6 +93,7 @@ def checkpoint(coordinator, subject: str, body: str, intents: dict, candidates: 
     result.recovery = proof
     result.recipient_key_id = proof["recipient_key_id"]
     coordinator._persist(result)  # Recovery and journal are durable before production writes.
+    return True
 
 
 def _delta_plan(artifact: Path, row: dict):

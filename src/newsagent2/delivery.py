@@ -408,6 +408,16 @@ class Coordinator:
         return result
 
 
+def clinical_skip(row: dict) -> bool:
+    """A deliberate non-delivery is never an SMTP receipt or a marker update."""
+    return bool(row and row.get("report_key") == "cybermed" and
+                row.get("edition_id", "").endswith(":production") and
+                row.get("status") == "intentionally_skipped" and
+                row.get("category") in {"no_active_subscribers", "empty_report_policy"} and
+                row.get("smtp_phase") == "not_handed_off" and
+                not any(row.get(k) for k in ("accepted", "rejected", "unknown", "state_persisted")))
+
+
 def verify_reports(report_dir: Path, report_key: str, cadences: list[str], *, mode: str, send_required: bool) -> None:
     def expected_period(cadence):
         from .edition_plan import planned_entry
@@ -448,6 +458,8 @@ def verify_reports(report_dir: Path, report_key: str, cadences: list[str], *, mo
         from .run_timing import record
         record(report_key, cadence, outcome=result.status, delivery_status=result.status, edition_id=result.edition_id)
         if send_required:
+            if mode == "real" and clinical_skip(data):
+                continue
             if result.status != "accepted_by_smtp" or (mode == "real" and not result.state_persisted):
                 errors.append(f"planned_delivery_not_finalized:{report_key}:{cadence}")
         elif result.status != "intentionally_skipped":

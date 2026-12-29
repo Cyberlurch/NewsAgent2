@@ -1,4 +1,4 @@
-"""Build the public Democrit reader. Only the resulting index.html is deployed."""
+"""Build the public Democrit reader. Deploy index.html alongside the separate subscription service."""
 import argparse
 import base64
 import hashlib
@@ -30,15 +30,12 @@ def public_page(page):
         ("Ansvarsområden", "Ämnesområden"),
         ("ansvarsområden", "ämnesområden"),
         ("Cybermed är ett litteratururval från NewsAgent, Democrit. Webbplatsen är fristående från Region Halland.",
-         "Democrit sammanställer medicinsk litteratur med NewsAgent. Sammanfattningar kan innehålla fel. Läs originalet innan du drar kliniska slutsatser."),
+         "Democrit sammanställer medicinsk litteratur med NewsAgent."),
         (" Administrativa uppdrag och personnamn ingår inte.", ""),
         ("Läs in en ny arkivfil från NewsAgent vid behov. Sparade artiklar och ämnesval lagras lokalt, mottagarlistor endast i flikens minne.",
-         "När sidan öppnas hämtar webbläsaren ett offentligt litteraturindex från GitHub. GitHub ser din IP-adress. Sökningar, sparade artiklar och ämnesval stannar i webbläsaren."),
-        ("Arkiv till ${fmt(archive.asOf)}", "Arkiv till ${fmt(archive.asOf)}${syncStatus}"),
+         "När sidan öppnas hämtar webbläsaren ett offentligt litteraturindex från GitHub. GitHub ser din IP-adress. Sökningar och sparade artiklar stannar i webbläsaren. När du prenumererar sparar Democrit din e-postadress och dina val för utskicken."),
     ]:
         script = script.replace(old, new)
-    # Declare the indicator before the initial render.
-    script = script.replace("const bundle=", "let syncStatus='';\nconst bundle=")
     script += """
 if(location.protocol==='https:' && typeof AbortSignal.timeout==='function'){
  fetch('FEED_URL',{cache:'no-store',redirect:'error',mode:'cors',credentials:'omit',
@@ -47,13 +44,8 @@ if(location.protocol==='https:' && typeof AbortSignal.timeout==='function'){
   const text=await r.text();
   if(text.length>20000000)throw Error();
   const data=JSON.parse(text);
-  syncStatus=' · Synkroniserat';
   applyArchive(data);
- }).catch(()=>{
-  syncStatus=' · Lokal kopia';
-  render();
-  notify('Visar medföljande arkiv från '+fmt(archive.asOf));
- });
+ }).catch(()=>{});  // Keep the dated built-in archive.
 }
 """.replace("FEED_URL", FEED)
     head = page[:start].replace(
@@ -66,18 +58,14 @@ if(location.protocol==='https:' && typeof AbortSignal.timeout==='function'){
     )
     digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
     csp = (f"default-src 'none'; script-src 'sha256-{digest}'; style-src 'unsafe-inline'; "
-           f"img-src 'self' data:; connect-src {FEED}; base-uri 'none'; form-action 'none'; object-src 'none'")
+           f"img-src 'self' data:; connect-src 'self' {FEED}; base-uri 'none'; form-action 'none'; object-src 'none'")
     html = head.replace('<meta name="referrer"', f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<meta name="referrer"') + script + page[end:]
     forbidden = ('OPIVA', 'HSH', 'Mottagar', 'data-page="mail"', 'Nyhetsbrev', 'Cosmic',
-                 '/state/', 'Region Halland', 'type="email"', 'mailto:', 'type="file"', 'EMAIL_MODE', 'SMTP')
-    # One fixed editorial mailbox, already published by Democrit. No subscriber data.
-    public_contact = "const contact='mailto:frank@democrit.org?subject=';"
-    if script.count(public_contact) != 1:
-        raise ValueError("Unexpected editorial contact")
-    checked = html.replace(public_contact, "", 1)
-    if (any(term.lower() in checked.lower() for term in forbidden) or 'recipient' in script.lower()
-            or script.count("fetch(") != 1
-            or html.count(FEED) != 2 or re.search(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]+", checked)):
+                 '/state/', 'Region Halland', 'mailto:', 'type="file"', 'EMAIL_MODE', 'SMTP')
+    if (any(term.lower() in html.lower() for term in forbidden) or 'recipient' in script.lower()
+            or script.count("fetch(") != 2 or script.count("fetch('./subscriptions.php'") != 1
+            or script.count('type="email"') != 1
+            or html.count(FEED) != 2 or re.search(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]+", html)):
         raise ValueError("Unexpected content in public reader")
     return html
 

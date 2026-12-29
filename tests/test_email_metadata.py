@@ -326,7 +326,7 @@ Hi.
                 self.assertEqual(dummy.to_addrs[0], ["one@example.com", "two@example.com"])
 
     @unittest.skipUnless(HAS_MARKDOWN, "python-markdown is not installed")
-    def test_multi_recipient_to_header_can_be_disclosed_opt_in(self):
+    def test_cybermed_group_header_remains_private_even_if_global_disclosure_is_enabled(self):
         from newsagent2 import emailer
 
         class DummySMTP:
@@ -380,8 +380,9 @@ Hi.
                 payload = dummy.sent[0]
                 msg = message_from_string(payload)
 
-                self.assertIn("one@example.com", msg["To"])
-                self.assertIn("two@example.com", msg["To"])
+                self.assertEqual(msg["To"], "from@example.com")
+                self.assertNotIn("one@example.com", payload)
+                self.assertNotIn("two@example.com", payload)
                 self.assertEqual(dummy.to_addrs[0], ["one@example.com", "two@example.com"])
 
 

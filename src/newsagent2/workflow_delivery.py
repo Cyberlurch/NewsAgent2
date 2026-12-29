@@ -20,7 +20,7 @@ from pathlib import Path
 
 import requests
 
-from .delivery import Coordinator, DeliveryResult, journal_valid, load_journal, verify_reports
+from .delivery import Coordinator, DeliveryResult, clinical_skip, journal_valid, load_journal, verify_reports
 from .run_context import email_mode, path_for, PATHS, send_enabled
 from .store_io import StoreError, atomic_store, read_store, digest_store, rollups_store
 from .github_readonly import GitHubReader, GitHubReadError
@@ -168,7 +168,7 @@ def _completed_plan_receipts(run, jobs, report_key, journal):
                   for part in combinations(sorted(ids),size)}
     matched = [candidates.get(proof) for proof in proofs]
     return bool(all(matched) and set().union(*matched) == ids
-        and all((r['status'] == 'accepted_by_smtp' and r['state_persisted']) or
+        and all(clinical_skip(r) or (r['status'] == 'accepted_by_smtp' and r['state_persisted']) or
                 (r['status'] == 'failed' and not r['generation_validated']
                  and r['smtp_phase'] == 'not_handed_off') for r in own))
 

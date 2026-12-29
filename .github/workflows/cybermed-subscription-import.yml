@@ -1,0 +1,46 @@
+name: Cybermed one-time subscriber import (no sending)
+
+on:
+  workflow_dispatch:
+    inputs:
+      verify_counts:
+        description: Check daily, weekly, monthly and unique totals against CYBERMED_IMPORT_COUNTS before import
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cybermed-subscriber-import
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    if: >-
+      github.repository == 'Cyberlurch/NewsAgent2' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      vars.CYBERMED_MANAGED != '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install checked dependencies
+        run: bash tools/install_dependencies.sh runtime
+      - name: Migrate private Cybermed preferences once
+        env:
+          PYTHONPATH: src
+          EMAIL_MODE: none
+          SEND_EMAIL: '0'
+          CYBERMED_IMPORT_KEY: ${{ secrets.CYBERMED_IMPORT_KEY }}
+          RECIPIENTS_CONFIG_JSON: ${{ secrets.RECIPIENTS_CONFIG_JSON || '' }}
+          CYBERMED_VERIFY_COUNTS: ${{ inputs.verify_counts && 'true' || 'false' }}
+          CYBERMED_IMPORT_COUNTS: ${{ inputs.verify_counts && secrets.CYBERMED_IMPORT_COUNTS || '' }}
+          TEAM_SUBSCRIPTIONS_JSON: ${{ secrets.TEAM_SUBSCRIPTIONS_JSON || '' }}
+        run: python -m newsagent2.subscriptions

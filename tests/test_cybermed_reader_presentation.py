@@ -73,6 +73,16 @@ def test_secondary_and_noninferiority_do_not_become_benefit_claims(result, concl
     assert not any(s in brief.lower() for s in ("biomarker", "equivalent", "was superior"))
 
 
+def test_subgroup_qualification_keeps_its_antecedent_in_the_summary():
+    item = paper(abstract="Design: Meta-analysis. Primary outcome: All-cause mortality. "
+                 "Results: Lower targets reduced mortality (10/100 vs 14/100, OR 0.8, 95% CI 0.7-0.9). "
+                 "This benefit was driven by critically ill patients while perioperative mortality was neutral. "
+                 "Conclusions: Lower targets were associated with reduced mortality.")
+    brief = reader_bottom_line(item)
+    assert brief.index("reduced mortality") < brief.index("This benefit")
+    assert "perioperative mortality was neutral" in brief
+
+
 def test_observation_keeps_association_and_removes_statistics():
     item = paper(abstract="Design: Observational cohort. Participants: Adult ICU patients. Primary outcome: Mortality. Results: Exposure was associated with lower mortality (HR 0.7, 95% CI 0.5-0.9).")
     brief = reader_bottom_line(item)

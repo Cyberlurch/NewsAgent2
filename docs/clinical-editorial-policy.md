@@ -111,8 +111,11 @@ canonical facts, source-basis metadata and stored history.
 
 Source/delivery review holds remain enforced and recorded in the ingestion
 ledger/diagnostics. Their generic withholding disclaimer is omitted from reader
-editions. A genuinely incomplete capture retains its existing coverage notice;
-omitting the operational disclaimer does not assert complete coverage.
+editions. The inbox hides capture failures, source update lists and empty-section
+messages. The stored audit copy retains them. Clinical uncertainty belongs
+in the result. A colored bar shows the available evidence, relevance and
+practice impact. Top picks have a gold accent. Source confidence remains
+internal. An edition made up only of notices is skipped.
 
 The optional `clinical_summary` is tied to the facts version and paper identity,
 rechecked when rendered, and preserved additively with the canonical facts in
@@ -151,7 +154,9 @@ existing A–C floor, the clinical domain must be source-based, and the primary
 result, a reported guideline recommendation, or the bounded null/harm/
 noninferiority clinical-priority case above must be available. Clinical
 importance is not a claim of benefit. A deep dive cannot force a star afterward;
-there is no minimum number of favorites.
+there is no minimum number of favorites. If the first pass selected none,
+up to two clinically eligible papers with relevance at least 4/5 may lead
+the edition. Notices and protocols cannot fill these slots.
 
 Favorites are weighted by clinical relevance and the existing evidence/content
 criteria. There is no percentage target, quota or one-star limit; zero or several

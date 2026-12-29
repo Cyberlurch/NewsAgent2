@@ -17,7 +17,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .aggregate_policy import require_review_sources
-from .delivery import load_journal
+from .delivery import clinical_skip, load_journal
 from .edition_plan import CADENCES, POLICY, entry_for, planned_modes
 from .history_coverage import weekly_coverage, monthly_coverage, yearly_coverage, load_inputs
 from .run_context import path_for
@@ -69,6 +69,7 @@ def next_entries(report_key, as_of):
 
 def _configuration(key, cadence):
     from .emailer import _delivery_recipients
+    from .subscriptions import SOURCE
     if os.getenv('REPORT_KEY') != key:
         return ['operational_newsletter_scope_mismatch']
     missing = [name for name in ('SMTP_HOST', 'SMTP_USER', 'SMTP_PASS') if not os.getenv(name)]
@@ -84,8 +85,8 @@ def _configuration(key, cadence):
     if (key == 'cyberlurch' or cadence != 'yearly') and not os.getenv('OPENAI_API_KEY'):
         categories.append('operational_model_key_missing')
     try:
-        recipients, _ = _delivery_recipients(key, cadence, 'real')
-        if not recipients:
+        recipients, source = _delivery_recipients(key, cadence, 'real')
+        if not recipients and source != SOURCE:
             categories.append('operational_recipients_missing')
     except (ValueError, RuntimeError, OSError):
         categories.append('operational_recipients_invalid')
@@ -291,7 +292,7 @@ def assess(report_key, *, as_of, check_config=False, check_actions=False, alert_
             if cadence != 'daily' and due:
                 prior = journal['editions'].get(due['edition_id'])
                 check['last_due_edition'] = due['edition_id']
-                if not prior or prior['status'] != 'accepted_by_smtp' or not prior['state_persisted']:
+                if not clinical_skip(prior) and (not prior or prior['status'] != 'accepted_by_smtp' or not prior['state_persisted']):
                     check['status'] = 'recovery_required'
                     check['categories'].append('operational_due_edition_not_finalized')
             if cadence == 'daily':
@@ -306,10 +307,14 @@ def assess(report_key, *, as_of, check_config=False, check_actions=False, alert_
                 due = _last_due_daily(report_key, as_of)
                 check['last_daily_due'] = due
                 check['last_persisted_daily_date'] = max(accepted) if accepted else None
-                if accepted and max(accepted) < due:
+                skipped = any(clinical_skip(r) and r['cadence'] == 'daily' and r['period_end'] == due
+                              for r in journal['editions'].values())
+                if skipped:
+                    check['last_due_intentionally_skipped'] = True
+                if not skipped and accepted and max(accepted) < due:
                     check['status'] = 'recovery_required'
                     check['categories'].append('operational_daily_publication_stale')
-                if not accepted:
+                if not skipped and not accepted:
                     from .legacy_transition import FRESH_START
                     if due >= FRESH_START:
                         check['status'] = 'recovery_required'
@@ -324,7 +329,7 @@ def assess(report_key, *, as_of, check_config=False, check_actions=False, alert_
                 due = last_due_entry(report_key, cadence, as_of)
             if alert_overdue and due and due['logical_date'] == as_of.astimezone(STO).date().isoformat():
                 current_receipt = journal['editions'].get(due['edition_id'], {})
-                if current_receipt.get('status') != 'accepted_by_smtp' or not current_receipt.get('state_persisted'):
+                if not clinical_skip(current_receipt) and (current_receipt.get('status') != 'accepted_by_smtp' or not current_receipt.get('state_persisted')):
                     check['categories'].append('operational_current_due_edition_not_finalized')
                     check['status'] = 'recovery_required'
             if check_config:

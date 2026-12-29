@@ -111,12 +111,16 @@ python tools/build_democrit.py --output out/democrit/cybermed
 node tools/check_cybermed_site.mjs out/democrit/cybermed/index.html --public
 ```
 
-This HTML omits the recipient editor, address fields, import controls and
-local organizational labels. It contains a dated fallback snapshot. On HTTPS
-it requests a single bibliographic file from GitHub without credentials or
-a referrer. The footer indicates successful synchronization. A network failure
-or invalid file leaves the embedded version available. Rebuild the public HTML
-to refresh the fallback, editorial text or software.
+Översikt shows the weekly cover and up to three other recent top picks.
+Arkiv combines free text search with a single expandable panel for topic,
+publication type and sorting. Mitt urval opens the reader's saved filters.
+Journal club opens this week's discussion. Källor, subscription management
+and the private editor are in the footer.
+
+The public HTML contains no subscriber data. It requests a public bibliography
+from GitHub on HTTPS. A network failure leaves the dated embedded version
+available. Subscription and administrative forms use a separate same-origin
+service. See [subscriptions](team-editions.md) for deployment and migration.
 
 The independent Cybermed reader archive workflow runs after successful
 scheduled or dispatched Cybermed runs on main and on changes to the exporter,
@@ -161,11 +165,8 @@ remain private. Imports start paused. No editor action sends mail or modifies
 existing recipient lists. Previews use the latest Daily date and rolling
 1/7/30-day windows, independent of actual production scheduling.
 
-For eventual delivery, use a protected administration service with confirmed
-opt-in, pause and unsubscribe, a single deduplicated issue per recipient and
-period, independent delivery receipts and the existing suppression handling.
-Do not place addresses or credentials in reader assets. Real delivery remains
-separate from this preview.
+The description above applies to the offline preview. For active subscriptions
+use the [public reader and private administrator](team-editions.md).
 
 ## Reading and sharing
 
