@@ -56375,6 +56375,239 @@
         "approved_after_generation_checks": true,
         "seal": "daf42cfd4f70bda46ff23f92798d9aa3e56a08e9889270ca8176034d503f11c5"
       }
+    },
+    "cyberlurch:daily:2026-12-29:2026-12-29:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-12-29",
+      "period_end": "2026-12-29",
+      "edition_id": "cyberlurch:daily:2026-12-29:2026-12-29:production",
+      "content_version": "3b69ca437ed207e30094601fd5d664ba21443d3d69c2c9f4ff68e5c466c058f9",
+      "message_id": "<16baf516446b1d5066c9dbd52c95c18167da70ca7d57b4443959cd767b3212ec@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-29T05:54:34+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "dY7RnQuow3Q",
+            "title": "⚡ALERT: Cuba and WW3, China Just Says GAME OVER for Taiwan! Russia, Belarus, NK and Iran MOBILIZE",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=dY7RnQuow3Q"
+          },
+          {
+            "source": "youtube",
+            "id": "62J3r4RpUww",
+            "title": "FAITHFUL PARENTING",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=62J3r4RpUww"
+          },
+          {
+            "source": "youtube",
+            "id": "QzOr2KurmCQ",
+            "title": "5 Ways To Walk In The Spirit In 2027",
+            "channel": "EndtimeheadlinesOrg",
+            "url": "https://www.youtube.com/watch?v=QzOr2KurmCQ"
+          },
+          {
+            "source": "youtube",
+            "id": "rBfefaf5kEc",
+            "title": "Russian state TV discusses Trump and Cuba",
+            "channel": "russianmediamonitor",
+            "url": "https://www.youtube.com/watch?v=rBfefaf5kEc"
+          },
+          {
+            "source": "youtube",
+            "id": "NKw2yY05iAI",
+            "title": "Success Is Just Like Surfing",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=NKw2yY05iAI"
+          },
+          {
+            "source": "youtube",
+            "id": "pFj_e76Wx5g",
+            "title": "tagesthemen 23:38 Uhr, 28.12.2026",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=pFj_e76Wx5g"
+          },
+          {
+            "source": "youtube",
+            "id": "d0iLjjVzcUI",
+            "title": "Fight or flee? Gabe Groisman on the future of American Jewry",
+            "channel": "IsraelNationalTV",
+            "url": "https://www.youtube.com/watch?v=d0iLjjVzcUI"
+          },
+          {
+            "source": "youtube",
+            "id": "da5uK0N4_MI",
+            "title": "Markus Allard: Därför klarar inte vänstermedia av riktig journalistik",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=da5uK0N4_MI"
+          },
+          {
+            "source": "youtube",
+            "id": "NDgmqrIy9cE",
+            "title": "heute journal vom 28.12.2026 USA greifen Kuba an, Hauseinsturz Leverkusen, Vierschanzentournee",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=NDgmqrIy9cE"
+          },
+          {
+            "source": "youtube",
+            "id": "wvUxfeZ12qU",
+            "title": "Show Me Jesus WITHOUT the Bible!",
+            "channel": "CrossExamined",
+            "url": "https://www.youtube.com/watch?v=wvUxfeZ12qU"
+          },
+          {
+            "source": "youtube",
+            "id": "QpltniM-GZQ",
+            "title": "If You Got The Covid Shot You Need To Hear This Cover-Up! It's TERRIFYING",
+            "channel": "RedactedNews",
+            "url": "https://www.youtube.com/watch?v=QpltniM-GZQ"
+          },
+          {
+            "source": "youtube",
+            "id": "oda1nq-ibAI",
+            "title": "USA Corporation Attacks Cuba",
+            "channel": "3of7Project",
+            "url": "https://www.youtube.com/watch?v=oda1nq-ibAI"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "dY7RnQuow3Q",
+            "title": "⚡ALERT: Cuba and WW3, China Just Says GAME OVER for Taiwan! Russia, Belarus, NK and Iran MOBILIZE",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=dY7RnQuow3Q"
+          },
+          {
+            "source": "youtube",
+            "id": "62J3r4RpUww",
+            "title": "FAITHFUL PARENTING",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=62J3r4RpUww"
+          },
+          {
+            "source": "youtube",
+            "id": "QzOr2KurmCQ",
+            "title": "5 Ways To Walk In The Spirit In 2027",
+            "channel": "EndtimeheadlinesOrg",
+            "url": "https://www.youtube.com/watch?v=QzOr2KurmCQ"
+          },
+          {
+            "source": "youtube",
+            "id": "rBfefaf5kEc",
+            "title": "Russian state TV discusses Trump and Cuba",
+            "channel": "russianmediamonitor",
+            "url": "https://www.youtube.com/watch?v=rBfefaf5kEc"
+          },
+          {
+            "source": "youtube",
+            "id": "NKw2yY05iAI",
+            "title": "Success Is Just Like Surfing",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=NKw2yY05iAI"
+          },
+          {
+            "source": "youtube",
+            "id": "pFj_e76Wx5g",
+            "title": "tagesthemen 23:38 Uhr, 28.12.2026",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=pFj_e76Wx5g"
+          },
+          {
+            "source": "youtube",
+            "id": "d0iLjjVzcUI",
+            "title": "Fight or flee? Gabe Groisman on the future of American Jewry",
+            "channel": "IsraelNationalTV",
+            "url": "https://www.youtube.com/watch?v=d0iLjjVzcUI"
+          },
+          {
+            "source": "youtube",
+            "id": "da5uK0N4_MI",
+            "title": "Markus Allard: Därför klarar inte vänstermedia av riktig journalistik",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=da5uK0N4_MI"
+          },
+          {
+            "source": "youtube",
+            "id": "NDgmqrIy9cE",
+            "title": "heute journal vom 28.12.2026 USA greifen Kuba an, Hauseinsturz Leverkusen, Vierschanzentournee",
+            "channel": "ZDFheute",
+            "url": "https://www.youtube.com/watch?v=NDgmqrIy9cE"
+          },
+          {
+            "source": "youtube",
+            "id": "wvUxfeZ12qU",
+            "title": "Show Me Jesus WITHOUT the Bible!",
+            "channel": "CrossExamined",
+            "url": "https://www.youtube.com/watch?v=wvUxfeZ12qU"
+          },
+          {
+            "source": "youtube",
+            "id": "QpltniM-GZQ",
+            "title": "If You Got The Covid Shot You Need To Hear This Cover-Up! It's TERRIFYING",
+            "channel": "RedactedNews",
+            "url": "https://www.youtube.com/watch?v=QpltniM-GZQ"
+          },
+          {
+            "source": "youtube",
+            "id": "oda1nq-ibAI",
+            "title": "USA Corporation Attacks Cuba",
+            "channel": "3of7Project",
+            "url": "https://www.youtube.com/watch?v=oda1nq-ibAI"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "dY7RnQuow3Q",
+            "title": "⚡ALERT: Cuba and WW3, China Just Says GAME OVER for Taiwan! Russia, Belarus, NK and Iran MOBILIZE",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=dY7RnQuow3Q"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-29T05:54:27+00:00"
+      },
+      "workflow_run_id": "52459500252",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-12-29:2026-12-29:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "3a80b087e6a814a03d46499d3709abaf2aba7535530bd1141af74ee1f8f4f070",
+        "finalization_policy": "markers",
+        "content_version": "3b69ca437ed207e30094601fd5d664ba21443d3d69c2c9f4ff68e5c466c058f9",
+        "message_id": "<16baf516446b1d5066c9dbd52c95c18167da70ca7d57b4443959cd767b3212ec@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "96dcde3862b407a0_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "569e2adfbd04659b1051c0e5d0d09c683488fb76df6dbc7699f6e10d3eca17e0"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "bf9768c031b89ca4e4e6af60b37f8ee3a128b185bc0f2e31e7de0963d6058d1d"
+      }
     }
   },
   "paper_legacy_unknown": {
