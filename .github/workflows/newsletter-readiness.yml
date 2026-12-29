@@ -44,6 +44,8 @@ jobs:
             '["cybermed","cyberlurch"]') }}
     env:
       REPORT_KEY: ${{ matrix.report_key }}
+      CYBERMED_AUDIENCE_KEY: ${{ github.repository == 'Cyberlurch/NewsAgent2' && github.ref == 'refs/heads/main' && matrix.report_key == 'cybermed' && secrets.CYBERMED_AUDIENCE_KEY || '' }}
+      CYBERMED_MANAGED: ${{ matrix.report_key == 'cybermed' && vars.CYBERMED_MANAGED || '' }}
       EMAIL_MODE: none
       SEND_EMAIL: "0"
       GITHUB_TOKEN: ${{ github.token }}

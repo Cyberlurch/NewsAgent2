@@ -77,7 +77,7 @@ def _compact_body(soup, papers):
         rating = _ratings(tag)
         if rating is None:
             continue
-        lead, values = rating
+        lead, _ = rating
         title = tag.find_previous_sibling()
         update = []
         if title and title.name == "p" and title.em and _text(title).startswith("Source update:"):
@@ -87,21 +87,10 @@ def _compact_body(soup, papers):
         line = tag.find_next_sibling()
         if not key or not line or line.name != "p" or _text(line.strong) != "BOTTOM LINE:":
             continue
-        # The complete rating stays in the internal Markdown. A low source
-        # coverage warning is retained. Never label a design as a GRADE rating.
-        flags = ["⭐ Top pick"] if lead else []
-        if "Confidence Low" in values or "Confidence Unknown" in values:
-            flags.append("Limited source information")
         is_paper = tag.find_previous_sibling("h2") is papers
-        if not is_paper:
-            flags.extend(s for s in values if s.startswith("Source quality "))
-        if flags:
-            tag.string = " · ".join(flags)
-        else:
-            tag.decompose()
         seen.add((key[0], _text(line)))
         if lead and is_paper:
-            highlights.append((key, tag, title, *update, line))
+            highlights.append((key, title, *update, tag, line))
 
     if highlights and _remove_repeated_index(soup, [row[0] for row in highlights]):
         heading = soup.new_tag("h2")
@@ -134,6 +123,16 @@ def _compact_body(soup, papers):
 _SOURCE = re.compile(r"https://pubmed\.ncbi\.nlm\.nih\.gov/([1-9][0-9]{0,9})/?")
 
 
+def _placeholder(line):
+    """Only stock missing-data responses. Keep actual clinical caveats intact."""
+    return (_text(line.strong) == "BOTTOM LINE:" and not line.a and _text(line).lower().endswith((
+        "see the original paper for the findings.",
+        "the clinical result could not be confirmed for this publication.",
+        "the primary clinical result is not reported in the available source.",
+        "the clinical implication of the reported findings remains uncertain.",
+    )))
+
+
 def _clinical_candidates(soup, sections):
     """Match complete report blocks before reordering or removing ratings."""
     blocked = set()
@@ -153,14 +152,13 @@ def _clinical_candidates(soup, sections):
         next_tag = title.find_next_sibling()
         if not next_tag:
             continue
-        # A source update between heading and rating disqualifies this paper
-        # from editorial interpretation, but its original alert remains visible.
+        # A status change disqualifies the paper from editorial interpretation.
         rating = _ratings(next_tag)
         line = next_tag.find_next_sibling() if rating else next_tag
         if not line or line.name != "p" or _text(line.strong) != "BOTTOM LINE:":
             continue
         finding = _text(line).removeprefix("BOTTOM LINE:").strip()
-        if not finding or finding.lower().startswith(("see the original paper", "not reported")):
+        if not finding or _placeholder(line) or finding.lower().startswith("not reported"):
             continue
         star, labels = rating or (False, [])
         if any(s in labels for s in ("Confidence Low", "Confidence Unknown")):
@@ -202,9 +200,7 @@ def _add_prompts(soup, rows, weekly):
             prior = soup.new_tag("a", href="https://pubmed.ncbi.nlm.nih.gov/" + card["also"] + "/")
             prior.string = "Earlier guidance · " + PRIOR_GUIDANCE[card["id"]][1]
             block.append(prior)
-        else:
-            block.append("No earlier guideline matched for this issue.")
-        block.append(soup.new_tag("br"))
+            block.append(soup.new_tag("br"))
         cue = soup.new_tag("em")
         cue.string = "Discuss together"
         block.append(cue)
@@ -212,33 +208,55 @@ def _add_prompts(soup, rows, weekly):
         line.insert_after(block)
 
 
+def _reader_view(soup):
+    """Keep ingest/status information in the audit copy only, also on replay."""
+    for heading in soup.find_all("h2", string=["PubMed source updates", "Publication updates"]):
+        for node in [heading, *_section(heading)]:
+            node.decompose()
+    for quote in soup.find_all("blockquote"):
+        if _text(quote).startswith((
+            "Some PubMed sources were temporarily unavailable", "Einige PubMed-Quellen waren vorübergehend",
+            "Vissa PubMed-källor var tillfälligt", "Partial review: based on ", "Teilrückblick aus ",
+            "Partiell översikt baserad på ", "Coverage preview:",
+        )):
+            quote.decompose()
+    for tag in soup.find_all("p"):
+        if _placeholder(tag) or (tag.em and _text(tag).startswith(("Source update:", "Months included:"))):
+            tag.decompose()
+            continue
+        parsed = _ratings(tag)
+        if not parsed:
+            continue
+        star, labels = parsed
+        # Confidence is an internal source-text check, not an evidence grade.
+        visible = (["⭐ Top pick"] if star else []) + [v for v in labels if not v.startswith("Confidence ")]
+        if visible:
+            tag["class"] = "rating"
+            tag.string = " · ".join(visible)
+        else:
+            tag.decompose()
+    for label, message in (
+        ("Papers", r"No (?:new papers selected for this edition|papers selected for this reporting period|papers found in the PubMed search window)\."),
+        ("FOAMed & Commentary", r"No (?:new )?FOAMed posts (?:selected for this reporting period|in the (?:report window|last \d+ hours))\."),
+    ):
+        heading = _heading(soup, label)
+        block = _section(heading)
+        if len(block) == 1 and not block[0].a and re.fullmatch(message, _text(block[0])):
+            block[0].decompose()
+            heading.decompose()
+
+
 def brief(soup: BeautifulSoup, *, cadence=""):
     papers = _heading(soup, "Papers")
-    # Unknown or legacy Markdown must keep its exact text and links.
-    if not papers:
-        return
     sections = _section(papers)
     if not any(_article(tag) for tag in sections) or not any(
             tag.name == "p" and _text(tag.strong) == "BOTTOM LINE:" for tag in sections):
+        _reader_view(soup)
         return
     candidates = _clinical_candidates(soup, sections)
     _compact_body(soup, papers)
     _add_prompts(soup, candidates, cadence == "weekly")
-    # Bring alerts that the ingestion layer appends to the end back above
-    # ordinary reading, preserving all links and the original alert wording.
-    for alert in reversed(soup.find_all("h2", string="PubMed source updates")):
-        first = soup.find("h2")
-        if first and first is not alert:
-            block = _section(alert)
-            for tag in [alert, *block]:
-                first.insert_before(tag.extract())
-        alert["class"] = "alert"
-    commentary = _heading(soup, "FOAMed & Commentary")
-    block = _section(commentary)
-    if (len(block) == 1 and block[0].name == "ul" and not block[0].a
-            and re.fullmatch(r"No (?:new )?FOAMed posts (?:selected for this reporting period|in the (?:report window|last \d+ hours))\.", _text(block[0]))):
-        block[0].decompose()
-        commentary.decompose()
+    _reader_view(soup)
     footer = soup.new_tag("p", attrs={"class": "archive-nav"})
     for fragment, text in [("week", "This week"), ("guidelines", "Guidelines"), ("club", "Journal club")]:
         if footer.contents:

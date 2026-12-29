@@ -178,6 +178,8 @@ jobs:
         env:
           RUN_MODES: ${{ steps.plan.outputs.modes }}
           RUN_LOG_PATH: out/cybermed-run.log
+          CYBERMED_AUDIENCE_KEY: ${{ github.repository == 'Cyberlurch/NewsAgent2' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.email_mode == 'real') && secrets.CYBERMED_AUDIENCE_KEY || '' }}
+          CYBERMED_MANAGED: ${{ (github.event_name == 'schedule' || inputs.email_mode == 'real') && vars.CYBERMED_MANAGED || '' }}
           RECIPIENTS_JSON_CYBERMED: ${{ (github.event_name != 'workflow_dispatch' || (inputs.email_mode || 'none') == 'real') && secrets.RECIPIENTS_JSON_CYBERMED || '' }}
           RECIPIENTS_JSON_CYBERMED_DAILY: ${{ (github.event_name != 'workflow_dispatch' || (inputs.email_mode || 'none') == 'real') && secrets.RECIPIENTS_JSON_CYBERMED_DAILY || '' }}
           RECIPIENTS_JSON_CYBERMED_WEEKLY: ${{ (github.event_name != 'workflow_dispatch' || (inputs.email_mode || 'none') == 'real') && secrets.RECIPIENTS_JSON_CYBERMED_WEEKLY || '' }}

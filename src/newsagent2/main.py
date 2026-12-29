@@ -1,7 +1,7 @@
 from __future__ import annotations
 from .youtube_source import (Identity, cached_identity, cache_identity, cache_valid, listing_valid, note_listing, basis, stored_basis, basis_label, TRANSCRIPTS, digest_valid, apply_basis)
 from .paper_delivery import apply_publication_status, is_source_notice
-from .clinical_editorial import is_study_plan, CONTEXT_FIELDS, attach_context, finalize_favorite, limitation_value
+from .clinical_editorial import is_study_plan, CONTEXT_FIELDS, attach_context, finalize_favorite, ensure_paper_picks, limitation_value
 
 import argparse
 import json
@@ -3064,6 +3064,7 @@ def _main() -> None:
             )
             finalize_favorite(render_row, cadence=report_mode, candidate=render_key in selected_top_pick_keys, legacy_period=True)
             render_candidates.append(render_row)
+        ensure_paper_picks(render_candidates, report_mode)
         selected_top_picks = [row for row in render_candidates if row.get("top_pick")]
         items = [
             _normalize_cybermed_weekly_digest_item(it, deep_dive_ids=selected_deep_dive_ids)
@@ -4778,7 +4779,7 @@ def _main() -> None:
             if _cybermed_digest_only_requires_empty_send_guard() and guard_reason:
                 _raise_cybermed_digest_only_empty_guard(report_mode, guard_reason)
 
-        _queue_report(report_subject, md, skip_reason="empty_report_policy" if send_empty_email != "1" else "")
+        _queue_report(report_subject, md, skip_reason="empty_report_policy" if is_cybermed_run or send_empty_email != "1" else "")
         if report_key.strip().lower() == "cyberlurch":
             _write_cyberlurch_youtube_diagnostics(report_dir, youtube_diag, report_mode=report_mode)
             _write_run_metadata_artifact(report_dir, report_key, report_mode, run_metadata)
@@ -4921,8 +4922,8 @@ def _main() -> None:
         if report_mode in {"weekly", "monthly"}:
             overview_items = list(pubmed_overview_items)
         else:
-            # Keep editorial order, including field diversity, when notices take slots.
-            overview_items = list(pubmed_overview_items)[: max(0, max(1, overview_items_max) - len(source_updates))]
+            # Status notices remain in the audit trail without taking a reader slot.
+            overview_items = list(pubmed_overview_items)[:max(1, overview_items_max)]
 
         detail_items = list(pubmed_deep_dive_items)[: max(0, deep_dive_limit)]
         if ingestion is not None and current().production:
@@ -5859,6 +5860,8 @@ def _main() -> None:
             if not cybermed_digest_only_mode:
                 attach_context(it, refresh=True)
             finalize_favorite(it, cadence=report_mode, legacy_period=cybermed_digest_only_mode)
+        if report_mode == "daily":
+            ensure_paper_picks(report_items, report_mode)
         if (ingestion is not None and current().production and pubmed_use_pmc_oa_fulltext
                 and _env_bool("CYBERMED_CURATED_SOURCES", False)):
             # Apply the same PMID + current-version checks even when the abstract
@@ -6810,6 +6813,9 @@ def _main() -> None:
         if cyberlurch_monthly_production_delivery and not cyberlurch_monthly_rollup_write_verified:
             raise RuntimeError("Cyberlurch Monthly delivery blocked: rollup persistence was not verified")
 
+    if is_cybermed_run and not any(not is_source_notice(row) for row in report_items):
+        _queue_report(report_subject, md, skip_reason="empty_report_policy")
+        return
     _queue_report(report_subject, md)
 
 
@@ -6967,7 +6973,8 @@ def _execute_main() -> None:
                     raise RuntimeError("recovery_finalization_approval_missing")
                 if (ctx.finalization_policy == "markers") != bool(ctx.pending):
                     raise RuntimeError("recovery_finalization_approval_inconsistent")
-                checkpoint(ctx.coordinator, subject, body, intents, ctx.generated_candidates, markers_required=bool(ctx.pending))
+                if not checkpoint(ctx.coordinator, subject, body, intents, ctx.generated_candidates, markers_required=bool(ctx.pending)):
+                    reason = "no_active_subscribers"
             try:
                 commit_generated_candidates()
             except StoreError:

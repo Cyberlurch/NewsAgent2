@@ -106,8 +106,46 @@ article .row .link{min-height:40px}
 .weekly .debate{color:#075b54;background:#eaf6f3;border-color:var(--teal)}
 .weekly .tools{margin-top:1.3rem}
 .teamNotice{margin:1rem 0}
-.requestText{white-space:pre-line;background:#eff8f5;border-radius:12px;padding:1rem 1.2rem;margin:1rem 0}
 .toolbar a{text-decoration:none}
-#requestTeam .toolbar{background:white;position:sticky;bottom:-1.9rem;padding:.9rem 0;border-top:1px solid var(--border)}
+#subscription .subControls{background:white;position:sticky;bottom:-1.9rem;padding:.9rem 0;border-top:1px solid var(--border)}
 @media(max-width:640px){.clubFlag{font-size:.72rem}.weekly .tools{gap:.7rem}.toolbar button{min-height:2.35rem}
- #requestTeam .toolbar{bottom:-1.25rem}.toolbar{gap:.6rem}#personal .toolbar{font-size:.9rem}}
+ #subscription .subControls{bottom:-1.25rem}.toolbar{gap:.6rem}#personal .toolbar{font-size:.9rem}}
+
+/* Reader subscription and private editor */
+.top .actions{gap:.65rem;white-space:nowrap}
+.top .brand{flex-shrink:0}
+.subscription{overflow-wrap:anywhere;overscroll-behavior:contain}
+.subscription h2:focus,.subError:focus{outline:none}
+.subscription[aria-busy=true]{cursor:progress}
+.subscription button:disabled{opacity:.55;cursor:progress}
+.subscription .period{margin:.8rem 0 0;padding:.6rem 1rem}
+.subscription .period legend,.subLabel{font-weight:620;font-size:.95rem}
+.subLabel{display:block;margin:1rem 0}
+.subLabel .field{font-weight:400;font-size:1rem}
+.subError:not(:empty){padding:.68rem .85rem;background:#fff0eb;color:#853201;border-radius:8px;margin:.7rem 0 0}
+#subscription .subControls{margin-top:.7rem;border-top:1px solid var(--border)}
+.subscription .danger{color:#99332b}
+.subscription .btn.danger{background:#a3352c;color:white}
+.subscription .btn.danger:hover{background:#872b24}
+#subList{padding:0;list-style:none;margin:0}
+#subList button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;border-top:1px solid var(--border)}
+#subList button:hover{background:var(--paper)}
+#subList .note{display:block;margin-top:.18rem}
+@media(min-width:901px) and (max-width:1070px){
+ .top .brand{width:auto}.top nav{gap:1rem}.top{gap:1rem}
+ .top .actions{gap:.35rem}.top .actions>button{padding:.55rem .65rem}
+}
+@media(max-width:640px){
+ .top .actions{gap:.22rem}
+ #profile span{display:none}#profile .icon{display:block}
+ #profile{padding:.58rem;border:none}
+ .subscription .period{gap:.15rem .85rem;padding:.55rem .75rem}
+ .subscription .tree{gap:.6rem;margin-top:.7rem}
+}
+@media(max-width:400px){
+ .top .brand svg{display:none}
+ .top .actions{gap:0}
+ #profile,.top .bare{padding:.42rem}
+ .top{gap:.15rem;padding:0 2%}
+}
+@media print{dialog.subscription{display:none}}

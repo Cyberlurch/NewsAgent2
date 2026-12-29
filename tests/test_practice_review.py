@@ -99,10 +99,10 @@ def test_practice_only_for_other_cadences_and_no_duplicate_team_block():
     assert "Practice changing?" not in manual and "Journal club of the week" not in manual
 
 
-def test_sparse_week_uses_existing_paper_and_states_missing_guideline():
+def test_sparse_week_uses_existing_paper_without_reporting_missing_guideline():
     text = render(entry("123456", lead=False))
     assert "Journal club of the week" in text
-    assert "No earlier guideline matched" in text
+    assert "No earlier guideline matched" not in text
     assert "Practice changing?" not in text and "⭐" not in text
 
 

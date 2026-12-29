@@ -24,6 +24,7 @@ from .cybermed_briefing import brief
 from .delivery import Coordinator, DeliveryResult, DeliveryError
 from .run_context import email_mode, send_enabled
 from .store_io import StoreError
+from . import subscriptions
 
 
 def _clean_recipient_list(value: object) -> List[str]:
@@ -327,12 +328,12 @@ def _extract_run_metadata_for_email(md_body: str) -> Tuple[str, str, bool]:
     return body, next((value for value in captured if value), ""), True
 
 
-def _safe_markdown_to_html(md_body: str, *, preserve_line_breaks: bool = False) -> str:
+def _safe_markdown_to_html(md_body: str, *, preserve_line_breaks: bool = False, allow_raw_fallback: bool = True) -> str:
     """Convert Markdown to HTML safely, falling back to a preformatted block.
 
     - Tries minimal extension sets that work with current Markdown versions.
     - Logs safe failure categories without exception text or report contents.
-    - Never raises; always returns HTML (escaped as <pre> if conversion fails).
+    - Only allow escaped <pre> fallback when raw Markdown is reader-safe.
     """
 
     attempts = [
@@ -354,6 +355,8 @@ def _safe_markdown_to_html(md_body: str, *, preserve_line_breaks: bool = False) 
                 f"(extensions={attempt['extensions']}, category=rendering_failure)"
             )
 
+    if not allow_raw_fallback:
+        raise ValueError("email_markdown_rendering_failed")
     escaped = html_module.escape(md_body or "")
     print("[email] WARN: falling back to <pre> HTML rendering for email body.")
     return f"<pre>{escaped}</pre>"
@@ -493,10 +496,10 @@ def _style_cybermed_html(html: str, *, cadence: str = "") -> str:
                 tag.strong["style"] = "color:#00665e;"
             elif "archive-nav" in tag.get("class", []):
                 tag["style"] = "font-size:15px;line-height:1.7;margin:30px 0 5px;padding:17px 0;border-top:2px solid #00776f;"
-            elif text.startswith("⭐ Top pick"):
-                tag["style"] = "font-size:13px;font-weight:700;line-height:1.4;margin:16px 0 4px;color:#79510b;letter-spacing:1px;text-transform:uppercase;"
-            elif re.match(r"^(?:Evidence [A-E] · |Source quality |Limited source information)", text):
-                tag["style"] = "font-size:14px;line-height:1.5;color:#465b71;margin:0 0 8px;"
+            elif "rating" in tag.get("class", []):
+                palette = ("#fff4d8;color:#624407;border-left:4px solid #d59d2d;" if text.startswith("⭐")
+                           else "#e7f4f2;color:#104744;border-left:4px solid #299280;")
+                tag["style"] = "font:700 14px/1.6 Arial,sans-serif;margin:8px 0;padding:6px 10px;background:" + palette
             elif tag.find("strong", recursive=False) and tag.find("a"):
                 tag["style"] = "font-size:18px;line-height:1.4;margin:12px 0 6px;color:#466167;"
                 if tag.strong.a:
@@ -507,8 +510,6 @@ def _style_cybermed_html(html: str, *, cadence: str = "") -> str:
                     tag.strong["style"] = "font-size:12px;letter-spacing:.5px;color:#00665e;"
         if tag.name == "h2" and tag.get_text(strip=True) == "Top Picks":
             tag["style"] = "margin:22px 0 14px;padding:12px 16px;font:700 22px/1.3 Georgia,serif;color:#fff;background:#083a43;border-left:5px solid #e8ba67;"
-        if tag.name == "h2" and "alert" in tag.get("class", []):
-            tag["style"] = "font-size:18px;line-height:1.35;margin:16px 0 8px;padding:10px 12px;color:#823d11;background:#fff2e1;"
 
     _masthead(soup, medical=True)
     # A presentation table works without flex/grid or a retained <head> block.
@@ -533,7 +534,8 @@ def _render_email_html(md_body: str, *, report_key: str, cadence: str) -> str:
     """Use the same deterministic presentation for sending and offline previews."""
     report_key, cadence = report_key.lower(), cadence.lower()
     clean, _, _ = _extract_run_metadata_for_email(md_body)
-    html = _reader_html(_safe_markdown_to_html(clean, preserve_line_breaks=report_key == "cybermed"))
+    html = _reader_html(_safe_markdown_to_html(clean, preserve_line_breaks=report_key == "cybermed",
+                                                allow_raw_fallback=report_key != "cybermed"))
     if report_key == "cybermed":
         return _style_cybermed_html(html, cadence=cadence)
     if report_key == "cyberlurch":
@@ -553,6 +555,8 @@ def _delivery_recipients(report_key: str, report_mode: str, mode: str):
         else:
             to_list = _resolve_recipients_from_mapping(config, report_key, report_mode)
         recipients_source = "test_config"
+    elif mode == "real" and report_key == "cybermed" and subscriptions.managed():
+        return subscriptions.audience(report_mode), subscriptions.SOURCE
     else:
         to_list, recipients_source = (_get_recipients_union(report_key) if report_mode == "yearly"
                                       else _get_recipients(report_key, report_mode))
@@ -563,8 +567,8 @@ def current_audience_refs(report_key: str, cadence: str) -> set[str]:
     key = os.getenv("DELIVERY_RECIPIENT_HMAC_KEY") or ""
     if len(key.encode()) < 32:
         raise RuntimeError("recipient_hmac_key_missing")
-    recipients, _ = _delivery_recipients(report_key, cadence, email_mode())
-    if not recipients:
+    recipients, source = _delivery_recipients(report_key, cadence, email_mode())
+    if not recipients and source != subscriptions.SOURCE:
         raise RuntimeError("smtp_recipient_configuration_missing")
     return {hmac.new(key.encode(), recipient.strip().casefold().encode(), hashlib.sha256).hexdigest() for recipient in recipients}
 
@@ -594,19 +598,32 @@ def send_markdown(subject: str, md_body: str, *, coordinator: Coordinator | None
         port = 0
     to_list, recipients_source = _delivery_recipients(report_key, report_mode, mode)
     to_list = _dedupe_preserve(to_list)
+    managed = recipients_source == subscriptions.SOURCE
+    if managed and not to_list:
+        return coordinator.skip(md_without_metadata, "no_active_subscribers", finalization=finalization)
     if not (host and user and pw and from_addr and to_list and 0 < port <= 65535):
         coordinator.generated(md_without_metadata, finalization)
         raise DeliveryError(coordinator.failure("smtp_configuration_missing", generated=True))
     try:
         html = _render_email_html(md_without_metadata, report_key=report_key, cadence=report_mode)
+        if managed:
+            # Add the fixed URL to both MIME parts, never a mailbox or a token.
+            soup = BeautifulSoup(html, "html.parser")
+            link = soup.new_tag("a", href=subscriptions.MANAGE, style="font:14px Arial,sans-serif;color:#075b5a;")
+            link.string = "Manage subscription or unsubscribe"
+            soup.find("td").append(link)
+            html = str(soup)
         plain = _plain_email(html)
     except Exception as exc:
         # Never pass unchecked raw markup to the HTML part on renderer errors.
         print(f"[email] WARN: rendering failure category={type(exc).__name__}")
+        if report_key == "cybermed":
+            # Raw Markdown contains audit-only source status and coverage notes.
+            raise DeliveryError(coordinator.failure("cybermed_rendering_failed", generated=True)) from None
         plain = md_without_metadata
         html = f"<pre>{html_module.escape(plain)}</pre>"
 
-    disclose_recipients = (os.getenv("EMAIL_DISCLOSE_RECIPIENTS") or "").strip() == "1"
+    disclose_recipients = not managed and (os.getenv("EMAIL_DISCLOSE_RECIPIENTS") or "").strip() == "1"
     if len(to_list) <= 1:
         header_to_value = ", ".join(to_list)
         header_to_mode = "single"
@@ -623,6 +640,8 @@ def send_markdown(subject: str, md_body: str, *, coordinator: Coordinator | None
     msg["Subject"] = subject
     msg["From"] = from_addr
     msg["To"] = header_to_value
+    if managed:
+        msg["List-Unsubscribe"] = f"<{subscriptions.MANAGE}>"
 
     alternative = MIMEMultipart("alternative")
     alternative.attach(MIMEText(plain, "plain", "utf-8"))

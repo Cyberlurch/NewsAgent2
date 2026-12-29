@@ -445,7 +445,7 @@ def test_daily_query_failure_keeps_available_content_and_failed_query_open(monke
     assert 'Some PubMed sources were temporarily unavailable' in next((tmp_path/'out').glob('cybermed_daily_summary_*.md')).read_text()
 
 
-def test_total_source_outage_sends_honest_notice_without_advancing_coverage(monkeypatch, tmp_path, no_wait):
+def test_total_source_outage_skips_email_without_advancing_coverage(monkeypatch, tmp_path, no_wait):
     main = configure_main(monkeypatch, tmp_path,
         [{'name': 'ICU', 'source': 'pubmed', 'query': 'ICU'}], mode='real')
     bad = response(data={'esearchresult': {'count': 'invalid', 'idlist': []}})
@@ -466,7 +466,7 @@ def test_total_source_outage_sends_honest_notice_without_advancing_coverage(monk
     assert digest['source_capture_status'] == 'degraded'
     assert digest['items'] == {'pubmed': [], 'foamed': []}
     result = json.loads((tmp_path / 'out/cybermed_daily_delivery_result.json').read_text())
-    assert result['status'] == 'accepted_by_smtp' and result['smtp_phase'] == 'completed'
+    assert result['status'] == 'intentionally_skipped' and result['category'] == 'empty_report_policy'
     body = next((tmp_path/'out').glob('cybermed_daily_summary_*.md')).read_text()
     assert 'temporarily unavailable' in body and 'No new content in the last 24 hours' not in body
 

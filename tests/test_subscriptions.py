@@ -1,0 +1,199 @@
+"""Simulated HTTPS, SMTP and migration. No real addresses or network."""
+from email import message_from_string
+from email.message import Message
+import json
+import os
+from pathlib import Path
+from unittest.mock import Mock
+
+import pytest
+import yaml
+
+from newsagent2 import delivery, emailer, main, operational_readiness, subscriptions as sub
+from newsagent2.run_context import path_for
+from tools import cybermed_teams, run_team_editions
+
+
+@pytest.fixture
+def configured(monkeypatch, tmp_path):
+    for k, v in {
+        "REPORT_KEY": "cybermed", "REPORT_MODE": "daily", "EMAIL_MODE": "real", "SEND_EMAIL": "1",
+        "CYBERMED_AUDIENCE_KEY": "a"*64, "CYBERMED_MANAGED": "1", "SMTP_HOST": "smtp.example.test",
+        "SMTP_USER": "out@example.test", "SMTP_PASS": "dummy", "OPENAI_API_KEY": "dummy",
+        "DELIVERY_RECIPIENT_HMAC_KEY": "offline-key-only-used-for-private-receipt-tests",
+        "DELIVERY_PERIOD_START": "2026-12-29", "DELIVERY_PERIOD_END": "2026-12-29",
+        "REPORT_DIR": str(tmp_path / "out"), "DELIVERY_JOURNAL_PATH": str(tmp_path / "journal.json"),
+        "RECIPIENTS_CONFIG_JSON": json.dumps({"cybermed": ["withdrawn@example.test"], "cyberlurch": ["other@example.test"]}),
+        "TEST_RECIPIENTS_CONFIG_JSON": json.dumps({"cybermed": ["preview@example.test"]}),
+    }.items():
+        monkeypatch.setenv(k, v)
+    fake = Mock()
+    conn = fake.return_value
+    reply = conn.getresponse.return_value
+    reply.status = 200
+    reply.headers = Message()
+    reply.headers["Content-Type"] = "application/json; charset=utf-8"
+    reply.read.return_value = b'{"ok":true,"emails":["One@example.test","one@example.test","two@example.test"]}'
+    monkeypatch.setattr(sub.http.client, "HTTPSConnection", fake)
+    return fake, conn, reply
+
+
+def test_dynamic_delivery_and_static_isolation(configured, monkeypatch, capsys):
+    fake, conn, _ = configured
+    assert emailer._delivery_recipients("cybermed","daily","test")[0] == ["preview@example.test"]
+    assert emailer._delivery_recipients("cyberlurch","daily","real")[0] == ["other@example.test"]
+    assert cybermed_teams._profiles("test")[0][0] == "preview@example.test"
+    fake.assert_not_called()
+    monkeypatch.setenv("EMAIL_DISCLOSE_RECIPIENTS", "1")
+    smtp = Mock()
+    smtp.return_value.sendmail.return_value = {}
+    monkeypatch.setattr(emailer.smtplib, "SMTP", smtp)
+    emailer.send_markdown("Cybermed", "## Top Picks\n\nClinical result.")
+    fake.assert_called_once_with("democrit.org", timeout=15)
+    method, path, body, headers = conn.request.call_args.args
+    assert (method, path) == ("POST", "/cybermed/subscriptions.php")
+    assert headers["X-Cybermed-Key"] == "a"*64
+    assert json.loads(body) == {"action":"audience", "cadence":"daily"}
+    _, recipients, text = smtp.return_value.sendmail.call_args.args
+    msg = message_from_string(text)
+    assert recipients == ["one@example.test","two@example.test"]
+    assert msg["To"] == "out@example.test"
+    assert msg["List-Unsubscribe"] == "<"+sub.MANAGE+">"
+    assert all(sub.MANAGE in part.get_payload(decode=True).decode() for part in msg.walk() if not part.is_multipart())
+    output = capsys.readouterr().out + path_for("DELIVERY_JOURNAL_PATH").read_text()
+    assert "@example.test" not in output and "a"*64 not in output
+    monkeypatch.delenv("CYBERMED_AUDIENCE_KEY")
+    with pytest.raises(RuntimeError):
+        emailer._delivery_recipients("cybermed","daily","real")
+    monkeypatch.delenv("CYBERMED_MANAGED")
+    assert emailer._delivery_recipients("cybermed","daily","real")[0] == ["withdrawn@example.test"]
+
+
+@pytest.mark.parametrize("status,payload", [
+    (301, b"{}"), (403, b"{}"), (500, b"private@example.test"),
+    (200, b'{"ok":true,"emails":["private@example.test"],"emails":[]}'),
+    (200, b'{"ok":true,"emails":["x@example.test,other@example.test"]}'),
+    (200, b'{"ok":false,"error":"private@example.test"}'),
+    (200, b'{"ok":true,"emails":null}'), (200, b"x"*(sub._LIMIT+1))])
+def test_fail_closed_without_following_or_leaking(configured, status, payload, monkeypatch, capsys):
+    _, conn, reply = configured
+    reply.status, reply.read.return_value = status, payload
+    smtp = Mock()
+    monkeypatch.setattr(emailer.smtplib, "SMTP", smtp)
+    with pytest.raises((RuntimeError, ValueError)) as caught:
+        emailer.send_markdown("Cybermed","No recipients")
+    smtp.assert_not_called()
+    assert conn.request.call_count == 1
+    conn.close.assert_called_once()
+    assert "example.test" not in str(caught.value) + capsys.readouterr().out
+    assert "operational_recipients_invalid" in operational_readiness._configuration("cybermed", "daily")
+
+
+def test_empty_platform_audience_skips_no_receipt_or_replay(configured, monkeypatch):
+    _, _, reply = configured
+    reply.read.return_value = b'{"ok":true,"emails":[]}'
+    assert not operational_readiness._configuration("cybermed","daily")
+    smtp = Mock()
+    monkeypatch.setattr(emailer.smtplib, "SMTP", smtp)
+    def generate():
+        main._record_generation("Daily", "Body")
+        main._queue_report("Daily", "Body", no_markers=True)
+    monkeypatch.setattr(main, "_main", generate)
+    main.main()
+    smtp.assert_not_called()
+    row = next(iter(delivery.load_journal(path_for("DELIVERY_JOURNAL_PATH"))["editions"].values()))
+    assert delivery.clinical_skip(row) and row["category"] == "no_active_subscribers" and not row["recovery"]
+    assert delivery.clinical_skip(dict(row, category="empty_report_policy"))
+    for change in (dict(report_key="cyberlurch"), dict(category="send_disabled"), dict(smtp_phase="handoff_started"),
+                   dict(status="failed"), dict(accepted=["x"]), dict(state_persisted=True)):
+        assert not delivery.clinical_skip(dict(row, **change))
+    delivery.verify_reports(Path(os.environ["REPORT_DIR"]), "cybermed", ["daily"], mode="real", send_required=True)
+
+
+def test_managed_team_not_legacy(configured, monkeypatch):
+    _, conn, reply = configured
+    monkeypatch.setenv("TEAM_SUBSCRIPTIONS_JSON","invalid")
+    row = {"email":"one@example.test", "full":[], "areas":["renal"], "cadence":"monthly",
+           "confirmed":True, "enabled":True}
+    del row["full"]
+    reply.read.return_value = json.dumps({"ok":True,"recipients":[row]}).encode()
+    assert cybermed_teams._profiles("real") == [("one@example.test","monthly",{"renal"})]
+    assert json.loads(conn.request.call_args.args[2]) == {"action":"audience","cadence":"topics"}
+    with pytest.raises(ValueError):
+        run_team_editions.mode_for(dict(GITHUB_REPOSITORY="Cyberlurch/NewsAgent2", GITHUB_REF="refs/heads/main",
+            GITHUB_EVENT_NAME="workflow_dispatch", REQUEST="test", GITHUB_RUN_ATTEMPT="1", CYBERMED_AUDIENCE_KEY="x"))
+
+
+def test_migration_merged_confirmed_cybermed_only(configured, monkeypatch, capsys):
+    _, conn, reply = configured
+    for name in ("CYBERMED_MANAGED","CYBERMED_AUDIENCE_KEY","TEST_RECIPIENTS_CONFIG_JSON"):
+        monkeypatch.delenv(name)
+    for k,v in dict(GITHUB_REPOSITORY="Cyberlurch/NewsAgent2", GITHUB_REF="refs/heads/main",
+                    GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_RUN_ATTEMPT="1",
+                    EMAIL_MODE="none", SEND_EMAIL="0", CYBERMED_IMPORT_KEY="b"*64).items():
+        monkeypatch.setenv(k,v)
+    monkeypatch.setenv("RECIPIENTS_CONFIG_JSON",json.dumps({
+        "cybermed":{"daily":["One@example.test","one@example.test"],"weekly":["two@example.test"]},
+        "cybermed_monthly":["one@example.test"], "cyberlurch":["other@example.test"]}))
+    row = {"email":"ONE@example.test","areas":["renal","resp"],"cadence":"monthly","confirmed":True,"enabled":True}
+    monkeypatch.setenv("TEAM_SUBSCRIPTIONS_JSON",json.dumps({"version":2,"recipients":[
+        row,dict(row,email="three@example.test"),dict(row,email="four@example.test",confirmed=False)]}))
+    reply.read.return_value = b'{"ok":true,"imported":3,"skipped":0}'
+    assert sub.import_once() == (3,0)
+    _,_,body,headers = conn.request.call_args.args
+    assert headers["X-Cybermed-Key"] == "b"*64
+    assert json.loads(body) == {"action":"import","profiles":[
+        {"email":"one@example.test","full":["daily","monthly"],"areas":["renal","resp"],"cadence":"monthly"},
+        {"email":"two@example.test","full":["weekly"],"areas":[],"cadence":"weekly"},
+        {"email":"three@example.test","full":[],"areas":["renal","resp"],"cadence":"monthly"}]}
+    assert "@example.test" not in capsys.readouterr().out
+    for name,value in (("GITHUB_REF","refs/heads/dev"),("GITHUB_RUN_ATTEMPT","2"),("GITHUB_EVENT_NAME","schedule"),
+                       ("SEND_EMAIL","1"),("TEST_RECIPIENTS_CONFIG_JSON","{}"),("CYBERMED_MANAGED","1"),
+                       ("RECIPIENTS_CONFIG_JSON","{")):
+        with monkeypatch.context() as m:
+            m.setenv(name,value)
+            with pytest.raises((RuntimeError,ValueError)):
+                sub.import_once()
+    conn.request.assert_called_once()
+
+
+def test_no_mail_or_outputs_for_migration_workflow():
+    yaml_text = Path(".github/workflows/cybermed-subscription-import.yml").read_text()
+    data = yaml.load(yaml_text, Loader=yaml.BaseLoader)
+    assert list(data["on"]) == ["workflow_dispatch"]
+    assert data["permissions"] == {"contents":"read"}
+    assert "refs/heads/main" in yaml_text and "github.run_attempt == 1" in yaml_text
+    assert not any(t in yaml_text for t in ("SMTP_","upload-artifact","TEST_RECIPIENTS","CYBERMED_AUDIENCE_KEY"))
+
+
+def test_migration_realistic_distribution_no_cross_report_members(configured, monkeypatch):
+    _, conn, reply = configured
+    for name in ("CYBERMED_MANAGED","CYBERMED_AUDIENCE_KEY","TEST_RECIPIENTS_CONFIG_JSON"):
+        monkeypatch.delenv(name)
+    for k,v in dict(GITHUB_REPOSITORY="Cyberlurch/NewsAgent2", GITHUB_REF="refs/heads/main",
+                    GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_RUN_ATTEMPT="1",
+                    EMAIL_MODE="none", SEND_EMAIL="0", CYBERMED_IMPORT_KEY="b"*64).items():
+        monkeypatch.setenv(k,v)
+    weekly = [f"member{i}@example.test" for i in range(20)]
+    monkeypatch.setenv("RECIPIENTS_CONFIG_JSON",json.dumps({
+        "cybermed":{"daily":[weekly[0].upper()],"weekly":weekly,"monthly":[weekly[0]]},
+        "cyberlurch":{"daily":["wrong@example.test"],"weekly":["wrong@example.test"]}}))
+    reply.read.return_value = b'{"ok":true,"imported":20,"skipped":0}'
+    assert sub.import_once() == (20, 0)
+    rows = json.loads(conn.request.call_args.args[2])["profiles"]
+    assert {row["email"] for row in rows} == set(weekly)
+    assert [sum(c in r["full"] for r in rows) for c in sub.CADENCES] == [1,20,1]
+    assert all(not row["areas"] for row in rows)
+
+
+def test_lost_configuration_never_restores_a_static_list(configured, monkeypatch):
+    _, conn, _ = configured
+    monkeypatch.delenv("CYBERMED_AUDIENCE_KEY")
+    monkeypatch.setenv("TEAM_SUBSCRIPTIONS_JSON",json.dumps({"version":2,"recipients":[
+        {"email":"old@example.test","enabled":True,"confirmed":True,"areas":["renal"],"cadence":"daily"}]}))
+    for cadence in (*sub.CADENCES,"yearly"):
+        with pytest.raises(RuntimeError, match="subscription_service_unavailable"):
+            emailer._delivery_recipients("cybermed",cadence,"real")
+    with pytest.raises(RuntimeError, match="subscription_service_unavailable"):
+        cybermed_teams._profiles("real")
+    conn.request.assert_not_called()

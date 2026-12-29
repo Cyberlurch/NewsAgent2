@@ -72,9 +72,11 @@ class TeamSelection(unittest.TestCase):
         data["blockedDois"] = ["10.1/changed"]
         picked = teams.select(data, [paper(doi="10.1/other"), paper("7", doi="10.1/changed")],
                               {"resp", "renal"}, date(2026, 12, 19), date(2026, 12, 25))
-        self.assertEqual([p["id"] for p in picked], ["4", "2"])
+        self.assertEqual([p["id"] for p in picked], ["2"])
+        self.assertFalse(teams.select(archive(*data["papers"][:1], data["papers"][3]), [], {"resp"},
+                                      date(2026, 12, 19), date(2026, 12, 25)))
 
-    def test_club_alongside_guidance_no_dropped_publication_alerts(self):
+    def test_club_alongside_guidance_without_publication_alerts(self):
         study = paper("42873070", title="Intermittent or continuous renal replacement in acute kidney injury",
                       summary="Illustrative reader text.")
         rows = [paper("5", kind="notice", top=False), study]
@@ -83,7 +85,9 @@ class TeamSelection(unittest.TestCase):
         self.assertIn("pubmed.ncbi.nlm.nih.gov/41535952/", md)
         self.assertEqual(md.count("Illustrative reader text."), 1)
         self.assertEqual(md.count("Journal club of the week"), 1)
-        self.assertLess(md.index("Publication updates"), md.index("Journal club of the week"))
+        self.assertNotIn("Publication updates", md)
+        self.assertNotIn("pubmed.ncbi.nlm.nih.gov/5/", md)
+        self.assertIn("⭐ Top pick", md)
         self.assertNotIn("## Selected papers", md)
         md = teams._markdown(rows, {**archive(*rows), "blockedPmids": ["41535952"]},
                              {"renal"}, "weekly", date(2026, 12, 19), date(2026, 12, 25))
@@ -107,20 +111,23 @@ class TeamSelection(unittest.TestCase):
             self.assertIsNone(msg["Bcc"])
             self.assertEqual(msg["Message-ID"], f"<{events[0]}@newsagent2.invalid>")
             self.assertTrue(msg["Subject"].startswith("[TEST]"))
-            self.assertIn("mailto:", msg["List-Unsubscribe"])
+            self.assertEqual(msg["List-Unsubscribe"], "<https://democrit.org/cybermed/#manage>")
             self.assertFalse(list(msg.iter_attachments()))
             for part in msg.iter_parts():
                 body = part.get_content()
                 self.assertIn("Practice changing?", body)
                 self.assertIn("Journal club of the week", body)
-                self.assertIn("mailto:", body)
+                self.assertNotIn("mailto:", body)
+                self.assertIn("https://democrit.org/cybermed/#manage", body)
+                self.assertIn("Evidence B · Relevance 4/5 · Practice impact 3/5", body)
                 self.assertIn("pubmed.ncbi.nlm.nih.gov/10101010/", body)
                 self.assertNotIn('href="https://invalid.example', body)
                 self.assertNotIn("one@example.test", body)
             events.append("accepted")
             return {}
 
-        row = paper(title="Study [source](https://invalid.example/bad) <i>study</i>")
+        row = paper(title="Study [source](https://invalid.example/bad) <i>study</i>",
+                    ratings="Evidence B · Relevance 4/5 · Practice impact 3/5")
         with patch.dict(os.environ, env(TEAM_SUBSCRIPTIONS_JSON="invalid")), \
                 patch.object(teams, "_today", return_value=date(2026, 12, 27)), \
                 patch.object(teams, "_library", return_value=(archive(row), [])), \

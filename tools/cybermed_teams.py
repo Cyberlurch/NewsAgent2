@@ -21,6 +21,7 @@ from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
 from newsagent2.clinical_reader import verified_reader_summary
+from newsagent2.pubmed_presentation import reader_rating_line
 from newsagent2.cybermed_quality import assert_no_generation_error_text
 from newsagent2.delivery import load_journal
 from newsagent2.recipient_health import held_ids
@@ -31,7 +32,7 @@ else:
     import export_cybermed as export
 
 PORTAL = "https://democrit.org/cybermed/"
-EDITOR = "frank@democrit.org"
+MANAGE = PORTAL + "#manage"
 AREAS = {
     "general-icu": "Intensive care", "cns": "Neuro & pain", "resp": "Respiratory care",
     "circ": "Circulation", "renal": "Kidney & dialysis", "nutrition": "Nutrition",
@@ -99,7 +100,8 @@ def subscriptions(raw):
 
 def _profiles(mode):
     if mode == "real":
-        return subscriptions(os.getenv("TEAM_SUBSCRIPTIONS_JSON", ""))
+        from newsagent2.subscriptions import audience, managed
+        return subscriptions(audience("topics") if managed() else os.getenv("TEAM_SUBSCRIPTIONS_JSON", ""))
     from newsagent2.emailer import _delivery_recipients
     recipients, source = _delivery_recipients("cybermed", "daily", "test")
     if len(recipients) != 1 or source != "test_config":
@@ -119,10 +121,12 @@ def _library():
                 originals[str(row.get("pmid"))] = row
     for p in archive["papers"]:
         raw = originals.get(p["id"], {})
-        if (p["kind"] != "notice" and raw.get("clinical_summary")
+        if (p["kind"] != "notice" and raw
                 and p["doi"] == export._doi(raw.get("doi"))
                 and p["title"] == export._text(raw.get("title"), 900)):
-            p["summary"] = export._text(verified_reader_summary(raw), 900)
+            p["ratings"] = reader_rating_line(raw)
+            if raw.get("clinical_summary"):
+                p["summary"] = export._text(verified_reader_summary(raw), 900)
     picks = json.loads((export.ROOT / "web/cybermed/picks.json").read_text(encoding="utf-8"))
     return archive, picks
 
@@ -145,9 +149,10 @@ def select(archive, picks, topics, start, end):
         old = merged.get(key, {})
         if old.get("doi") and doi and old["doi"].lower() != doi:
             continue
-        merged[key] = {**p, "areas": sorted(set(p["areas"]) | set(old.get("areas", []))),
+        merged[key] = {**p, "ratings": old.get("ratings", ""),
+                       "areas": sorted(set(p["areas"]) | set(old.get("areas", []))),
                        "added": max(p["added"], old.get("added", "")), "editorial": True}
-    rank = {"notice": 0, "guideline": 1, "consensus": 1, "rct": 3, "review": 4}
+    rank = {"guideline": 1, "consensus": 1, "rct": 3, "review": 4}
     chosen, seen = [], set()
     candidates = [p for p in merged.values() if start.isoformat() <= p["added"] <= end.isoformat()
                   and topics.intersection(p["areas"])]
@@ -156,10 +161,9 @@ def select(archive, picks, topics, start, end):
                                    not p.get("editorial", False)))
     for p in candidates:
         doi = p["doi"].lower()
-        if p["kind"] != "notice":
-            if p["id"] in blocked or doi in withdrawn or (doi and doi in seen):
-                continue
-            seen.add(doi)
+        if p["kind"] == "notice" or p["id"] in blocked or doi in withdrawn or (doi and doi in seen):
+            continue
+        seen.add(doi)
         chosen.append(p)
     return chosen
 
@@ -180,30 +184,33 @@ def _markdown(rows, archive, topics, cadence, start, end):
     areas = " · ".join(name for code, name in AREAS.items() if code in topics)
     interval = str(start) if start == end else f"{start} – {end}"
     md = [f"# Cybermed · Team edition · {label}", f"**{areas}**", f"Added to Cybermed · {interval}"]
-    alerts = [p for p in rows if p["kind"] == "notice"]
     normal = [p for p in rows if p["kind"] != "notice"]
     club = {}
     if cadence in ("weekly", "sample") and normal:
         curated = [p for p in normal if p.get("editorial")]
         club = weekly_club({**archive, "papers": normal}, picks=curated, as_of=end.isoformat())
         normal.sort(key=lambda p: p["id"] != club.get("id"))
-    # Keep every alert and guideline. Limit other items for a short team brief.
+    # Keep every guideline. Limit other items for a short team brief.
     featured = [p for p in normal if p["kind"] in {"guideline", "consensus"} or p["id"] == club.get("id")]
     others = [p for p in normal if p not in featured]
     shown = featured + others[:max(0, 8 - len(featured))]
-    if alerts:
-        md.append("## Publication updates")
-        for p in alerts:
-            md.append(f"**[{_literal(p['title'])}]({_paper_url(p)})** · {p['added']} · "
-                      f"[Check PubMed](https://pubmed.ncbi.nlm.nih.gov/{p['id']}/)")
-    if shown and not club:
-        md.append("## Selected papers")
+    shown.sort(key=lambda p: (p["id"] != club.get("id"), not p["top"]))
+    remaining = "Also in your areas" if club or any(p["top"] for p in shown) else "Selected papers"
+    section = ""
     for p in shown:
         current = p["id"] == club.get("id")
         if current:
             md.extend(["## Journal club of the week", "**Clinical question**  " + _literal(club["question"])])
+        else:
+            target = "Top Picks" if p["top"] else remaining
+            if target != section:
+                md.append("## " + target)
+                section = target
         url = f"https://pubmed.ncbi.nlm.nih.gov/{p['id']}/" if p["id"].isdigit() else "https://www.who.int/publications/i/item/" + p["id"][4:]
         md.append(f"**[{_literal(p['title'])}]({url})** — *{_literal(p['journal'])}*")
+        rating = " · ".join(filter(None, ["⭐ Top pick" if p["top"] else "", p.get("ratings")]))
+        if rating:
+            md.append(_literal(rating))
         links = f"[Cybermed]({_paper_url(p)}) · Added {p['added']}"
         if re.fullmatch(r"https://pmc\.ncbi\.nlm\.nih\.gov/articles/PMC[1-9][0-9]*/", p.get("free", "")):
             links += f" · [Free full text]({p['free']})"
@@ -219,17 +226,10 @@ def _markdown(rows, archive, topics, cadence, start, end):
             if re.fullmatch(r"[1-9][0-9]{0,9}", also) and also not in archive.get("blockedPmids", []):
                 name = PRIOR_GUIDANCE[p["id"]][1]
                 md.append(f"[Compare with {name}](https://pubmed.ncbi.nlm.nih.gov/{also}/)")
-            else:
-                md.append("No earlier guideline was matched. Bring the local protocol to the discussion.")
             md.append("**For discussion**  " + _literal(club["discussion"]))
-            if len(shown) > 1:
-                md.append("## Also in your areas")
     if len(normal) > len(shown):
         md.append(f"{len(normal) - len(shown)} more matches in [the archive]({PORTAL}#archive).")
-    if cadence == "sample":
-        md.append("This sample does not create a subscription.")
-    else:
-        md.append("You requested this team edition. Contact the editor to change your subscription.")
+    md.append(f"[Manage subscription or unsubscribe]({MANAGE})")
     return "\n\n".join(md)
 
 
@@ -237,27 +237,15 @@ def _message(address, sender, opaque, body, cadence, day):
     from newsagent2 import emailer
     assert_no_generation_error_text(body, boundary="team_email")
     rendered = emailer._render_email_html(body, report_key="cybermed", cadence=cadence)
-    # Only the constant editorial address may use mailto, after sanitization.
-    soup = emailer.BeautifulSoup(rendered, "html.parser")
-    link = f"mailto:{EDITOR}?subject=Cybermed%20team%20edition%20-%20unsubscribe"
-    footer = soup.new_tag("p", style="font:14px Arial,sans-serif;color:#075b5a;")
-    for text, href in [("Pause or update", f"mailto:{EDITOR}?subject=Cybermed%20team%20edition%20-%20change"),
-                       ("Unsubscribe", link)]:
-        anchor = soup.new_tag("a", href=href)
-        anchor.string = text
-        footer.append(anchor)
-        if text != "Unsubscribe":
-            footer.append("  ·  ")
-    soup.find("td").append(footer)
     msg = EmailMessage(policy=SMTP)
     msg["From"], msg["To"] = sender, address
     msg["Message-ID"] = f"<{opaque}@newsagent2.invalid>"
     msg["Date"] = format_datetime(datetime.now(ZoneInfo("Europe/Stockholm")))
-    msg["List-Unsubscribe"] = f"<{link}>"
+    msg["List-Unsubscribe"] = f"<{MANAGE}>"
     prefix = "[TEST] " if cadence == "sample" else ""
     msg["Subject"] = f"{prefix}Cybermed · Team edition · {cadence.title()} · {day}"
-    msg.set_content(emailer._plain_email(str(soup)))
-    msg.add_alternative(str(soup), subtype="html")
+    msg.set_content(emailer._plain_email(rendered))
+    msg.add_alternative(rendered, subtype="html")
     return msg.as_bytes()
 
 

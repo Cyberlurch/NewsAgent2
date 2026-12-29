@@ -3,7 +3,7 @@ from .youtube_source import basis_label
 from .curated_sources import verified_pmc
 from .paper_delivery import apply_publication_status, is_source_notice, notice_markdown
 from .cybermed_quality import safe_generated_text
-from .clinical_editorial import context_for, finalize_favorite, favorite_label, reference_line
+from .clinical_editorial import context_for, finalize_favorite, ensure_paper_picks, favorite_label, reference_line
 from .pubmed_presentation import commentary_brief, reader_bottom_line, reader_deep_dive, reader_rating_line, format_reader_detail
 
 import ast
@@ -1413,6 +1413,7 @@ def to_markdown(
         items = apply_publication_status(items)
         notices = [it for it in items if is_source_notice(it)]
         items = [it for it in items if not is_source_notice(it)]
+        ensure_paper_picks(items, normalized_mode or "daily")
         is_cybermed_weekly_digest_only = (
             normalized_mode == "weekly"
             and any((it.get("digest_derived") is True) or (it.get("cybermed_weekly_digest_only") is True) for it in items)

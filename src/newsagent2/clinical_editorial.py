@@ -191,6 +191,22 @@ def finalize_favorite(item: dict, *, cadence: str, candidate: bool | None = None
                                  "reason": reason if requested else "not_selected_by_cadence_policy"}
 
 
+def ensure_paper_picks(rows: list[dict], cadence: str) -> None:
+    """Prefer a qualified paper over an empty feature after the first scoring pass."""
+    papers = [r for r in rows if (r.get("source") or r.get("source_type")) == "pubmed"]
+    if any(r.get("top_pick") and not is_source_notice(r) for r in papers):
+        return
+    # Keep the clinical checks, including explicit result/recommendation support.
+    # Never infer scores from a prestigious journal or promote a study protocol.
+    eligible = [r for r in papers if priority_key(r)[0] > 0
+                and _score(r, "clinical_relevance_1_5") >= 4
+                and not (is_source_notice(r) or is_study_plan(r) or r.get("paper_update") == "reported_results_update")
+                and favorite_eligible(r)[0]]
+    for row in sorted(eligible, key=lambda r: (priority_key(r), _score(r, "clinical_relevance_1_5"),
+                                              _score(r, "practice_change_potential_1_5")), reverse=True)[:2]:
+        finalize_favorite(row, cadence=cadence, candidate=True)
+
+
 def favorite_label(item: dict) -> str:
     return "⭐ Top pick"
 

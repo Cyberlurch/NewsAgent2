@@ -60,7 +60,7 @@ def _population(facts, item: dict) -> str:
         value = re.split(r"\b(?:were|was|are|underwent|received|randomi[sz]ed|enrolled|assigned)\b", value, maxsplit=1, flags=re.I)[0].strip(" .;,")
         if (re.search(r"\bpatients|participants|adults|children|infants|neonates\b", value, re.I)
                 and len(value.split()) <= 14 and not re.search(r"\d", value)
-                and not re.search(r"\b(?:subgroup|analysis|evaluated|study|included|recruited|examined|among|we|in)\b", value, re.I)
+                and not re.search(r"\b(?:subgroup|analysis|evaluated|study|included|recruited|examined|among|we|in|proportion)\b|\bwho$", value, re.I)
                 and value.casefold() not in {"the patients", "the participants", "participants", "patients"}):
             return _lower_start(value)
     return {"adult": "adults", "pediatric": "children", "neonatal": "neonates", "mixed": "adults and children"}.get(
@@ -134,6 +134,7 @@ def _source_finding(item: dict, *, language: str = "en") -> str:
     anchors = set(re.findall(r"[a-z]{3,}", endpoint.lower())) - {
         "primary", "clinical", "outcome", "outcomes", "endpoint", "endpoints", "the", "and", "for", "was", "within", "hours", "days", "weeks", "months", "years"}
     if primary and facts.primary_endpoint and direction not in {"unclear", "mixed_or_unclear"}:
+        qualification = ""
         for source in (primary, str(facts.conclusions or "")):
             for sentence in sentences(source):
                 candidate = _qualitative(sentence)
@@ -148,10 +149,18 @@ def _source_finding(item: dict, *, language: str = "en") -> str:
                 if facts.observational and (not re.search(r"associat|correlat|linked", candidate, re.I)
                         or re.search(r"\bcaused?|\bprevents?|\bproves?|will reduce|led to", candidate, re.I)):
                     continue
+                # Don't publish "This benefit ..." without the actual comparison
+                # when the preceding sentence is too dense for this reader view.
+                if re.match(r"^This (?:benefit|association|effect|difference) ", candidate, re.I):
+                    if source == primary:
+                        qualification = candidate
+                    continue
                 if direction == "noninferiority" and re.search(r"superior|equivalen|as effective", candidate, re.I):
                     continue
                 if population and not re.search(r"patients|participants|adults|children|neonat", candidate, re.I):
                     candidate = f"In {population}, " + _lower_start(candidate)
+                if source != primary and qualification and len((candidate + " " + qualification).split()) <= 60:
+                    return candidate + " " + qualification
                 if len(candidate.split()) <= 60:
                     return candidate
     if primary and not facts.primary_endpoint and direction not in {"unclear", "mixed_or_unclear"}:
