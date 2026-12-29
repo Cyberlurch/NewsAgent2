@@ -1487,7 +1487,8 @@ def to_markdown(
             if normalized_mode == "monthly":
                 # A compact index replaces three repeated copies of the
                 # same conclusions. Each finding stays with its linked article.
-                top_themes = Counter(_cybermed_monthly_theme_label(it) for it in items).most_common(6)
+                top_themes = Counter(_cybermed_monthly_theme_label(it) for it in items
+                                     if it.get("source") == "pubmed").most_common(6)
                 buckets = {"Potentially practice-changing": [], "Worth knowing": [], "Background / commentary": []}
                 for it in items:
                     buckets[_cybermed_practice_bucket(it)].append(it)

@@ -241,6 +241,51 @@ def required_daily_dates(start,end,*,policy=POLICY):
     return result
 
 
+def automatic_calendar():
+    plan = load_plan() or {}
+    return (os.getenv('GITHUB_EVENT_NAME') == 'schedule' or plan.get('trigger') == 'schedule'
+            or plan.get('calendar_dispatch') is True)
+
+
+def require_december_closing_week(month, coverage):
+    """Wait for the final scheduled December Daily dates to reach Weekly."""
+    if not month.endswith('-12') or not automatic_calendar():
+        return
+    last = date.fromisoformat(month + '-31')
+    monday = last - timedelta(days=last.weekday())
+    required = required_daily_dates(monday.isoformat(), last.isoformat())
+    if not set(required).issubset(coverage['observed']):
+        raise RuntimeError('edition_monthly_december_closing_week_not_ready')
+
+
+def require_cybermed_december(months, year, *, weekly_rows=(), daily_rows=()):
+    """Keep automatic annual delivery pending until its closing Monthly exists.
+
+    The workflow attempts every planned edition even if Monthly failed. Earlier
+    coverage gaps remain eligible for a partial review, as do manual requests.
+    """
+    if not automatic_calendar():
+        return
+    december = [row for row in months if row.get('month') == f'{year}-12']
+    if len(december) != 1:
+        raise RuntimeError('edition_yearly_december_rollup_not_ready')
+    row = december[0]
+    from .clinical_editorial import is_study_plan
+    from .paper_delivery import is_source_notice
+    items = row.get('cybermed_items') or row.get('top_items') or []
+    if not any(isinstance(item, dict) and str(item.get('title') or '').strip()
+               and str(item.get('source_type') or item.get('source') or '').strip().lower() not in {'foamed', 'commentary'}
+               and item.get('source_role') != 'commentary' and not is_source_notice(item) and not is_study_plan(item)
+               for item in items):
+        raise RuntimeError('edition_yearly_december_rollup_not_ready')
+    if 'source_weekly_digest_ids' in row:
+        from .history_coverage import monthly_coverage
+        coverage = monthly_coverage(row, weekly_rows, daily_rows, required_policy=POLICY)
+        require_december_closing_week(row['month'], coverage)
+    elif 'history_coverage' in row:
+        require_december_closing_week(row['month'], row['history_coverage'])
+
+
 def check_ready(entry):
     """Read-only readiness: closed periods, available evidence, valid references.
 
@@ -282,12 +327,14 @@ def check_ready(entry):
             raise RuntimeError('edition_monthly_unsafe_boundary_sources')
         coverage = monthly_coverage({'month': entry['period_start'][:7], 'calendar_policy': entry['calendar_policy'],
             'source_weekly_digest_ids': [r['digest_id'] for r in selected]}, weekly, daily)
+        require_december_closing_week(entry['period_start'][:7], coverage)
         available = len(selected)
     else:
         coverage = yearly_coverage('cybermed', int(entry['period_start'][:4]), months,
             weekly_rows=weekly, daily_rows=daily,
             as_of=datetime.combine(date.fromisoformat(entry['logical_date']), time(5, 40), STO))
         require_year_closed(coverage)
+        require_cybermed_december(months, entry['period_start'][:4], weekly_rows=weekly, daily_rows=daily)
         available = len([r for r in months if r.get('month', '').startswith(entry['period_start'][:4]+'-')])
     require_review_sources(coverage, available=available, category='edition_'+cadence+'_history_coverage')
 

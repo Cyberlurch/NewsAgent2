@@ -17,7 +17,7 @@ _REGIONAL = re.compile(
     r"(?:nerve(?: group)?|plexus|plane|interscalene|infraclavicular|paravertebral|quadratus lumborum|"
     r"locoregional|femoral triangle|ipack|penile|ankle|peng|tap)[- ](?:blocks?|blockade))\b", re.I)
 _SECONDARY = re.compile(r"\b(?:(?:secondary|post[- ]?hoc|subgroup|exploratory|ancillary|"
-                        r"randomi[sz]ation[- ]anchored) analys(?:is|es)|target[- ]trial emulation|"
+                        r"retrospective|randomi[sz]ation[- ]anchored) analys(?:is|es)|target[- ]trial emulation|"
                         r"meta[- ]research study|methodolog(?:ic|ical) survey|sub[- ]study)\b", re.I)
 _COMMENT_TITLE = re.compile(r"\b(?:editorial|commentary|letter to the editor|reply to|comment on|"
                             r"correspondence|erratum|corrigendum|correction to|retraction of)\b", re.I)
@@ -41,7 +41,7 @@ def guidance(item: dict) -> bool:
     title = str(item.get("title") or "")
     if types & _COMMENT or _COMMENT_TITLE.search(title) or is_source_notice(item):
         return False
-    if re.search(r"\b(?:draft|withdrawn|superseded|protocol for|development protocol)\b", title, re.I):
+    if re.search(r"\b(?:draft|withdrawn|superseded|protocol for|development protocol|gap between|methodology series)\b", title, re.I):
         return False
     if types & _GUIDELINE:
         return True
@@ -171,6 +171,13 @@ def priority_key(item: dict) -> tuple[int, int, int]:
     if not isinstance(hint, dict) or hint.get("version") != 1:
         return (0, 0, 0)
     level = _LEVEL.get(str(hint.get("kind")), 0)
+    # Older snapshots can predate the distinction between an RCT and
+    # a retrospective analysis of it, or a guideline and its appraisal.
+    if hint.get("kind") in {"major_trial", "trial"} and secondary_analysis(item):
+        return (-1, 0, 0)
+    if hint.get("kind") == "guidance" and re.search(
+            r"\b(?:gap between|methodology series)\b", str(item.get("title") or ""), re.I):
+        return (0, 0, 0)
     mentions = hint.get("mentions")
     return (level, int(level > 0 and hint.get("domain") == "icu"),
             mentions if level > 0 and type(mentions) is int and 0 <= mentions <= 2 else 0)

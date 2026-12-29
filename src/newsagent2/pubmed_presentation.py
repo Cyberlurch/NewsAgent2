@@ -69,6 +69,8 @@ def _population(facts, item: dict) -> str:
 
 def _endpoint(facts) -> str:
     value = str(facts.primary_endpoint or "").strip()
+    # Do not let a separate paragraph of secondary outcomes hide the primary.
+    value = re.split(r"(?<=\.)\s+(?=(?:The |There were \d+ )?Secondary (?:outcomes|endpoints)\b)", value, maxsplit=1, flags=re.I)[0]
     value = re.sub(r"^(?:the\s+)?(?:primary|main)\s+(?:clinical\s+)?(?:endpoints?|outcomes?)\s*(?:(?:was|were|is|are)\s+|:\s*)", "", value, flags=re.I)
     value = value.strip(" .:;")
     if not value or len(value.split()) > 15 or _STATISTICS.search(value):
@@ -230,6 +232,16 @@ def _study_context(item: dict, facts, language: str) -> str:
         return f"The {kind} addressed “{title}”."
     endpoint = _endpoint(facts)
     return f"The {kind} examined {endpoint}" + (f" in {population}." if population else ".")
+
+
+def placeholder_finding(text: str) -> bool:
+    """Match only known fallback endings, keeping actual negative and uncertain results."""
+    return not text.strip() or text.strip().lower().endswith((
+        "see the original paper for the findings.",
+        "the clinical result could not be confirmed for this publication.",
+        "the primary clinical result is not reported in the available source.",
+        "the clinical implication of the reported findings remains uncertain.",
+    ))
 
 
 def reader_bottom_line(item: dict, *, language: str = "en") -> str:

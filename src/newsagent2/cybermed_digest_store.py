@@ -1,17 +1,18 @@
 from __future__ import annotations
 
 import json
-from .paper_delivery import apply_publication_status, is_source_notice
+from .paper_delivery import apply_publication_status, is_source_notice, normalize_doi
 from .clinical_editorial import is_study_plan, favorite_eligible, finalize_favorite
 from .clinical_priority import balanced_order, priority_key
 from .foamed_sources import balanced_foamed, commentary_identity
 from .store_io import read_store, atomic_store, generated_store, digest_store, StoreError
+from collections import Counter
 import copy
 import os
 import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
 from .cybermed_quality import (
@@ -225,7 +226,8 @@ def prepare_cybermed_monthly_source_digests(store: dict, month_key: str) -> tupl
     while cursor <= month_end:
         expected.append((cursor, cursor + timedelta(days=4)))
         cursor += timedelta(days=7)
-    expected_keys = [f"{start}..{end}" for start, end in expected]
+    from .edition_plan import required_daily_dates
+    expected_keys: list[str] = []
     by_period = {
         (str(row.get("period_start") or ""), str(row.get("period_end") or "")): row
         for row in store.get("digests", []) if isinstance(row, dict)
@@ -238,35 +240,43 @@ def prepare_cybermed_monthly_source_digests(store: dict, month_key: str) -> tupl
     for start, end in expected:
         label = f"{start}..{end}"
         row = by_period.get((str(start), str(end)))
+        crosses = start < month_start or end > month_end
+        # A nominal Friday can be a holiday in the next month, e.g. 1 Jan
+        # 2027. Do not require or reference a week that closed in December.
+        # Keep explicitly documented editions sent on older calendars.
+        if crosses and not required_daily_dates(max(start, month_start).isoformat(), min(end, month_end).isoformat()):
+            if not any(str(day).startswith(month_key + "-") for day in (row or {}).get("source_run_dates", [])):
+                continue
+        expected_keys.append(label)
         if row is None:
             missing.append(label)
             continue
         found.append(label)
-        crosses = start < month_start or end > month_end
         if not crosses:
             selected.append(copy.deepcopy(row))
             continue
         boundary.append(label)
         cloned = copy.deepcopy(row)
         kept: list[dict] = []
-        removed_keys: set[tuple[str, str]] = set()
         for kind in ("pubmed", "foamed"):
             output = []
             for item in ((cloned.get("items") or {}).get(kind) or []):
                 dates = [str(value) for value in (item.get("source_daily_run_dates") or []) if _valid_date(str(value))]
                 if not dates:
                     unsafe.append({"weekly_period": label, "item": dedupe_key(item)})
-                    removed_keys.update(_match_keys(item))
-                elif any(month_start <= datetime.strptime(value, "%Y-%m-%d").date() <= month_end for value in dates):
+                elif any(value[:7] == month_key for value in dates):
+                    item["source_daily_run_dates"] = [value for value in dates if value[:7] == month_key]
                     output.append(item)
                     kept.append(item)
-                else:
-                    removed_keys.update(_match_keys(item))
             cloned.setdefault("items", {})[kind] = output
-        kept_keys = {key for item in kept for key in _match_keys(item)}
-        cloned["deep_dives"] = [d for d in (cloned.get("deep_dives") or []) if any(key in kept_keys for key in _match_keys(d))]
+
+        def retained(record):
+            keys = set(_match_keys(record))
+            return any(_compatible_ids(row, record) and keys.intersection(_match_keys(row)) for row in kept)
+
+        cloned["deep_dives"] = [d for d in (cloned.get("deep_dives") or []) if retained(d)]
         kept_ids = {str(i.get(k) or "").strip().lower() for i in kept for k in ("item_id", "id", "pmid", "url") if str(i.get(k) or "").strip()}
-        cloned["top_picks"] = [p for p in (cloned.get("top_picks") or []) if (str(p).strip().lower() in kept_ids if not isinstance(p, dict) else any(key in kept_keys for key in _match_keys(p)))]
+        cloned["top_picks"] = [p for p in (cloned.get("top_picks") or []) if (str(p).strip().lower() in kept_ids if not isinstance(p, dict) else retained(p))]
         selected.append(cloned)
     diagnostics = {
         "target_month": month_key,
@@ -380,13 +390,36 @@ def normalized_title(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9\s]", "", (text or "").lower())).strip()
 
 
+def _commentary(item):
+    return _source_type(item) in {"foamed", "commentary"} or item.get("source_role") == "commentary"
+
+
+def _paper_ids(item):
+    """Canonical publication identifiers, never the references in a commentary."""
+    if _commentary(item):
+        return "", ""
+    meta = item.get("paper_delivery") or {}
+    url = str(item.get("url") or "").strip().split("?", 1)[0].split("#", 1)[0]
+    pmid = str(item.get("pmid") or meta.get("pmid") or "").strip()
+    if not pmid:
+        match = re.fullmatch(r"https?://(?:www\.)?(?:pubmed\.ncbi\.nlm\.nih\.gov|"
+                             r"ncbi\.nlm\.nih\.gov/pubmed)/([1-9]\d*)/?", url, re.I)
+        if match:
+            pmid = match[1]
+    doi = normalize_doi(item.get("doi") or meta.get("doi")) or normalize_doi(url)
+    return pmid, doi
+
+
 def dedupe_key(item: Dict[str, Any]) -> Tuple[str, str]:
     if key := commentary_identity(item):
         return key
-    for key in ("pmid", "doi", "url", "item_id", "id"):
-        v = str(item.get(key) or "").strip().lower()
-        if v:
-            return key, v
+    pmid, doi = _paper_ids(item)
+    if pmid or doi:
+        return ("pmid", pmid) if pmid else ("doi", doi)
+    for field in ("url", "item_id", "id"):
+        value = str(item.get(field) or "").strip().lower().rstrip("/")
+        if value:
+            return ("item_id" if field == "id" else field), value
     return "title", normalized_title(str(item.get("title") or ""))
 
 
@@ -440,18 +473,45 @@ def _winner_score(it: Dict[str, Any]) -> tuple:
     return (0, 0, 0, 0, 0, 0, 0)
 
 
-def dedupe_weekly_digest_items(items: List[Dict[str, Any]]) -> tuple[List[Dict[str, Any]], int, Dict[str, int]]:
-    winners: Dict[Tuple[str, str], Dict[str, Any]] = {}
+def dedupe_weekly_digest_items(items: List[Dict[str, Any]], *, winner_score=None) -> tuple[List[Dict[str, Any]], int, Dict[str, int]]:
+    """Join DOI-only copies to an unambiguous PMID before applying publication alerts.
+
+    Never join different PMIDs through a shared DOI. This includes parallel
+    publications, notices and old records that share a publisher landing page.
+    """
+    score = winner_score or _winner_score
+    by_doi: dict[str, set[str]] = {}
+    prepared = []
+    for item in items:
+        pmid, doi = _paper_ids(item)
+        if pmid and doi and not is_source_notice(item):
+            by_doi.setdefault(doi, set()).add(pmid)
+        prepared.append((item, pmid, doi))
+    rows = []
+    for item, pmid, doi in prepared:
+        if not pmid and not is_source_notice(item) and len(by_doi.get(doi, ())) == 1:
+            pmid = next(iter(by_doi[doi]))
+        rows.append({**item, "pmid": pmid} if pmid and not item.get("pmid") else item)
+    winners = {}
     suppressed = 0
     reasons: Dict[str, int] = {}
-    for it in apply_publication_status(items):
-        key = dedupe_key(it)
+    for index, it in enumerate(apply_publication_status(rows)):
+        identity = dedupe_key(it)
+        if not identity[1]:
+            identity = ("anonymous", index)
+        scope = "commentary" if _commentary(it) else "paper"
+        if is_source_notice(it):
+            paper = it.get("paper_delivery") or {}
+            scope = ("notice", it.get("paper_update"), paper.get("kind"),
+                     tuple(sorted(it.get("publication_types") or [])),
+                     json.dumps(paper.get("relations") or it.get("comments_corrections") or [], sort_keys=True))
+        key = (scope, identity)
         prev = winners.get(key)
         if prev is None:
             winners[key] = dict(it)
             continue
         provenance = sorted({str(v) for row in (prev, it) for v in (row.get("source_daily_run_dates") or []) if _valid_date(str(v))})
-        if _winner_score(it) > _winner_score(prev):
+        if score(it) > score(prev):
             winners[key] = dict(it)
             reasons["replaced_with_stronger_item"] = reasons.get("replaced_with_stronger_item", 0) + 1
         else:
@@ -460,6 +520,99 @@ def dedupe_weekly_digest_items(items: List[Dict[str, Any]]) -> tuple[List[Dict[s
         if provenance:
             winners[key]["source_daily_run_dates"] = provenance
     return list(winners.values()), suppressed, reasons
+
+
+CYBERMED_STORED_DEEP_DIVE_STRUCTURED_FIELDS = (
+    "study_type",
+    "population_setting",
+    "intervention_or_exposure",
+    "comparator",
+    "primary_endpoint",
+    "key_results",
+    "primary_result_direction",
+    "primary_result_significance",
+    "key_secondary_results",
+    "clinical_interpretation",
+    "limitations",
+)
+CYBERMED_STORED_DEEP_DIVE_MARKDOWN_FIELDS = ("deep_dive_markdown", "stored_deep_dive_markdown")
+
+
+def _cybermed_is_substantive_deep_dive_markdown(text: str) -> bool:
+    compact = str(text or "").strip()
+    if not compact:
+        return False
+    body = re.sub(r"(?im)^\s*(?:[-*]\s*)?(?:\*\*)?BOTTOM LINE(?:\*\*)?:.*$", "", compact).strip()
+    if not body:
+        return False
+    substantive_headings = (
+        "study type",
+        "population/setting",
+        "population",
+        "intervention/exposure",
+        "primary endpoint",
+        "primary endpoints",
+        "key results",
+        "limitations",
+    )
+    body_lower = body.lower()
+    if any(heading in body_lower for heading in substantive_headings):
+        return True
+    return len(body.split()) >= 20
+
+
+def _cybermed_stored_deep_dive_structured_field_count(record: Dict[str, Any]) -> int:
+    count = 0
+    for field in CYBERMED_STORED_DEEP_DIVE_STRUCTURED_FIELDS:
+        value = (record or {}).get(field)
+        if isinstance(value, list):
+            has_value = any(str(v).strip() for v in value)
+        elif isinstance(value, dict):
+            has_value = any(str(v).strip() for v in value.values())
+        else:
+            has_value = bool(str(value or "").strip())
+        if has_value:
+            count += 1
+    return count
+
+
+def _cybermed_stored_deep_dive_has_structured_content(record: Dict[str, Any]) -> bool:
+    for field in CYBERMED_STORED_DEEP_DIVE_MARKDOWN_FIELDS:
+        if _cybermed_is_substantive_deep_dive_markdown(str((record or {}).get(field) or "")):
+            return True
+    return _cybermed_stored_deep_dive_structured_field_count(record or {}) >= 2
+
+
+def _cybermed_build_deep_dive_lookup(records: List[Dict[str, Any]]) -> Tuple[Dict[Tuple[str, str], Dict[str, Any]], Counter[str]]:
+    lookup: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    key_counts: Counter[str] = Counter()
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        for key in _match_keys(record):
+            if key not in lookup:
+                key_counts[key[0]] += 1
+            if key not in lookup or deep_dive_quality(record) > deep_dive_quality(lookup[key]):
+                lookup[key] = record
+    return lookup, key_counts
+
+
+def _cybermed_lookup_stored_deep_dive(item: Dict[str, Any], lookup: Dict[Tuple[str, str], Dict[str, Any]]) -> Tuple[Optional[Dict[str, Any]], str]:
+    best = None, ""
+    for key in _match_keys(item):
+        record = lookup.get(key)
+        if record is not None and _compatible_ids(item, record) and deep_dive_quality(record) > deep_dive_quality(best[0]):
+            best = record, key[0]
+            if deep_dive_quality(record) == 2:
+                break
+    return best
+
+
+def deep_dive_quality(record: dict | None) -> int:
+    """Prefer a usable saved detail, then a thin record, then a candidate flag alone."""
+    if record is None:
+        return 0
+    return 2 if _cybermed_stored_deep_dive_has_structured_content(record) else 1
 
 
 def aggregate_cybermed_digest_inputs(
@@ -512,21 +665,21 @@ def aggregate_cybermed_digest_inputs(
     selected = ranked_pubmed + ranked_foamed
     selected_keys = {key for row in selected for key in _match_keys(row)}
 
-    deep_lookup: dict[tuple[str, str], dict] = {}
-    for record in deep_dives:
-        for key in _match_keys(record):
-            deep_lookup.setdefault(key, record)
+    deep_lookup, _ = _cybermed_build_deep_dive_lookup(deep_dives)
+    matched = {dedupe_key(row): _cybermed_lookup_stored_deep_dive(row, deep_lookup)[0]
+               for row in ranked_pubmed}
     ranked_deep_candidates = [row for _, row in sorted(
         [
             (index, row)
             for index, row in enumerate(deduped)
             if _source_type(row) == "pubmed" and row in ranked_pubmed and not is_source_notice(row)
             if bool(row.get("deep_dive_candidate"))
-            or any(key in deep_lookup for key in _match_keys(row))
+            or matched[dedupe_key(row)] is not None
         ],
         # This is the production display ordering.  Python's stable sort and
         # reverse=True intentionally make later Daily records win date ties.
         key=lambda pair: (
+            deep_dive_quality(matched[dedupe_key(pair[1])]),
             priority_key(pair[1]),
             str(pair[1].get("published_at") or ""),
             _weekly_pubmed_merit(pair[1]),
@@ -536,25 +689,20 @@ def aggregate_cybermed_digest_inputs(
     )[: max(0, int(deep_dive_cap))]]
     selected_deep: list[dict] = []
     for item in ranked_deep_candidates:
-        record = next(
-            (deep_lookup[key] for key in _match_keys(item) if key in deep_lookup),
-            None,
-        )
+        record = matched[dedupe_key(item)]
         if record is not None:
             selected_deep.append(record)
 
-    selected_deep_keys = {
-        key for row in ranked_deep_candidates for key in _match_keys(row)
-    }
+    selected_deep_keys = {dedupe_key(row) for row in ranked_deep_candidates}
     top_picks = [
-        row
-        for row in ranked_pubmed
-        if not is_source_notice(row) and (favorite_eligible(row)[0] or "clinical_context" not in row) and (any(key in selected_deep_keys for key in _match_keys(row))
-        or not any(key in deep_lookup for key in _match_keys(row)))
+        row for row in ranked_pubmed
+        if not is_source_notice(row)
+        and (favorite_eligible(row)[0] or "clinical_context" not in row)
+        and (dedupe_key(row) in selected_deep_keys or matched[dedupe_key(row)] is None)
     ][: max(0, int(top_pick_cap))]
-    top_pick_keys = {key for row in top_picks for key in _match_keys(row)}
+    top_pick_keys = {dedupe_key(row) for row in top_picks}
     ranked_pubmed = [
-        {**row, "top_pick": any(key in top_pick_keys for key in _match_keys(row))}
+        {**row, "top_pick": dedupe_key(row) in top_pick_keys and not is_source_notice(row)}
         for row in ranked_pubmed
     ]
     ranked_foamed = [{**row, "top_pick": False} for row in ranked_foamed]
@@ -660,16 +808,28 @@ def _source_type(item: Dict[str, Any]) -> str:
     return str(item.get("source_type") or item.get("source") or "").strip().lower()
 
 
+def _compatible_ids(left: dict, right: dict) -> bool:
+    if _commentary(left) != _commentary(right):
+        return False
+    left_pmid, left_doi = _paper_ids(left)
+    right_pmid, right_doi = _paper_ids(right)
+    if left_pmid and right_pmid:
+        return left_pmid == right_pmid
+    return not (left_doi and right_doi and left_doi != right_doi)
+
+
 def _match_keys(item: Dict[str, Any]) -> list[tuple[str, str]]:
     if key := commentary_identity(item):
         return [key]
     keys: list[tuple[str, str]] = []
-    for field in ("item_id", "id", "pmid", "doi", "url"):
-        value = str(item.get(field) or "").strip().lower()
+    pmid, doi = _paper_ids(item)
+    for field, raw in (("item_id", item.get("item_id") or item.get("id")), ("id", item.get("id")),
+                       ("pmid", pmid), ("doi", doi), ("url", item.get("url"))):
+        value = str(raw or "").strip().lower()
         if value:
             keys.append((field, value))
     title = normalized_title(str(item.get("title") or ""))
-    if title:
+    if title and not keys:
         keys.append(("title", title))
     return keys
 

@@ -172,7 +172,7 @@ stars. Legacy entries retain their original context and delivery history.
 These are editorial metadata, never delivery receipts. Main and the renderer
 apply the same rule; the renderer copies rows and does not mutate a store.
 
-Weekly/Monthly selection still uses persisted inputs and existing caps. For new
+Weekly and Monthly select from saved upstream editions. For new
 rows with `clinical_context`, the same eligibility floors apply. Legacy rows
 without that source context retain the existing historical period-ranking
 algorithm, including the explicitly authorized historical backfill parity.

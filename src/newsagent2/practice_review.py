@@ -129,6 +129,11 @@ _SKIP = re.compile(r"\b(?:retract(?:ion|ed)|erratum|corrigendum|correction|withd
                    r"study protocol|trial protocol|editorial|commentary|reply to|letter to the editor)\b", re.I)
 
 
+def has_specific_question(pmid):
+    """Distinguish a reviewed paper-specific question from a general study prompt."""
+    return pmid in _CARDS
+
+
 def practice_code(p):
     """Classify a selected paper's discussion lens, never its strength of evidence."""
     uid = p.get("id", "")
