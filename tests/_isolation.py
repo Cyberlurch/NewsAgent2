@@ -63,6 +63,12 @@ class Policy:
         if event in {"os.mkdir", "os.remove", "os.rmdir", "os.rename", "os.link", "os.symlink"}:
             def absolute(path, fd):
                 if isinstance(path, (str, bytes, os.PathLike)) and fd not in {None, -1} and not Path(os.fsdecode(path)).is_absolute():
+                    if sys.platform == "darwin":
+                        # macOS has no /proc/self/fd. Resolve the same directory
+                        # descriptor used by shutil.rmtree before checking access.
+                        import fcntl
+                        resolved = fcntl.fcntl(fd, fcntl.F_GETPATH, bytes(1024)).split(b"\0", 1)[0]
+                        return Path(os.fsdecode(resolved)) / os.fsdecode(path)
                     return Path(os.readlink(f"/proc/self/fd/{fd}")) / os.fsdecode(path)
                 return path
             if event in {"os.rename", "os.link"}:
