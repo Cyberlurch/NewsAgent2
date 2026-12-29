@@ -8,6 +8,7 @@ const payload = html.match(/<script id="data" type="application\/json">([\s\S]*?
 const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const isPublic = process.argv[3] === "--public";
 if (isPublic) {
+  assert(html.includes('href="/">← Democrit AB</a>'));
   assert.doesNotMatch(code, /recipient|data-page="mail"|data-act="import"|OPIVA|Nyhetsbrev/i);
   assert.match(code, /credentials:'omit'/);
   assert.match(code, /cybermed-reader\/archive\.json/);
