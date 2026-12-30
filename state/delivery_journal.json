@@ -58271,6 +58271,246 @@
         "approved_after_generation_checks": true,
         "seal": "47daecd77df6a2772193b1b7901496c9a4ed6e4a05648be2cd7eb684cf16b095"
       }
+    },
+    "cyberlurch:daily:2026-12-30:2026-12-30:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-12-30",
+      "period_end": "2026-12-30",
+      "edition_id": "cyberlurch:daily:2026-12-30:2026-12-30:production",
+      "content_version": "c3e5c2fd80c89df96e31a14b2e9e4427904580474833f09bb613b2905a6ffad4",
+      "message_id": "<3e2a89a542e4059ea06a70f3bf98af322b27f85e608330dcdb6fd7b7cbddb79a@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-30T05:54:02+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "g5SeqGArr_w",
+            "title": "⚡ALERT: Top US General Details URGENT Continuity of Government Plans and Nuclear Warfare in Space",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=g5SeqGArr_w"
+          },
+          {
+            "source": "youtube",
+            "id": "otfJoaZmEgM",
+            "title": "THE DISCIPLINED LIFE",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=otfJoaZmEgM"
+          },
+          {
+            "source": "youtube",
+            "id": "OT-m1593E20",
+            "title": "Nora AI's 2027 Predictions Are Scaring People",
+            "channel": "SlingandStoneVideos",
+            "url": "https://www.youtube.com/watch?v=OT-m1593E20"
+          },
+          {
+            "source": "youtube",
+            "id": "TPQwdH-rKY0",
+            "title": "Wealth Comes From Access",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=TPQwdH-rKY0"
+          },
+          {
+            "source": "youtube",
+            "id": "rKRW2-tUXh4",
+            "title": "tagesthemen 23:05 Uhr, 29.12.2026",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=rKRW2-tUXh4"
+          },
+          {
+            "source": "youtube",
+            "id": "AgdVxQDQb_Y",
+            "title": "Wars and Rumors of Wars: Looking Back at 2026 | Jerusalem Dateline - December 29, 2026",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=AgdVxQDQb_Y"
+          },
+          {
+            "source": "youtube",
+            "id": "5WjSDnkvBqs",
+            "title": "Scott Ritter: Trump’s Cuba Threat Is a Lie — Here’s the Truth",
+            "channel": "judgingfreedom",
+            "url": "https://www.youtube.com/watch?v=5WjSDnkvBqs"
+          },
+          {
+            "source": "youtube",
+            "id": "Ex0r1t0KJ5k",
+            "title": "Jan Emanuel om sin tid som Kuba-romantiker: \"Den nivån av galenskap\"",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=Ex0r1t0KJ5k"
+          },
+          {
+            "source": "youtube",
+            "id": "0flieIMEonk",
+            "title": "This Is Bigger Than We Thought…",
+            "channel": "BlackScoutSurvival",
+            "url": "https://www.youtube.com/watch?v=0flieIMEonk"
+          },
+          {
+            "source": "youtube",
+            "id": "mZTwX-7ImLw",
+            "title": "Sy Garte on Whole Genome Duplication and Evolution",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=mZTwX-7ImLw"
+          },
+          {
+            "source": "youtube",
+            "id": "8dkz48L15xk",
+            "title": "Reacting to the 3 Most Viral Q&A Moments of the Year with @TytusJones & Shane Geisler",
+            "channel": "CrossExamined",
+            "url": "https://www.youtube.com/watch?v=8dkz48L15xk"
+          },
+          {
+            "source": "youtube",
+            "id": "-u2SmmDvd04",
+            "title": "LEKET ISRAEL RESCUES FOOD AND FEEDS FAMILIES",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=-u2SmmDvd04"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "g5SeqGArr_w",
+            "title": "⚡ALERT: Top US General Details URGENT Continuity of Government Plans and Nuclear Warfare in Space",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=g5SeqGArr_w"
+          },
+          {
+            "source": "youtube",
+            "id": "otfJoaZmEgM",
+            "title": "THE DISCIPLINED LIFE",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=otfJoaZmEgM"
+          },
+          {
+            "source": "youtube",
+            "id": "OT-m1593E20",
+            "title": "Nora AI's 2027 Predictions Are Scaring People",
+            "channel": "SlingandStoneVideos",
+            "url": "https://www.youtube.com/watch?v=OT-m1593E20"
+          },
+          {
+            "source": "youtube",
+            "id": "TPQwdH-rKY0",
+            "title": "Wealth Comes From Access",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=TPQwdH-rKY0"
+          },
+          {
+            "source": "youtube",
+            "id": "rKRW2-tUXh4",
+            "title": "tagesthemen 23:05 Uhr, 29.12.2026",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=rKRW2-tUXh4"
+          },
+          {
+            "source": "youtube",
+            "id": "AgdVxQDQb_Y",
+            "title": "Wars and Rumors of Wars: Looking Back at 2026 | Jerusalem Dateline - December 29, 2026",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=AgdVxQDQb_Y"
+          },
+          {
+            "source": "youtube",
+            "id": "5WjSDnkvBqs",
+            "title": "Scott Ritter: Trump’s Cuba Threat Is a Lie — Here’s the Truth",
+            "channel": "judgingfreedom",
+            "url": "https://www.youtube.com/watch?v=5WjSDnkvBqs"
+          },
+          {
+            "source": "youtube",
+            "id": "Ex0r1t0KJ5k",
+            "title": "Jan Emanuel om sin tid som Kuba-romantiker: \"Den nivån av galenskap\"",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=Ex0r1t0KJ5k"
+          },
+          {
+            "source": "youtube",
+            "id": "0flieIMEonk",
+            "title": "This Is Bigger Than We Thought…",
+            "channel": "BlackScoutSurvival",
+            "url": "https://www.youtube.com/watch?v=0flieIMEonk"
+          },
+          {
+            "source": "youtube",
+            "id": "mZTwX-7ImLw",
+            "title": "Sy Garte on Whole Genome Duplication and Evolution",
+            "channel": "DrJamesTour",
+            "url": "https://www.youtube.com/watch?v=mZTwX-7ImLw"
+          },
+          {
+            "source": "youtube",
+            "id": "8dkz48L15xk",
+            "title": "Reacting to the 3 Most Viral Q&A Moments of the Year with @TytusJones & Shane Geisler",
+            "channel": "CrossExamined",
+            "url": "https://www.youtube.com/watch?v=8dkz48L15xk"
+          },
+          {
+            "source": "youtube",
+            "id": "-u2SmmDvd04",
+            "title": "LEKET ISRAEL RESCUES FOOD AND FEEDS FAMILIES",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=-u2SmmDvd04"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "g5SeqGArr_w",
+            "title": "⚡ALERT: Top US General Details URGENT Continuity of Government Plans and Nuclear Warfare in Space",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=g5SeqGArr_w"
+          },
+          {
+            "source": "youtube",
+            "id": "0flieIMEonk",
+            "title": "This Is Bigger Than We Thought…",
+            "channel": "BlackScoutSurvival",
+            "url": "https://www.youtube.com/watch?v=0flieIMEonk"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-30T05:53:55+00:00"
+      },
+      "workflow_run_id": "52689778735",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-12-30:2026-12-30:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "2efbd33f3e51da5ceca927cb50d50a6ca479a63d9e61606b749fe93225d0053f",
+        "finalization_policy": "markers",
+        "content_version": "c3e5c2fd80c89df96e31a14b2e9e4427904580474833f09bb613b2905a6ffad4",
+        "message_id": "<3e2a89a542e4059ea06a70f3bf98af322b27f85e608330dcdb6fd7b7cbddb79a@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "70da8dbae175668d_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "c41c3468f37bd19e9eae8aeb1c648ba4eea6e5f5ee18c4b6228bb10a74d17c4b"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "e04a91aeff68e8a64e327a99dbfc4882f3809d5c9b0379bcca8b4a410fffe7ca"
+      }
     }
   },
   "paper_legacy_unknown": {
