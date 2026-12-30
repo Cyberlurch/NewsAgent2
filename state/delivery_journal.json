@@ -58511,6 +58511,1644 @@
         "approved_after_generation_checks": true,
         "seal": "e04a91aeff68e8a64e327a99dbfc4882f3809d5c9b0379bcca8b4a410fffe7ca"
       }
+    },
+    "cybermed:daily:2026-12-30:2026-12-30:production": {
+      "report_key": "cybermed",
+      "cadence": "daily",
+      "period_start": "2026-12-30",
+      "period_end": "2026-12-30",
+      "edition_id": "cybermed:daily:2026-12-30:2026-12-30:production",
+      "content_version": "c9df488376e5373ff5f830691fbd9e65bd75c9774559414a524a57e39ff4c042",
+      "message_id": "<d3ba27da53634b5fbdd8af3e3248b82bb2889dd2711583df8a2793eca24aa79d@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-30T05:57:15+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "pubmed",
+            "id": "43205939",
+            "title": "Intraforaminal anatomy of the foramen ovale for percutaneous treatment of trigeminal neuralgia: an epoxy sheet plastination study.",
+            "channel": "PubMed: Regional Anesthesia & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43205939/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43253312",
+            "title": "Prelisting Anesthesia Evaluation in Liver Transplantation: Defined in Competency Statements, Undefined in Guidelines.",
+            "channel": "PubMed: Clinical guidance across journals",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43253312/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43250671",
+            "title": "Guideline-Based Nursing Pathway for Early Recognition and Closed-Loop Management of Heparin-Induced Thrombocytopenia During Hemodialysis: Report of Four Cases.",
+            "channel": "PubMed: Clinical guidance across journals",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43250671/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43251762",
+            "title": "Sivelestat Sodium in the Treatment of Patients With Mild to Moderate Pulmonary Acute Respiratory Distress Syndrome: A Double-Blind, Multicenter, Randomized Controlled Trial.",
+            "channel": "PubMed: Major trials and evidence reviews",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43251762/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43254531",
+            "title": "Multicentre phase 2b randomised trial assessing safety and feasibility of enteral beta-blocker (propranolol) therapy in moderate-to-severe traumatic brain injury.",
+            "channel": "PubMed: Major trials and evidence reviews",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43254531/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43250993",
+            "title": "Antibiotic treatment for 5 versus 7 days in community-acquired pneumonia: A randomised non-inferiority trial.",
+            "channel": "PubMed: Major trials and evidence reviews",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43250993/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43139676",
+            "title": "Single-dose intraoperative methadone and QTc interval: baseline QTc and the interpretation of perioperative methadone safety. Comment on Br J Anaesth 2026; 137: 808-17.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139676/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43139675",
+            "title": "Videolaryngoscopy in neonatal and infant airway management: bridging the glottic view to tube delivery gap.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139675/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43139674",
+            "title": "Validation of patient-reported postoperative complication status after major noncardiac surgery: a secondary analysis of a multicentre randomised controlled trial.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139674/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43139673",
+            "title": "Postoperative Quality of Recovery-15 score: validation of a Hindi version.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139673/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43139672",
+            "title": "The London Declaration: high-quality perioperative care transforms lives.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139672/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43132691",
+            "title": "Dysfunctional resting state network connectivity predicts postoperative delirium after major surgery: considerations in interpreting classification accuracy. Comment on Br J Anaesth 2026; 136: 1509-17.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43132691/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43132690",
+            "title": "Perioperative discontinuation of SGLT2 inhibitors and cardiac complications after noncardiac surgery: temporal alignment of exposure and outcome. Comment on Br J Anaesth 2026; 137: 440-9.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43132690/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43132689",
+            "title": "Quantifying the dynamic changes of urinary biomarkers and their association with haemodynamic risk states during cardiac surgery: the Hemodynamics and Renal Biomarkers in the Operating Room (HARBOR) prospective cohort study.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43132689/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43132688",
+            "title": "Association between socioeconomic deprivation and short-term mortality after surgery in high-income countries: a systematic review and evidence synthesis.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43132688/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43126779",
+            "title": "Association of preoperative sodium-glucose cotransporter 2 inhibitor use with postoperative cardiorenal outcomes: retrospective cohort study.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43126779/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43126778",
+            "title": "Interhospital variation in emergency department tracheal intubation for trauma requiring definitive haemorrhage control: a retrospective cohort study.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43126778/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43126777",
+            "title": "Sugammadex versus neostigmine for reversal of neuromuscular blockade and postoperative pulmonary complications. Response to Br J Anaesth 2026.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43126777/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43155438",
+            "title": "Cheyne-Stokes respiration burden, mortality and cardiovascular events in PAP-treated OSA patients.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43155438/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43152628",
+            "title": "Weaning-induced pulmonary edema: A narrative review.",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43152628/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43146795",
+            "title": "Is a Traditional Lifestyle Approach Still the Foundation of Obesity Treatment in People with Obstructive Sleep Apnea?",
+            "channel": "PubMed: American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43146795/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43154706",
+            "title": "Between the Scope and the System: Navigating the Early Years of Interventional Pulmonology.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154706/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43154705",
+            "title": "What We Know About Smoking Cessation Still Holds True.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154705/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43154704",
+            "title": "Lung Cancer Screening Works-If Health Systems Can Deliver It.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154704/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43154703",
+            "title": "Sodium-Glucose Cotransporter-2 Inhibitors May Reduce Risk of COPD Exacerbations and Lung Cancer: It's Time for Randomized Controlled Clinical Trials!",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154703/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43154702",
+            "title": "Comorbid Insomnia and OSA: Harder To Treat, More To Gain?",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154702/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43154701",
+            "title": "Innovating OSA Care Delivery: Economic Insights for Health Systems and Policy.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154701/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43154700",
+            "title": "From Small to Notorious Bronchopulmonary Dysplasia: Lung Aeration Is Only 1 Piece of the Puzzle in Small-for-Gestational-Age-Associated Bronchopulmonary Dysplasia.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154700/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43154699",
+            "title": "Early Lung Health and Midlife Cardiopulmonary Risk.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154699/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43154698",
+            "title": "Beyond a Threshold: What Does Emphysema Mean in Fibrotic Interstitial Lung Disease?",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154698/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43154697",
+            "title": "Insulin Therapy Initiation in Critically Ill Patients: Why Would Earlier Be Better?",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154697/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43154696",
+            "title": "How Should We Treat Septic Shock After Allogeneic Hematopoietic Stem Cell Transplantation in the Multidrug-Resistant Era?",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154696/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43154695",
+            "title": "Induction Agents for Critically Ill Patients: Is Early Hemodynamic Stability a Surrogate for Survival?",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154695/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43154694",
+            "title": "One Exacerbation, One Risk Threshold: Simplifying Global Initiative for Chronic Obstructive Lung Disease Group E.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154694/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43154693",
+            "title": "But It's Only a Little Emphysema and a Little Airflow Obstruction….",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154693/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43154692",
+            "title": "One Size Does Not Fit All: Sex-Specific Artificial Intelligence Models for COPD.",
+            "channel": "PubMed: CHEST",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43154692/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43162524",
+            "title": "Reported renal replacement therapy practices and perceived barriers among clinicians in low- and middle-income countries: the GLOBE RRT multinational web-based survey.",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43162524/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43155802",
+            "title": "Unmasking maternal sepsis burden and epidemiology in a Swiss tertiary care center.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43155802/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43155801",
+            "title": "Vancomycin dosing in critically ill patients receiving renal replacement therapy: a critical appraisal of the toxicity threshold and external validation: authors' reply.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43155801/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43155715",
+            "title": "ICRAKI: is it all about the dose?",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43155715/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43150383",
+            "title": "Amino acids and SGLT2 inhibition in perioperative kidney protection.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43150383/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43150338",
+            "title": "Hyperoxia and neurologic complications in pediatric veno-arterial extracorporeal membrane oxygenation: a retrospective ELSO registry study.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43150338/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43165000",
+            "title": "Advances in diagnosis and treatment of Pneumocystis jirovecii pneumonia.",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43165000/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43164999",
+            "title": "Casts in the bile duct after cardiogenic shock: what is the diagnosis?",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43164999/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43164998",
+            "title": "Physical restraint use in the ICU: Can it be avoided? CON.",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43164998/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43158839",
+            "title": "The path towards precision transfusion medicine in critical care: focus on patient physiology, not only on study populations. Authors' reply.",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43158839/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43158838",
+            "title": "Thick secretions and suboptimal airway humidification in mechanically ventilated patients: treating the symptom or the source?",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43158838/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43158837",
+            "title": "Pharmacotherapy expertise in the intensive care unit: a European Society of Intensive Care Medicine position paper.",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43158837/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43172440",
+            "title": "Comparison of the efficacy and safety of adamgammadex with sugammadex for reversing rocuronium-induced neuromuscular block: a systematic review and meta-analysis.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43172440/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43172439",
+            "title": "Esketamine versus Dexmedetomidine for Prevention of Postoperative Delirium after Noncardiac Surgery in Elderly Patients Admitted to the Anesthesia Intensive Care Unit: A Randomized Noninferiority Trial.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43172439/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43172438",
+            "title": "Analgesia for Acute Postoperative Pain in Adults: An Integrated Narrative Review of Current Practices and Future Directions.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43172438/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43172437",
+            "title": "Effects of Intraoperative Dexmedetomidine, Esketamine, or Their Combination on Postoperative Sleep Quality in Older Patients Undergoing Total Hip Arthroplasty: A Randomized, Double-Blind, Three-Arm Trial.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43172437/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43172436",
+            "title": "Trauma Organ failure Recognition: the TRONE multicentre observational cohort study.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43172436/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43172435",
+            "title": "Ultrasound-guided serratus posterior superior intercostal plane block for postoperative analgesia in patients undergoing minimally invasive cardiac surgery: a double-blind, placebo-controlled, randomized trial.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43172435/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43171691",
+            "title": "Median Effective Dose of Ciprofol for Suppressing Responses to Duodenoscope Insertion in Older Patients Undergoing Endoscopic Retrograde Cholangiopancreatography: A Sequential Dose-Finding Study.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43171691/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43171685",
+            "title": "Utilization of Multimodal Analgesia After Cesarean Delivery With Neuraxial Anesthesia: A Retrospective Cohort Study.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43171685/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43171684",
+            "title": "Perioperative Pain Management With Regional Analgesic Techniques for Visceral Cancer Surgery: A Systematic Review and Meta-Analysis With a Focus on Peripheral Regional Analgesia.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43171684/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43171683",
+            "title": "Regional Anesthesia and Analgesia Techniques After Kidney Transplantation: A Systematic Review and Network Meta-analysis.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43171683/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43171682",
+            "title": "Using Peripheral Arterial Doppler Ultrasound Parameters Estimating Cardiac Output: A Prospective Observational Study.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43171682/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43171680",
+            "title": "Inhibition of BRD4 and Fentanyl-Induced Hyperalgesia: Role of Neuroinflammation and Microglial Polarization in the Spinal Cord via the Notch1 pathway in Male Mice.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43171680/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43183148",
+            "title": "Poorly Adherent Cerebral Oximetry Sensor Mimicking Progressive Unilateral Desaturation.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43183148/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43186127",
+            "title": "Anesthesia Dreaming in the Operating Room: Reply.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43186127/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43186126",
+            "title": "Anesthesia Dreaming in the Operating Room: Comment.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43186126/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43186112",
+            "title": "Deep Spinal Infection after Epidural Injection: Reply.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43186112/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43186111",
+            "title": "Deep Spinal Infection after Epidural Injection: Comment.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43186111/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43186000",
+            "title": "Recovery Room Monitoring Predicts Delirium: Comment.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43186000/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43185931",
+            "title": "Postoperative Opioid Prescribing Patterns and Opioid Use Disorder Incidence after Major Surgery.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43185931/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43185912",
+            "title": "Awake Tracheal Intubation: A Narrative Review.",
+            "channel": "PubMed: Anesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43185912/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43183703",
+            "title": "High-Flow Nasal Oxygen in Acute Hypoxemic Respiratory Failure: Is Avoiding Intubation Enough?",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43183703/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43183681",
+            "title": "When Pregnancy Becomes Critical.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43183681/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43183655",
+            "title": "Speaking the Same Language: Building Evidence for Language-Concordant Critical Care.",
+            "channel": "PubMed: Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43183655/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43189071",
+            "title": "Neuraxial vs. general anaesthesia for patients undergoing hip fracture surgery: recommendations from the International Consensus on Anaesthesia-Related Outcomes after Surgery (ICAROS) Group, based on a systematic review and meta-analysis.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43189071/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43186643",
+            "title": "Socio-economic disadvantage and general anaesthesia for caesarean birth in Scotland: a population-based study.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43186643/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43253162",
+            "title": "Permissive Blood Pressure Targets and Norms in Pediatric Critical Care.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43253162/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43253159",
+            "title": "Permissive Blood Pressure Targets and Norms in Pediatric Critical Care-Reply.",
+            "channel": "PubMed: JAMA (intensiv/akut Filter)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43253159/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43205424",
+            "title": "Respiratory syncytial virus immunisation in the real world.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43205424/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43205423",
+            "title": "Efficacy and real-world effectiveness of respiratory syncytial virus immunisation strategies in infants and older adults: a rapid living systematic evidence synthesis and meta-analysis.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43205423/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43198575",
+            "title": "Verekitug for the treatment of chronic rhinosinusitis with nasal polyps (VIBRANT): a double-blind, randomised, placebo-controlled, phase 2 trial.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198575/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43198574",
+            "title": "The UK's influenza strategy: improving but not fast enough.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198574/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43198573",
+            "title": "Role of biologics in chronic rhinosinusitis with nasal polyps.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198573/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43198572",
+            "title": "RSV immunisation to prevent asthma: a testable hypothesis.",
+            "channel": "PubMed: The Lancet Respiratory Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43198572/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43218526",
+            "title": "Artificial intelligence for early detection and prevention of ventilator-induced lung injury: a scoping review.",
+            "channel": "PubMed: KI in Anästhesie/ICU (breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43218526/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43223444",
+            "title": "Serial ETCO2 Measurements During Cardiopulmonary Resuscitation: Association with ROSC and Prognostic Relevance to Termination of Resuscitation - A Multicentre Prospective Observational Study.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43223444/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43223443",
+            "title": "Temporal Trends in CPR Quality Across Canada Among Adults with Out-of-Hospital Cardiac Arrest: Insights from the Canadian Resuscitation Outcomes Consortium (CanROC).",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43223443/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43216611",
+            "title": "Beyond duration: hospital-level associations and the sequential decision to stop CPR in in-hospital cardiac arrest.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43216611/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43235790",
+            "title": "Towards a European curriculum in perioperative point-of-care ultrasound. (EUROPOCUS): A programme proposal.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43235790/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43235786",
+            "title": "Association between neuromuscular blocking agent use and lower odds of airway-related adverse events during paediatric tracheal intubation: A multicentre retrospective cohort study from the J-PEDIA registry.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43235786/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43224569",
+            "title": "Neuroprotective management in children with acute non‑traumatic brain injury: a systematic review of clinical practice guidelines.",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43224569/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43224558",
+            "title": "Non-continuation of pre-admission antidepressants and subsequent antipsychotic initiation in critically ill adults: a target trial emulation in two ICU cohorts.",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43224558/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43233254",
+            "title": "Ebola Virus Vaccine Eliciting Bundibugyo Virus Cross-Neutralizing Antibodies.",
+            "channel": "PubMed: New England Journal of Medicine (medizin breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43233254/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.criticalcarepractitioner.co.uk/respond-cefmec-and-elderly-acute-abdomen/",
+            "title": "RESPOND, CEFMEC and Elderly Acute Abdomen",
+            "channel": "Critical Care Practitioner",
+            "url": "https://www.criticalcarepractitioner.co.uk/respond-cefmec-and-elderly-acute-abdomen/"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.tamingthesru.com/blog/diagnostics/thyroidemergencies-dkp33",
+            "title": "When Stress Kills: Adrenal Emergencies in the ED",
+            "channel": "Taming the SRU",
+            "url": "https://www.tamingthesru.com/blog/diagnostics/thyroidemergencies-dkp33"
+          },
+          {
+            "source": "pubmed",
+            "id": "43158840",
+            "title": "Correction: Diagnosis: the forgotten ICU procedure.",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43158840/"
+          },
+          {
+            "source": "pubmed",
+            "id": "43169014",
+            "title": "Corrigendum to \"Beyond blood glucose targets: integrating glucose variability into acute glycemic Care in French ICUs - a multicenter prospective study.\" [Ann Intensive Care (2026) 100193].",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43169014/"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "pubmed",
+            "id": "43250993",
+            "title": "Antibiotic treatment for 5 versus 7 days in community-acquired pneumonia: A randomised non-inferiority trial.",
+            "channel": "PubMed: Major trials and evidence reviews",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43250993/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43250993",
+              "doi": "10.1016/j.cmi.2026.12.024",
+              "kind": "original",
+              "source_version": "a2cd8f871d8f9b1aae6e090dd8844ffad3e906baf4a692b1dca67e76221bd96c",
+              "fields": {
+                "title": "bc2e0601e32ba460c3cb94d949ad7fb3c537250fde23e92c5b05cfd4142d8dd2",
+                "abstract": "0d5175b30aabf22337f79ca698cba8e03f269bf965daeaa7b55ac006ee27ae65",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "01ede93da39097e15e685ba1aef9ce8a15710050cc97b9a92f397831b4769a16",
+                "results_known": true,
+                "numbers": "b7fcf5b04faf3b72f7f8ab4ba6a97d7bd6fce51ee3e54fe9c1d003993fdfcc37",
+                "endpoint": "94e10d3fc9fbfd9c26b76d0703948b3e951d66fe9ec159b6c886a4d92bb92fa6",
+                "methods": "f232ad2d9c12e814bb3ca8bb360e34f15213cad06fb821dd339b03f9fc7eb997",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43172439",
+            "title": "Esketamine versus Dexmedetomidine for Prevention of Postoperative Delirium after Noncardiac Surgery in Elderly Patients Admitted to the Anesthesia Intensive Care Unit: A Randomized Noninferiority Trial.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43172439/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43172439",
+              "doi": "10.1016/j.accpm.2026.102022",
+              "kind": "original",
+              "source_version": "7b82d688121fd480316ca09ff34274f7b0d50d1a2e3559dd566c6811a54e9ee9",
+              "fields": {
+                "title": "8a918147205c5f1b1725399ec3e707a7ee874accefe995714b804a743c8aa865",
+                "abstract": "b89572b1707569a8d53f687986a84f97e9e6bc22c5da56930c276aa7b7ec7b9d",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "2d4e571b1a220577ab91136e9bf9fcd98c996810d8cd2bee9cb6a805d08740aa",
+                "results_known": true,
+                "numbers": "6e25cbf6629a13d43a4f62e6415cf14d7114ea1d6fd6ab2673a516830467e28c",
+                "endpoint": "a0237a094dbbdc802ea6990a28e2a80416681fffd7ed7ddcd5efa76827e138a5",
+                "methods": "d434b6e1e27c1add30a560f6fe3d77020d5c0fa2702835be9ffd135fa0a33f32",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43251762",
+            "title": "Sivelestat Sodium in the Treatment of Patients With Mild to Moderate Pulmonary Acute Respiratory Distress Syndrome: A Double-Blind, Multicenter, Randomized Controlled Trial.",
+            "channel": "PubMed: Major trials and evidence reviews",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43251762/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43251762",
+              "doi": "10.1111/1440-1681.70179",
+              "kind": "original",
+              "source_version": "d66b18ddfb3aefb37223e4536dba78325a8e177264ea7cc1f67428a13e70c565",
+              "fields": {
+                "title": "2f0cc243a45589d7a2374b214e0be7b54b1d83d8ff3acc8d52117e1632ed7f05",
+                "abstract": "ccbee8cd01bc753acac236f6a4218f841a07b53683dc9819471937e6cf8d5a59",
+                "types": "1eadad9f656117cc721c323fddc611dd4703b216625af48af7e8a1a016d67651",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "6bed6ede90584b6fafacfa43e385b38480bf880ef2753831667656970d0ae4c1",
+                "results_known": true,
+                "numbers": "8f76e5cfbd966c31d316544aaaf1c395f4e246c076161380e5647ad203c9a074",
+                "endpoint": "f77afad53769600fe9ddd75491a8a95f2ba2fc5baeba2e82ac642ee63733f8db",
+                "methods": "5bc5714144a7c13cb1392ba21aa10ab2dfacc63435326dca09ac387afa39a76b",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43171684",
+            "title": "Perioperative Pain Management With Regional Analgesic Techniques for Visceral Cancer Surgery: A Systematic Review and Meta-Analysis With a Focus on Peripheral Regional Analgesia.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43171684/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43171684",
+              "doi": "10.1213/ane.0000000000008465",
+              "kind": "original",
+              "source_version": "a7cb2a32166d90623c301199345e8c9a8c9f2af3218fddddd2527baeb0cb8b85",
+              "fields": {
+                "title": "0b85e5981df519b4f0b308f3450d0ea51706ec35e111fd745d2628baafb14be9",
+                "abstract": "c24dbb8b38dfde8d18f6ab80c4ddd3b788319200467c07254d56d5366289b18b",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "b860cefce4ffb2ac6d0b8ad432b72620b647d057b15cd9201724d0a687e184bf",
+                "results_known": false,
+                "numbers": "cd24d24dbf58152cad877af4dfd52a4959f3841cdb669e61210b5127e26981de",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "24b9fe34d4ae45258ccf58bceba6de25cf23914c8d7872e7d1b6d56071973380",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43218526",
+            "title": "Artificial intelligence for early detection and prevention of ventilator-induced lung injury: a scoping review.",
+            "channel": "PubMed: KI in Anästhesie/ICU (breit)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43218526/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43218526",
+              "doi": "10.1186/s13054-026-06354-6",
+              "kind": "original",
+              "source_version": "0b6605776f234ebb8d1ad363f93bc2e7affaf28eb25307dffe62ece5dd61894c",
+              "fields": {
+                "title": "c990ac45614456ab2ba2fe909dcb465704d3e8a8529e076605e8e64df7cee079",
+                "abstract": "6cd3d9cd724edcbd283d2fb52957627f016d93727de2b4c241b899f08c702865",
+                "types": "fc6655f130f7c4437ab8eb45c4a9d30f25444ab43830c1c4de81ae79e8312bc0",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "05f24098e6a84931470dd75b59a2a362023e629a2d7480a9653810c911fe4625",
+                "results_known": false,
+                "numbers": "1a2835647e32523006fe3837f7406b304396a2057e6a5d6f8fbe8bbc86e08fd6",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "fdb2917e401784ecf6f56ff327b8e01fde477ee722a063731973a90bd35a32d3",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43172436",
+            "title": "Trauma Organ failure Recognition: the TRONE multicentre observational cohort study.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43172436/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43172436",
+              "doi": "10.1016/j.accpm.2026.102027",
+              "kind": "original",
+              "source_version": "1c8fa135aba4d5c3181a117db66f5f2ca54d09be59d5ffb8037a30697b8a9659",
+              "fields": {
+                "title": "919754d88b9be233d50380a307f7385e32269e0248f72137ea5f434763d9630e",
+                "abstract": "8892327eb4414f73f1f7e5d8c767c8d3467b911b32d808f96b6437d749f8b0f1",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "32dbe02966ad84f318d72c1fa87c74f4b82e4ec1c9482311b3f0da8830125f3e",
+                "results_known": false,
+                "numbers": "81471d3fb2e7bcd091abe45fcc64a6a3cf88ebe2f5a12ed4fbaf002765f14126",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "c37be3ce3188b03826ebdb003da7476e2955dd94d0df6019006c7aed17573fa1",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43132689",
+            "title": "Quantifying the dynamic changes of urinary biomarkers and their association with haemodynamic risk states during cardiac surgery: the Hemodynamics and Renal Biomarkers in the Operating Room (HARBOR) prospective cohort study.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43132689/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43132689",
+              "doi": "10.1016/j.bja.2026.11.011",
+              "kind": "original",
+              "source_version": "b4ef1bd0efba999f4e19d328dac8ae9548896615b343caef8ff9c8861193e957",
+              "fields": {
+                "title": "21c4046421c4165a966212ba07e125f0e1547a726626d15453d2f1703bd0b0e5",
+                "abstract": "9bbe97665bb19168fb25821f8e099156801e5b6fb9088a21e0d766b776d1e615",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "36e1d376d0b478e09c9afbb0bc4e54ccce9f942cf938121ed1f3848d9f2e181f",
+                "results_known": false,
+                "numbers": "acc1d5628c7817d323d98798e023b666026b494d85ac771c736fcac7a2ec8d6a",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "c93363f38a04895d799369bf198b74708ab67bc8cd6b2a5396e8563fa6b9fe53",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43223443",
+            "title": "Temporal Trends in CPR Quality Across Canada Among Adults with Out-of-Hospital Cardiac Arrest: Insights from the Canadian Resuscitation Outcomes Consortium (CanROC).",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43223443/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43223443",
+              "doi": "10.1016/j.resuscitation.2026.111443",
+              "kind": "original",
+              "source_version": "64b8128bf208a45322cd63b208a40ff544ca9ab6e7d776217146b9821ebb5da0",
+              "fields": {
+                "title": "87c89dbf6c46d087556ef6a5e68338758541b8c0f697a240b049612420f9bd68",
+                "abstract": "9c00d40e1d03c1d3c0fb80352123c045497e442e982a424c9614567e3f8f2ffd",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "ae9e971e35e79220448e2e0f0af3c0533980b8623a5363e6a70ee12f7a809571",
+                "results_known": true,
+                "numbers": "ac6611515a43ed37f4c818467128363356000561e9f5eb29bc9042ab05e8fa81",
+                "endpoint": "2c51b2cd528550e850f3f25c085cea0008abc0098d68bb7e90ad99743516cfe4",
+                "methods": "37c6c9e5d9f084dc2a3a82b042d0a342a391243a7ebd84f5dd1c5ab718a8e0d4",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43150338",
+            "title": "Hyperoxia and neurologic complications in pediatric veno-arterial extracorporeal membrane oxygenation: a retrospective ELSO registry study.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43150338/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43150338",
+              "doi": "10.1186/s13054-026-06310-4",
+              "kind": "original",
+              "source_version": "5d97c0dd925898559ffaea03bad344adf21efe745dee94b6a825f4c74dbafceb",
+              "fields": {
+                "title": "7e92937d225df30765b77264f9718d28fae4391cd7772744384eb5cca5f895fb",
+                "abstract": "8126053986c681778de95e4d30076835838296c254aabcbd3ff7c7a4cbbddc8b",
+                "types": "cfaa5fee7b9d3fb424f2bd6ce09ac150c162dd767455e11cd908d57560dc63c8",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "5ed76584458c43a34bdfe3877b8d8e7bf536fa1090241ddd127d7237ff28d50d",
+                "results_known": true,
+                "numbers": "169b1c316b89f4b91c07fab5f864cce32e6533acf6d7359e20f617ff90d4d8a4",
+                "endpoint": "6ca29aeaa5a4ff780d6a734bf101290f311678b3db5c8ba59de65123816c60ee",
+                "methods": "766d40a866e4a1229ca6e05f3128db8c168dd5de0ea4a1dcc2975cd540a298ad",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43223444",
+            "title": "Serial ETCO2 Measurements During Cardiopulmonary Resuscitation: Association with ROSC and Prognostic Relevance to Termination of Resuscitation - A Multicentre Prospective Observational Study.",
+            "channel": "PubMed: Resuscitation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43223444/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43223444",
+              "doi": "10.1016/j.resuscitation.2026.111444",
+              "kind": "original",
+              "source_version": "1d2c7401c1375a578bb1015fe7b2fec2de2edc25db86b3d679e3bac7f3cc6f4f",
+              "fields": {
+                "title": "7fc10ce263f39ad1e219c94a8b4edca2401e46387516839607db4f0211fa4f22",
+                "abstract": "2ba1f5cc98481e338ccb765bdd08779f4ed495366d68261cdb031f9287ae95cf",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "a5057b01df3624baa9340779344834ef8e931ea1a7bd7bcfe2cdebb9ba12550f",
+                "results_known": false,
+                "numbers": "bc41b2f50862deaf7c5665443f062e40a7de2eeab99ae936b8c2e3f4ee17bf06",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "43744abbe65bf06021474bc70f57adee834013abae72e737d1ade9b036d6e7dd",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43235786",
+            "title": "Association between neuromuscular blocking agent use and lower odds of airway-related adverse events during paediatric tracheal intubation: A multicentre retrospective cohort study from the J-PEDIA registry.",
+            "channel": "PubMed: European Journal of Anaesthesiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43235786/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43235786",
+              "doi": "10.1097/eja.0000000000002572",
+              "kind": "original",
+              "source_version": "9c310eda0f77e45b35dcaefd3d145e2c3e99ed5604f2af2de56e295b2f0bc5f1",
+              "fields": {
+                "title": "174b6ff6912194325120f05735f74dcf0a98375f23043853a4005960816d5b74",
+                "abstract": "d2366182187224907e2a98923e5a457de48d8cc28526db14f7dbcd92202174b7",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "1bb96c60fd7c9873594348f76213cbc469b2a0251b42c0e3a90eaa06d75c9fe7",
+                "results_known": false,
+                "numbers": "65751835c4e6b672f51cf9003cf4ecdea2997579317656a41197a86a13ce9353",
+                "endpoint": "f2209379c8ebfb3649a82aa8622cf07b8a59c41dd10412b0c196f1464bedfdb1",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43126779",
+            "title": "Association of preoperative sodium-glucose cotransporter 2 inhibitor use with postoperative cardiorenal outcomes: retrospective cohort study.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43126779/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43126779",
+              "doi": "10.1016/j.bja.2026.10.017",
+              "kind": "original",
+              "source_version": "fa86a3011c2802bbdabdc0bd3ece6183fbc9327845a20a23f068003214434876",
+              "fields": {
+                "title": "9bedcf49a73634fff2c8d1aa0a529475acb906020cfb6107c8dd69f8a5f2a19d",
+                "abstract": "42b880970b192c92c99e04e6fa5e0d00494ad095655089c925e29c7bf92087f3",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "33906d30f8abdefdc2815aa86204c8b2dd670d86191ce4c1ab5713122da0281a",
+                "results_known": true,
+                "numbers": "eef83eee92e0cb04c8ffad6aa5f7d78d92884db7efb2f0a30afd3886518cb61b",
+                "endpoint": "0c05d0940b61dd65f6530984211645932f28bcd284e40b7ccb99beb9b4429def",
+                "methods": "dae3b7f8d6f842e849f6a5b44a0a699861c9d863ecb3ffb7aee55a736acf285f",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43224569",
+            "title": "Neuroprotective management in children with acute non‑traumatic brain injury: a systematic review of clinical practice guidelines.",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43224569/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43224569",
+              "doi": "10.1186/s40560-026-00974-4",
+              "kind": "original",
+              "source_version": "df5a0de337a5bcf73b32ee12aeaa725c1b24cce2b4074afdb917af27e40545ad",
+              "fields": {
+                "title": "d1e87a192514890b55d2725e582c484dabe5f7ae4303548e447201ff1d09406f",
+                "abstract": "463fd846914509192899672e332f211e2aaee7782da18ba577ccc6e1a2ac74de",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "a5293e128fe19e7c997ad38b10f6bd8e06870e1d091aa59e0b2e25aac3c0e14a",
+                "results_known": false,
+                "numbers": "1dc0530e738d249d4962fd80fda8c97a8f11651b42c5f935e948a10e257d87e3",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "69090efd0d87c4af3090904ee8e6377efb2a1895ffd023d31744a6e1d2ea1456",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43132688",
+            "title": "Association between socioeconomic deprivation and short-term mortality after surgery in high-income countries: a systematic review and evidence synthesis.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43132688/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43132688",
+              "doi": "10.1016/j.bja.2026.10.010",
+              "kind": "original",
+              "source_version": "29737bdd75a3fa5b44df139854d0a63b741e2346202357df033dc7a7eb67e946",
+              "fields": {
+                "title": "0cd03ed2789e32b2de8c4887b2bcc7ab02f47eb5275de03f9125a330e2aeb914",
+                "abstract": "ef2521514621d714fe8564d62a01945afa2b1785b5898d7a00e95b90fbd2c942",
+                "types": "59a0a9d997bedbc69089190fcc3505a78cd0ede8329f80f029c90af0ed6b08dc",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "f8ebed540484d63e786507411bf94121d73c497036dd6fdc68af9bd6872953c2",
+                "results_known": true,
+                "numbers": "d7677fff614a81e63c9a347b1cedb34499db7e1096bd6bb3457a77016d61cd5c",
+                "endpoint": "737f0c74305c6a93da1b161165508b9be478cae60c23ab01cc5582609920bd8c",
+                "methods": "8efbfedeaf5d088bb71696d88aabe9eea4b91aa875d2f8174065f4608c95ba27",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43172440",
+            "title": "Comparison of the efficacy and safety of adamgammadex with sugammadex for reversing rocuronium-induced neuromuscular block: a systematic review and meta-analysis.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43172440/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43172440",
+              "doi": "10.1016/j.accpm.2026.102019",
+              "kind": "original",
+              "source_version": "c29ecadf3218056a3c3ff313091314ab32ae2d3cbd3ea1a1f0c8a92876a5aa16",
+              "fields": {
+                "title": "8eb8f1af69740d9db53cc2aeba589ad1e43e1ccad4879662433b736fec0c4aea",
+                "abstract": "aff6dd75a8cf6bb32281576403397b878619d4843a2a8bfce1750adddc2c1b38",
+                "types": "59a0a9d997bedbc69089190fcc3505a78cd0ede8329f80f029c90af0ed6b08dc",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "7cd12b563c8ca61fcf179b8071a79ecea3db8dcaade81fd1cd6da5e727f968ec",
+                "methods": "5e2c7f2483cd53f80afe84e5033a574dbfa6193e09300a532daee71c4c4194dd",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43189071",
+            "title": "Neuraxial vs. general anaesthesia for patients undergoing hip fracture surgery: recommendations from the International Consensus on Anaesthesia-Related Outcomes after Surgery (ICAROS) Group, based on a systematic review and meta-analysis.",
+            "channel": "PubMed: Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43189071/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43189071",
+              "doi": "10.1111/anae.70465",
+              "kind": "original",
+              "source_version": "ad9afd788d99ae7303bb1788dd45110a79918a3bd8074d41ce27baad05a8829b",
+              "fields": {
+                "title": "4f24a48625a8e8c4b823b95e3a4651af41697999adeacc4c5720af65e86a58bc",
+                "abstract": "c455e96bce0a5a7981668e79698bfd4cb4465c3e4e6783f9862676ded1b148fb",
+                "types": "59a0a9d997bedbc69089190fcc3505a78cd0ede8329f80f029c90af0ed6b08dc",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "610d0c866487f63744208b270f1caaa75cc0193b09f7f42d1b806d8e2dc77767",
+                "results_known": false,
+                "numbers": "dce20af4ee0ecd9c52baee00e5d2e281af4ba4c3b0ab80fd9d4bb33683644070",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "6f16fce52e124f534a8ad5f6fc6ca17a00e948953768665fcc47c7971375593b",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43171683",
+            "title": "Regional Anesthesia and Analgesia Techniques After Kidney Transplantation: A Systematic Review and Network Meta-analysis.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43171683/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43171683",
+              "doi": "10.1213/ane.0000000000008500",
+              "kind": "original",
+              "source_version": "d82dcf8da96132f031ad711c4563d96253bb761fa5417c45be5aafe3df8f4cec",
+              "fields": {
+                "title": "ee9e5789160947758c69f785a1aba5807e1df53c2dcc4e374aef307de966d082",
+                "abstract": "92311cb40173395f23ebb8e81fd120e54b31f304630cccb7f534d9b5b40760cf",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "0362ac28f71134579889e30b7cffde2286da8e6d3f361d8b8617239cd47830fb",
+                "results_known": false,
+                "numbers": "69ea2cc39fd23bc8e439fec6ef20d42e29d0058c34bb4581268b2c0605f6001a",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "ba840a06b0d72bc5d9e39bdef31ac46760f562b93b3c65f332f370af1e0b1768",
+                "direction": "mixed_or_unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43224558",
+            "title": "Non-continuation of pre-admission antidepressants and subsequent antipsychotic initiation in critically ill adults: a target trial emulation in two ICU cohorts.",
+            "channel": "PubMed: Journal of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43224558/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43224558",
+              "doi": "10.1186/s40560-026-00975-3",
+              "kind": "original",
+              "source_version": "514b145e2d0f7813b792f4a2d053d5e6151579a1e06f2f2e7fd24ff9fdb7846b",
+              "fields": {
+                "title": "6ffd5e2f110d44c0cb8d1fa4ecd1f4cbc5bf0cde27f1f14f055a44e24e432507",
+                "abstract": "fdd36c5f459d37fba1abb3d379c1c78615c4b9b6073d6ed65379a6906efa6002",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "5614a7dbd5b1bf5c1a821d457e7cc26da41d65daba3775400d828bee2316a372",
+                "results_known": true,
+                "numbers": "c36dc754a984c08800027523eee94dacd69d589a64cb4af7b1c1cf45ed1d9a33",
+                "endpoint": "87881b26907e6e3b8eb6742490aa8e14010686c77b02178ac02986a33e1aea4a",
+                "methods": "e37ebfd135636a3b799f02a1efd934efe016e917b941e4bfd74c499dd44c1dfa",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43139674",
+            "title": "Validation of patient-reported postoperative complication status after major noncardiac surgery: a secondary analysis of a multicentre randomised controlled trial.",
+            "channel": "PubMed: British Journal of Anaesthesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43139674/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43139674",
+              "doi": "10.1016/j.bja.2026.11.008",
+              "kind": "original",
+              "source_version": "97ac7f0a52f2821965b1d8465bce0cf5c2af5659063de784c94f262b1853b536",
+              "fields": {
+                "title": "fb056c64eb8ea9973bc9f6eabfea0fcba91e1f4f7600ab86663079342144f103",
+                "abstract": "624886fbf1a723af59fdd7326087e24e942153bcc4c63e172ed79b09fc35247f",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "391a13211a91a46e05eccb48c15f78487af48000e015df7e50e0fd76f6766f63",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "f5816a39cad7bd4dbe25ecf18976bf81be22839bc71323ae4ebc99a05cba6f13",
+                "methods": "71c6b77c0741456b1255be578b75f33405f404069eb0fd3b470945e5182ddf22",
+                "direction": "harm"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43171685",
+            "title": "Utilization of Multimodal Analgesia After Cesarean Delivery With Neuraxial Anesthesia: A Retrospective Cohort Study.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43171685/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43171685",
+              "doi": "10.1213/ane.0000000000008471",
+              "kind": "original",
+              "source_version": "fd9df99283eb1cfddfde4c58e5fb31ba9ad1889229516166b18c4812b1e55d64",
+              "fields": {
+                "title": "4acc31583f1b0d1e27d348bc137f8cae8fd2d1a38d7014c029ab3546cb9d9148",
+                "abstract": "c646ddc154298263d6cb5bd41b6bc8f975dd8e9b4a0ab0146ed479a7c9df2bef",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "2dd6425d55fc098f7178d856a31afdec24b5bb3b917b707af0bcf3f1db284026",
+                "results_known": false,
+                "numbers": "bd6eeb1458a0e1a155c0039fe055a10964c5087f143af1126145a95c1f6ef038",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "b5bc4f2a98291049a5cac66210edea9ae1a7bcccbc42a1c4756f7366aebb30ab",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43172437",
+            "title": "Effects of Intraoperative Dexmedetomidine, Esketamine, or Their Combination on Postoperative Sleep Quality in Older Patients Undergoing Total Hip Arthroplasty: A Randomized, Double-Blind, Three-Arm Trial.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43172437/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43172437",
+              "doi": "10.1016/j.accpm.2026.102021",
+              "kind": "original",
+              "source_version": "2da87fa807068f4a0ca4ee7c55e7310e6ada0c5f61eabec0d76a31616372d997",
+              "fields": {
+                "title": "fb710071e12e85d354b5f44011cc0688e1f273a6f27c314e7d606feaf798f6ec",
+                "abstract": "cb644ff6f0cb150c8930ff3a18878c5bef0a87a98a36bde089ac44bc1f0df51e",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "0046a39145207b58e92acaad987ad6a08250d7e34324b241451d480256d2753d",
+                "results_known": true,
+                "numbers": "350f1f7892d06d81e14925b8ea04cfd7222f9fdcbe9415afbac5f9f9cba55b0a",
+                "endpoint": "549e3628e584e4a6c855721e0ac6faee3a87cc39c22877463b795eed9dd0325b",
+                "methods": "69bee0514b9cf59c8f401a69eac7deba42593a0df6d0a079f0598aa8ba9cb088",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43254531",
+            "title": "Multicentre phase 2b randomised trial assessing safety and feasibility of enteral beta-blocker (propranolol) therapy in moderate-to-severe traumatic brain injury.",
+            "channel": "PubMed: Major trials and evidence reviews",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43254531/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43254531",
+              "doi": "10.1136/bmjopen-2026-127074",
+              "kind": "original",
+              "source_version": "dc16471c48ddd1b1cc8041456e3c47dd56f51081207cb0e8ff2ae77720ed61ff",
+              "fields": {
+                "title": "bdd007b832d0a2585c8e73d68229515d18235854a4ffcb441885df77df8c4810",
+                "abstract": "6182b6047b654ae351518f3f5bfd6c970b090b6a8b764aaa65050aedf0e03a9b",
+                "types": "2a30c6de0616d88f92b267c0b9ddd903c4df2f0de49d72418de29049f6bf65b8",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "ad4bca615609ccea0ed69c7643c1e37aee3e81c6276f7e39016ea89dba13faea",
+                "results_known": false,
+                "numbers": "ad2da1f1d06e54417a4b4f32b54b78fae34cc8b2ac182d7719559c526b2ab4c3",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43172435",
+            "title": "Ultrasound-guided serratus posterior superior intercostal plane block for postoperative analgesia in patients undergoing minimally invasive cardiac surgery: a double-blind, placebo-controlled, randomized trial.",
+            "channel": "PubMed: Anaesthesia, Critical Care & Pain Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43172435/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43172435",
+              "doi": "10.1016/j.accpm.2026.102025",
+              "kind": "original",
+              "source_version": "faa7b92beb36ad8747f86de0d3c21fde2760e60ab9a1002c4b616d8a7059c7ef",
+              "fields": {
+                "title": "fcf00413ccd8c90a644216c1f73dd257f2a3443504db158433de27bcb56d6e15",
+                "abstract": "b0c9817acc889f0a35d10edcfa8cde6464f5466a46ef10a8a30da7231737af2f",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "1c64106eb0585a4135d5818c04ccdb633da5342914c02c39d1a06a65f068a336",
+                "results_known": true,
+                "numbers": "3d011a8cf5d9401a75a152516f0fe59438406556626cdff9a74efc281def52c5",
+                "endpoint": "6c693c29f4a64d69f875e29f45e2449abe343268ca0c0e4c6ff03467dcfe190c",
+                "methods": "11848fd75ca27888e0a319156d6bf9b5bd31f6548fe2fbbefa89fd89666f5641",
+                "direction": "negative_or_null"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43158840",
+            "title": "Correction: Diagnosis: the forgotten ICU procedure.",
+            "channel": "PubMed: Intensive Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43158840/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43158840",
+              "doi": "10.1007/s00134-026-08688-9",
+              "kind": "correction_notice",
+              "source_version": "acd8e469db24755d2dc6a34313d2b97b1fe0d6381def3533dcdccb415a3efe81",
+              "fields": {
+                "title": "7e4b2626a5c143f22ce0494239d827180cf314fd871c68d24bcdb21a1a74f57b",
+                "abstract": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "types": "daec62f417fde342369cc4fe13c37aef781ae637b3d95b320312b89c98b995d9",
+                "relations": "590e979cf70f23092d0a94cd5f97c1348cd80231ea287e66d78560e67ccae0e4"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": [
+                {
+                  "ref_type": "ErratumFor",
+                  "pmid": "42955322"
+                }
+              ]
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43169014",
+            "title": "Corrigendum to \"Beyond blood glucose targets: integrating glucose variability into acute glycemic Care in French ICUs - a multicenter prospective study.\" [Ann Intensive Care (2026) 100193].",
+            "channel": "PubMed: Annals of Intensive Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43169014/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43169014",
+              "doi": "10.1016/j.aicoj.2026.100207",
+              "kind": "correction_notice",
+              "source_version": "7820d248aeba24e20d569fd9ae00a9d500a88fa967d57a193586a5f92d51df9d",
+              "fields": {
+                "title": "7ee5b18e646dd1ee39c56169c3bee55823966865f827d79ab35238785cf299f3",
+                "abstract": "3409c17cb1d819c3bfad15450014061042955baba4f1db728f9cf6b39050561c",
+                "types": "daec62f417fde342369cc4fe13c37aef781ae637b3d95b320312b89c98b995d9",
+                "relations": "1478a7c7494159e108fdbd1b812c7e3b18a60705aebe5e1f522313e2d319342b"
+              },
+              "evidence": {
+                "results": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "results_known": false,
+                "numbers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "direction": "unclear"
+              },
+              "relations": [
+                {
+                  "ref_type": "ErratumFor",
+                  "pmid": "43023038"
+                }
+              ]
+            }
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "pubmed",
+            "id": "43251762",
+            "title": "Sivelestat Sodium in the Treatment of Patients With Mild to Moderate Pulmonary Acute Respiratory Distress Syndrome: A Double-Blind, Multicenter, Randomized Controlled Trial.",
+            "channel": "PubMed: Major trials and evidence reviews",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43251762/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43251762",
+              "doi": "10.1111/1440-1681.70179",
+              "kind": "original",
+              "source_version": "d66b18ddfb3aefb37223e4536dba78325a8e177264ea7cc1f67428a13e70c565",
+              "fields": {
+                "title": "2f0cc243a45589d7a2374b214e0be7b54b1d83d8ff3acc8d52117e1632ed7f05",
+                "abstract": "ccbee8cd01bc753acac236f6a4218f841a07b53683dc9819471937e6cf8d5a59",
+                "types": "1eadad9f656117cc721c323fddc611dd4703b216625af48af7e8a1a016d67651",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "6bed6ede90584b6fafacfa43e385b38480bf880ef2753831667656970d0ae4c1",
+                "results_known": true,
+                "numbers": "8f76e5cfbd966c31d316544aaaf1c395f4e246c076161380e5647ad203c9a074",
+                "endpoint": "f77afad53769600fe9ddd75491a8a95f2ba2fc5baeba2e82ac642ee63733f8db",
+                "methods": "5bc5714144a7c13cb1392ba21aa10ab2dfacc63435326dca09ac387afa39a76b",
+                "direction": "positive"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43171684",
+            "title": "Perioperative Pain Management With Regional Analgesic Techniques for Visceral Cancer Surgery: A Systematic Review and Meta-Analysis With a Focus on Peripheral Regional Analgesia.",
+            "channel": "PubMed: Anesthesia & Analgesia",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43171684/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43171684",
+              "doi": "10.1213/ane.0000000000008465",
+              "kind": "original",
+              "source_version": "a7cb2a32166d90623c301199345e8c9a8c9f2af3218fddddd2527baeb0cb8b85",
+              "fields": {
+                "title": "0b85e5981df519b4f0b308f3450d0ea51706ec35e111fd745d2628baafb14be9",
+                "abstract": "c24dbb8b38dfde8d18f6ab80c4ddd3b788319200467c07254d56d5366289b18b",
+                "types": "2b961451d50907b9f71edb753315a71254cfd558dba1f5b8a6bbf143c152928e",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "b860cefce4ffb2ac6d0b8ad432b72620b647d057b15cd9201724d0a687e184bf",
+                "results_known": false,
+                "numbers": "cd24d24dbf58152cad877af4dfd52a4959f3841cdb669e61210b5127e26981de",
+                "endpoint": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "methods": "24b9fe34d4ae45258ccf58bceba6de25cf23914c8d7872e7d1b6d56071973380",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          },
+          {
+            "source": "pubmed",
+            "id": "43150338",
+            "title": "Hyperoxia and neurologic complications in pediatric veno-arterial extracorporeal membrane oxygenation: a retrospective ELSO registry study.",
+            "channel": "PubMed: Critical Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43150338/",
+            "paper_delivery": {
+              "version": 1,
+              "pmid": "43150338",
+              "doi": "10.1186/s13054-026-06310-4",
+              "kind": "original",
+              "source_version": "5d97c0dd925898559ffaea03bad344adf21efe745dee94b6a825f4c74dbafceb",
+              "fields": {
+                "title": "7e92937d225df30765b77264f9718d28fae4391cd7772744384eb5cca5f895fb",
+                "abstract": "8126053986c681778de95e4d30076835838296c254aabcbd3ff7c7a4cbbddc8b",
+                "types": "cfaa5fee7b9d3fb424f2bd6ce09ac150c162dd767455e11cd908d57560dc63c8",
+                "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "evidence": {
+                "results": "5ed76584458c43a34bdfe3877b8d8e7bf536fa1090241ddd127d7237ff28d50d",
+                "results_known": true,
+                "numbers": "169b1c316b89f4b91c07fab5f864cce32e6533acf6d7359e20f617ff90d4d8a4",
+                "endpoint": "6ca29aeaa5a4ff780d6a734bf101290f311678b3db5c8ba59de65123816c60ee",
+                "methods": "766d40a866e4a1229ca6e05f3128db8c168dd5de0ea4a1dcc2975cd540a298ad",
+                "direction": "unclear"
+              },
+              "relations": []
+            }
+          }
+        ],
+        "foamed_overview_items": [
+          {
+            "source": "foamed",
+            "id": "https://www.tamingthesru.com/blog/diagnostics/thyroidemergencies-dkp33",
+            "title": "When Stress Kills: Adrenal Emergencies in the ED",
+            "channel": "Taming the SRU",
+            "url": "https://www.tamingthesru.com/blog/diagnostics/thyroidemergencies-dkp33"
+          },
+          {
+            "source": "foamed",
+            "id": "https://www.criticalcarepractitioner.co.uk/respond-cefmec-and-elderly-acute-abdomen/",
+            "title": "RESPOND, CEFMEC and Elderly Acute Abdomen",
+            "channel": "Critical Care Practitioner",
+            "url": "https://www.criticalcarepractitioner.co.uk/respond-cefmec-and-elderly-acute-abdomen/"
+          }
+        ],
+        "report_key": "cybermed",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-30T05:57:06+00:00"
+      },
+      "workflow_run_id": "52689781672",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:daily:2026-12-30:2026-12-30:production",
+        "subject": "Cybermed Daily · 30 Dec 2026",
+        "subject_hash": "f48d409675e52a0e6055316d9e07a45796b866c3f4920670328296803a6becf6",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "cedb6bb9e70b8278fe5567c5db55db1a0e23c2ddd925108c529fef36cb4e0509",
+        "finalization_policy": "markers",
+        "content_version": "c9df488376e5373ff5f830691fbd9e65bd75c9774559414a524a57e39ff4c042",
+        "message_id": "<d3ba27da53634b5fbdd8af3e3248b82bb2889dd2711583df8a2793eca24aa79d@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "30fe8ca7ba34c8a3_cybermed_daily_cybermed_daily_generated_delta.json",
+            "sha256": "6222c21e07d62c41f34e01cd6b06beeef938915d334cb9e2c1bba84dc9e20df1"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "5cdd240ef5a7f6d62d6c62c682b4c64f169a430cf56c2363deffb468d7553da5"
+      }
+    },
+    "cybermed:weekly:2026-12-28:2027-01-01:production": {
+      "report_key": "cybermed",
+      "cadence": "weekly",
+      "period_start": "2026-12-28",
+      "period_end": "2027-01-01",
+      "edition_id": "cybermed:weekly:2026-12-28:2027-01-01:production",
+      "content_version": "ba294497043f56cb6423c0a36f3dd51f7512ae531aa56186d57bc5ed333622d5",
+      "message_id": "<939c805f3fa30aabeeae818573badbc2a39a24017203ee525d80a98d7fba7ba2@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "0a3617c18305b79f481aa4db17cc9d2d52857ad31b5d8941ea0a7f30aecdcfb5",
+        "158b67d915d8f299796465a58e3eef346cae4518f295cdccec7de9fa3e367979",
+        "3b80a52692a2f4750dfe7fa2379271b837170c81f8a48a2e2727ddef36b3949f",
+        "40a9c9be9703f45f4c2f66d15d5937d2148d0dcd61caaf41ceb516ae4c490da4",
+        "4730159ff254044ed36a771821a2595a4190c27311af1fc1f0b83fb18410ac6f",
+        "4b982e4bc932e21e542ead90a71754d8468a91ece324374f97d2190b6bd00b0c",
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0",
+        "57e8c45c90d88728e519cd1864f08ad12c07f47c51d2105530b8bdde4b016b76",
+        "6991b9ca69023b04904c22d421cd44c186aa90d5c8ebbaa588d8ceab14472bf6",
+        "7a201bd9599b7486b546c27e7afb019ed2cdff930650ab5b1e380d6cbadf7d6e",
+        "97e4359c8b22c62acfede26b1a666b817ab4ab31f12bf8e3bc806a44934855ff",
+        "ae054757510d3e3c43adbde5c4862e1129c9df27276422be7011fc8d45adc3eb",
+        "bd8e34f1c0a02c1f95d5ed5425bc43f6d47bcbd168cc2b9f773e92096df16b0e",
+        "c4e86cdab9cd108c64efba651e8e9637f196769c7c176d46eda1816e6d945bf6",
+        "c8b008e1b45fc5b67fe652333af0d7f1a66323b1ddbb27747cb1e18370eb88c8",
+        "d1b337ad4681950ab0a5adf7297c1cf71dafb7a65d8fc7486cd878309e177c37",
+        "ecb8abfb004628f75cf734acecdac9fde12f442e926b7002a6573422895971f0",
+        "f093385f8f5774648d399375a741c713cff47e808c801203e25c5202096abb71",
+        "f1cef6842d1537497c7a80230a73af12133e8cbbdf4bb1eafe07f81eff77b15c",
+        "f2cc85be67701ba9a01750b798550ba89a000cd86df3fd5f54465f840926e04f"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-30T05:58:24+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {},
+      "workflow_run_id": "52689781672",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cybermed:weekly:2026-12-28:2027-01-01:production",
+        "subject": "Cybermed Weekly · 28–30 Dec 2026",
+        "subject_hash": "52e3739cac8b582122cfcc8efda6ca073136724f0aae0921ff2878e9d3467fe7",
+        "audience": [
+          "0a3617c18305b79f481aa4db17cc9d2d52857ad31b5d8941ea0a7f30aecdcfb5",
+          "158b67d915d8f299796465a58e3eef346cae4518f295cdccec7de9fa3e367979",
+          "3b80a52692a2f4750dfe7fa2379271b837170c81f8a48a2e2727ddef36b3949f",
+          "40a9c9be9703f45f4c2f66d15d5937d2148d0dcd61caaf41ceb516ae4c490da4",
+          "4730159ff254044ed36a771821a2595a4190c27311af1fc1f0b83fb18410ac6f",
+          "4b982e4bc932e21e542ead90a71754d8468a91ece324374f97d2190b6bd00b0c",
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0",
+          "57e8c45c90d88728e519cd1864f08ad12c07f47c51d2105530b8bdde4b016b76",
+          "6991b9ca69023b04904c22d421cd44c186aa90d5c8ebbaa588d8ceab14472bf6",
+          "7a201bd9599b7486b546c27e7afb019ed2cdff930650ab5b1e380d6cbadf7d6e",
+          "97e4359c8b22c62acfede26b1a666b817ab4ab31f12bf8e3bc806a44934855ff",
+          "ae054757510d3e3c43adbde5c4862e1129c9df27276422be7011fc8d45adc3eb",
+          "bd8e34f1c0a02c1f95d5ed5425bc43f6d47bcbd168cc2b9f773e92096df16b0e",
+          "c4e86cdab9cd108c64efba651e8e9637f196769c7c176d46eda1816e6d945bf6",
+          "c8b008e1b45fc5b67fe652333af0d7f1a66323b1ddbb27747cb1e18370eb88c8",
+          "d1b337ad4681950ab0a5adf7297c1cf71dafb7a65d8fc7486cd878309e177c37",
+          "ecb8abfb004628f75cf734acecdac9fde12f442e926b7002a6573422895971f0",
+          "f093385f8f5774648d399375a741c713cff47e808c801203e25c5202096abb71",
+          "f1cef6842d1537497c7a80230a73af12133e8cbbdf4bb1eafe07f81eff77b15c",
+          "f2cc85be67701ba9a01750b798550ba89a000cd86df3fd5f54465f840926e04f"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "finalization_policy": "no_markers",
+        "content_version": "ba294497043f56cb6423c0a36f3dd51f7512ae531aa56186d57bc5ed333622d5",
+        "message_id": "<939c805f3fa30aabeeae818573badbc2a39a24017203ee525d80a98d7fba7ba2@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "917597af8b41011e_cybermed_weekly_cybermed_weekly_generated_delta.json",
+            "sha256": "dc280020476d86e5118cf75bcd3901a64333e025c5b241e013071af1548bba87"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "dd149399ae25f5e2323007eda024624c1848d3b95246149a0db30249549c6747"
+      }
     }
   },
   "paper_legacy_unknown": {
@@ -59468,6 +61106,8 @@
         "43110255",
         "43112164",
         "43112167",
+        "43113441",
+        "43113442",
         "43114815",
         "43116475",
         "43117132",
@@ -59478,6 +61118,7 @@
         "43118978",
         "43119719",
         "43119773",
+        "43119834",
         "43120607",
         "43120611",
         "43126165",
@@ -59497,22 +61138,44 @@
         "43143698",
         "43143760",
         "43144841",
+        "43145447",
+        "43145488",
         "43153539",
         "43153541",
         "43154164",
+        "43154276",
+        "43154710",
+        "43154711",
+        "43158488",
+        "43158489",
+        "43159372",
+        "43159373",
         "43160291",
         "43161029",
         "43161480",
+        "43166672",
+        "43166674",
+        "43166676",
+        "43172885",
         "43186023",
+        "43187063",
         "43187193",
         "43190641",
         "43192622",
         "43192624",
         "43193160",
+        "43202459",
+        "43205814",
         "43206019",
         "43211021",
+        "43238908",
+        "43238910",
+        "43238913",
         "43243312",
-        "43243317"
+        "43243317",
+        "43245583",
+        "43245636",
+        "43245678"
       ]
     }
   }
