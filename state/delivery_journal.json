@@ -60149,6 +60149,246 @@
         "approved_after_generation_checks": true,
         "seal": "dd149399ae25f5e2323007eda024624c1848d3b95246149a0db30249549c6747"
       }
+    },
+    "cyberlurch:daily:2026-12-31:2026-12-31:production": {
+      "report_key": "cyberlurch",
+      "cadence": "daily",
+      "period_start": "2026-12-31",
+      "period_end": "2026-12-31",
+      "edition_id": "cyberlurch:daily:2026-12-31:2026-12-31:production",
+      "content_version": "acbc36bd498bb15fff1d8a90d7d86de461d2d66b2eb3a729e46f77a20ab641bb",
+      "message_id": "<9fd620cbf04669bc535199c608c66989aae0ea9b9e5edc6fa1a51d9ee389dff7@newsagent2.invalid>",
+      "status": "accepted_by_smtp",
+      "category": "",
+      "accepted": [
+        "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+      ],
+      "rejected": [],
+      "unknown": [],
+      "state_persisted": true,
+      "updated_at_utc": "2026-12-31T05:54:37+00:00",
+      "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+      "generation_validated": true,
+      "finalization": {
+        "items_all_new": [
+          {
+            "source": "youtube",
+            "id": "kJ0zAyKSfIg",
+            "title": "⚡ALERT: EMERGENCY Meeting on Iran, Israel OPENS BUNKERS, NK Deploys ICBMs, China TRIPLES Nukes",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=kJ0zAyKSfIg"
+          },
+          {
+            "source": "youtube",
+            "id": "pWuk020gAHI",
+            "title": "Darüber spricht ganz Deutschland: Meine Analyse der Neujahrsansprache von Merz!",
+            "channel": "Vermietertagebuch",
+            "url": "https://www.youtube.com/watch?v=pWuk020gAHI"
+          },
+          {
+            "source": "youtube",
+            "id": "lw37GUj5C38",
+            "title": "The Mark of the Beast: How Technology Is Preparing the World",
+            "channel": "EndtimeheadlinesOrg",
+            "url": "https://www.youtube.com/watch?v=lw37GUj5C38"
+          },
+          {
+            "source": "youtube",
+            "id": "51XTWGZMScQ",
+            "title": "Shirley Caesar | Studio 5 - December 30, 2026",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=51XTWGZMScQ"
+          },
+          {
+            "source": "youtube",
+            "id": "6CRs9sYimDE",
+            "title": "Are Visions of Mary REALLY From God?",
+            "channel": "CrossExamined",
+            "url": "https://www.youtube.com/watch?v=6CRs9sYimDE"
+          },
+          {
+            "source": "youtube",
+            "id": "7d93zT17a4s",
+            "title": "Ukraine: Wie die Menschen mit den Stromausfällen kämpfen",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=7d93zT17a4s"
+          },
+          {
+            "source": "youtube",
+            "id": "rf73SrAKaow",
+            "title": "The Criminal Truth Behind the Attack on Cuba",
+            "channel": "judgingfreedom",
+            "url": "https://www.youtube.com/watch?v=rf73SrAKaow"
+          },
+          {
+            "source": "youtube",
+            "id": "ED0XHrIQqjM",
+            "title": "Carolin Dahlman: DN hånar de som vill stoppa muslimskt kvinnoförtryck",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=ED0XHrIQqjM"
+          },
+          {
+            "source": "youtube",
+            "id": "EqaWfAXhJDc",
+            "title": "The Real Reason America Attacked Cuba",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=EqaWfAXhJDc"
+          },
+          {
+            "source": "youtube",
+            "id": "ihG96Mzw4ls",
+            "title": "The Treatment They Don't Want You To Know About",
+            "channel": "RedactedNews",
+            "url": "https://www.youtube.com/watch?v=ihG96Mzw4ls"
+          },
+          {
+            "source": "youtube",
+            "id": "6RoC4IYlg_o",
+            "title": "FINAL EVANGELISM--From One to a Multitude",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=6RoC4IYlg_o"
+          },
+          {
+            "source": "youtube",
+            "id": "9t4zLgoh2ZY",
+            "title": "You Are More Than a Number | Parasha with Sivan Rahav-Meir – Shemot",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=9t4zLgoh2ZY"
+          }
+        ],
+        "overview_items": [
+          {
+            "source": "youtube",
+            "id": "kJ0zAyKSfIg",
+            "title": "⚡ALERT: EMERGENCY Meeting on Iran, Israel OPENS BUNKERS, NK Deploys ICBMs, China TRIPLES Nukes",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=kJ0zAyKSfIg"
+          },
+          {
+            "source": "youtube",
+            "id": "pWuk020gAHI",
+            "title": "Darüber spricht ganz Deutschland: Meine Analyse der Neujahrsansprache von Merz!",
+            "channel": "Vermietertagebuch",
+            "url": "https://www.youtube.com/watch?v=pWuk020gAHI"
+          },
+          {
+            "source": "youtube",
+            "id": "lw37GUj5C38",
+            "title": "The Mark of the Beast: How Technology Is Preparing the World",
+            "channel": "EndtimeheadlinesOrg",
+            "url": "https://www.youtube.com/watch?v=lw37GUj5C38"
+          },
+          {
+            "source": "youtube",
+            "id": "51XTWGZMScQ",
+            "title": "Shirley Caesar | Studio 5 - December 30, 2026",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=51XTWGZMScQ"
+          },
+          {
+            "source": "youtube",
+            "id": "6CRs9sYimDE",
+            "title": "Are Visions of Mary REALLY From God?",
+            "channel": "CrossExamined",
+            "url": "https://www.youtube.com/watch?v=6CRs9sYimDE"
+          },
+          {
+            "source": "youtube",
+            "id": "7d93zT17a4s",
+            "title": "Ukraine: Wie die Menschen mit den Stromausfällen kämpfen",
+            "channel": "tagesschau",
+            "url": "https://www.youtube.com/watch?v=7d93zT17a4s"
+          },
+          {
+            "source": "youtube",
+            "id": "rf73SrAKaow",
+            "title": "The Criminal Truth Behind the Attack on Cuba",
+            "channel": "judgingfreedom",
+            "url": "https://www.youtube.com/watch?v=rf73SrAKaow"
+          },
+          {
+            "source": "youtube",
+            "id": "ED0XHrIQqjM",
+            "title": "Carolin Dahlman: DN hånar de som vill stoppa muslimskt kvinnoförtryck",
+            "channel": "Riks",
+            "url": "https://www.youtube.com/watch?v=ED0XHrIQqjM"
+          },
+          {
+            "source": "youtube",
+            "id": "EqaWfAXhJDc",
+            "title": "The Real Reason America Attacked Cuba",
+            "channel": "AndreiJikh",
+            "url": "https://www.youtube.com/watch?v=EqaWfAXhJDc"
+          },
+          {
+            "source": "youtube",
+            "id": "ihG96Mzw4ls",
+            "title": "The Treatment They Don't Want You To Know About",
+            "channel": "RedactedNews",
+            "url": "https://www.youtube.com/watch?v=ihG96Mzw4ls"
+          },
+          {
+            "source": "youtube",
+            "id": "6RoC4IYlg_o",
+            "title": "FINAL EVANGELISM--From One to a Multitude",
+            "channel": "DTBM",
+            "url": "https://www.youtube.com/watch?v=6RoC4IYlg_o"
+          },
+          {
+            "source": "youtube",
+            "id": "9t4zLgoh2ZY",
+            "title": "You Are More Than a Number | Parasha with Sivan Rahav-Meir – Shemot",
+            "channel": "IsraelEnglishNews",
+            "url": "https://www.youtube.com/watch?v=9t4zLgoh2ZY"
+          }
+        ],
+        "detail_items": [
+          {
+            "source": "youtube",
+            "id": "kJ0zAyKSfIg",
+            "title": "⚡ALERT: EMERGENCY Meeting on Iran, Israel OPENS BUNKERS, NK Deploys ICBMs, China TRIPLES Nukes",
+            "channel": "CanadianPrepper",
+            "url": "https://www.youtube.com/watch?v=kJ0zAyKSfIg"
+          },
+          {
+            "source": "youtube",
+            "id": "51XTWGZMScQ",
+            "title": "Shirley Caesar | Studio 5 - December 30, 2026",
+            "channel": "CBNnewsonline",
+            "url": "https://www.youtube.com/watch?v=51XTWGZMScQ"
+          }
+        ],
+        "foamed_overview_items": [],
+        "report_key": "cyberlurch",
+        "report_mode": "daily",
+        "now_utc_iso": "2026-12-31T05:54:29+00:00"
+      },
+      "workflow_run_id": "52911322309",
+      "prior_attempts": [],
+      "smtp_phase": "completed",
+      "recovery": {
+        "version": 1,
+        "edition_id": "cyberlurch:daily:2026-12-31:2026-12-31:production",
+        "subject": "The Cyberlurch Report",
+        "subject_hash": "e818aaa1300724cbebf02f41b3176a8fdb7fc51afeb63c35096182f097e32508",
+        "audience": [
+          "4cd042f22b18d95eff4e9ee2a97ee4fbdf554a4b8f800a1c5041443499b2d7c0"
+        ],
+        "recipient_key_id": "4ddbd3661fe071296853bed5d1eaf4d1d30d6577f767fc76a8b39131e6b3ee0e",
+        "finalization_hash": "b49fcfc03f44d683b33154765b184564406478074ca902f3df5e741f86b3cefa",
+        "finalization_policy": "markers",
+        "content_version": "acbc36bd498bb15fff1d8a90d7d86de461d2d66b2eb3a729e46f77a20ab641bb",
+        "message_id": "<9fd620cbf04669bc535199c608c66989aae0ea9b9e5edc6fa1a51d9ee389dff7@newsagent2.invalid>",
+        "history_clear": true,
+        "generated_deltas": [
+          {
+            "file": "50d0cbba4d11b3f7_cyberlurch_daily_cyberlurch_digests_generated_delta.json",
+            "sha256": "f0811449eb88135ee5c332644f37f67632f09cb3d1d2e9e678cc5e175c487deb"
+          }
+        ],
+        "approved_after_generation_checks": true,
+        "seal": "b5ff6ffc178141ad34c4131102db50e4dbaaea861723411ba32fe37d305c577d"
+      }
     }
   },
   "paper_legacy_unknown": {

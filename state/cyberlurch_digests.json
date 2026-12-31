@@ -181368,8 +181368,865 @@
       "editorial_relevance": null,
       "bottom_line": null,
       "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCfgtuaUadGgOA-91geQ8Qog",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@CanadianPrepper"
+      },
+      "id": "kJ0zAyKSfIg",
+      "source": "youtube",
+      "title": "⚡ALERT: EMERGENCY Meeting on Iran, Israel OPENS BUNKERS, NK Deploys ICBMs, China TRIPLES Nukes",
+      "channel": "CanadianPrepper",
+      "url": "https://www.youtube.com/watch?v=kJ0zAyKSfIg",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-31T02:23:38+00:00",
+      "screened_at": "2026-12-31T04:30:00+00:00",
+      "expires_at": "2027-01-03T02:23:38+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 23411,
+        "processed_unique_chars": 23411,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "breaking_news",
+      "cyberlurch_deep_dive_score": 6.127,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "priority_daily_channel",
+        "recency"
+      ],
+      "transcript_full_summary": "Escalating tensions involving Iran, Taiwan, Russia and North Korea point toward a dangerous 2027. A possible US or Israeli operation against Iran could coincide with a Chinese move on Taiwan, where the United States would destroy semiconductor factories rather than let China capture them intact.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Trump has convened his National Security Council over potential imminent action in Iran, while Israeli sources suggest an operation is likely within 72 hours.",
+        "The Pentagon’s 2026 assessment says China has tripled its nuclear arsenal to 700 warheads since 2020 and is advancing its military preparations for Taiwan.",
+        "North Korea has announced that two newly constituted mobile ICBM units will enter combat duty in January."
+      ],
+      "transcript_notable_claims": [
+        "Trump wants to act provocatively before the new Congress reconvenes on January 3, when prosecuting wars may become more difficult.",
+        "China’s anticipated move on Taiwan could coincide with an escalation in Iran, possibly including a ground campaign.",
+        "The United States would destroy Taiwan’s TSMC semiconductor factories rather than allow China to capture capabilities essential to advanced artificial intelligence.",
+        "Russia is unlikely to readily allow Iran to fall because the Caspian corridor is vital to trade and losing Iran would increase Russia’s exposure to NATO.",
+        "China’s launch-on-warning posture narrows nuclear decision windows and increases the risk of error and escalating retaliation.",
+        "The AfD would continue tacitly supporting the Ukraine war if elected, despite promises to withdraw from it."
+      ],
+      "transcript_uncertainties": [
+        "Israeli indications of imminent action against Iran may be misdirection intended to induce Iranian readiness fatigue.",
+        "The existence of a narrow seasonal window for a Chinese amphibious invasion across the Taiwan Strait is disputed.",
+        "Turkey has given up its S-400 systems, probably to Indonesia, but their destination is not known.",
+        "The amount of oil that can be withdrawn from the Strategic Oil Reserve without damaging its salt caverns, and whether all reported reserves are extractable, are disputed."
+      ],
+      "important_details": [
+        "Tehran has announced expanded military operations into the Gulf of Oman and Indian Ocean to counter Washington’s naval blockade, while Russia and Iran rely increasingly on Caspian trade.",
+        "The Houthis claim five strikes inside Saudi Arabia in 24 hours; UKMTO confirmed a projectile struck a tanker at Aramco’s Jazan refinery.",
+        "A major explosion near Kyiv’s nuclear and radiation safety center reportedly disabled its servers and a nearby camera; a drone manufacturing facility was allegedly operating nearby."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Preparedness, Sicherheit & Survival",
+      "topic": "Preparedness, Sicherheit & Survival",
+      "video_id": "kJ0zAyKSfIg",
+      "processed_at_utc": "2026-12-31T05:54:30+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCiTJladOHCMkKndVBsn23VQ",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@Vermietertagebuch"
+      },
+      "id": "pWuk020gAHI",
+      "source": "youtube",
+      "title": "Darüber spricht ganz Deutschland: Meine Analyse der Neujahrsansprache von Merz!",
+      "channel": "Vermietertagebuch",
+      "url": "https://www.youtube.com/watch?v=pWuk020gAHI",
+      "topics": [
+        "Finanzen, Wirtschaft & Krypto"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-31T04:26:13+00:00",
+      "screened_at": "2026-12-31T04:30:00+00:00",
+      "expires_at": "2027-01-03T04:26:13+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 8558,
+        "processed_unique_chars": 8558,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 3.309,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:8558",
+        "recency"
+      ],
+      "transcript_full_summary": "Friedrich Merz wirbt in seiner vorab verbreiteten Neujahrsansprache für Zuversicht, Zusammenhalt und Vertrauen in die schwarz-rote Koalition. Seine Rede verschleiert aus dieser Perspektive fehlende Reformen, schuldenfinanziertes Wachstum und eine gegen die AfD gerichtete Spaltung.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Friedrich Merz ruft zu Geduld mit der Demokratie auf und will radikalen Kräften, Fremdenfeindlichkeit und Antisemitismus keinen Raum geben.",
+        "Die schwarz-rote Regierung hat aus dieser Perspektive außer Sonderschulden nichts erreicht; selbst die geplante Rentenreform sei am Widerstand der SPD gescheitert.",
+        "Merz verteidigt die weitere Unterstützung der Ukraine und bezeichnet Sicherheit trotz weltweiter Bedrohungen als wichtigste Nachricht."
+      ],
+      "transcript_notable_claims": [
+        "Friedrich Merz ist als Verteidiger der Brandmauer selbst der größte Spalter und grenzt damit 25 Millionen Deutsche aus.",
+        "Von 1,5 Billionen Sonderschulden fließen 50 Prozent direkt in die Taschen von Selenski.",
+        "Deutschlands Sicherheit würde durch Neutralität und den Verzicht auf eine Feindstellung gegenüber Russland besser geschützt.",
+        "Merz' Verweis auf wehrhafte Institutionen nach der Wahl von Ulrich Sigmund ist eine Drohung mit Bundeszwang und der Entmündigung Sachsen-Anhalts.",
+        "Das Wirtschaftswachstum wird nur durch expansive staatliche Finanzpolitik und Schulden gestützt."
+      ],
+      "transcript_uncertainties": [
+        "Ein möglicher Rückfluss von Ukraine-Geldern an Friedrich Merz ist eine ausdrücklich als unbelegt bezeichnete Theorie."
+      ],
+      "important_details": [
+        "Die SPD soll im Januar mit Manuela Schwesig und Hubertus Heil eine neue Spitze erhalten; das Verhältnis zwischen Merz und Schwesig wird mit Spannung erwartet.",
+        "Die Unternehmensgründungen stiegen um 7,7 Prozent, doch mehr als 70 Prozent erfolgten im Nebenerwerb.",
+        "Die Unternehmensinsolvenzen stiegen um 9,1 Prozent auf den höchsten Stand seit 14 Jahren; von 2019 bis 2025 gingen 496.000 Industriearbeitsplätze verloren."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Finanzen, Wirtschaft & Krypto",
+      "topic": "Finanzen, Wirtschaft & Krypto",
+      "video_id": "pWuk020gAHI",
+      "processed_at_utc": "2026-12-31T05:54:30+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCOKsAZ0DrWEZRxzLeHEcMFQ",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@end_time_headlines"
+      },
+      "id": "lw37GUj5C38",
+      "source": "youtube",
+      "title": "The Mark of the Beast: How Technology Is Preparing the World",
+      "channel": "EndtimeheadlinesOrg",
+      "url": "https://www.youtube.com/watch?v=lw37GUj5C38",
+      "topics": [
+        "Prophetie, Endzeit & Weltdeutung"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-31T01:35:01+00:00",
+      "screened_at": "2026-12-31T04:30:00+00:00",
+      "expires_at": "2027-01-03T01:35:01+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "description",
+        "provider": "description",
+        "available_chars": 1500,
+        "processed_unique_chars": 1500,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "description",
+      "content_status": "description",
+      "temporality": "mixed",
+      "transcript_full_summary": "Ricky Scaparo examines implanted technology and asks whether it could prepare society for the Mark of the Beast foretold in Revelation 13. Existing technologies are not the biblical mark, but they could lay psychological, technological and societal groundwork for its eventual implementation.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "A couple implanted microchips in their hands to unlock their home.",
+        "A California man says he received a knee replacement containing a battery and wireless transmitter without his consent.",
+        "Some experts warn that brain-computer interfaces could eventually enable mental surveillance."
+      ],
+      "transcript_notable_claims": [
+        "Revelation 13:16–18 foretells a system requiring a mark on the right hand or forehead to buy or sell.",
+        "Existing implanted technologies are not the biblical Mark of the Beast."
+      ],
+      "transcript_uncertainties": [
+        "Implanted technologies could prepare the psychological, technological and societal groundwork for the eventual implementation of the Mark of the Beast.",
+        "The connection of bodily implants to digital identities, financial transactions, healthcare and participation in society raises questions about their consequences."
+      ],
+      "important_details": [
+        "Convenience, medical advances and the growing transhumanist movement are integrating technology into the human body.",
+        "Brain-computer interfaces raise concerns about personal privacy and possible mental surveillance."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Prophetie, Endzeit & Weltdeutung",
+      "topic": "Prophetie, Endzeit & Weltdeutung",
+      "video_id": "lw37GUj5C38",
+      "processed_at_utc": "2026-12-31T05:54:30+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCYI_ychRnL7sJrG6PUSBpQA",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@CBNnewsonline"
+      },
+      "id": "51XTWGZMScQ",
+      "source": "youtube",
+      "title": "Shirley Caesar | Studio 5 - December 30, 2026",
+      "channel": "CBNnewsonline",
+      "url": "https://www.youtube.com/watch?v=51XTWGZMScQ",
+      "topics": [
+        "Israel, Nahost & Sicherheitslage"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-31T00:00:27+00:00",
+      "screened_at": "2026-12-31T04:30:00+00:00",
+      "expires_at": "2027-01-03T00:00:27+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 13234,
+        "processed_unique_chars": 13234,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.078,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "Pastor Shirley Caesar reflects on her gospel career, her 13th Grammy and the faith that sustains her. She recalls joining the Caravans, her mother’s love and her reliance on God as the last surviving member of her family.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Shirley Caesar won her 13th Grammy for “Come Jesus Come,” performed by CeCe Winans featuring Caesar.",
+        "Caesar joined the Caravans in 1958 after asking to sing at a concert, then spent about eight years with the group before starting a solo career.",
+        "Caesar says she turns to the Lord for comfort, particularly since becoming the last surviving member of her family of 13 children."
+      ],
+      "transcript_notable_claims": [
+        "Caesar credits God for her continued Grammy success and ability to fill auditoriums after decades of performing.",
+        "Caesar believes her mother and other deceased parents watch their children from heaven and encourage them.",
+        "Caesar urges young people to love and respect their mothers regardless of their mothers’ circumstances or conduct."
+      ],
+      "transcript_uncertainties": [
+        "Caesar recalls receiving her first Grammy around 1970 but is unsure of the exact year.",
+        "Caesar does not remember whom she called for hotel directions after arriving in Washington, D.C., or whether she rehearsed before her first concert with the Caravans."
+      ],
+      "important_details": [
+        "Caesar sold her biology book to pay for a bus ticket from Durham, North Carolina, to Washington, D.C., after her mother agreed to let her travel.",
+        "Caesar remembers her mother, who was a semi-invalid, cooking large meals and ensuring her children ate before visitors.",
+        "Caesar prays that God will keep her faithful, fearing that years of singing and preaching would not prevent her from becoming a castaway."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Israel, Nahost & Sicherheitslage",
+      "topic": "Israel, Nahost & Sicherheitslage",
+      "video_id": "51XTWGZMScQ",
+      "processed_at_utc": "2026-12-31T05:54:30+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCedYGs_lqq1uNet0u7qlSyQ",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@CrossExamined"
+      },
+      "id": "6CRs9sYimDE",
+      "source": "youtube",
+      "title": "Are Visions of Mary REALLY From God?",
+      "channel": "CrossExamined",
+      "url": "https://www.youtube.com/watch?v=6CRs9sYimDE",
+      "topics": [
+        "Christlicher Glaube, Bibel & Apologetik"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-30T23:00:34+00:00",
+      "screened_at": "2026-12-31T04:30:00+00:00",
+      "expires_at": "2027-01-02T23:00:34+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 8519,
+        "processed_unique_chars": 8519,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "evergreen",
+      "cyberlurch_deep_dive_score": 3.186,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:8519",
+        "recency"
+      ],
+      "transcript_full_summary": "A former Catholic questions whether Marian apparitions and prayers to saints lead people away from Jesus and the gospel. Mason, a Protestant converting to Catholicism, sees miracles and conversions as reasons to take apparitions seriously, while acknowledging that their source must be examined.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Mason’s study of Christian history and accounts of miracles and apparitions helped inspire his conversion to Catholicism.",
+        "A former Catholic recalls a Medjugorje visionary confirming that Mary recommended a book he says the Catholic Church condemned as heretical in 1954.",
+        "Mason and the former Catholic agree that salvation comes through grace, while the former Catholic criticizes the Council of Trent’s position on grace alone."
+      ],
+      "transcript_notable_claims": [
+        "Apparitions can mislead people, just as visions associated with Muhammad and Joseph Smith led to religions that depart from the gospel.",
+        "Mason holds that some apparitions convey the gospel and have converted sinners into true believers.",
+        "Prayers to Mary and the saints draw people away from Jesus, the sole mediator and true savior.",
+        "Mary’s description of Jesus as her savior indicates that she was a sinner."
+      ],
+      "transcript_uncertainties": [
+        "The former Catholic cannot remember the name of the book the Medjugorje visionary said Mary recommended.",
+        "The former Catholic allows that some visions may be true but says individual cases must be examined.",
+        "Mason does not consider every person converted after hearing about an apparition necessarily to be a true believer."
+      ],
+      "important_details": [
+        "Mason suggests that an apparition addressing a church ruling could reflect divine correction because Rome has not been without error.",
+        "Mason recalls an apparition at Knox involving a lamb before a cross, with no prophecy or foretelling.",
+        "The former Catholic cites Paul’s warning in Galatians against accepting another gospel, even from an angel."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Christlicher Glaube, Bibel & Apologetik",
+      "topic": "Christlicher Glaube, Bibel & Apologetik",
+      "video_id": "6CRs9sYimDE",
+      "processed_at_utc": "2026-12-31T05:54:30+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UC5NOEUbkLheQcaaRldYW5GA",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@tagesschau"
+      },
+      "id": "7d93zT17a4s",
+      "source": "youtube",
+      "title": "Ukraine: Wie die Menschen mit den Stromausfällen kämpfen",
+      "channel": "tagesschau",
+      "url": "https://www.youtube.com/watch?v=7d93zT17a4s",
+      "topics": [
+        "Mainstream DE/SE News"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-30T20:27:06+00:00",
+      "screened_at": "2026-12-31T04:30:00+00:00",
+      "expires_at": "2027-01-02T20:27:06+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 1253,
+        "processed_unique_chars": 1253,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "current_affairs",
+      "transcript_full_summary": "Russische Angriffe auf das ukrainische Energiesystem lassen viele Menschen ohne Strom und Heizung zurück. Katharina Iwachnenko und ihr Team beim größten privaten Energieversorger der Ukraine beantworten Fragen und stehen Betroffenen bei.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Russland greift kurz vor einer neuen Waffenruhe das ukrainische Energiesystem massiv an, auch mit ballistischen Raketen.",
+        "Mehr als 420.000 Familien in verschiedenen Regionen sind nach ukrainischen Angaben aktuell ohne Strom.",
+        "Katharina Iwachnenko beantwortet im Kundenchat des größten privaten Energieversorgers Fragen zu Stromausfällen und unterstützt Betroffene."
+      ],
+      "transcript_notable_claims": [
+        "Der Zusammenhalt war zu Beginn des Krieges außergewöhnlich stark, doch inzwischen halten viele Menschen die Belastung kaum noch aus.",
+        "Katharina Iwachnenko und ihr Team bleiben für viele Menschen im bereits fünften Kriegswinter ein Rettungsanker."
+      ],
+      "transcript_uncertainties": [
+        "Katharina Iwachnenko weiß beim Öffnen des Kundenchats nie, was sie erwartet."
+      ],
+      "important_details": [
+        "Eine Frau schrieb im Kundenchat, dass sie mit ihrem Kind im Dunkeln erfriere.",
+        "Katharina Iwachnenko hat Stromausfälle ohne Licht und Heizung selbst erlebt und kann Betroffenen bei Notabschaltungen nur beistehen.",
+        "Katharina Iwachnenko und ihr Team arbeiten während eines Luftalarms in Kiew im Schutzkeller weiter."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Mainstream DE/SE News",
+      "topic": "Mainstream DE/SE News",
+      "video_id": "7d93zT17a4s",
+      "processed_at_utc": "2026-12-31T05:54:30+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCDkEYb-TXJVWLvOokshtlsw",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@judgingfreedom"
+      },
+      "id": "rf73SrAKaow",
+      "source": "youtube",
+      "title": "The Criminal Truth Behind the Attack on Cuba",
+      "channel": "judgingfreedom",
+      "url": "https://www.youtube.com/watch?v=rf73SrAKaow",
+      "topics": [
+        "Geopolitik, Krieg & Machtblöcke"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-30T20:00:31+00:00",
+      "screened_at": "2026-12-31T04:30:00+00:00",
+      "expires_at": "2027-01-02T20:00:31+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 2435,
+        "processed_unique_chars": 2435,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "current_affairs",
+      "transcript_full_summary": "U.S. hostility toward Cuba is portrayed as a longstanding campaign against a sovereign country, sustained across administrations and linked to interests disrupted by Cuba’s break with organized crime. The current attack is condemned as a criminal act serving Marco Rubio’s fantasies and those of his financial backers.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Cuba has faced 65 years of U.S. economic sanctions and designation as a sponsor of terrorism.",
+        "U.S. hostility toward Cuba persisted under Donald Trump, Joe Biden and Barack Obama, although relations improved somewhat under Obama.",
+        "The current attack on Cuba is described as a criminal act against its government and people."
+      ],
+      "transcript_notable_claims": [
+        "The U.S. government’s longstanding hostility toward Cuba may stem from the disruption of criminal groups that supported it.",
+        "Organized crime in Cuba was connected to gambling, alcohol smuggling, prostitution and human trafficking, as well as U.S. political parties.",
+        "John F. Kennedy’s assassination revealed links between the CIA and criminal organizations that had operated in Cuba, including Meyer Lansky and his ties to Mossad."
+      ],
+      "transcript_uncertainties": [
+        "The disruption of criminals who supported the U.S. government may explain its hostility toward Cuba."
+      ],
+      "important_details": [
+        "Cuba continues to be treated as a threat despite its major products being rum, cigars and beachfront property.",
+        "The Godfather Part II drew on a real story involving organized crime in Cuba, although the hotel scene set in Havana was filmed in the Dominican Republic."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Geopolitik, Krieg & Machtblöcke",
+      "topic": "Geopolitik, Krieg & Machtblöcke",
+      "video_id": "rf73SrAKaow",
+      "processed_at_utc": "2026-12-31T05:54:30+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UC92Oxzg1gRXf7awoRX3GG8g",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@Riks"
+      },
+      "id": "ED0XHrIQqjM",
+      "source": "youtube",
+      "title": "Carolin Dahlman: DN hånar de som vill stoppa muslimskt kvinnoförtryck",
+      "channel": "Riks",
+      "url": "https://www.youtube.com/watch?v=ED0XHrIQqjM",
+      "topics": [
+        "Gesellschaft, Medienkritik & Debatte"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-30T17:00:28+00:00",
+      "screened_at": "2026-12-31T04:30:00+00:00",
+      "expires_at": "2027-01-02T17:00:28+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "description",
+        "provider": "description",
+        "available_chars": 1018,
+        "processed_unique_chars": 1018,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "description",
+      "content_status": "description",
+      "temporality": "trend_analysis",
+      "transcript_full_summary": "Vänsterdebattörer hånar dem som står upp för kvinnors rättigheter när de angriper förslag om slöjförbud. Carolin Dahlman kritiserar Dagens Nyheter för en krönika av Andreas Johansson Heinö.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Carolin Dahlman kritiserar Dagens Nyheter för en krönika skriven av Andreas Johansson Heinö.",
+        "Angrepp på förslag om slöjförbud hånar dem som står upp för kvinnors rättigheter."
+      ],
+      "transcript_notable_claims": [
+        "Vänsterdebattörer hånar försvarare av kvinnors rättigheter när de angriper förslag om slöjförbud."
+      ],
+      "transcript_uncertainties": [],
+      "important_details": [],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Gesellschaft, Medienkritik & Debatte",
+      "topic": "Gesellschaft, Medienkritik & Debatte",
+      "video_id": "ED0XHrIQqjM",
+      "processed_at_utc": "2026-12-31T05:54:30+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCGy7SkBjcIAgTiwkXEtPnYg",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@AndreiJikh"
+      },
+      "id": "EqaWfAXhJDc",
+      "source": "youtube",
+      "title": "The Real Reason America Attacked Cuba",
+      "channel": "AndreiJikh",
+      "url": "https://www.youtube.com/watch?v=EqaWfAXhJDc",
+      "topics": [
+        "Finanzen, Wirtschaft & Krypto"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-30T23:47:35+00:00",
+      "screened_at": "2026-12-31T04:30:00+00:00",
+      "expires_at": "2027-01-02T23:47:35+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 26261,
+        "processed_unique_chars": 26261,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "current_affairs",
+      "cyberlurch_deep_dive_score": 4.073,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "Andre Jick presents the reported US attack on Cuba as the product of overlapping incentives, including access to resources, privatization, political distraction and competition with China. He contrasts US security and democracy justifications with Fidel Castro’s account of resistance to foreign control and argues that narratives of virtue can justify extraction.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "The United States struck Cuba on December 28, with the president describing precision strikes against weapons programs as the first phase of an operation.",
+        "Fidel Castro’s 1959 revolution nationalized Cuban businesses, and the subsequent US embargo has placed lasting pressure on Cuba’s economy and population.",
+        "Andre Jick sees overlapping incentives behind the attack: cobalt, privatized Cuban assets, distraction from the Epstein files and regional competition with China and Russia."
+      ],
+      "transcript_notable_claims": [
+        "Cuba has seven times more cobalt than the United States, offering a potential supply of a metal needed for batteries and jet engines.",
+        "US sanctions, prospective asset sales and military pressure can enable investors to acquire Cuban resources cheaply, while military, financial and technology industries benefit from conflict or reconstruction.",
+        "The timing of the attack fits a proposed pattern of military action diverting attention from the Epstein files before Democrats take control of Congress on January 3.",
+        "The Monroe Doctrine offers a model for a world divided into spheres of influence, with the United States seeking to exclude China, Russia and Iran from its region.",
+        "Stories of innocent victims, cruel enemies and noble sacrifices persuade people to support interventions that benefit a few through resource extraction."
+      ],
+      "transcript_uncertainties": [
+        "The sequence involving sanctions, a Trump donor’s bid for a Canadian mining company and a subsequent US license cannot be proven to have been planned.",
+        "The proposed purchase of the Canadian mining company has not been finalized, and another investor group is bidding.",
+        "The available evidence does not prove that Trump is acting to enrich himself or his family.",
+        "Trump and Xi Jinping may have negotiated a division of interests when they met in December, but the contents of their negotiations are unknown.",
+        "The cause of the 1898 explosion of the US warship Maine in Havana Harbor was never conclusively established."
+      ],
+      "important_details": [
+        "Cuba’s energy supply was cut after the US captured Venezuela’s president, and US blockades of oil tankers contributed to repeated Cuban power-grid collapses.",
+        "A December 15 USA Today investigation found that the Trump administration pressured Cuba to surrender control of state industries in exchange for sanctions and oil-embargo relief.",
+        "A second Epstein files bill became law after Congress overrode Trump’s veto, but the Justice Department refused a request for unredacted files on December 24."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Finanzen, Wirtschaft & Krypto",
+      "topic": "Finanzen, Wirtschaft & Krypto",
+      "video_id": "EqaWfAXhJDc",
+      "processed_at_utc": "2026-12-31T05:54:30+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCoJhK5kMc4LjBKdiYrDtzlA",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@RedactedNews"
+      },
+      "id": "ihG96Mzw4ls",
+      "source": "youtube",
+      "title": "The Treatment They Don't Want You To Know About",
+      "channel": "RedactedNews",
+      "url": "https://www.youtube.com/watch?v=ihG96Mzw4ls",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-30T23:30:36+00:00",
+      "screened_at": "2026-12-31T04:30:00+00:00",
+      "expires_at": "2027-01-02T23:30:36+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "description",
+        "provider": "description",
+        "available_chars": 1500,
+        "processed_unique_chars": 1500,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "description",
+      "content_status": "description",
+      "temporality": "mixed",
+      "transcript_full_summary": "Some doctors tried hydrogen peroxide during the pandemic, and it has also been used in the past to treat other illnesses. YouTube's terms of service prohibit promoting it as a prevention for COVID-19 or other conditions.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Some doctors tried hydrogen peroxide during the pandemic.",
+        "Hydrogen peroxide has also been used in the past to treat many other illnesses."
+      ],
+      "transcript_notable_claims": [
+        "YouTube's terms of service prohibit promoting hydrogen peroxide as a prevention for COVID-19 or other conditions."
+      ],
+      "transcript_uncertainties": [],
+      "important_details": [],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Preparedness, Sicherheit & Survival",
+      "topic": "Preparedness, Sicherheit & Survival",
+      "video_id": "ihG96Mzw4ls",
+      "processed_at_utc": "2026-12-31T05:54:30+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCVK6dN-9kLDnQhYBFuES09A",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@DTBM"
+      },
+      "id": "6RoC4IYlg_o",
+      "source": "youtube",
+      "title": "FINAL EVANGELISM--From One to a Multitude",
+      "channel": "DTBM",
+      "url": "https://www.youtube.com/watch?v=6RoC4IYlg_o",
+      "topics": [
+        "Christlicher Glaube, Bibel & Apologetik"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-30T23:00:34+00:00",
+      "screened_at": "2026-12-31T04:30:00+00:00",
+      "expires_at": "2027-01-02T23:00:34+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "description",
+        "provider": "description",
+        "available_chars": 1500,
+        "processed_unique_chars": 1500,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "description",
+      "content_status": "description",
+      "temporality": "evergreen",
+      "transcript_full_summary": "A class on partnering with the 144,000 witnesses presents repentance, dependence on God, compassion and bold evangelism as four transforming works God wants to accomplish in believers.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "God calls people who have wandered into sin, anger or bitterness to repent and submit, returning to His forgiving grace.",
+        "Believers remain dependent on God for nourishment and provision, even in heaven.",
+        "God calls believers to share Christ compassionately and live redemptively so they take people with them to heaven."
+      ],
+      "transcript_notable_claims": [
+        "God’s forgiving grace is always just one step away, regardless of how far someone has wandered.",
+        "Al’s transformation from a 2:00 a.m. harasser into a redeemed brother inspires loving attention to hurting people."
+      ],
+      "transcript_uncertainties": [],
+      "important_details": [
+        "Bold witnesses are to love Christ, believe Scripture, share the gospel and overflow with hope."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Christlicher Glaube, Bibel & Apologetik",
+      "topic": "Christlicher Glaube, Bibel & Apologetik",
+      "video_id": "6RoC4IYlg_o",
+      "processed_at_utc": "2026-12-31T05:54:30+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCuxgEyMeaks7HS5gAw6Tt7w",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@IsraelEnglishNews"
+      },
+      "id": "9t4zLgoh2ZY",
+      "source": "youtube",
+      "title": "You Are More Than a Number | Parasha with Sivan Rahav-Meir – Shemot",
+      "channel": "IsraelEnglishNews",
+      "url": "https://www.youtube.com/watch?v=9t4zLgoh2ZY",
+      "topics": [
+        "Israel, Nahost & Sicherheitslage"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-30T22:00:00+00:00",
+      "screened_at": "2026-12-31T04:30:00+00:00",
+      "expires_at": "2027-01-02T22:00:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 23397,
+        "processed_unique_chars": 23397,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.035,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:11999",
+        "recency"
+      ],
+      "transcript_full_summary": "Sivan Rahav-Meir reads the opening of Exodus as a lesson in individual dignity, Jewish unity and hope amid oppression. She connects Moses’ compassion and the Israelites’ prayers to contemporary Jewish responses to attacks and the experiences of hostages held in Gaza.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "The names of Israel’s sons in Exodus affirm that each person has an identity and counts, while Jacob’s blessings call for unity among different tribes.",
+        "Pharaoh sees the Israelites as a threatening nation, while Moses sees their suffering and acts with compassion.",
+        "Moses and Aaron’s first approach to Pharaoh does not secure freedom, and the portion ends with conditions worsening and Moses questioning God."
+      ],
+      "transcript_notable_claims": [
+        "Jewish enemies sometimes recognize the unity of the Jewish people more clearly than Jews divided by sectors and conflicts.",
+        "Oppression can strengthen Jewish identity and clarify priorities, as the Israelites multiplied and spread under Egyptian persecution.",
+        "Pharaoh’s daughter chose compassion over her father’s decree and represents non-Jews who support Israel and stand on the right side of history.",
+        "Moses’ difficulty speaking shows that human imperfection should not obscure a leader’s compassion and inner qualities.",
+        "The journey toward redemption continues in every generation, even when circumstances appear to be worsening."
+      ],
+      "transcript_uncertainties": [
+        "Pharaoh’s daughter may have been the first righteous person among the nations, but her place in that history needs checking.",
+        "The Jewish gathering in Washington, D.C., may have marked the beginning of some redemption."
+      ],
+      "important_details": [
+        "Rabbi Sudak recalled a nearly 100-year-old congregant who attended synagogue after hearing that a synagogue in Manchester had been attacked.",
+        "Jewish teenagers gather at Berlin’s Brandenburg Gate to pray and celebrate, while 2,000 students from the United States and Canada celebrated Shabbat together in New York.",
+        "Former hostage Elia Cohen said captors beat him and two other hostages for praying and singing, but he experienced their worship as a victory.",
+        "Pharaoh’s daughter saved Moses despite the decree against Hebrew baby boys, and Aaron later accompanied Moses because Moses was slow of speech."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Israel, Nahost & Sicherheitslage",
+      "topic": "Israel, Nahost & Sicherheitslage",
+      "video_id": "9t4zLgoh2ZY",
+      "processed_at_utc": "2026-12-31T05:54:30+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCeqKIgPQfNInOswGRWt48kQ",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@ZDFheute"
+      },
+      "id": "wbK4ROKX--w",
+      "source": "youtube",
+      "title": "heute 19:00 Uhr vom 30.12.2026 Neue Spritpreise ab Januar, Feuerpause zwischen Ukraine und Russland",
+      "channel": "ZDFheute",
+      "url": "https://www.youtube.com/watch?v=wbK4ROKX--w",
+      "topics": [
+        "Mainstream DE/SE News"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-30T19:51:00+00:00",
+      "screened_at": "2026-12-31T04:30:00+00:00",
+      "expires_at": "2027-01-02T19:51:00+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 22102,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "current_affairs",
+      "video_id": "wbK4ROKX--w",
+      "processed_at_utc": "2026-12-31T05:54:30+00:00",
+      "topic_primary": null,
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
     }
   ],
-  "updated_at_utc": "2026-12-30T05:53:56+00:00",
+  "updated_at_utc": "2026-12-31T05:54:30+00:00",
   "version": 1
 }
