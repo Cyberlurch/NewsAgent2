@@ -182225,8 +182225,958 @@
       "cyberlurch_deep_dive_score": null,
       "cyberlurch_deep_dive_reasons": null,
       "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UC4YOBmzRey4X3lLCjhw3UaQ",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@BlackScoutSurvival"
+      },
+      "id": "BLcdym8Z5xk",
+      "source": "youtube",
+      "title": "This Is About to Get Worse…",
+      "channel": "BlackScoutSurvival",
+      "url": "https://www.youtube.com/watch?v=BLcdym8Z5xk",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-30T23:01:19+00:00",
+      "screened_at": "2026-12-31T04:30:00+00:00",
+      "expires_at": "2027-01-02T23:01:19+00:00",
+      "attempts": 1,
+      "last_attempt_day": "2026-12-31",
+      "stage": "selected",
+      "selection_reason": "transcript_recovery",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 17140,
+        "processed_unique_chars": 17140,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 3.557,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:11999",
+        "recency"
+      ],
+      "transcript_full_summary": "A reported possibility of renewed US combat operations against Iran raises questions about the results and costs of the previous campaign. Israel’s robotic warfare plans and conflicting US messages about Cuba also expose concerns about autonomous weapons, military intervention and immigration enforcement.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Intelligence assessments cited by The Washington Post say Iran retained more than 70% of its pre-war missiles and launchers; Axios reports Trump is considering renewed major combat operations.",
+        "Israel inaugurated a military branch dedicated to robots and AI, with reported goals of acquiring one million aerial drones, 10,000 ground robots and 1,000 unmanned naval vessels by 2028.",
+        "Trump portrayed US strikes on Cuba as a step toward freedom, while Tom Homan said Cuban nationals ordered removed could be sent to Africa or South America."
+      ],
+      "transcript_notable_claims": [
+        "The previous Iran campaign consumed American air-defense interceptors and diverted military assets from Europe and Asia, potentially leaving the United States exposed while equipment takes years to replace.",
+        "China will take Taiwan soon, possibly within a year, while the United States is occupied with other conflicts.",
+        "Robotic warfare could make war easier for governments to initiate by reducing risks to their own citizens, while people targeted by the weapons remain human.",
+        "Bombing buildings does not automatically liberate a population, and speculation about Cuba’s strategic minerals does not establish that resource access motivated the strikes.",
+        "The administration has shifted its public justifications for interventions, presenting Cuba as a military threat before emphasizing the freedom of its people."
+      ],
+      "transcript_uncertainties": [
+        "The accuracy of the intelligence assessments about Iran’s remaining missiles and launchers is uncertain.",
+        "The objectives, accomplishments and costs of any renewed US campaign against Iran remain unclear.",
+        "Some Israeli robotic systems could eventually make targeting decisions autonomously under certain circumstances.",
+        "Some people celebrating in Miami may have friends or relatives affected by immigration enforcement."
+      ],
+      "important_details": [
+        "J.D. Vance reportedly met Israel’s new national security adviser for three hours in Ohio as the allies considered a possible return to combat with Iran.",
+        "The United States initially presented Cuba’s military capabilities, including drones said to be capable of reaching the United States, as the public justification for intervention.",
+        "American taxpayers pay for military operations, US personnel assume the risks, and people living in affected countries face the consequences."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Preparedness, Sicherheit & Survival",
+      "topic": "Preparedness, Sicherheit & Survival",
+      "video_id": "BLcdym8Z5xk",
+      "processed_at_utc": "2027-01-01T05:53:52+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCiTJladOHCMkKndVBsn23VQ",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@Vermietertagebuch"
+      },
+      "id": "rsRg36JLqZQ",
+      "source": "youtube",
+      "title": "Silvester eskaliert: Explosionen, Barrikaden brennen, Straßenschlachten, Schüsse in die Menge!",
+      "channel": "Vermietertagebuch",
+      "url": "https://www.youtube.com/watch?v=rsRg36JLqZQ",
+      "topics": [
+        "Finanzen, Wirtschaft & Krypto"
+      ],
+      "policy": "news",
+      "published_at": "2027-01-01T04:07:53+00:00",
+      "screened_at": "2027-01-01T04:30:00+00:00",
+      "expires_at": "2027-01-04T04:07:53+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 7925,
+        "processed_unique_chars": 7925,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 3.145,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:7925",
+        "recency"
+      ],
+      "transcript_full_summary": "Zum Jahreswechsel kommt es in mehreren deutschen Städten zu Gewalt mit Feuerwerk, brennenden Barrikaden und Polizeieinsätzen. Die Ausschreitungen werden linken und migrantischen Tätergruppen zugeschrieben und dem zunächst ruhigen Silvester in München gegenübergestellt.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "An den Hamburger Landungsbrücken werden Raketen in Menschenmengen geschossen und illegale Kugelbomben gezündet; die Polizei nimmt Personen fest.",
+        "In Leipzig brennen Barrikaden auf der Eisenbahnstraße und in Connewitz; die Polizei räumt das Connewitzer Kreuz, an einem Supermarkt werden Scheiben beschädigt.",
+        "In Berlin werden Einsatzkräfte auf der Sonnenallee mit Knallkörpern angegriffen; an zwei weiteren Orten stellt die Polizei Schreckschusswaffen und Munition sicher."
+      ],
+      "transcript_notable_claims": [
+        "Linke und migrantische Tätergruppen missbrauchen Silvester, um Städte zu verwüsten, während es in konservativen Gegenden ruhig bleibt.",
+        "Die Gefahr in Deutschland kommt nicht aus der rechten Ecke.",
+        "Menschen, die Raketen und Kugelbomben auf andere feuern, sollten auf richterliche Anordnung fünf Jahre lang jeweils an Silvester für einen Tag eingesperrt werden.",
+        "Angriffe mit Schreckschusspistolen auf andere Menschen verdienen die maximale Härte des Gesetzes."
+      ],
+      "transcript_uncertainties": [
+        "Die Feuerwehr in der Leipziger Eisenbahnstraße kann offenbar nicht zum Brandort vordringen und wartet möglicherweise auf Polizeischutz."
+      ],
+      "important_details": [
+        "In Berlin sind 4.000 Polizisten und 1.500 Feuerwehrleute für den Jahreswechsel vorgesehen; Nordrhein-Westfalen plant rund 8.000 Polizisten auf den Straßen.",
+        "Die Berliner Feuerwehr verzeichnet innerhalb von 23 Stunden 1.694 Ausrückfahrten und bearbeitet zeitweise 106 Einsätze gleichzeitig.",
+        "In München sind 27 Polizeistreifen und sämtliche geschlossenen Einheiten zunächst ohne Einsatz."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Finanzen, Wirtschaft & Krypto",
+      "topic": "Finanzen, Wirtschaft & Krypto",
+      "video_id": "rsRg36JLqZQ",
+      "processed_at_utc": "2027-01-01T05:53:52+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCYI_ychRnL7sJrG6PUSBpQA",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@CBNnewsonline"
+      },
+      "id": "wOkvgq9urW8",
+      "source": "youtube",
+      "title": "Ms. Rachel's Israel Controversy Explodes | Newsmakers",
+      "channel": "CBNnewsonline",
+      "url": "https://www.youtube.com/watch?v=wOkvgq9urW8",
+      "topics": [
+        "Israel, Nahost & Sicherheitslage"
+      ],
+      "policy": "news",
+      "published_at": "2027-01-01T01:00:29+00:00",
+      "screened_at": "2027-01-01T04:30:00+00:00",
+      "expires_at": "2027-01-04T01:00:29+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 21283,
+        "processed_unique_chars": 21283,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 4.099,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "Chris Pratt discusses mentorship and fatherhood, while Erez Levin calls on companies to cut ties with Ms. Rachel over her statements about Israel. Christian Solidarity International’s John Eibner describes persecution worldwide and urges Christian leaders to speak out.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Chris Pratt hopes The Way of the Warrior Kid will inspire young people and encourage adults to become mentors.",
+        "Erez Levin’s petition urges Netflix and Spin Master to cut ties with Ms. Rachel over statements he considers harmful and demonizing.",
+        "John Eibner identifies persecution of Christians in Nigeria, China, India and Syria and calls on Christian leaders to raise awareness."
+      ],
+      "transcript_notable_claims": [
+        "Levin believes Ms. Rachel selectively empathizes with people she sees as oppressed while omitting context and the humanity of others.",
+        "Levin says companies would face a double standard if they retained Ms. Rachel while rejecting comparable bigotry against other groups.",
+        "Eibner says jihadists now govern Syria after overthrowing a secular dictatorship that was relatively friendly to Christians.",
+        "Eibner expects persecution to reach the Western world as Christianity weakens and Christians risk becoming a minority without state protection."
+      ],
+      "transcript_uncertainties": [
+        "Levin says it is hard to predict whether Netflix or another company will respond to the petition by cutting ties with Ms. Rachel.",
+        "CBN had not heard back from Ms. Rachel or her team after reaching out."
+      ],
+      "important_details": [
+        "Levin’s petition had more than 64,000 signatures during the interview and gained at least 200 in roughly five and a half minutes.",
+        "Levin distinguishes Ms. Rachel’s earnest statements from comedy, citing his support for Netflix’s defense of Dave Chappelle’s jokes.",
+        "Eibner cites a Vatican estimate that around 400 million Christians face persecution ranging from discrimination to murder and mass ethno-religious cleansing."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Israel, Nahost & Sicherheitslage",
+      "topic": "Israel, Nahost & Sicherheitslage",
+      "video_id": "wOkvgq9urW8",
+      "processed_at_utc": "2027-01-01T05:53:52+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCVK6dN-9kLDnQhYBFuES09A",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@DTBM"
+      },
+      "id": "SC1UYhiqR0I",
+      "source": "youtube",
+      "title": "PREACH WHAT YOU LIVE",
+      "channel": "DTBM",
+      "url": "https://www.youtube.com/watch?v=SC1UYhiqR0I",
+      "topics": [
+        "Christlicher Glaube, Bibel & Apologetik"
+      ],
+      "policy": "news",
+      "published_at": "2027-01-01T01:00:25+00:00",
+      "screened_at": "2027-01-01T04:30:00+00:00",
+      "expires_at": "2027-01-04T01:00:25+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 7564,
+        "processed_unique_chars": 7564,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "current_affairs",
+      "cyberlurch_deep_dive_score": 2.99,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:7564",
+        "recency"
+      ],
+      "transcript_full_summary": "Godly parenting begins with parents living what they teach and guiding their children to live for God every day. Children should reject evil and corrupt speech, seek to please God in everything, and replace old habits with godly ones.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Parents should model godly lives before teaching their children to live for God.",
+        "Children should learn to reject what God calls evil and avoid speech that cuts down others or defiles God’s holiness.",
+        "Godly living means seeking to please God in every activity and replacing old habits with godly ones."
+      ],
+      "transcript_notable_claims": [
+        "Godliness grows when children reject evil from their own hearts rather than simply because their parents forbid it.",
+        "Entrenched habits contribute to broken homes, broken hearts, derelict lives and a sick society struggling to survive."
+      ],
+      "transcript_uncertainties": [],
+      "important_details": [
+        "Titus 2:11–12 presents God’s saving grace as teaching people to deny ungodliness and worldly lusts and live soberly, righteously and godly.",
+        "Psalm 101:3–4 guides children not to set wicked things before their eyes or become intimately acquainted with wickedness.",
+        "Parents can encourage children going to games, practices or rehearsals to please God in what they do rather than merely telling them not to be bad."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Christlicher Glaube, Bibel & Apologetik",
+      "topic": "Christlicher Glaube, Bibel & Apologetik",
+      "video_id": "SC1UYhiqR0I",
+      "processed_at_utc": "2027-01-01T05:53:52+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCDkEYb-TXJVWLvOokshtlsw",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@judgingfreedom"
+      },
+      "id": "B9RII0FW7HU",
+      "source": "youtube",
+      "title": "Trump vs. The Deep State: The Real Reason They Want Him Gone",
+      "channel": "judgingfreedom",
+      "url": "https://www.youtube.com/watch?v=B9RII0FW7HU",
+      "topics": [
+        "Geopolitik, Krieg & Machtblöcke"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-31T21:00:05+00:00",
+      "screened_at": "2027-01-01T04:30:00+00:00",
+      "expires_at": "2027-01-03T21:00:05+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 3239,
+        "processed_unique_chars": 3239,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 1.825,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:3239",
+        "recency"
+      ],
+      "transcript_full_summary": "Colonel Wilkerson rejects President Trump's portrayal of Cuba as a US security threat, arguing that the island lacks the capacity to attack the United States. He describes Cuba's energy shortages and hurricane damage as evidence of its vulnerability.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Trump warned that Cuban retaliation would meet a devastating US attack and said Cuba had threatened American security and talked too much.",
+        "Colonel Wilkerson called the idea of a Cuban attack on the United States laughable and said Cuba understood it would be destroyed.",
+        "Wilkerson said Hurricane Melissa had left 15,000 Cuban homes without roofs and that the island lacked heavy fuel, kerosene and energy."
+      ],
+      "transcript_notable_claims": [
+        "Fidel Castro came to understand US power after the Cuban Missile Crisis and stopped actions even remotely hostile to US interests.",
+        "Bill Clinton orchestrated the downing of a Brothers to the Rescue plane, and the organization's head sent a man out to be killed.",
+        "US policy toward Cuba has swung back and forth with Florida voting patterns and Cuban American political influence.",
+        "Trump wants to hurt an already vulnerable island of 11 million people further."
+      ],
+      "transcript_uncertainties": [
+        "Trump said he did not think a retaliatory US attack would be necessary, but that the United States was ready if it was."
+      ],
+      "important_details": [
+        "Solar power generators sent to Cuba helped restart its coffee industry amid severe energy shortages.",
+        "Wilkerson said Clinton restored an atmosphere of animosity toward Cuba, while Obama moved away from it and George W. Bush returned to it."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Geopolitik, Krieg & Machtblöcke",
+      "topic": "Geopolitik, Krieg & Machtblöcke",
+      "video_id": "B9RII0FW7HU",
+      "processed_at_utc": "2027-01-01T05:53:52+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCeqKIgPQfNInOswGRWt48kQ",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@ZDFheute"
+      },
+      "id": "XdgfzRljvFQ",
+      "source": "youtube",
+      "title": "heute 19:00 Uhr vom 31.12.2026 Neujahrsansprache Merz, Das ändert sich 2027, Welt feiert Silvester",
+      "channel": "ZDFheute",
+      "url": "https://www.youtube.com/watch?v=XdgfzRljvFQ",
+      "topics": [
+        "Mainstream DE/SE News"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-31T19:52:30+00:00",
+      "screened_at": "2027-01-01T04:30:00+00:00",
+      "expires_at": "2027-01-03T19:52:30+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 13953,
+        "processed_unique_chars": 13953,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "current_affairs",
+      "transcript_full_summary": "Bundeskanzler Friedrich Merz wirbt in seiner Neujahrsansprache für Zuversicht und kündigt Reformen bei Gesundheit, Pflege und Rente an. Weitere Themen sind die offenbar weitgehend eingehaltene Waffenruhe in der Ukraine, neue Regeln zur Altersvorsorge und die Silvesterfeiern weltweit.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Friedrich Merz nennt Wirtschaftswachstum und einen Gründerboom als Erfolge und verspricht für 2027 Verbesserungen in kleinen Schritten statt eines großen Sprungs.",
+        "Die Waffenruhe zwischen Russland und der Ukraine wird offenbar weitgehend eingehalten und bietet vielen Menschen eine Atempause.",
+        "Die USA verbieten ab 1. Januar den Import und Verkauf chinesischer Autos für mindestens 15 Jahre; China wirft ihnen Protektionismus vor."
+      ],
+      "transcript_notable_claims": [
+        "Ohne Reformen bei Gesundheit, Pflege und Rente wäre der Sozialstaat für die nächste Generation nicht mehr bezahlbar.",
+        "Deutschlands Unterstützung für die Ukraine dient neben der Solidarität mit den Menschen dort vor allem dem eigenen Schutz und der eigenen Sicherheit.",
+        "Zusammenhalt und Geduld mit demokratischen Verfahren sollen Spaltung, radikalen Kräften, Fremdenfeindlichkeit und Antisemitismus entgegenwirken."
+      ],
+      "transcript_uncertainties": [
+        "Die Waffenruhe zwischen Russland und der Ukraine wird offenbar weitgehend eingehalten.",
+        "Der genaue Zeitpunkt für das geplante staatliche Standarddepot zur Altersvorsorge ist noch unklar.",
+        "Die tödliche Tat an einem neunjährigen Roma-Mädchen in Ungarn war mutmaßlich rassistisch motiviert."
+      ],
+      "important_details": [
+        "Das neue Altersvorsorgedepot erhält staatliche Zulagen schon ab dem ersten selbst eingezahlten Euro; bei 1.800 Euro jährlich beträgt die maximale Förderung 540 Euro.",
+        "Anleger können durch Kursschwankungen Geld verlieren; nur beim risikoärmeren Standarddepot sind die Kosten auf höchstens ein Prozent gedeckelt, und auf Auszahlungen fallen Steuern an.",
+        "Eine Lawine verschüttete im indischen Gurez-Tal ein Dorf und tötete mindestens 65 Menschen; bis zu vier Meter hohe Schneemassen verzögerten die Rettung."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Mainstream DE/SE News",
+      "topic": "Mainstream DE/SE News",
+      "video_id": "XdgfzRljvFQ",
+      "processed_at_utc": "2027-01-01T05:53:52+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UC92Oxzg1gRXf7awoRX3GG8g",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@Riks"
+      },
+      "id": "WKuHnxlgDhw",
+      "source": "youtube",
+      "title": "Nyårshälsning från Riks: Tack för ett fantastiskt 2026",
+      "channel": "Riks",
+      "url": "https://www.youtube.com/watch?v=WKuHnxlgDhw",
+      "topics": [
+        "Gesellschaft, Medienkritik & Debatte"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-31T13:32:03+00:00",
+      "screened_at": "2027-01-01T04:30:00+00:00",
+      "expires_at": "2027-01-03T13:32:03+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 3763,
+        "processed_unique_chars": 3763,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 1.8,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:3763",
+        "recency"
+      ],
+      "transcript_full_summary": "Riks sammanfattar ett politiskt händelserikt 2026 och lovar att granska den borgerliga regeringen, särskilt migrationspolitiken. Under 2027 vill Riks göra fler granskningar och reportage och fortsätta vara en tydlig röst från höger.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Riks beskriver 2026 som ett valår med utdragen regeringsbildning och intensiv politisk debatt.",
+        "Riks ska granska regeringens politik och fråga om invandringspolitiken innebär en återgång till Reinfeldtåren.",
+        "Riks vill under 2027 göra fler granskningar, reportage och intervjuer och nå fler människor i hela Sverige."
+      ],
+      "transcript_notable_claims": [
+        "Magdalena Anderssons försök att återvända till statsministerposten var en av årets stora politiska följetonger och ett fiasko.",
+        "Sverige behöver ett medielandskap där fler röster hörs, politiker ställs till svars och etablerade sanningar kan ifrågasättas.",
+        "Riks ska stå upp för en bred höger utan att be om ursäkt för sitt perspektiv."
+      ],
+      "transcript_uncertainties": [],
+      "important_details": [
+        "Den borgerliga regeringen gör det minst lika viktigt för Riks att granska högern och makten oavsett vem som har den.",
+        "Riks vill ge mer utrymme åt människor och perspektiv som annars riskerar att förbises i svenska medier."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Gesellschaft, Medienkritik & Debatte",
+      "topic": "Gesellschaft, Medienkritik & Debatte",
+      "video_id": "WKuHnxlgDhw",
+      "processed_at_utc": "2027-01-01T05:53:52+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UC11aHtNnc5bEPLI4jf6mnYg",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@PredictiveHistory"
+      },
+      "id": "sz86NKTT7tU",
+      "source": "youtube",
+      "title": "Kabbalah #10:  Twilight of the Meritocracy",
+      "channel": "PredictiveHistory",
+      "url": "https://www.youtube.com/watch?v=sz86NKTT7tU",
+      "topics": [
+        "Prophetie, Endzeit & Weltdeutung"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-31T05:22:15+00:00",
+      "screened_at": "2027-01-01T04:30:00+00:00",
+      "expires_at": "2027-01-03T05:22:15+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "topic_coverage",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 39513,
+        "processed_unique_chars": 39513,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 3.689,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "Predictive history combines the occult, game theory and secret history to prepare for a forecast civilizational collapse and eventual rebuilding. Plato’s cave provides a framework for understanding elite power, a corrupt meritocracy and the possibility that AI will replace the institutions maintaining its illusions.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Judgment Day is expected within five to ten years, when a magnetic pole excursion could trigger a long destructive process and possibly destroy civilization.",
+        "Kabbalah is presented as a framework that constructs reality, with its esoteric details to be studied after its basic principles.",
+        "Hollywood, legacy media, universities, science and banks form a middle tier that maintains elite power but becomes corrupt and destabilizes society."
+      ],
+      "transcript_notable_claims": [
+        "Predictive history is an ark for rebuilding civilization, combining the occult, game theory and a reconstructed secret history.",
+        "The universe consists of energy and consciousness, and people with stronger intention and will can impose their imagination on others.",
+        "Concerts, sports matches and films are occult rituals that transform and indoctrinate their audiences.",
+        "Fear and hatred of the elite bind people to an illusory material reality, while understanding and pitying the elite can free them.",
+        "Elite power involves using occult rituals to shift guilt for sexual perversity and other wrongdoing onto Satan.",
+        "AI could replace the corrupt middle tier and give each person a personalized occult ritual or individual cave."
+      ],
+      "transcript_uncertainties": [
+        "The magnetic pole excursion will probably destroy civilization, and the hope is that it does not happen.",
+        "The proposed explanation of how a voodoo curse might work is a hypothesis, not a claim that the explanation is true.",
+        "A friend may contact someone who concentrates on them, but the proposed experiment does not guarantee that outcome.",
+        "A rigorous analysis might find that fraudulent papers account for closer to 50% of Harvard’s cancer research.",
+        "AI will probably replace the middle tier if events take their natural course, but Judgment Day is expected to disrupt that system."
+      ],
+      "important_details": [
+        "Aleister Crowley’s definition of magic as change in conformity with will is illustrated by an author using publishers and booksellers to spread ideas.",
+        "AI screening has exposed fabricated research data, while Harvard’s research data website, Nature and Springer Link went offline rather than responding transparently.",
+        "The prospect of AI-generated entertainment would let viewers become the heroes of personalized occult rituals instead of watching mass-produced stories."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Prophetie, Endzeit & Weltdeutung",
+      "topic": "Prophetie, Endzeit & Weltdeutung",
+      "video_id": "sz86NKTT7tU",
+      "processed_at_utc": "2027-01-01T05:53:52+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCfgtuaUadGgOA-91geQ8Qog",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@CanadianPrepper"
+      },
+      "id": "7yK4KWIXco4",
+      "source": "youtube",
+      "title": "⚡ALERT: USA Runs Nuclear DETONATION DRILL! IRAN Prepares for \"TOTAL WAR\", Global Food STOCKPILING!",
+      "channel": "CanadianPrepper",
+      "url": "https://www.youtube.com/watch?v=7yK4KWIXco4",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-31T22:22:46+00:00",
+      "screened_at": "2027-01-01T04:30:00+00:00",
+      "expires_at": "2027-01-03T22:22:46+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 23358,
+        "processed_unique_chars": 23358,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "breaking_news",
+      "cyberlurch_deep_dive_score": 6.044,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "priority_daily_channel",
+        "recency"
+      ],
+      "transcript_full_summary": "The United States and Canada have conducted nuclear-response exercises as governments expand food reserves and the risk of war grows. An attack on Iran may be imminent, while nuclear automation and conflicts involving Russia and China threaten catastrophic escalation.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Exercise Noble Falcon 26 simulated responses to nuclear detonations and sought to identify those responsible and advise the US president on possible retaliation.",
+        "Canada conducted a nuclear-response exercise and continuity-of-government planning that included simulations of an evacuation of Ottawa.",
+        "Several governments expanded or planned emergency food reserves, including Sweden, Norway, Germany, Taiwan and Qatar."
+      ],
+      "transcript_notable_claims": [
+        "A US or Israeli attack on Iran may occur soon, although it could be postponed; Iranian retaliation could include renewed Houthi attacks on Saudi pipelines and worsen energy shortages.",
+        "Canada's cyberattack preparedness guidance covertly prepares the public for full-scale war and a collapsed power grid while avoiding protests against its role in the Ukraine war.",
+        "The Genesis mission's integration of AI into nuclear systems risks automating threat detection and response, accelerating a potentially catastrophic escalation.",
+        "Online political outrage and platform algorithms keep people divided and distracted rather than both informed and prepared, making them easier to control."
+      ],
+      "transcript_uncertainties": [
+        "The timing of a potential attack on Iran is uncertain, and the attack could be postponed.",
+        "A Chinese invasion of Taiwan likely would not happen until spring, when weather in the Taiwan Strait is more favorable.",
+        "The Pentagon has not disclosed whether the Genesis mission participated in Noble Falcon 26, although its participation is suspected.",
+        "The exact dates, location, duration and attack scenarios of Noble Falcon 26 were not disclosed.",
+        "The intention behind the algorithm's fragmentation of political information and preparedness content is uncertain."
+      ],
+      "important_details": [
+        "The Pentagon announced Noble Falcon 26's completion on December 22, 2026; the exercise involved military commands, civilian agencies, intelligence organizations and national laboratories.",
+        "Sweden targeted three to six months of grain across four northern counties, while Qatar doubled its strategic food reserves from nine to 18 months.",
+        "Virginia's governor declared a state of emergency over cyber threats and attacks affecting state agencies, enabling resource deployment and coordination across government."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Preparedness, Sicherheit & Survival",
+      "topic": "Preparedness, Sicherheit & Survival",
+      "video_id": "7yK4KWIXco4",
+      "processed_at_utc": "2027-01-01T05:53:52+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCcesfcLDnvSTapfGjEMw7lw",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@3of7Project"
+      },
+      "id": "QNw0hLxrsU4",
+      "source": "youtube",
+      "title": "Who Is Stronger? Brothers Compete In A Farm Challenge",
+      "channel": "3of7Project",
+      "url": "https://www.youtube.com/watch?v=QNw0hLxrsU4",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2027-01-01T01:00:21+00:00",
+      "screened_at": "2027-01-01T04:30:00+00:00",
+      "expires_at": "2027-01-04T01:00:21+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 11257,
+        "processed_unique_chars": 11257,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 3.913,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:11257",
+        "recency"
+      ],
+      "transcript_full_summary": "Blake Wright competes against another man in a farm workout combining calisthenics, running and rifle shooting. Blake takes a substantial lead, but an SD card failure leaves the ending unrecorded, and the competitors give conflicting accounts of the outcome.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "The workout consists of four rounds of push-ups, sit-ups and air squats, increasing from 10 to 40 repetitions of each exercise.",
+        "A missed shot at a steel target 100 yards away requires the competitor to carry a sandbag to the gate and back.",
+        "Blake builds a substantial lead, but an SD card failure means the end of the workout is not recorded."
+      ],
+      "transcript_notable_claims": [
+        "Blake's competitor says he inspired everyone around him to exercise and insists they have forgotten his toughness and endurance.",
+        "Blake's competitor suggests Blake might have skipped repetitions to get so far ahead, while Blake says his lead made the result obvious.",
+        "Blake's competitor hints that he could have recovered at the end but says he cannot remember what happened."
+      ],
+      "transcript_uncertainties": [
+        "The workout's final outcome is disputed and was not captured on the damaged SD card."
+      ],
+      "important_details": [
+        "The four rounds total 100 repetitions of each exercise, with running and shooting after every round.",
+        "The competitor's wife says giving birth, caring for their child and producing milk explain why she is not working out that morning.",
+        "Blake's competitor expects push-ups to be his limiting exercise."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Preparedness, Sicherheit & Survival",
+      "topic": "Preparedness, Sicherheit & Survival",
+      "video_id": "QNw0hLxrsU4",
+      "processed_at_utc": "2027-01-01T05:53:52+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCoJhK5kMc4LjBKdiYrDtzlA",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@RedactedNews"
+      },
+      "id": "N5ai0-0_CuU",
+      "source": "youtube",
+      "title": "No One Is Prepared For The Coming Collapse, Here's How Preppers Are Getting Ready",
+      "channel": "RedactedNews",
+      "url": "https://www.youtube.com/watch?v=N5ai0-0_CuU",
+      "topics": [
+        "Preparedness, Sicherheit & Survival"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-31T22:30:27+00:00",
+      "screened_at": "2027-01-01T04:30:00+00:00",
+      "expires_at": "2027-01-03T22:30:27+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 63277,
+        "processed_unique_chars": 63277,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "mixed",
+      "cyberlurch_deep_dive_score": 4.046,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "transcript_full_summary": "Survival instructor Kevin Estela sees the power grid and water supply as major vulnerabilities and urges families to prepare without living in fear. He recommends building food and water reserves, practicing with equipment, coordinating with neighbors and maintaining backup power and communications.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Estela ranks the power grid as his greatest concern, citing a December 2022 substation attack that left Moore County, North Carolina, without electricity for multiple days.",
+        "Estela recommends building food reserves from 72 hours to several weeks and storing at least two gallons of water per person per day, ideally three.",
+        "Estela advises families to practice using emergency equipment, coordinate with trusted neighbors and maintain multiple ways to communicate."
+      ],
+      "transcript_notable_claims": [
+        "Preparedness has lost much of its stigma since COVID, when people saw runs on toilet paper, masks and food.",
+        "A prolonged water outage could prevent waste removal and sanitation, spreading germs and bacteria and potentially causing extensive loss of life.",
+        "Desperate crowds could overwhelm police after several days without food, making neighborhood defense plans important.",
+        "Ungoverned AI could eventually treat humans as a nuisance and disrupt infrastructure without understanding the consequences for communities.",
+        "Nine out of ten emergencies resolve within 72 hours, making a three-day food supply a practical starting point."
+      ],
+      "transcript_uncertainties": [
+        "The identities of the people who shot at the Moore County substations are unknown.",
+        "The host is unsure whether Principal Financial Group is the retirement bank whose customers had been unable to access their money.",
+        "Estela acknowledges possible bias in ranking the power supply as the greatest threat because he experienced the Moore County outage."
+      ],
+      "important_details": [
+        "About a dozen wealthy people hired Estela to teach survival and defensive tactics to a community of second homes in Idaho with shared security and complementary skills.",
+        "During the Moore County outage, elderly residents faced cold-related risks, while some households kept refrigerated food outside in low temperatures.",
+        "Estela recommends eating refrigerated and thawing frozen food before canned and emergency supplies, treating stored water before drinking, and using vehicles for backup power while keeping exhaust away from homes."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Preparedness, Sicherheit & Survival",
+      "topic": "Preparedness, Sicherheit & Survival",
+      "video_id": "N5ai0-0_CuU",
+      "processed_at_utc": "2027-01-01T05:53:52+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UC5NOEUbkLheQcaaRldYW5GA",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@tagesschau"
+      },
+      "id": "UxpZjk6-3iM",
+      "source": "youtube",
+      "title": "tagesschau 20:00 Uhr, 31.12.2026",
+      "channel": "tagesschau",
+      "url": "https://www.youtube.com/watch?v=UxpZjk6-3iM",
+      "topics": [
+        "Mainstream DE/SE News"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-31T19:17:02+00:00",
+      "screened_at": "2027-01-01T04:30:00+00:00",
+      "expires_at": "2027-01-03T19:17:02+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 6706,
+        "processed_unique_chars": 6706,
+        "coverage": "available_text",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "current_affairs",
+      "transcript_full_summary": "Deutschland bereitet sich auf Silvesterfeiern und zahlreiche Einsätze von Polizei und Rettungskräften vor. Ein Jahr nach dem tödlichen Barbrand in Crans-Montana dauern die Ermittlungen an; zwischen Russland und der Ukraine gilt eine Feuerpause, bei der es offenbar Verstöße gibt.",
+      "editorial_relevance": "",
+      "transcript_key_points": [
+        "Am Brandenburger Tor werden bis zu 25.000 Feiernde erwartet; Polizei und Feuerwehr sind in Berlin nach eigenen Angaben mit mehr als 5.500 Einsatzkräften unterwegs.",
+        "Beim Barbrand in Crans-Montana starben vor einem Jahr 41 Menschen; inzwischen gibt es 17 Beschuldigte.",
+        "Russland und die Ukraine tauschten weitere Kriegsgefangene aus; 350 Menschen wurden freigelassen."
+      ],
+      "transcript_notable_claims": [
+        "Bei der Überwachung der Brandsicherheit in Crans-Montana gab es neben Versäumnissen der Barbetreiber auch staatliche Versäumnisse.",
+        "Die Feuerpause zwischen Russland und der Ukraine gilt bis zum folgenden Abend, wird aber offenbar verletzt."
+      ],
+      "transcript_uncertainties": [
+        "Der leicht entzündliche Akustikschaum in der Bar war bei Brandschutzkontrollen offenbar nicht aufgefallen.",
+        "Bis zu einer Anklage wegen des Barbrands könnten noch Jahre vergehen.",
+        "Zur Feuerpause zwischen Russland und der Ukraine gibt es offenbar Verstöße."
+      ],
+      "important_details": [
+        "Die Gemeinde Crans-Montana versäumte nach bisherigen Ermittlungen sechs Jahre lang weitere Brandschutzkontrollen; auch der Gemeindepräsident gehört zu den Beschuldigten.",
+        "Ukrainische Behörden meldeten den Tod eines Jugendlichen durch Drohnenbeschuss; Russland sprach von ukrainischen Angriffen in mehreren Regionen.",
+        "Anna Fea Scharfenberg erreichte beim zweiten Springen der Vierschanzentournee der Frauen in Garmisch-Partenkirchen erstmals in ihrer Karriere einen Podestplatz und wurde Dritte."
+      ],
+      "transcript_generation_status": "validated",
+      "topic_primary": "Mainstream DE/SE News",
+      "topic": "Mainstream DE/SE News",
+      "video_id": "UxpZjk6-3iM",
+      "processed_at_utc": "2027-01-01T05:53:52+00:00",
+      "transcript_processing": null,
+      "bottom_line": null,
+      "cyberlurch_deep_dive_score": null,
+      "cyberlurch_deep_dive_reasons": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCuxgEyMeaks7HS5gAw6Tt7w",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@IsraelEnglishNews"
+      },
+      "id": "yZMTQoEOUAI",
+      "source": "youtube",
+      "title": "Israel Daily News - December 31, 2026 | U.S. Weighs Immediate Strikes On Iran",
+      "channel": "IsraelEnglishNews",
+      "url": "https://www.youtube.com/watch?v=yZMTQoEOUAI",
+      "topics": [
+        "Israel, Nahost & Sicherheitslage"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-31T18:00:38+00:00",
+      "screened_at": "2027-01-01T04:30:00+00:00",
+      "expires_at": "2027-01-03T18:00:38+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 23179,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "trend_analysis",
+      "cyberlurch_deep_dive_score": 3.953,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:12000",
+        "recency"
+      ],
+      "video_id": "yZMTQoEOUAI",
+      "processed_at_utc": "2027-01-01T05:53:52+00:00",
+      "topic_primary": null,
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "top_pick": null
+    },
+    {
+      "channel_identity": {
+        "status": "configured",
+        "channel_id": "UCDRIjKy6eZOvKtOELtTdeUA",
+        "evidence": "operator_id",
+        "source_url": "https://www.youtube.com/@breakingpoints"
+      },
+      "id": "lWJuV7tydCU",
+      "source": "youtube",
+      "title": "Breaking Points Hosts REVEAL Shocking 2027 Predictions",
+      "channel": "breakingpoints",
+      "url": "https://www.youtube.com/watch?v=lWJuV7tydCU",
+      "topics": [
+        "Geopolitik, Krieg & Machtblöcke"
+      ],
+      "policy": "news",
+      "published_at": "2026-12-31T17:00:34+00:00",
+      "screened_at": "2027-01-01T04:30:00+00:00",
+      "expires_at": "2027-01-03T17:00:34+00:00",
+      "attempts": 0,
+      "last_attempt_day": "",
+      "stage": "screened",
+      "selection_reason": "channel_balance",
+      "source_basis": {
+        "version": 1,
+        "kind": "transcript",
+        "provider": "managed_transcript",
+        "available_chars": 35991,
+        "processed_unique_chars": 0,
+        "coverage": "none",
+        "video_completeness": "unknown"
+      },
+      "text_source": "managed_transcript",
+      "content_status": "full_text",
+      "temporality": "breaking_news",
+      "cyberlurch_deep_dive_score": 3.932,
+      "cyberlurch_deep_dive_reasons": [
+        "text_length:11999",
+        "recency"
+      ],
+      "video_id": "lWJuV7tydCU",
+      "processed_at_utc": "2027-01-01T05:53:52+00:00",
+      "topic_primary": null,
+      "transcript_processing": null,
+      "transcript_full_summary": null,
+      "transcript_key_points": null,
+      "transcript_notable_claims": null,
+      "transcript_uncertainties": null,
+      "important_details": null,
+      "editorial_relevance": null,
+      "bottom_line": null,
+      "top_pick": null
     }
   ],
-  "updated_at_utc": "2026-12-31T05:54:30+00:00",
+  "updated_at_utc": "2027-01-01T05:53:52+00:00",
   "version": 1
 }
